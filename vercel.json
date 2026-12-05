@@ -24,6 +24,11 @@
       "source": "/skills.html",
       "destination": "/skills",
       "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -62,6 +67,10 @@
     {
       "source": "/fonts-kulture/:path*",
       "destination": "/case-studies/fonts-kulture/:path*"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
     }
   ]
 }

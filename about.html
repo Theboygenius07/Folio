@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>About · Seyi Ogundipe</title>
+  <meta name="description" content="Seyi Ogundipe, a design engineer from Nigeria studying in Liverpool, as a clay figure covered in stickers: every one is a place he's worked, something he's won or something he loves." />
+  <meta name="theme-color" content="#91A685" />
+  <meta property="og:title" content="About · Seyi Ogundipe" />
+  <meta property="og:description" content="Every sticker on me is a place I&rsquo;ve worked, something I&rsquo;ve won or something I love." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://seyi-xyz.vercel.app/about/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://seyi-xyz.vercel.app/about/img/og.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✸</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Shantell+Sans:wght@500..800&display=swap" rel="stylesheet">
+  <link rel="preload" href="about/img/manifest.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=5" />
+  <link rel="stylesheet" href="about/about.css?v=2" />
+</head>
+<body class="about">
+  <header class="top">
+    <a class="top__name" href="/" data-seyi>Seyi Ogundipe</a>
+    <nav class="top__nav" aria-label="Primary">
+      <a href="work.html">Work</a><a href="skills.html">Skills</a><a href="cool.html">/cool</a><a href="about.html" aria-current="page">About</a><a href="#hello">Contact</a>
+    </nav>
+  </header>
+
+  <!-- the clay figure: a WebGL stage behind the words (about/about.js), with a still for anything that can't run it -->
+  <div class="stage" aria-hidden="true">
+    <img class="stage__still" src="about/img/still.jpg" alt="" width="1536" height="1536" />
+    <canvas class="stage__gl"></canvas>
+    <p class="stage__tip"></p>
+  </div>
+
+  <main class="story">
+    <!-- each beat: where the camera goes (x y zoom, on the 1536 figure) and which side the card sits -->
+    <section class="beat beat--intro" id="top" data-cam="768 760 1" data-side="intro">
+      <div class="card card--intro">
+        <h1 class="hello"><span>About</span> <span class="hello__name">Seyi</span></h1>
+        <p class="lede">I&rsquo;m Seyi, a design engineer obsessed with building things. Every sticker on me is a place I&rsquo;ve worked, something I&rsquo;ve won or something I love.</p>
+        <p class="cue"><span>Scroll and I&rsquo;ll show you round</span><svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12.4 2.5 C11.6 11 12.6 20 11.8 30.5 M5 23.5 C7.6 26 9.8 28.4 11.8 31 C13.9 28.2 16.1 26 19 23.2"/></svg></p>
+      </div>
+    </section>
+
+    <section class="beat" id="chalk" data-cam="590 780 3.1" data-side="right" style="--tint:#1F8F6E">
+      <article class="card">
+        <p class="card__stickers"><img src="about/img/st-chalk-logo.webp" alt="" /></p>
+        <p class="card__when">July 2026 to now</p>
+        <h2 class="card__title">chalk</h2>
+        <p class="card__role">Founder and CEO</p>
+        <p class="card__text">I founded chalk and built it in under 4 months: an AI teacher that draws the lesson while it talks you through it.</p>
+        <ul class="card__list">
+          <li>Launched on 6 November 2026, on the web and the Mac together</li>
+          <li>More than 140 engines, so a graph is the real graph</li>
+          <li>Students paid in the first week</li>
+        </ul>
+        <a class="card__link" href="/chalk">How I built it</a>
+      </article>
+    </section>
+
+    <section class="beat" id="cohort" data-cam="972 800 3.1" data-side="left" style="--tint:#0B6BE0">
+      <article class="card">
+        <p class="card__stickers"><img src="about/img/st-cohort.webp" alt="" /></p>
+        <p class="card__when">January 2026 to now</p>
+        <h2 class="card__title">Cohort</h2>
+        <p class="card__role">Co-founder, founding design engineer</p>
+        <p class="card__text">An AI assistant for university students that lives in iMessage. I design it and build its front end, starting with a waitlist page that reads like a letter.</p>
+        <a class="card__link" href="/cohort">Read the case study</a>
+      </article>
+    </section>
+
+    <section class="beat" id="clark" data-cam="720 1136 2.8" data-side="right" style="--tint:#E0501A">
+      <article class="card">
+        <p class="card__stickers"><img src="about/img/st-clark.webp" alt="" /></p>
+        <p class="card__when">September 2024 to January 2026</p>
+        <h2 class="card__title">Clark</h2>
+        <p class="card__role">Lead product design engineer</p>
+        <p class="card__text">A study workspace, built by students for students. You bring your materials in once, and chat, flashcards, quizzes, a shared board and a daily streak all work from them.</p>
+        <ul class="card__list">
+          <li>I designed the composer, the streak and the badge</li>
+          <li>2nd at the Hult Prize on campus</li>
+        </ul>
+        <a class="card__link" href="/clark">Read the case study</a>
+      </article>
+    </section>
+
+    <section class="beat" id="fourdimensions" data-cam="800 1196 2.8" data-side="right" style="--tint:#D23B1F">
+      <article class="card">
+        <p class="card__stickers"><img src="about/img/st-w-50k.webp" alt="" /></p>
+        <p class="card__when">December 2023 to December 2025</p>
+        <h2 class="card__title">FourDimensions</h2>
+        <p class="card__role">Lead product design engineer</p>
+        <p class="card__text">I led design and front end for 5 startup products, all on one shared design system.</p>
+        <ul class="card__list">
+          <li>Linnked: 50,000+ visits on launch day</li>
+          <li>Its PDF export, which I designed and shipped, was used 5,000+ times</li>
+          <li>Kulture: 430 tickets sold in 5 days</li>
+        </ul>
+        <a class="card__link" href="/kulture">See Kulture</a>
+      </article>
+    </section>
+
+    <section class="beat" id="charisol" data-cam="544 1330 2.6" data-side="right" style="--tint:#5B3EE0">
+      <article class="card">
+        <p class="card__stickers"><img src="about/img/st-w-47.webp" alt="" /></p>
+        <p class="card__when">May 2023 to December 2024</p>
+        <h2 class="card__title">Charisol</h2>
+        <p class="card__role">Product designer</p>
+        <p class="card__text">Where I started, and where I learned to design for numbers: test, change one thing, test again.</p>
+        <ul class="card__list">
+          <li>A redesign of Playmuzingo&rsquo;s playlist flow lifted conversion 47%</li>
+          <li>Lead-magnet pages up 39%</li>
+          <li>Grew a community from about 100 to 4,000 members</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="beat" id="skills" data-cam="772 1304 2.5" data-side="right" style="--tint:#1A1A14">
+      <article class="card">
+        <p class="card__stickers"><img src="about/img/st-figma.webp" alt="" /><img src="about/img/st-crayon.webp" alt="" /></p>
+        <p class="card__when">12 things I do</p>
+        <h2 class="card__title">What I do</h2>
+        <p class="card__text">I take an idea from a sketch to something people use, and most of what&rsquo;s around it too: the 3D, the drawings, the sound, the video and the words.</p>
+        <ul class="card__list">
+          <li>Product design. I learned it because of Figma, and I still start there</li>
+          <li>Front end in TypeScript and React, and a Mac app in Swift</li>
+          <li>Illustration in a crayon hand, and sound made in code</li>
+          <li>Writing: I won the ACBF National Writing Competition</li>
+        </ul>
+        <a class="card__link" href="skills.html">All 12 skills</a>
+      </article>
+    </section>
+
+    <section class="beat" id="wins" data-cam="992 1334 2.6" data-side="left" style="--tint:#C8102E">
+      <article class="card">
+        <p class="card__stickers"><img src="about/img/st-w-13.webp" alt="" /><img src="about/img/st-trophy.webp" alt="" /></p>
+        <p class="card__when">Wins</p>
+        <h2 class="card__title">13+ hackathons</h2>
+        <ul class="card__list">
+          <li>Sole winner of the Pfizer AI Studio Hackathon, with Dumpling</li>
+          <li>Rise Global Winner 2024: 1 of 100 selected from 175,000+ applicants worldwide</li>
+          <li>2x winner, Covenworks x Vesti x Microsoft AI for Social Impact Hackathon</li>
+          <li>Winner, University of Liverpool Healthtech Design Challenge</li>
+        </ul>
+        <a class="card__link" href="/dumpling">How Dumpling won</a>
+      </article>
+    </section>
+
+    <section class="beat" id="nigeria" data-cam="366 1370 2.8" data-side="right" style="--tint:#007A48">
+      <article class="card">
+        <p class="card__stickers"><img src="about/img/st-flag.webp" alt="" /></p>
+        <p class="card__when">Lagos</p>
+        <h2 class="card__title">Made in Nigeria</h2>
+        <p class="card__text">I went to school in Lagos, where I was head boy and ran the chess club. Then I studied Computer Science at Lagos State University before I moved to Liverpool.</p>
+      </article>
+    </section>
+
+    <section class="beat" id="liverpool" data-cam="1164 1380 2.8" data-side="left" style="--tint:#B0102A">
+      <article class="card">
+        <p class="card__stickers"><img src="about/img/st-liverbird.webp" alt="" /><img src="about/img/st-w-livuni.webp" alt="" /></p>
+        <p class="card__when">Class of 2028</p>
+        <h2 class="card__title">Liverpool</h2>
+        <p class="card__text">Now I study Computer Science at the University of Liverpool. I&rsquo;m an International Student Ambassador, and I built Redbrick, a 3D model of the university quarter you can walk through in a browser.</p>
+        <a class="card__link" href="https://redbrick.ink/about" target="_blank" rel="noopener">Walk through Redbrick</a>
+      </article>
+    </section>
+
+    <section class="beat beat--end" id="hello" data-cam="768 760 1" data-side="intro">
+      <div class="card card--intro card--end">
+        <h2 class="hello hello--end">Say hello</h2>
+        <p class="lede">I&rsquo;m looking for a Summer 2027 internship in design engineering or product design, in the UK or anywhere in the world.</p>
+        <p class="mail"><a href="mailto:ogemgoldsmith07@gmail.com">ogemgoldsmith07@gmail.com</a></p>
+        <p class="links">
+          <a href="assets/Seyi_Ogundipe_CV.pdf" target="_blank" rel="noopener">My CV</a>
+          <a href="work.html">All my work</a>
+          <a href="https://www.linkedin.com/in/oluwaseyiogundipe/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Theboygenius07" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://x.com/_theboygenius_" target="_blank" rel="noopener">X</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/crayon.js?v=3"></script>
+  <script src="assets/site.js?v=4"></script>
+  <script src="about/about.js?v=3"></script>
+</body>
+</html>
