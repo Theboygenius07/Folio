@@ -49,20 +49,53 @@
     });
   });
 
-  /* ---------- each project brings its own colours ---------- */
+  /* ---------- each project brings its own colours ----------
+     The colours follow the scroll. As one project hands over to the next, the page blends from one set to the other while
+     the next one's top travels from 85% to 25% down the screen, so nothing flips: it moves exactly as fast as you scroll.
+     The words cross over in the middle of that, quicker than the background, so they're only briefly low contrast. */
   var sections = Array.prototype.slice.call(document.querySelectorAll(".sec[data-bg]"));
   var meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta);
-  function paint(sec) {
-    root.style.setProperty("--bg", sec.dataset.bg);
-    root.style.setProperty("--fg", sec.dataset.fg);
-    root.style.setProperty("--muted", sec.dataset.muted);
-    if (sec.dataset.accent) root.style.setProperty("--accent", sec.dataset.accent);
-    meta.content = sec.dataset.bg;
+  var KEYS = ["bg", "fg", "muted", "accent"];
+  var rgba = function (v) {
+    v = (v || "").trim();
+    if (!v) return null;
+    if (v[0] === "#") { var h = v.slice(1); if (h.length === 3) h = h.replace(/./g, "$&$&"); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255, 1]; }
+    var m = v.match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2], m[3] == null ? 1 : +m[3]];
+  };
+  var palette = function (sec) { // parsed once per set of colours (the CompSoc night changes them)
+    var d = sec.dataset, key = d.bg + d.fg + d.muted + d.accent;
+    if (sec._key !== key) { sec._key = key; sec._pal = {}; KEYS.forEach(function (k) { sec._pal[k] = rgba(d[k]); }); }
+    return sec._pal;
+  };
+  var mix = function (a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]; };
+  var css = function (c) { var r = Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]); return c[3] >= 0.999 ? "rgb(" + r + ")" : "rgba(" + r + "," + c[3].toFixed(3) + ")"; };
+  var smooth = function (t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  var painted = {};
+  function paint() {
+    if (!sections.length) return;
+    var h = innerHeight, first = palette(sections[0]), c = {};
+    KEYS.forEach(function (k) { c[k] = first[k] || [228, 73, 42, 1]; });
+    for (var i = 1; i < sections.length; i++) {
+      var t = (h * 0.85 - sections[i].getBoundingClientRect().top) / (h * 0.6);
+      if (t <= 0) break;
+      var n = palette(sections[i]), tb = smooth(t), tw = smooth((t - 0.3) / 0.4);
+      c.bg = mix(c.bg, n.bg, tb);
+      if (n.accent) c.accent = mix(c.accent, n.accent, tb);
+      c.fg = mix(c.fg, n.fg, tw);
+      c.muted = mix(c.muted, n.muted, tw);
+    }
+    KEYS.forEach(function (k) {
+      var v = css(c[k]);
+      if (painted[k] !== v) { painted[k] = v; root.style.setProperty("--" + k, v); if (k === "bg") meta.content = v; }
+    });
   }
-  if (sections.length) paint(sections[0]);
-  if (sections.length && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) paint(e.target); }); }, { rootMargin: "-48% 0px -48% 0px" });
-    sections.forEach(function (s) { io.observe(s); });
+  if (sections.length) {
+    var painting = false;
+    var repaint = function () { if (!painting) { painting = true; requestAnimationFrame(function () { painting = false; paint(); }); } };
+    addEventListener("scroll", repaint, { passive: true });
+    addEventListener("resize", repaint);
+    addEventListener("load", paint);
+    paint();
   }
 
   /* ---------- the work plays while it's on screen ---------- */
@@ -335,6 +368,211 @@
       localStorage.setItem("seyi-streak", JSON.stringify({ last: d(today), n: n }));
     } catch (e) { n = 1; }
     el.textContent = n + "-day streak" + (n === 1 ? ". Come back tomorrow." : ". Keep it going.");
+  })();
+
+  /* ---------- CompSoc Hack Day: Liverpool inked an hour at a time, 10:00 to 18:00, then the ink flood, the way the site ends ----------
+     The waterfront starts as dashed outlines, the way the site shows a building that isn't drawn yet. Every click is an hour:
+     the clock turns, the pen inks the next landmark and its callout goes up. At 18:00 ink floods the page with a ragged
+     edge and night falls: ink and paper swap, the windows light. Never a fade: every pixel is day or night. */
+  (function () {
+    var sec = $("#compsoc"), city = $("#city"), hint = $("#hackHint");
+    if (!sec || !city || !hint) return;
+    var W0 = 1120, H0 = 240, DY = 36; // the drawing's size; everything is drawn on a ground line at 160, then moved down DY for the callouts
+    var DAY = { bg: sec.dataset.bg, fg: sec.dataset.fg, muted: sec.dataset.muted, accent: sec.dataset.accent };
+    var NIGHT = { bg: "#4E4868", fg: "#FCF5E2", muted: "rgba(252,245,226,.66)", accent: "#8B85A4" };
+    // the real day: compsoc-hack.vercel.app's schedule
+    var EVENT = { 10: "Check-in", 11: "Build time", 12: "Lunch", 13: "Build time", 14: "Build time", 15: "Build time", 16: "Build time", 17: "Project demos", 18: "Closing ceremony" };
+
+    var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    var circ = function (cx, cy, r) { return "M" + (cx - r) + " " + cy + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " + -2 * r + " 0"; };
+    var step = function (a, n, d) { var o = []; for (var i = 0; i < n; i++) o.push(Math.round((a + i * d) * 10) / 10); return o; };
+    var grid = function (xs, ys, w, h) { var o = []; ys.forEach(function (y) { xs.forEach(function (x) { o.push([x, y, w, h]); }); }); return o; };
+    var bird = function (x, y) { // a Liver bird, wings up
+      return "M" + (x - 4) + " " + y + "Q" + (x - 3) + " " + (y - 6) + " " + x + " " + (y - 7) + "Q" + (x + 3) + " " + (y - 8) + " " + (x + 3) + " " + (y - 5) + "L" + (x + 6) + " " + (y - 6) + "L" + (x + 3) + " " + (y - 3) + "Q" + (x + 3) + " " + y + " " + x + " " + y + "Z" +
+        "M" + (x - 1) + " " + (y - 5) + "L" + (x - 6) + " " + (y - 12) + "M" + (x + 1) + " " + (y - 6) + "L" + (x + 4) + " " + (y - 13);
+    };
+    var dockCols = step(664, 13, 16.8);
+
+    // the waterfront, left to right; o = outline (also the dashed plan), d = details, w = windows, m = lavender masses
+    var CITY = [
+      { name: "Metropolitan Cathedral", year: 1967, cx: 90, top: 36,
+        o: ["M40 160V138H140V160", "M34 138H146L104 104H76Z", "M76 104V64H104V104", "M73 64H107", "M76 64L78 44M83 64L84.5 40M90 64V36M97 64L95.5 40M104 64L102 44"],
+        d: ["M52 138L80 104M66 138L85 104M90 138V104M114 138L95 104M128 138L100 104", "M83 100V68M90 100V68M97 100V68", "M52 160V138M66 160V138M114 160V138M128 160V138", "M84 160V150Q90 143 96 150V160"],
+        w: grid([43, 57, 71, 103, 118, 132], [146], 5, 7), m: ["M76 104V64H104V104Z"] },
+      { name: "Royal Liver Building", year: 1911, cx: 198, top: 17,
+        o: ["M170 160V92H300V160", "M182 92V52H214V92", "M256 92V52H288V92", "M186 52V42H210V52", "M185 42Q198 20 211 42", "M260 52V42H284V52", "M259 42Q272 20 285 42"],
+        d: [circ(198, 68, 9), "M198 68V61.5M198 68L203 70", circ(272, 68, 9), "M272 68V61.5M272 68L277 70", "M168 98H302", "M192 52V42M198 52V42M204 52V42M266 52V42M272 52V42M278 52V42", "M222 92L235 84L248 92", "M229 160V150H241V160", bird(198, 31), bird(272, 31)],
+        w: grid(step(176, 11, 11), [104, 117, 130, 145], 5, 7).filter(function (r) { return !(r[1] === 145 && r[0] > 224 && r[0] < 244); }).concat(grid([189, 197, 205], [81], 4, 6), grid([263, 271, 279], [81], 4, 6)),
+        m: ["M185 42Q198 20 211 42Z", "M259 42Q272 20 285 42Z"] },
+      { name: "Cunard Building", year: 1917, cx: 377, top: 90,
+        o: ["M314 160V100H441V160", "M318 100V90H338V100", "M417 100V90H437V100", "M362 100V94H393V100"],
+        d: ["M312 106H443", "M314 148H441", "M370 160V151H385V160"],
+        w: grid(step(322, 10, 12), [112, 124, 136], 6, 7).concat(grid([322, 334, 346, 358, 394, 406, 418, 430], [151], 6, 6)),
+        m: ["M318 100V90H338V100Z", "M417 100V90H437V100Z"] },
+      { name: "Port of Liverpool Building", year: 1907, cx: 520, top: 46,
+        o: ["M455 160V104H585V160", "M497 104V84H543V104", "M494 84Q520 40 546 84", "M515 63V54H525V63", "M520 54V46", "M455 104V90H475V104", "M454 90Q465 76 476 90", "M565 104V90H585V104", "M564 90Q575 76 586 90"],
+        d: ["M452 110H588", "M504 104V87M512 104V87M520 104V87M528 104V87M536 104V87", "M512 160V149Q520 141 528 149V160"],
+        w: grid(step(462, 10, 12), [116, 128, 140], 6, 7).concat(grid([462, 474, 486, 498, 534, 546, 558, 570], [151], 6, 6)),
+        m: ["M494 84Q520 40 546 84Z"] },
+      { name: "Radio City Tower", year: 1969, cx: 625, top: 24,
+        o: ["M598 160V146H652V160", "M620 146V78M630 146V78", "M608 74H642L640 54H610Z", "M603 77Q625 83 647 77", "M612 54H638L634 48H616Z", "M625 48V24"],
+        d: ["M615 58V70M620 58V70M625 58V70M630 58V70M635 58V70", "M620 112H630"],
+        w: grid(step(603, 4, 12), [150], 6, 5), m: ["M608 74H642L640 54H610Z"] },
+      { name: "Albert Dock", year: 1846, cx: 765, top: 116,
+        o: ["M660 146V116H870V146Z", "M657 120H873", { d: dockCols.map(function (x) { return "M" + x + " 146V160"; }).join(""), c: "col" }],
+        d: [dockCols.slice(0, -1).map(function (x, i) { var x2 = dockCols[i + 1]; return "M" + (x + 2) + " 153Q" + (x + x2) / 2 + " 147 " + (x2 - 2) + " 153"; }).join("")],
+        w: grid(step(667, 20, 10.2), [124, 135], 5, 6),
+        m: dockCols.map(function (x) { return "M" + (x - 2) + " 168h4v12h-4Z"; }) },
+      { name: "Victoria Building", year: 1892, cx: 940, top: 28,
+        o: ["M885 160V112H995V160", "M881 112L894 100H986L999 112", "M928 100V70H952V100", "M925 70L940 36L955 70", "M940 36V28"],
+        d: [circ(940, 84, 6), "M940 84V80M940 84L943.5 85.5", "M899 100L907 91L915 100", "M965 100L973 91L981 100", "M934 160V148Q940 141 946 148V160", "M885 136H995"],
+        w: grid([892, 904, 916, 931, 944, 958, 970, 982], [118], 6, 11).concat(grid([892, 904, 916, 958, 970, 982], [142], 6, 11)),
+        m: ["M925 70L940 36L955 70Z"] },
+      { name: "Liverpool Cathedral", year: 1978, cx: 1057, top: 28,
+        o: ["M1006 160V118H1110V160", "M1006 118L1014 108H1102L1110 118", "M1036 108V44H1078V108", "M1034 44H1080", "M1036 44L1039 28L1042 44M1072 44L1075 28L1078 44M1051 44L1053 34L1055 44M1059 44L1061 34L1063 44"],
+        d: ["M1044 98V66Q1049 56 1054 66V98M1060 98V66Q1065 56 1070 66V98", "M1016 160V124L1019 118M1028 160V124L1031 118M1088 160V124L1091 118M1100 160V124L1103 118", "M1050 160V147Q1057 137 1064 147V160"],
+        w: grid([1021, 1033, 1042, 1072, 1081, 1093, 1105], [128], 4, 14), m: ["M1070 108V44H1078V108Z"] }
+    ];
+
+    var P = function (d, cls) { return '<path d="' + d + '"' + (cls ? ' class="' + cls + '"' : "") + "/>"; };
+    var INK = function (d, cls) { return '<path pathLength="1" d="' + d + '"' + (cls ? ' class="' + cls + '"' : "") + "/>"; };
+    var rect = function (r) { return "M" + r[0] + " " + r[1] + "h" + r[2] + "v" + r[3] + "h" + -r[2] + "Z"; };
+
+    // the river, the quay, the ferry and the gulls are there from the start: the Mersey was here before the city
+    var waves = "";
+    [172, 181, 190, 199].forEach(function (y, k) {
+      for (var x = (k * 23) % 40; x < W0;) { var l = 16 + rnd() * 26; waves += "M" + Math.round(x) + " " + y + "h" + Math.round(l); x += l + 26 + rnd() * 44; }
+    });
+    var star = function (x, y) { return "M" + x + " " + (y - 3.5) + "V" + (y + 3.5) + "M" + (x - 3.5) + " " + y + "H" + (x + 3.5); };
+    var boil = reduce ? "" : '<animate attributeName="seed" values="3;9;14;21" dur="0.6s" calcMode="discrete" repeatCount="indefinite"/>';
+    var svg = '<svg viewBox="0 0 ' + W0 + " " + H0 + '" aria-hidden="true" focusable="false">' +
+      '<defs><filter id="hk-wob" x="-2%" y="-10%" width="104%" height="120%"><feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="3">' + boil + '</feTurbulence><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs>' +
+      '<g transform="translate(0 ' + DY + ')" filter="url(#hk-wob)">' +
+      '<g class="base">' + P("M0 160H" + W0) + P(waves, "wave") +
+        '<g class="ferry">' + P("M150 186L156 194H224L232 186Z", "hull") + P("M160 186V178H214V186", "hull") + P("M172 178V172H200V178", "hull") + P("M190 172V165H197V172", "hull") + P("M165 182h5M177 182h5M189 182h5M201 182h5M176 172V166L182 168L176 170") + "</g>" +
+        '<g class="gull">' + P("M408 44q5-5 10 0q5-5 10 0") + P("M700 64q4-4 8 0q4-4 8 0") + P("M858 78q5-5 10 0q5-5 10 0") + "</g>" +
+        '<g class="nite">' + P("M752 22a15 15 0 1 0 10 27a12 12 0 1 1 -10 -27Z", "moon") + P([[150, 50], [330, 56], [420, 40], [488, 40], [690, 40], [850, 46], [1000, 60], [575, 50]].map(function (p) { return star(p[0], p[1]); }).join("")) + "</g>" +
+      "</g>" +
+      CITY.map(function (L, i) {
+        var lit = "", dark = "";
+        L.w.forEach(function (r, j) { if ((i * 7 + j * 3) % 5 < 3) lit += rect(r); else dark += rect(r); });
+        var o = L.o.map(function (x) { return typeof x === "string" ? x : x.d; });
+        return '<g class="lm">' +
+          '<g class="plan">' + o.map(function (d) { return P(d); }).join("") + "</g>" +
+          '<g class="mass">' + L.m.map(function (d) { return P(d); }).join("") + "</g>" +
+          '<g class="ink">' + L.o.map(function (x) { return typeof x === "string" ? INK(x) : INK(x.d, x.c); }).join("") + L.d.map(function (d) { return INK(d); }).join("") +
+            (lit ? INK(lit, "w lit") : "") + (dark ? INK(dark, "w") : "") + "</g></g>";
+      }).join("") +
+      "</g></svg>";
+    city.innerHTML = '<div class="city__pan">' + svg + "</div>";
+    var pan = $(".city__pan", city), lms = Array.prototype.slice.call(city.querySelectorAll(".lm"));
+
+    // the clock in the line under the work: drawn, and its hands turn an hour a click
+    hint.innerHTML = '<svg class="hk-clock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g filter="url(#hk-wob)"><path d="M12 2.8C17.3 2.5 21.5 6.7 21.3 12.1C21.1 17.4 17.1 21.4 11.8 21.3C6.6 21.2 2.6 17.1 2.8 11.9C3 6.8 6.9 3 12 2.8Z"/><path class="hk-h" d="M12 12V7.6"/><path class="hk-m" d="M12 12V4.8"/></g></svg><span class="hk-text"></span>';
+    hint.setAttribute("aria-live", "polite");
+    var hHand = $(".hk-h", hint), mHand = $(".hk-m", hint), text = $(".hk-text", hint);
+
+    var hours = 0, night = false, busy = false, s = 1, W = 0, call = null, focusAt = 0;
+    var hh = function () { return 10 + hours; };
+    function setClock() {
+      hHand.style.transform = "rotate(" + (300 + 30 * hours) + "deg)";
+      mHand.style.transform = "rotate(" + 360 * hours + "deg)";
+    }
+    function setHint() {
+      var t = "<b>" + hh() + ":00</b> ";
+      if (night) t += 'That&rsquo;s the city built. <button type="button" class="hint-btn" data-act="day">Start the day again</button>';
+      else if (hours === 0) t += 'Check-in. <button type="button" class="hint-btn" data-act="next">Start the clock</button> or ' + press + " anywhere here";
+      else if (hours === 8) t += "Closing ceremony. Night falls.";
+      else t += EVENT[hh()] + ". The city&rsquo;s " + Math.round(hours / 8 * 100) + '% drawn. <button type="button" class="hint-btn" data-act="next">Next hour</button>';
+      text.innerHTML = t;
+    }
+    // phones: the drawing stays big enough to read and slides along the river to whatever's being drawn
+    function size() {
+      W = city.clientWidth;
+      s = Math.min(1, W / W0); if (s < 0.58) s = 0.62;
+      pan.style.width = W0 * s + "px";
+      city.style.setProperty("--k", Math.max(1, 0.9 / s));
+      focus(focusAt, true);
+      if (call) place(call, CITY[call._i]);
+    }
+    function panX(i) { return Math.max(0, Math.min(W0 * s - W, CITY[i].cx * s - W / 2)); }
+    function focus(i, now) {
+      focusAt = i;
+      if (now) pan.style.transition = "none";
+      pan.style.transform = "translateX(" + -panX(i) + "px)";
+      if (now) { void pan.offsetWidth; pan.style.transition = ""; }
+    }
+    function place(el, L) {
+      var x = L.cx * s, y = (L.top + DY) * s, lead = Math.max(8, y - 30);
+      el.style.left = x + "px"; el.style.top = y + "px"; el.style.setProperty("--lead", lead + "px");
+      var tag = el.firstChild, tw = tag.offsetWidth, lo = panX(el._i) + 4, hi = panX(el._i) + W - 4, shift = 0;
+      if (x - tw / 2 < lo) shift = lo - (x - tw / 2); else if (x + tw / 2 > hi) shift = hi - (x + tw / 2);
+      tag.style.setProperty("--shift", shift + "px");
+    }
+    function callout(i) {
+      if (call) call.remove();
+      call = document.createElement("span"); call.className = "city__call"; call._i = i;
+      call.innerHTML = '<span class="city__tag">' + CITY[i].name + ", " + CITY[i].year + "</span>";
+      pan.appendChild(call); place(call, CITY[i]);
+    }
+    function ink(i) {
+      var g = lms[i], paths = g.querySelectorAll(".ink path"), n = paths.length;
+      // the pen goes round the outline, then the details, then the windows: about a second and a half a building
+      paths.forEach(function (p, j) {
+        p.style.setProperty("--t", (p.classList.contains("w") ? 0.5 : 0.36) + "s");
+        p.style.setProperty("--dl", (j / n) * 1.05 + "s");
+      });
+      g.classList.add("is-inked");
+    }
+    function next() {
+      if (busy || night || hours >= 8) return;
+      hours++;
+      setClock(); ink(hours - 1); focus(hours - 1); callout(hours - 1); setHint();
+      if (hours === 8) { busy = true; setTimeout(function () { flood(true); }, reduce ? 300 : 1700); }
+    }
+    // the flood: the next colour rises up the screen with a ragged edge, and when it covers everything the page swaps
+    function flood(toNight) {
+      var pal = toNight ? NIGHT : DAY;
+      function swap() {
+        root.classList.add("no-tx");
+        sec.dataset.bg = pal.bg; sec.dataset.fg = pal.fg; sec.dataset.muted = pal.muted; sec.dataset.accent = pal.accent;
+        sec.classList.toggle("is-night", toNight);
+        night = toNight;
+        if (!toNight) {
+          hours = 0;
+          lms.forEach(function (g) { g.classList.remove("is-inked"); });
+          if (call) { call.remove(); call = null; }
+          setClock(); focus(0, true);
+        }
+        paint(sec); setHint();
+        void root.offsetWidth;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove("no-tx"); }); });
+        busy = false;
+      }
+      if (reduce) { swap(); return; }
+      // a wet edge at screen size: soft swells with the odd run-ahead, roughened by the same wobble as the drawing
+      var vw = innerWidth, pts = [], x = -20;
+      while (x < vw + 40) { pts.push([x, 22 + (rnd() - 0.5) * 18 - (rnd() < 0.12 ? 10 : 0)]); x += 14 + rnd() * 30; }
+      var edge = "M-20 60V" + pts[0][1].toFixed(1);
+      for (var i = 1; i < pts.length; i++) { var a = pts[i - 1], b = pts[i]; edge += "Q" + a[0].toFixed(1) + " " + a[1].toFixed(1) + " " + ((a[0] + b[0]) / 2).toFixed(1) + " " + ((a[1] + b[1]) / 2).toFixed(1); }
+      edge += "L" + (vw + 40) + " 60Z";
+      var f = document.createElement("div");
+      f.className = "flood"; f.style.setProperty("--c", pal.bg);
+      f.innerHTML = '<svg viewBox="0 0 ' + vw + ' 48" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#hk-wob)" d="' + edge + '"/></svg>';
+      document.body.appendChild(f);
+      void f.offsetWidth; f.classList.add("is-up");
+      setTimeout(function () { swap(); f.remove(); }, 1050);
+    }
+
+    hint.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("[data-act]");
+      if (!a) return; e.stopPropagation();
+      if (a.dataset.act === "next") next();
+      else if (a.dataset.act === "day" && !busy) { busy = true; flood(false); }
+    });
+    sec.addEventListener("click", function (e) { if (!interactive(e.target)) next(); });
+    setClock(); setHint(); size();
+    addEventListener("resize", function () { if (city.clientWidth !== W) size(); });
   })();
 
   /* ================= the drawn hand: the name, the nav, the marks and the buttons ================= */

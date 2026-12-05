@@ -25,7 +25,6 @@ body {
   margin: 0; background: var(--bg); color: var(--fg);
   font-family: var(--sans); font-size: 17px; line-height: 1.5;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-  transition: background-color .8s var(--ease), color .8s var(--ease);
 }
 ::selection { background: var(--fg); color: var(--bg); }
 a { color: inherit; }
@@ -38,7 +37,7 @@ button { font: inherit; color: inherit; }
   position: fixed; z-index: 20; top: 0; left: 0; right: 0;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 22px var(--pad); font-size: 15px;
-  background: var(--bg); transition: background-color .8s var(--ease);
+  background: var(--bg);
 }
 .top__name { position: relative; display: inline-flex; align-items: center; gap: 9px; font-family: var(--hand); font-weight: 700; font-size: 19px; letter-spacing: -.015em; text-decoration: none; }
 .top__name .spark { width: 26px; height: 26px; flex: none; overflow: visible; transition: transform .6s cubic-bezier(.34,1.56,.64,1); }
@@ -49,15 +48,15 @@ button { font: inherit; color: inherit; }
 .top__nav a:hover, .top__nav a[aria-current="page"] { color: var(--fg); }
 
 /* the drawn marks: a crayon loop round where you are, a wavy line under what you point at */
-.fill-accent { fill: var(--accent); transition: fill .8s var(--ease); }
-.streak-bg { stroke: var(--bg); stroke-opacity: .5; transition: stroke .8s var(--ease); }
-.ink-accent { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; transition: stroke .8s var(--ease); }
+.fill-accent { fill: var(--accent); }
+.streak-bg { stroke: var(--bg); stroke-opacity: .5; }
+.ink-accent { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
 .loop, .ul { position: absolute; pointer-events: none; overflow: visible; }
 .loop { left: -13px; right: -13px; top: -9px; bottom: -8px; width: calc(100% + 26px); height: calc(100% + 17px); }
 .ul { left: -2px; right: -2px; bottom: -7px; width: calc(100% + 4px); height: 8px; }
 .loop path, .ul path, .swoosh path { stroke-dasharray: 1 2; stroke-dashoffset: 1.001; }
 .loop path { stroke-width: 2.4; }
-.ul path { stroke-width: 2.2; transition: stroke-dashoffset .45s var(--ease), stroke .8s var(--ease); }
+.ul path { stroke-width: 2.2; transition: stroke-dashoffset .45s var(--ease); }
 .swoosh path { stroke-width: 3; animation: draw .9s cubic-bezier(.6,.05,.3,1) .25s forwards; }
 [aria-current="page"] > .loop path, [aria-pressed="true"] > .loop path { animation: draw .7s cubic-bezier(.6,.05,.3,1) .1s forwards; }
 a:hover > .ul path, button:hover > .ul path, a:focus-visible > .ul path { stroke-dashoffset: 0; }
@@ -132,6 +131,11 @@ a:hover > .ul path, button:hover > .ul path, a:focus-visible > .ul path { stroke
 .name--subtitles { background: #1E1E1E; color: #F5E400; border-radius: .08em; font-weight: 500; }
 .name--clark { background: #fff; color: #FF5B1F; border-radius: .16em; font-weight: 700; }
 .name--wire { background: #111111; color: #E0F61C; border-radius: .14em; font-weight: 600; }
+/* CompSoc Hack Day: its ink on its paper, in its own type, with the pen line its title has under it */
+.name--compsoc {
+  padding: 0 .04em .2em; font-family: "Baloo 2", var(--sans); font-weight: 800; color: #4E4868; letter-spacing: -.01em; line-height: .95;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 6 C80 2 190 3 297 5 M18 11 C110 8 200 9 284 10' fill='none' stroke='%234E4868' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 100% .28em no-repeat;
+}
 
 /* ---------- the work, centred under the words ---------- */
 .work { position: relative; max-width: var(--work); margin: clamp(56px, 9vh, 96px) auto 0; }
@@ -157,7 +161,7 @@ a:hover > .ul path, button:hover > .ul path, a:focus-visible > .ul path { stroke
   position: relative; display: inline-flex; align-items: center; gap: 12px; overflow: hidden;
   padding: 17px 26px 18px 28px; border-radius: 15px 10px 16px 9px / 10px 16px 9px 15px;
   background: var(--fg); color: var(--bg); font-family: var(--hand); font-size: 18px; font-weight: 700; letter-spacing: -.01em; text-decoration: none;
-  transition: transform .4s cubic-bezier(.34,1.56,.64,1), background-color .8s var(--ease), color .8s var(--ease);
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
 }
 .btn:hover { transform: rotate(-1.6deg) translateY(-2px); }
 .btn:active { transform: scale(.97); transition-duration: .08s; }
@@ -331,3 +335,60 @@ a:hover > .ul path, button:hover > .ul path, a:focus-visible > .ul path { stroke
   .loop path, .ul path, .swoosh path { stroke-dashoffset: 0; animation: none; transition: none; }
   .btn, .btn__arrow, .top__name .spark, .mk svg, .egg--thread { transition: none; }
 }
+
+/* ---------- CompSoc Hack Day: Liverpool inked an hour at a time (site.js) ---------- */
+.city { position: relative; max-width: var(--work); margin: 34px auto 0; overflow: hidden; color: var(--fg); --k: 1; }
+.city__pan { position: relative; transition: transform .8s var(--ease); }
+.city svg { display: block; width: 100%; height: auto; overflow: visible; }
+.city path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: calc(1.8px * var(--k)); }
+.city .wave { stroke-width: calc(1.3px * var(--k)); }
+.city .hull { fill: var(--bg); }
+/* not drawn yet: dashed, the way the site shows a building it hasn't drawn */
+.city .plan path { stroke-width: calc(1.2px * var(--k)); stroke-dasharray: 5 6; opacity: .5; }
+.city .is-inked .plan { visibility: hidden; transition: visibility 0s 1.2s; }
+/* the pen: each line draws itself in order */
+.city .ink path { stroke-width: calc(2px * var(--k)); stroke-dasharray: 1 2; stroke-dashoffset: 1.001; transition: stroke-dashoffset var(--t, .36s) cubic-bezier(.4, 0, .6, 1) var(--dl, 0s); }
+.city .ink .w { stroke-width: calc(1.3px * var(--k)); }
+.city .ink .col { stroke-width: calc(4.2px * var(--k)); }
+.city .is-inked .ink path { stroke-dashoffset: 0; }
+.city .mass path { fill: var(--accent); stroke: none; }
+.city .mass { visibility: hidden; }
+.city .is-inked .mass { visibility: visible; transition: visibility 0s 1.1s; }
+.city .nite { display: none; }
+.city .moon { fill: currentColor; }
+.is-night .city .nite { display: inline; }
+.is-night .city .gull { display: none; }
+.is-night .city .lit { fill: currentColor; }
+.is-night .name--compsoc { color: #FCF5E2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 6 C80 2 190 3 297 5 M18 11 C110 8 200 9 284 10' fill='none' stroke='%23FCF5E2' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion: no-preference) {
+  .city .ferry { animation: ferry 40s steps(240, end) infinite alternate; }
+  .city .gull { animation: gull 7s steps(42, end) infinite; }
+}
+@keyframes ferry { to { transform: translateX(380px); } }
+@keyframes gull { 50% { transform: translate(14px, -5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .city .ink path, .city__pan { transition: none !important; }
+  .city .is-inked .plan, .city .is-inked .mass { transition: none; }
+}
+/* the callout, the way the site labels its buildings */
+.city__call { position: absolute; width: 0; height: 0; color: var(--fg); pointer-events: none; }
+.city__call::before { content: ""; position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.city__call::after { content: ""; position: absolute; left: -1px; bottom: 0; width: 2px; height: var(--lead); background: currentColor; }
+.city__tag {
+  position: absolute; left: 0; bottom: var(--lead); z-index: 1; padding: 4px 10px 4px; white-space: nowrap;
+  font: 700 13.5px/1.15 "Baloo 2", var(--sans); color: #4E4868;
+  transform: translateX(calc(-50% + var(--shift, 0px))); animation: callpop .3s steps(3, end) both;
+}
+.city__tag::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FCF5E2; border: 2px solid #4E4868; border-radius: 9px; filter: url(#hk-wob); }
+@keyframes callpop { 0% { translate: 0 8px; scale: .86; } 50% { translate: 0 -3px; scale: 1.04; } 100% { translate: 0 0; scale: 1; } }
+/* the clock in the hint */
+.hk-clock { width: 22px; height: 22px; margin-right: 8px; vertical-align: -6px; overflow: visible; }
+.hk-clock path { fill: none; stroke: var(--fg); stroke-width: 1.8; stroke-linecap: round; }
+.hk-h, .hk-m { transform-box: view-box; transform-origin: 12px 12px; transition: transform .5s steps(5, end) !important; }
+.hk-text b { color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+/* the flood: a ragged edge of the next colour rises up the screen */
+.flood { position: fixed; z-index: 60; left: 0; right: 0; top: 0; height: 100vh; background: var(--c); pointer-events: none; transform: translateY(calc(100vh + 48px)); transition: transform 1s cubic-bezier(.55, .05, .35, 1); }
+.flood svg { position: absolute; left: 0; bottom: 100%; width: 100%; height: 48px; display: block; fill: var(--c); }
+.flood.is-up { transform: translateY(0); }
+.no-tx, .no-tx * { transition: none !important; }
+

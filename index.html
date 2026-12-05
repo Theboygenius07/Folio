@@ -19,7 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Shantell+Sans:wght@500..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=5" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&text=%20%2C01246789ABCDHLMPRSTVabcdefghiklmnoprtuvwy&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css?v=6" />
 </head>
 <body>
   <!-- chalk's crayon grain, for its name and for what its nib draws -->
@@ -121,9 +122,23 @@
       <p class="more"><a href="case-studies/dumpling.html">Read the case study →</a><a href="https://tasty-dumpling-kohl.vercel.app/" target="_blank" rel="noopener">Try it ↗</a></p>
     </section>
 
+    <!-- CompSoc Hack Day: the day goes by as you scroll -->
+    <section class="sec" id="compsoc" data-bg="#FCF5E2" data-fg="#4E4868" data-muted="rgba(78,72,104,.68)" data-accent="#8B85A4">
+      <p class="kicker"><b>05</b><span>2026 · Liverpool CompSoc</span></p>
+      <p class="voice">
+        I made the site for <a class="name name--compsoc" href="https://compsoc-hack.vercel.app" target="_blank" rel="noopener">CompSoc Hack Day</a>, Liverpool CompSoc&rsquo;s hackathon.
+        A hand-drawn Liverpool builds itself in 3D as you scroll, from 10:00 at the top to <button class="pill" data-for="r-night" aria-expanded="false">18:00</button><span class="reveal" id="r-night">, when ink floods the city and night falls</span>.
+      </p>
+      <div class="work">
+        <figure class="media"><video data-src="videos/compsoc.mp4" poster="assets/img/p/compsoc-web.jpg" muted loop playsinline preload="none" aria-label="A hand-drawn Liverpool building itself, then ink flooding it at night"></video></figure>
+      </div>
+      <p class="more"><a href="https://compsoc-hack.vercel.app" target="_blank" rel="noopener">Visit the site ↗</a><span class="hint" id="hackHint">10:00 in Liverpool.</span></p>
+      <div class="city" id="city" aria-hidden="true"></div>
+    </section>
+
     <!-- Wire -->
     <section class="sec" id="wire" data-bg="#E0F61C" data-fg="#111111" data-muted="rgba(17,17,17,.6)" data-accent="#111111">
-      <p class="kicker"><b>05</b><span>2026 · APIConf hackathon</span></p>
+      <p class="kicker"><b>06</b><span>2026 · APIConf hackathon</span></p>
       <p class="voice">
         Type what you&rsquo;re selling into <a class="name name--wire" href="case-studies/wire.html">Wire</a> and you get back a checkout link, a QR code and a live sales dashboard.
         I designed it and built its front end in one sprint at <button class="pill" data-for="r-apiconf" aria-expanded="false">APIConf 2026</button><span class="reveal" id="r-apiconf">. It also turns any API into tools an AI agent can use</span>.
@@ -136,7 +151,7 @@
 
     <!-- Kulture -->
     <section class="sec" id="kulture" data-bg="#0D0C0B" data-fg="#E6CF8B" data-muted="rgba(230,207,139,.62)" data-accent="#E6CF8B">
-      <p class="kicker"><b>06</b><span>2025 · Events</span></p>
+      <p class="kicker"><b>07</b><span>2025 · Events</span></p>
       <p class="voice">
         For <a class="name name--kulture" href="case-studies/kulture.html">Kulture</a>, a night in Ojo, Lagos, I made the site, the tickets and the print.
         430 tickets went in 5 days.
@@ -149,7 +164,7 @@
 
     <!-- Subtitles: captions for whatever you do -->
     <section class="sec" id="subtitles" data-bg="#0B0B0B" data-fg="#FFFFFF" data-muted="rgba(255,255,255,.56)" data-accent="#F5E400">
-      <p class="kicker"><b>07</b><span>2026 · Motion</span></p>
+      <p class="kicker"><b>08</b><span>2026 · Motion</span></p>
       <p class="voice">
         <a class="name name--subtitles" href="case-studies/subtitles.html">Subtitles</a> is a page you steer with your
         <button class="pill" data-for="r-hand" aria-expanded="false">hand</button><span class="reveal" id="r-hand">, read through your camera</span>. 1,000 people visited in 2 days.
@@ -162,7 +177,7 @@
 
     <!-- Clark: a streak -->
     <section class="sec" id="clark" data-bg="#FF5B1F" data-fg="#FFFFFF" data-muted="rgba(255,255,255,.78)" data-accent="#FFD23F">
-      <p class="kicker"><b>08</b><span>2024 · Lead product design engineer</span></p>
+      <p class="kicker"><b>09</b><span>2024 · Lead product design engineer</span></p>
       <p class="voice">
         Before all that, I led product design at <a class="name name--clark" href="case-studies/clark.html">Clark</a>, an AI study companion,
         from a blank canvas to a shipped MVP. 4,000+ students joined the waitlist.
@@ -177,8 +192,7 @@
     <section class="sec" id="rest" data-bg="#EDE8DC" data-fg="#1A1A14" data-muted="rgba(26,26,20,.52)" data-accent="#E4492A">
       <p class="kicker">And the rest</p>
       <p class="voice voice--rest">
-        I&rsquo;ve also made <a class="tag" style="--t:#4E4868; --tf:#FCF5E2" data-img="assets/img/p/compsoc-web.jpg" href="https://compsoc-hack.vercel.app" target="_blank" rel="noopener">CompSoc Hack Day</a>, a site for Liverpool CompSoc&rsquo;s hackathon where a hand-drawn Liverpool builds itself in 3D as you scroll;
-        <a class="tag" style="--t:#1F8C6E" data-img="assets/img/chalk-updates.jpg" href="https://www.trychalk.tech/updates/2026-11-18" target="_blank" rel="noopener">chalk updates</a>, a page for every chalk launch, drawn in crayon;
+        I&rsquo;ve also made <a class="tag" style="--t:#1F8C6E" data-img="assets/img/chalk-updates.jpg" href="https://www.trychalk.tech/updates/2026-11-18" target="_blank" rel="noopener">chalk updates</a>, a page for every chalk launch, drawn in crayon;
         <a class="tag" style="--t:#4A9FE0" data-img="assets/img/p/tiwari-town-web.jpg" href="case-studies/tiwari-town.html">Tiwari Town</a> and
         <a class="tag" style="--t:#7A9C6F" data-img="assets/img/p/saleena-tiwari-web.jpg" href="case-studies/saleena-tiwari.html">Saleena Tiwari</a>, two 3D birthday gifts;
         <a class="tag" style="--t:#3A8F3A" data-img="assets/img/p/seyispark-web.jpg" href="case-studies/seyis-park.html">Seyi&rsquo;s Park</a>, a park you hop around to find my work;
@@ -227,6 +241,6 @@
   <img class="peek" id="peek" alt="" aria-hidden="true" />
   <div class="caption" id="caption" aria-live="polite" hidden></div>
   <script src="assets/crayon.js?v=3"></script>
-  <script src="assets/site.js?v=4"></script>
+  <script src="assets/site.js?v=5"></script>
 </body>
 </html>
