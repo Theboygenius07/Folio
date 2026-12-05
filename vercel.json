@@ -26,9 +26,19 @@
       "permanent": true
     },
     {
+      "source": "/about",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/about.html",
-      "destination": "/about",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/about/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -67,10 +77,6 @@
     {
       "source": "/fonts-kulture/:path*",
       "destination": "/case-studies/fonts-kulture/:path*"
-    },
-    {
-      "source": "/about",
-      "destination": "/about.html"
     }
   ]
 }
