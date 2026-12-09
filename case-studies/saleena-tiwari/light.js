@@ -1,4 +1,4 @@
-/* Fig. 7: the light, the marble and the fog, live. One render per side of a
+/* Fig. 8: the light, the marble and the fog, live. One render per side of a
    divider: FogExp2 0.062 on the left (before the fix), 0.012 on the
    right (main.js:62). Pointing at the column eases the fresnel rim 1.00 -> 1.26
    at the source's rate (main.js:161, 863-866). Cards are the shipped ones at

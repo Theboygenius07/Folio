@@ -1,4 +1,4 @@
-/* Fig. 8: one card, the shipped bow (cards.js:197-219) and the flex vertex
+/* Fig. 7: one card, the shipped bow (cards.js:197-219) and the flex vertex
    shader verbatim (materials.js:192-210). Speed comes from this page's own
    scroll, converted into the showcase's scroll units, then damped exactly as
    main.js:798-803 does; or from the slider. */

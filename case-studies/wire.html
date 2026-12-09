@@ -11,7 +11,7 @@
   <meta property="og:title" content="Building Wire: a payment page from one sentence" />
   <meta property="og:description" content="Two products on one engine, built for APIConf 2026." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✸</text></svg>" />
-  <link rel="stylesheet" href="study.css?v=20261124" />
+  <link rel="stylesheet" href="study.css?v=20261209" />
   <link rel="stylesheet" href="/assets/island.css?v=4" />
   <link rel="stylesheet" href="wire/page.css" />
 </head>
@@ -23,21 +23,6 @@
     </header>
   </div>
 
-  <nav class="toc" aria-label="Contents">
-    <p class="label">Contents</p>
-    <ol>
-      <li><a href="#intro"><span>01</span> Intro</a></li>
-      <li><a href="#engine"><span>02</span> One shape</a></li>
-      <li><a href="#flow"><span>03</span> The prompt</a></li>
-      <li><a href="#shapes"><span>04</span> 4 shapes</a></li>
-      <li><a href="#dashboard"><span>05</span> The dashboard</a></li>
-      <li><a href="#relay"><span>06</span> Relay</a></li>
-      <li><a href="#look"><span>07</span> The dots</a></li>
-      <li><a href="#changed"><span>08</span> What changed</a></li>
-      <li><a href="#end"><span>09</span> Conclusion</a></li>
-    </ol>
-  </nav>
-
   <main>
     <article>
       <div class="page">
@@ -48,13 +33,16 @@
           <p class="meta"><b>2026</b><span></span>Product design and front end</p>
         </header>
 
+        <div class="tracks-host">
+
+        <!-- ============================== TL;DR ============================== -->
+        <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
           <div><dt>The problem</dt><dd>Selling something once shouldn&rsquo;t need a merchant setup, a checkout page and a stock sheet. And before an AI agent can call any API, a developer has to write its tools by hand. Both are the same gap: turning a description into something you can call.</dd></div>
           <div><dt>How I framed it</dt><dd>Every API becomes the same shape. Describe it once, and both a seller and an agent can use it: Flow for sellers and Relay for developers, on one engine.</dd></div>
           <div><dt>The call</dt><dd>A seller&rsquo;s payout routing is looked up and attached in code. I ruled out <span class="cut">letting the model fill in the payment split</span>. Who gets paid isn&rsquo;t something a model should decide, and a model isn&rsquo;t a reliable source of unique payment references either.</dd></div>
           <div><dt>The numbers</dt><dd>Built in a day and a half for the APIConf 2026 hackathon. One sentence becomes a Paystack checkout with a live sales dashboard that updates every <span class="n">3</span> seconds, and an agent gets <span class="n">6</span> hand-written Paystack tools to work with.</dd></div>
         </dl>
-
         <figure class="stage w-hero" id="hero" aria-label="Wire's home page, rebuilt: two product cards on a field of dots that move away from the pointer">
           <div class="stage-canvas w-hero-field" data-overlay>
             <canvas class="w-hero-canvas" aria-hidden="true"></canvas>
@@ -90,7 +78,6 @@
           </div>
           <figcaption><b>Fig. 1</b> Wire's front door, rebuilt here with the original's numbers. <span class="hover-only">Move across it and the dots part around the pointer, then spring back.</span><span class="touch-only">Drag sideways across it and the dots part around your finger, then spring back.</span> Pick a card to jump to that half of the story.</figcaption>
         </figure>
-
         <section class="g s" id="intro" aria-labelledby="intro-h">
           <p class="num">01</p>
           <h2 id="intro-h">Intro</h2>
@@ -101,67 +88,29 @@
           </div>
           <p class="note"><b>Where it works.</b> On the web and over WhatsApp for sellers, and in any MCP client for developers, Claude Desktop and Cursor included.</p>
         </section>
-
-        <section class="g s" id="engine" aria-labelledby="engine-h">
-          <p class="num">02</p>
-          <h2 id="engine-h">Every API becomes the same shape</h2>
-          <div class="col">
-            <p>Wire rests on one type, 48 lines long. It says what a tool is: a name, a description, a typed input schema, and a handler that makes the real HTTP call. Everything else in Wire either makes that shape or uses it.</p>
-            <p>Paystack's 6 operations are written in that shape by hand. Relay's compiler writes it for you, from a <code>curl</code> command or an OpenAPI spec. On the other side, 2 things consume it: an MCP server that any agent can connect to, and one agent loop, which hands the tools to the model and calls whatever it asks for, for up to 6 turns.</p>
-            <p>Flow is that loop pointed at Paystack. Connect is the same loop pointed at a seller's own Airtable or Notion, run once after each sale with 4 turns and a prompt that says "doing nothing is a correct outcome."</p>
+        <section class="reel" id="reel" aria-label="Wire as it was demoed" data-chapters='[{"title":"The home page","at":0},{"title":"Flow&#39;s prompt","at":5.5},{"title":"3 steps","at":11.5},{"title":"Connect, Relay, the Flow API","at":13},{"title":"Typing a sale","at":17.5}]'>
+          <video data-src="../videos/wire.mp4" muted loop playsinline preload="none" poster="media/wire/poster.webp" aria-label="A screen recording of Wire: the home page, then Flow's prompt, then the sections under it"></video>
+          <div class="reel-cap">
+            <b>Wire, as it was demoed</b>
+            <span>Fig. 2 · The hackathon build, 20 seconds. Pick a chapter to jump.</span>
+            <ol class="reel-chapters"></ol>
           </div>
-          <figure class="stage fe" id="fe" aria-label="Diagram of Wire's engine: where tools come from, the shared tool shape, and what calls it">
-            <div class="fe-map" data-overlay>
-              <svg class="fe-wires" aria-hidden="true"></svg>
-              <div class="fe-heads" aria-hidden="true"><span>Where tools come from</span><span>One shape</span><span>What calls them</span><span>Where you meet it</span></div>
-              <div class="fe-col fe-col--src">
-                <p class="fe-h">Where tools come from</p>
-                <div class="fe-node" data-n="paystack"><b>Paystack</b><span>6 tools, written by hand</span></div>
-                <div class="fe-node" data-n="wa"><b>WhatsApp</b><span>2 tools for making and editing a sale, by hand</span></div>
-                <div class="fe-node" data-n="curl"><b>curl parser</b><span>a pasted <code>curl</code> command</span></div>
-                <div class="fe-node" data-n="openapi"><b>OpenAPI parser</b><span>an OpenAPI 3 spec, as JSON</span></div>
-              </div>
-              <div class="fe-col fe-col--mid">
-                <div class="fe-node fe-node--small" data-n="compile"><b>compileSpec</b><span>Zod schema plus a fetch handler</span></div>
-                <div class="fe-node fe-shape" data-n="shape">
-                  <b>GatewayTool</b>
-                  <pre><code>name: string
-description: string
-schema: Record&lt;string, ZodType&gt;
-handler: (args) =&gt; Promise</code></pre>
-                </div>
-              </div>
-              <div class="fe-col fe-col--use">
-                <p class="fe-h">What calls them</p>
-                <div class="fe-node" data-n="agent"><b>The agent loop</b><span>up to 6 turns</span></div>
-                <div class="fe-node" data-n="mcp"><b>createMcpServer</b><span>MCP, at /api/mcp and /api/gateway/[id]/mcp</span></div>
-              </div>
-              <div class="fe-col fe-col--out">
-                <p class="fe-h">Where you meet it</p>
-                <div class="fe-node fe-out" data-n="flow"><b>Flow</b><span>answers in JSON, becomes a page</span></div>
-                <div class="fe-node fe-out" data-n="whatsapp"><b>WhatsApp</b><span>answers in plain text</span></div>
-                <div class="fe-node fe-out" data-n="connect"><b>Connect</b><span>runs after a sale, 4 turns</span></div>
-                <div class="fe-node fe-out" data-n="playground"><b>Playground</b><span>streams every step</span></div>
-                <div class="fe-node fe-out" data-n="relay"><b>Relay</b><span>Claude Desktop, Cursor, your agent</span></div>
-              </div>
-            </div>
-            <div class="stage-bar">
-              <div class="tabs" role="tablist" aria-label="Choose a surface">
-                <button type="button" role="tab" aria-selected="true" data-path="flow">Flow</button>
-                <button type="button" role="tab" aria-selected="false" data-path="whatsapp">WhatsApp</button>
-                <button type="button" role="tab" aria-selected="false" data-path="connect">Connect</button>
-                <button type="button" role="tab" aria-selected="false" data-path="playground">Playground</button>
-                <button type="button" role="tab" aria-selected="false" data-path="relay">Relay</button>
-              </div>
-            </div>
-            <p class="fe-say" aria-live="polite" data-fe-say></p>
-            <figcaption><b>Fig. 2</b> The engine, drawn from the imports. Pick a surface, or point at one, to light the path its tools take from where they're written to whatever calls them.</figcaption>
-          </figure>
-          <p class="note"><b>One shape, 4 parts.</b> One type holds the shape, a compiler builds it, an agent loop runs it, and an MCP server serves it. None of them knows whether a tool was compiled or written by hand.</p>
+        </section>
+        <div class="g s s--doors">
+          <p class="kick">Where to next</p>
+          <h2>Pick the part you came for</h2>
+          <ul class="doors">
+            <li><a class="door" href="#flow"><span class="k">For product</span><span class="t">Flow<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">One sentence becomes a payment page: the prompt box, the 4 shapes a sale can take, and a dashboard that updates every 3 seconds.</span></a></li>
+            <li><a class="door" href="#engine"><span class="k">For engineers</span><span class="t">Engine<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The one shape every tool in Wire shares, and Relay, which turns a pasted curl command into a tool an agent can call.</span></a></li>
+            <li><a class="door" href="#design"><span class="k">For designers</span><span class="t">Design<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The design rules, the 2 dot grids that move with your pointer, and what changed from the first version.</span></a></li>
+          </ul>
+        </div>
         </section>
 
+        <!-- ============================== FLOW ============================== -->
+        <section data-track="flow" data-name="Flow">
         <section class="g s" id="flow" aria-labelledby="flow-h">
-          <p class="num">03</p>
+          <p class="num">02</p>
           <h2 id="flow-h">Say what you're selling</h2>
           <div class="col">
             <p>Flow's page asks one question: what are you selling? The box answers it for you while you think. It types an example at 35 milliseconds a character, holds it for 1.8 seconds, deletes it at 18 milliseconds a character, waits 0.4 seconds, and starts the next. There are 5 examples, from a party with 2 ticket tiers to a single ebook.</p>
@@ -190,9 +139,8 @@ handler: (args) =&gt; Promise</code></pre>
           </figure>
           <p class="note"><b>The arithmetic.</b> An example of <i>n</i> characters lasts (<i>n</i> − 1) × 53 + 2,200 milliseconds. The longest has <span class="n">82</span> characters and lasts <span class="n">6.5</span> seconds. The loop of 5 takes <span class="n">24.3</span> seconds.</p>
         </section>
-
         <section class="g s" id="shapes" aria-labelledby="shapes-h">
-          <p class="num">04</p>
+          <p class="num">03</p>
           <h2 id="shapes-h">One of 4 shapes</h2>
           <div class="col">
             <p>Behind the box, the agent has one decision to make before it touches Paystack: which of 4 shapes the sentence describes. One price. Several named tiers. A subscription, if the words say so. Or none of them, because the price is missing, in which case it has to ask rather than guess.</p>
@@ -228,9 +176,8 @@ handler: (args) =&gt; Promise</code></pre>
           </figure>
           <p class="note"><b>Uniqueness.</b> The page's reference and its customer email are made in code as well, because, in the code's words, "an LLM is not a reliable source of uniqueness."</p>
         </section>
-
         <section class="g s" id="dashboard" aria-labelledby="dash-h">
-          <p class="num">05</p>
+          <p class="num">04</p>
           <h2 id="dash-h">A dashboard that ticks</h2>
           <div class="col">
             <p>What comes back is a checkout link, a QR code that points at it, and a dashboard. The dashboard asks the server for the record every 3 seconds and says so at the top. It shows sold against cap, revenue in naira, and the share of the cap, over a lime bar.</p>
@@ -296,16 +243,67 @@ handler: (args) =&gt; Promise</code></pre>
             <li><div><b>It talks to what you already use.</b><p>On Connect, paste the address of your stock sheet or database and Wire compiles it into tools. After each sale it updates your system, and it's fine if nothing applies.</p></div></li>
           </ol>
         </section>
-
-        <section class="reel" id="reel" aria-label="Wire as it was demoed" data-chapters='[{"title":"The home page","at":0},{"title":"Flow&#39;s prompt","at":5.5},{"title":"3 steps","at":11.5},{"title":"Connect, Relay, the Flow API","at":13},{"title":"Typing a sale","at":17.5}]'>
-          <video data-src="../videos/wire.mp4" muted loop playsinline preload="none" poster="media/wire/poster.webp" aria-label="A screen recording of Wire: the home page, then Flow's prompt, then the sections under it"></video>
-          <div class="reel-cap">
-            <b>Wire, as it was demoed</b>
-            <span>Fig. 6 · The hackathon build, 20 seconds. Pick a chapter to jump.</span>
-            <ol class="reel-chapters"></ol>
-          </div>
         </section>
 
+        <!-- ============================== ENGINE ============================== -->
+        <section data-track="engine" data-name="Engine">
+        <section class="g s" id="engine" aria-labelledby="engine-h">
+          <p class="num">05</p>
+          <h2 id="engine-h">Every API becomes the same shape</h2>
+          <div class="col">
+            <p>Wire rests on one type, 48 lines long. It says what a tool is: a name, a description, a typed input schema, and a handler that makes the real HTTP call. Everything else in Wire either makes that shape or uses it.</p>
+            <p>Paystack's 6 operations are written in that shape by hand. Relay's compiler writes it for you, from a <code>curl</code> command or an OpenAPI spec. On the other side, 2 things consume it: an MCP server that any agent can connect to, and one agent loop, which hands the tools to the model and calls whatever it asks for, for up to 6 turns.</p>
+            <p>Flow is that loop pointed at Paystack. Connect is the same loop pointed at a seller's own Airtable or Notion, run once after each sale with 4 turns and a prompt that says "doing nothing is a correct outcome."</p>
+          </div>
+          <figure class="stage fe" id="fe" aria-label="Diagram of Wire's engine: where tools come from, the shared tool shape, and what calls it">
+            <div class="fe-map" data-overlay>
+              <svg class="fe-wires" aria-hidden="true"></svg>
+              <div class="fe-heads" aria-hidden="true"><span>Where tools come from</span><span>One shape</span><span>What calls them</span><span>Where you meet it</span></div>
+              <div class="fe-col fe-col--src">
+                <p class="fe-h">Where tools come from</p>
+                <div class="fe-node" data-n="paystack"><b>Paystack</b><span>6 tools, written by hand</span></div>
+                <div class="fe-node" data-n="wa"><b>WhatsApp</b><span>2 tools for making and editing a sale, by hand</span></div>
+                <div class="fe-node" data-n="curl"><b>curl parser</b><span>a pasted <code>curl</code> command</span></div>
+                <div class="fe-node" data-n="openapi"><b>OpenAPI parser</b><span>an OpenAPI 3 spec, as JSON</span></div>
+              </div>
+              <div class="fe-col fe-col--mid">
+                <div class="fe-node fe-node--small" data-n="compile"><b>compileSpec</b><span>Zod schema plus a fetch handler</span></div>
+                <div class="fe-node fe-shape" data-n="shape">
+                  <b>GatewayTool</b>
+                  <pre><code>name: string
+description: string
+schema: Record&lt;string, ZodType&gt;
+handler: (args) =&gt; Promise</code></pre>
+                </div>
+              </div>
+              <div class="fe-col fe-col--use">
+                <p class="fe-h">What calls them</p>
+                <div class="fe-node" data-n="agent"><b>The agent loop</b><span>up to 6 turns</span></div>
+                <div class="fe-node" data-n="mcp"><b>createMcpServer</b><span>MCP, at /api/mcp and /api/gateway/[id]/mcp</span></div>
+              </div>
+              <div class="fe-col fe-col--out">
+                <p class="fe-h">Where you meet it</p>
+                <div class="fe-node fe-out" data-n="flow"><b>Flow</b><span>answers in JSON, becomes a page</span></div>
+                <div class="fe-node fe-out" data-n="whatsapp"><b>WhatsApp</b><span>answers in plain text</span></div>
+                <div class="fe-node fe-out" data-n="connect"><b>Connect</b><span>runs after a sale, 4 turns</span></div>
+                <div class="fe-node fe-out" data-n="playground"><b>Playground</b><span>streams every step</span></div>
+                <div class="fe-node fe-out" data-n="relay"><b>Relay</b><span>Claude Desktop, Cursor, your agent</span></div>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="Choose a surface">
+                <button type="button" role="tab" aria-selected="true" data-path="flow">Flow</button>
+                <button type="button" role="tab" aria-selected="false" data-path="whatsapp">WhatsApp</button>
+                <button type="button" role="tab" aria-selected="false" data-path="connect">Connect</button>
+                <button type="button" role="tab" aria-selected="false" data-path="playground">Playground</button>
+                <button type="button" role="tab" aria-selected="false" data-path="relay">Relay</button>
+              </div>
+            </div>
+            <p class="fe-say" aria-live="polite" data-fe-say></p>
+            <figcaption><b>Fig. 6</b> The engine, drawn from the imports. Pick a surface, or point at one, to light the path its tools take from where they're written to whatever calls them.</figcaption>
+          </figure>
+          <p class="note"><b>One shape, 4 parts.</b> One type holds the shape, a compiler builds it, an agent loop runs it, and an MCP server serves it. None of them knows whether a tool was compiled or written by hand.</p>
+        </section>
         <section class="g s" id="relay" aria-labelledby="relay-h">
           <p class="num">06</p>
           <h2 id="relay-h">Paste a curl, get a tool</h2>
@@ -343,7 +341,10 @@ handler: (args) =&gt; Promise</code></pre>
           </figure>
           <p class="note"><b>Where the secret goes.</b> The token from an Authorization header never enters the schema. It's kept as <code>authValue</code> and added to each request by the handler, so the model never sees it.</p>
         </section>
+        </section>
 
+        <!-- ============================== DESIGN ============================== -->
+        <section data-track="design" data-name="Design">
         <section class="g s" id="look" aria-labelledby="look-h">
           <p class="num">07</p>
           <h2 id="look-h">Dots that notice the pointer</h2>
@@ -373,7 +374,6 @@ handler: (args) =&gt; Promise</code></pre>
           </figure>
           <p class="note"><b>Where they run.</b> Brighten on Relay's hero and the developer page. Repel on the home page, inside product cards, and behind checkout, Connect and the dashboard.</p>
         </section>
-
         <section class="g s" id="changed" aria-labelledby="changed-h">
           <p class="num">08</p>
           <h2 id="changed-h">What changed on the way</h2>
@@ -390,6 +390,9 @@ handler: (args) =&gt; Promise</code></pre>
           </table>
           <p class="note"><b>The storage note.</b> The first version's store was "deliberately a flat JSON file, not a database: this only needs to survive a single demo session on one running server." Upstash Redis is what lets Wire run on serverless, where each request can land on a different machine.</p>
         </section>
+        </section>
+
+        </div>
 
         <section class="g s end" id="end" aria-labelledby="end-h">
           <p class="num">09</p>
@@ -427,6 +430,6 @@ handler: (args) =&gt; Promise</code></pre>
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
-  <script type="module" src="wire/page.js"></script>
+  <script type="module" src="wire/page.js?v=20261209"></script>
 </body>
 </html>

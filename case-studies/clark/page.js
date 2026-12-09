@@ -6,11 +6,11 @@
    is mine and the page says so.
 
      Fig. 1, 9  the badge: a rigid tag on two cords        (clark-logo.png, the cover slide)
-     Fig. 2     the home screen, keyed                      (Clark-home.png)
-     Fig. 3     the composer                                (Onclark1 iio.png, Clark-home.png)
-     Fig. 4     onboarding                                  (Onclark1.png, Onclark2 to 5.png)
-     Fig. 5     the flashcard viewer                        (Onclark1jghky.png)
-     Fig. 6     empty and full                              (Onclark1 t/r/y/yyy.png, Clark-folder.svg)
+     Fig. 3     the home screen, keyed                      (Clark-home.png)
+     Fig. 4     the composer                                (Onclark1 iio.png, Clark-home.png)
+     Fig. 5     onboarding                                  (Onclark1.png, Onclark2 to 5.png)
+     Fig. 6     the flashcard viewer                        (Onclark1jghky.png)
+     Fig. 7     empty and full                              (Onclark1 t/r/y/yyy.png, Clark-folder.svg)
      Fig. 8     the streak                                  (clark-card-streak.png, Clark Main Landing Page.pdf)
 */
 
@@ -32,10 +32,15 @@ const arrive = (el, ms = 0) => { if (S.reduce) { el.classList.add("is-in"); retu
 const goTo = (sel) => {
   const el = $(sel);
   if (!el) return;
+  // in a section of the page that isn't open: the island (/assets/island.js) opens it from the address, then scrolls to it
+  if (el.closest("[hidden]")) { location.hash = sel; return; }
   el.scrollIntoView({ behavior: S.reduce ? "auto" : "smooth", block: "center" });
 };
 
-/* Shared state: the streak (Fig. 8) is also what @track shows in the composer (Fig. 3). */
+/* A Start Quiz press in the composer (Fig. 4), kept for Fig. 7 in case that figure isn't built yet. */
+let efWant = null;
+
+/* Shared state: the streak (Fig. 8) is also what @track shows in the composer (Fig. 4). */
 const streak = {
   days: new Set([1, 2, 3, 4, 5]), // clark-card-streak.png: the first 5 of 31 filled
   subs: new Set(),
@@ -473,7 +478,7 @@ function traceFigure(root) {
 }
 
 /* =====================================================================
-   Fig. 2: the home screen with a key. Pins and key lines light each other.
+   Fig. 3: the home screen with a key. Pins and key lines light each other.
    ===================================================================== */
 function homeKey() {
   const fig = $("#home-fig");
@@ -499,7 +504,7 @@ function homeKey() {
 }
 
 /* =====================================================================
-   Fig. 3: the composer. The commands and their tips are the designs' own copy
+   Fig. 4: the composer. The commands and their tips are the designs' own copy
    (the onboarding tips, the quiz empty state, the flashcard tip).
    ===================================================================== */
 const CMDS = [
@@ -714,7 +719,7 @@ function composer() {
   convo.addEventListener("click", (e) => {
     const b = e.target.closest("[data-go]");
     if (!b) return;
-    if (b.dataset.ef) document.dispatchEvent(new CustomEvent("ck:ef", { detail: { screen: b.dataset.ef, full: true } }));
+    if (b.dataset.ef) { efWant = { screen: b.dataset.ef, full: true }; document.dispatchEvent(new CustomEvent("ck:ef", { detail: efWant })); }
     goTo(b.dataset.go);
   });
 
@@ -727,7 +732,7 @@ function composer() {
 }
 
 /* =====================================================================
-   Fig. 4: onboarding. Copy from Onclark1.png and Onclark2 to 5.png; the designs'
+   Fig. 5: onboarding. Copy from Onclark1.png and Onclark2 to 5.png; the designs'
    em dashes became commas and full stops. Dark or light per the screens.
    ===================================================================== */
 const STEPS = [
@@ -788,7 +793,7 @@ function onboarding() {
 }
 
 /* =====================================================================
-   Fig. 5: the flashcard viewer (Onclark1jghky.png). The cards are mine, written
+   Fig. 6: the flashcard viewer (Onclark1jghky.png). The cards are mine, written
    from this page. The flip's timing is mine too; the plot shows it.
    ===================================================================== */
 const CARDS = [
@@ -934,7 +939,7 @@ function flashcards() {
 }
 
 /* =====================================================================
-   Fig. 6: empty and full. Copy from Onclark1 t.png, r.png, y.png and yyy.png.
+   Fig. 7: empty and full. Copy from Onclark1 t.png, r.png, y.png and yyy.png.
    ===================================================================== */
 function emptyFull() {
   const fig = $("#ef-fig");
@@ -942,6 +947,7 @@ function emptyFull() {
   const stage = $("[data-ef-stage]", fig);
   const screenTabs = $$("[data-screen]", fig), stateBtns = $$("[data-state]", fig);
   const st = { screen: "workspaces", full: { workspaces: false, quizzes: false } };
+  if (efWant) { st.screen = efWant.screen; st.full[st.screen] = efWant.full; } // Start Quiz was pressed before this figure was built
   const starred = new Set(["Bio Revision"]);
   const FOLDERS = ["Bio Revision", "Math Revision", "CS Revision", "Calculus 101 Prep", "Calculus 104 Prep"];
   const GLOBES = ["#9a5bff", "#3b82f6", "#ff7a1a", "#9a5bff", "#22a3e8"];

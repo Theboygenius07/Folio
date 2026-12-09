@@ -121,6 +121,7 @@ export function initGlobe(fig) {
 
   function size() {
     const w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h) return; // hidden with its section: keep the last size, or the camera's rest becomes NaN
     renderer.setSize(w, h, false);
     canvas.style.width = w + "px";
     canvas.style.height = h + "px";

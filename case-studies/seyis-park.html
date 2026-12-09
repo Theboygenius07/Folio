@@ -10,7 +10,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Building Seyi's Park: a portfolio you can walk around" />
   <link rel="icon" href="../images/seyispark-icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="study.css?v=20261124" />
+  <link rel="stylesheet" href="study.css?v=20261209" />
   <link rel="stylesheet" href="/assets/island.css?v=4" />
   <link rel="stylesheet" href="seyis-park/page.css?v=20261124" />
   <script type="importmap">
@@ -30,20 +30,6 @@
     </header>
   </div>
 
-  <nav class="toc" aria-label="Contents">
-    <p class="label">Contents</p>
-    <ol>
-      <li><a href="#intro"><span>01</span> Intro</a></li>
-      <li><a href="#file"><span>02</span> Found by name</a></li>
-      <li><a href="#hop"><span>03</span> Every step a hop</a></li>
-      <li><a href="#floor"><span>04</span> The hidden floor</a></li>
-      <li><a href="#sound"><span>05</span> Four sounds</a></li>
-      <li><a href="#night"><span>06</span> Night</a></li>
-      <li><a href="#use"><span>07</span> Using it</a></li>
-      <li><a href="#end"><span>08</span> Conclusion</a></li>
-    </ol>
-  </nav>
-
   <main>
     <article>
       <div class="page">
@@ -54,6 +40,10 @@
           <p class="meta"><b>2026</b><span></span>3D, sound and code</p>
         </header>
 
+        <div class="tracks-host">
+
+        <!-- ============================== TL;DR ============================== -->
+        <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
           <div><dt>The problem</dt><dd>Show my projects as a place you walk through, not a list you scroll.</dd></div>
           <div><dt>How I framed it</dt><dd>Seyi&rsquo;s Park trades efficiency for memory. The whole park is one Blender file, and the code finds everything in it by name.</dd></div>
@@ -81,6 +71,24 @@
           <p class="note"><b>The stack.</b> three.js 0.149 through an import map, GSAP 3.12.5 for the hops and the switch to night, Howler 2.2.4 for sound. No build step: one page, one script, one stylesheet and one model.</p>
         </section>
 
+        <div class="reel" id="reel" data-chapters='[{"title":"Enter Park!","at":0},{"title":"By the fountain","at":1.4},{"title":"Up the path","at":5},{"title":"The billboards","at":13},{"title":"Pulled back","at":19.2},{"title":"Night","at":25}]'>
+          <video data-src="../videos/seyispark.mp4" muted loop playsinline preload="none" poster="media/park/reel-poster.webp" aria-label="A screen recording of a walk through the park, from the start screen to night"></video>
+          <div class="reel-cap"><b>A walk through the park</b>From Enter Park! to night, in 30 seconds.<ol class="reel-chapters"></ol></div>
+        </div>
+
+        <div class="g s s--doors">
+          <p class="kick">Where to next</p>
+          <h2>Pick the part you came for</h2>
+          <ul class="doors">
+            <li><a class="door" href="#scene"><span class="k">For 3D</span><span class="t">The scene<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">One Blender file the code reads by name, a camera that makes it a diorama, and the second it takes to turn to night.</span></a></li>
+            <li><a class="door" href="#hop"><span class="k">For engineers</span><span class="t">The hop<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Every step a hop on a fixed step per frame, the hidden floor you actually stand on, and the keys.</span></a></li>
+            <li><a class="door" href="#sound"><span class="k">For your ears</span><span class="t">Sound<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The park&rsquo;s 4 sounds, what sets each one off, and the one flag that mutes them all.</span></a></li>
+          </ul>
+        </div>
+        </section>
+
+        <!-- ============================== THE SCENE ============================== -->
+        <section data-track="scene" data-name="The scene">
         <!-- 02 -->
         <section class="g s" id="file" aria-labelledby="file-h">
           <p class="num">02</p>
@@ -122,12 +130,47 @@
             <p>The camera is orthographic. Things stay the same size however far away they are, so the hedges at the back are as big as the ones at the front, and the park reads as a diorama. Switch Fig. 2 to Perspective and the same park turns into a photograph.</p>
             <p>It never turns, either. Every frame, the camera sits at the same offset from the character, 33 units along one axis and 37 along the other, at a height of 39, looking at a spot 10 units ahead of it on both. At zoom 2.2 the view is 45 units tall. The park is about 310 units across, so you walk to see the rest.</p>
           </div>
-          <p class="note"><b>Zoom.</b> The scroll wheel pulls the camera back to show more of the park. The reel below does it at 19 seconds.</p>
+          <p class="note"><b>Zoom.</b> The scroll wheel pulls the camera back to show more of the park. The <a href="#reel">reel</a> does it at 19 seconds.</p>
         </section>
 
         <!-- 03 -->
-        <section class="g s" id="hop" aria-labelledby="hop-h">
+        <section class="g s" id="night" aria-labelledby="night-h">
           <p class="num">03</p>
+          <h2 id="night-h">Night takes a second</h2>
+          <div class="col">
+            <p>The sun button turns the park to night. Nothing in the model changes. GSAP tweens the two lights, the ambient light and the sun, towards blue over one second, easing in and out.</p>
+            <p>The ambient light goes from grey at an intensity of 2.7 to a blue of 0.25, 0.31 and 0.78 at 0.9. The sun goes from white at 1 to 0.25, 0.41 and 0.88 at 0.8. The cards and buttons change too, from green to purple, but through CSS on its own clock: 0.4 seconds, easing in, after a 0.1 second wait.</p>
+            <p>Switching back runs the same one second the other way, and the park ends on white light again.</p>
+          </div>
+
+          <figure class="stage night-stage" id="fig-night">
+            <div class="stage-canvas night-canvas">
+              <svg class="night-svg" role="img" aria-label="A timing diagram of the theme switch. Two strips of 60 frames show the ambient light and the sun changing colour over one second. A third strip shows the cards and buttons changing from green to purple between 0.1 and 0.5 seconds. Below, the two easing curves."></svg>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="Theme">
+                <button type="button" role="tab" aria-selected="true" data-theme="day">Day</button>
+                <button type="button" role="tab" aria-selected="false" data-theme="night">Night</button>
+              </div>
+              <button type="button" class="link-btn" data-replay>Run it again</button>
+            </div>
+            <ul class="readout night-readout" aria-live="off">
+              <li>t <b data-o="t">0.00</b> s</li>
+              <li>power2.inOut <b data-o="e">0.00</b></li>
+              <li>ambient <b data-o="amb">0.25 0.25 0.25 × 2.70</b></li>
+              <li>sun <b data-o="sun">1.00 1.00 1.00 × 1.00</b></li>
+            </ul>
+            <figcaption><b>Fig. 3</b> The theme switch, frame by frame at 60 Hz, rebuilt here with the original's numbers. Each cell is one frame. The light strips are colour times intensity, and the curves are GSAP's power2.inOut and CSS's ease-in. Press Night or Day to run the second in real time.</figcaption>
+          </figure>
+          <p class="note"><b>In the reel.</b> Night falls at 25 seconds. Measured from the video's brightness, the picture takes about 0.9 seconds to settle.</p>
+        </section>
+        </section>
+
+        <!-- ============================== THE HOP ============================== -->
+        <section data-track="hop" data-name="The hop">
+        <!-- 04 -->
+        <section class="g s" id="hop" aria-labelledby="hop-h">
+          <p class="num">04</p>
           <h2 id="hop-h">Every step is a hop</h2>
           <div class="col">
             <p>The character doesn't walk. Press an arrow and it jumps: the code sets its upward speed to 11, pushes it sideways at 7, and lets a gravity of 30 bring it down. Hold the arrow and the next hop starts on the frame it lands.</p>
@@ -157,14 +200,14 @@
                 <p class="hop-links"><button type="button" class="link-btn" data-reset>Reset to the park's numbers</button> <button type="button" class="link-btn" data-play hidden>Play</button></p>
               </div>
             </div>
-            <figcaption><b>Fig. 3</b> The hop, rebuilt here in 2D with the park's numbers and its fixed step per frame. Each dot is one frame. <span class="hover-only">Press → or space to hop, ← to hop back, and hold to keep going.</span><span class="touch-only">Tap either side of the character to hop, and hold to keep going.</span> Drag the sliders to change the physics. The readouts are worked out frame by frame, the way the park does it, and the curve is the squash from <code>main.js</code>, with its dot following the real GSAP timeline.</figcaption>
+            <figcaption><b>Fig. 4</b> The hop, rebuilt here in 2D with the park's numbers and its fixed step per frame. Each dot is one frame. <span class="hover-only">Press → or space to hop, ← to hop back, and hold to keep going.</span><span class="touch-only">Tap either side of the character to hop, and hold to keep going.</span> Drag the sliders to change the physics. The readouts are worked out frame by frame, the way the park does it, and the curve is the squash from <code>main.js</code>, with its dot following the real GSAP timeline.</figcaption>
           </figure>
           <p class="note"><b>Scale.</b> The character is 7.57 units tall. A hop lifts it 2.21, under a third of its height, and carries it 5.39 along.</p>
         </section>
 
-        <!-- 04 -->
+        <!-- 05 -->
         <section class="g s" id="floor" aria-labelledby="floor-h">
-          <p class="num">04</p>
+          <p class="num">05</p>
           <h2 id="floor-h">The floor you never see</h2>
           <div class="col">
             <p>You never stand on the park you see. <b>Ground_Collider</b> is a second, plainer copy of it: a floor that stops at the hedges, walls where the hedges stand, and a plain box for every flower bed, tree, bench, billboard and the fountain. It's 8,196 triangles against the park's 63,470. The code turns it into an octree, a tree of boxes that makes "what am I touching?" cheap to ask, and then hides it.</p>
@@ -198,19 +241,31 @@
               <button type="button" class="link-btn" data-respawn>Back to the start</button>
             </div>
             <ul class="readout floor-readout"><li>x <b data-o="x">−9.66</b></li><li>y <b data-o="y">9.60</b></li><li>z <b data-o="z">−28.55</b></li><li>vy <b data-o="vy">0.00</b></li><li>on floor <b data-o="floor">yes</b></li></ul>
-            <figcaption><b>Fig. 4</b> The park with its floor showing, running the park&rsquo;s movement code against the real collider, through the park's own camera. <span class="hover-only">Click the picture, then hop with the arrow keys or WASD. R takes you back to the start.</span><span class="touch-only">Hop with the arrows under the picture.</span> The view is cut to a square of ground round the character so it sits on the page. The green pill at the character's feet is the capsule, and nothing else touches anything.</figcaption>
+            <figcaption><b>Fig. 5</b> The park with its floor showing, running the park&rsquo;s movement code against the real collider, through the park's own camera. <span class="hover-only">Click the picture, then hop with the arrow keys or WASD. R takes you back to the start.</span><span class="touch-only">Hop with the arrows under the picture.</span> The view is cut to a square of ground round the character so it sits on the page. The green pill at the character's feet is the capsule, and nothing else touches anything.</figcaption>
           </figure>
           <p class="note"><b>Capsule against character.</b> The capsule is 1.35 units tall. The character drawn around it is 7.57. Only the capsule touches anything; the rest of the character is just drawn.</p>
         </section>
 
-        <div class="reel" data-chapters='[{"title":"Enter Park!","at":0},{"title":"By the fountain","at":1.4},{"title":"Up the path","at":5},{"title":"The billboards","at":13},{"title":"Pulled back","at":19.2},{"title":"Night","at":25}]'>
-          <video data-src="../videos/seyispark.mp4" muted loop playsinline preload="none" poster="media/park/reel-poster.webp" aria-label="A screen recording of a walk through the park, from the start screen to night"></video>
-          <div class="reel-cap"><b>A walk through the park</b>From Enter Park! to night, in 30 seconds.<ol class="reel-chapters"></ol></div>
-        </div>
+        <!-- 06 -->
+        <section class="g s" id="use" aria-labelledby="use-h">
+          <p class="num">06</p>
+          <h2 id="use-h">Using it</h2>
+          <dl class="keys">
+            <div><dt><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Hop. The park is seen corner on, so up hops up and to the right.</dd></div>
+            <div><dt>Click</dt><dd>Open a billboard, the chest or the picnic, or poke a creature</dd></div>
+            <div><dt><kbd>R</kbd></dt><dd>Back to the start</dd></div>
+            <div><dt>Scroll wheel</dt><dd>Zoom out and back in</dd></div>
+            <div><dt>Top right</dt><dd>Sound on and off, day and night</dd></div>
+            <div><dt>On a phone</dt><dd>The pixel arrows on screen</dd></div>
+          </dl>
+        </section>
+        </section>
 
-        <!-- 05 -->
+        <!-- ============================== SOUND ============================== -->
+        <section data-track="sound" data-name="Sound">
+        <!-- 07 -->
         <section class="g s" id="sound" aria-labelledby="sound-h">
-          <p class="num">05</p>
+          <p class="num">07</p>
           <h2 id="sound-h">Four sounds</h2>
           <div class="col">
             <p>Sound is what makes it feel like a game and not a 3D web page. There are four, played through Howler: music that loops once you press Enter Park!, a sound for every hop, one for the cards and one for the creatures.</p>
@@ -242,56 +297,13 @@
                 <div class="sb-sound"><button type="button" class="sb-play" data-play="creature">Creature</button><p class="sb-meta">pokemon.ogg · volume 0.5 · 0.19 s</p><canvas class="sb-wave" data-wave="creature" aria-hidden="true"></canvas></div>
               </div>
             </div>
-            <figcaption><b>Fig. 5</b> The park's four sounds at the volumes the code gives them, converted from Ogg to MP3 for this page. Press a sound to hear it, or press one of the things that trigger it. The waveforms are drawn from the files. Sound only plays when you press.</figcaption>
+            <figcaption><b>Fig. 6</b> The park's four sounds at the volumes the code gives them, converted from Ogg to MP3 for this page. Press a sound to hear it, or press one of the things that trigger it. The waveforms are drawn from the files. Sound only plays when you press.</figcaption>
           </figure>
           <p class="note"><b>Lengths.</b> The hop lasts 0.16 seconds, the card sound 0.14 and the creature sound 0.19. The music runs 2 minutes 4 seconds, then loops.</p>
         </section>
-
-        <!-- 06 -->
-        <section class="g s" id="night" aria-labelledby="night-h">
-          <p class="num">06</p>
-          <h2 id="night-h">Night takes a second</h2>
-          <div class="col">
-            <p>The sun button turns the park to night. Nothing in the model changes. GSAP tweens the two lights, the ambient light and the sun, towards blue over one second, easing in and out.</p>
-            <p>The ambient light goes from grey at an intensity of 2.7 to a blue of 0.25, 0.31 and 0.78 at 0.9. The sun goes from white at 1 to 0.25, 0.41 and 0.88 at 0.8. The cards and buttons change too, from green to purple, but through CSS on its own clock: 0.4 seconds, easing in, after a 0.1 second wait.</p>
-            <p>Switching back runs the same one second the other way, and the park ends on white light again.</p>
-          </div>
-
-          <figure class="stage night-stage" id="fig-night">
-            <div class="stage-canvas night-canvas">
-              <svg class="night-svg" role="img" aria-label="A timing diagram of the theme switch. Two strips of 60 frames show the ambient light and the sun changing colour over one second. A third strip shows the cards and buttons changing from green to purple between 0.1 and 0.5 seconds. Below, the two easing curves."></svg>
-            </div>
-            <div class="stage-bar">
-              <div class="tabs" role="tablist" aria-label="Theme">
-                <button type="button" role="tab" aria-selected="true" data-theme="day">Day</button>
-                <button type="button" role="tab" aria-selected="false" data-theme="night">Night</button>
-              </div>
-              <button type="button" class="link-btn" data-replay>Run it again</button>
-            </div>
-            <ul class="readout night-readout" aria-live="off">
-              <li>t <b data-o="t">0.00</b> s</li>
-              <li>power2.inOut <b data-o="e">0.00</b></li>
-              <li>ambient <b data-o="amb">0.25 0.25 0.25 × 2.70</b></li>
-              <li>sun <b data-o="sun">1.00 1.00 1.00 × 1.00</b></li>
-            </ul>
-            <figcaption><b>Fig. 6</b> The theme switch, frame by frame at 60 Hz, rebuilt here with the original's numbers. Each cell is one frame. The light strips are colour times intensity, and the curves are GSAP's power2.inOut and CSS's ease-in. Press Night or Day to run the second in real time.</figcaption>
-          </figure>
-          <p class="note"><b>In the reel.</b> Night falls at 25 seconds. Measured from the video's brightness, the picture takes about 0.9 seconds to settle.</p>
         </section>
 
-        <!-- 07 -->
-        <section class="g s" id="use" aria-labelledby="use-h">
-          <p class="num">07</p>
-          <h2 id="use-h">Using it</h2>
-          <dl class="keys">
-            <div><dt><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Hop. The park is seen corner on, so up hops up and to the right.</dd></div>
-            <div><dt>Click</dt><dd>Open a billboard, the chest or the picnic, or poke a creature</dd></div>
-            <div><dt><kbd>R</kbd></dt><dd>Back to the start</dd></div>
-            <div><dt>Scroll wheel</dt><dd>Zoom out and back in</dd></div>
-            <div><dt>Top right</dt><dd>Sound on and off, day and night</dd></div>
-            <div><dt>On a phone</dt><dd>The pixel arrows on screen</dd></div>
-          </dl>
-        </section>
+        </div>
 
         <!-- 08 -->
         <section class="g s end" id="end" aria-labelledby="end-h">
@@ -323,6 +335,6 @@
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
-  <script type="module" src="seyis-park/page.js"></script>
+  <script type="module" src="seyis-park/page.js?v=20261209"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ const fail = (el, err) => {
 };
 
 /* ---------- Fig. 1, the globe (hero) ---------- */
-lazy("#globe-fig", (el) => import("./globe.js").then((m) => m.initGlobe(el)).catch((e) => fail(el, e)), "200px 0px");
+lazy("#globe-fig", (el) => import("./globe.js?v=2").then((m) => m.initGlobe(el)).catch((e) => fail(el, e)), "200px 0px");
 
 /* ---------- hand control: MediaPipe loads on the first press ---------- */
 document.querySelectorAll("[data-hand-toggle]").forEach((b) => {
@@ -76,26 +76,33 @@ document.querySelectorAll("[data-hand-toggle]").forEach((b) => {
 /* ---------- Fig. 3, the five views (scrollytelling) ---------- */
 lazy("#views-fig", (el) => import("./views.js").then((m) => m.initViews(el)).catch((e) => fail(el, e)), "600px 0px");
 
-/* ---------- Fig. 4, the hand ---------- */
+/* ---------- Fig. 9, the hand ---------- */
 lazy("#hand-fig", (el) => import("./handfig.js").then((m) => m.initHandFig(el)).catch((e) => fail(el, e)));
 
-/* ---------- Fig. 5, the strip ---------- */
-lazy("#strip-fig", (el) => import("./strip.js").then((m) => m.initStrip(el)).catch((e) => fail(el, e)));
+/* ---------- Fig. 4, the strip ---------- */
+lazy("#strip-fig", (el) => import("./strip.js?v=2").then((m) => m.initStrip(el)).catch((e) => fail(el, e)));
 
-/* ---------- Fig. 6, the canvas ---------- */
+/* ---------- Fig. 5, the canvas ---------- */
 lazy("#canvas-fig", (el) => import("./canvas.js").then((m) => m.initCanvas(el)).catch((e) => fail(el, e)));
 
-/* ---------- Fig. 7, the card ---------- */
+/* ---------- Fig. 6, the card ---------- */
 lazy("#card-fig", (el) => import("./cardfig.js").then((m) => m.initCardFig(el)).catch((e) => fail(el, e)));
 
-/* ---------- Fig. 8, the globe from the side ---------- */
+/* ---------- Fig. 7, the globe from the side ---------- */
 lazy("#side-fig", (fig) => {
   const svg = $("svg", fig), scrub = $("input", fig), outV = $("output", fig), read = $("[data-side-readout]", fig);
   const NS = "http://www.w3.org/2000/svg";
   // the hero's resting distance, worked out the way globe.js does it here
   const heroRest = () => {
     const c = $("#globe-fig .stage-canvas");
-    const a = c ? c.clientWidth / Math.max(1, c.clientHeight) : 1.6;
+    let a = 1.6;
+    if (c && c.clientHeight) a = c.clientWidth / c.clientHeight;
+    else if (c) {
+      // Fig. 1 is in another section of the page, hidden, so it has no box to measure.
+      // It's as wide as this figure, and the stylesheet still gives its height.
+      const ch = parseFloat(getComputedStyle(c).height), cw = fig.getBoundingClientRect().width;
+      if (ch && cw) a = cw / ch;
+    }
     const v = 35 * Math.PI / 180, h = Math.atan(Math.tan(v) * a);
     return (R + 0.9) / Math.sin(Math.min(v, h) * 0.97);
   };
@@ -176,7 +183,7 @@ lazy("#side-fig", (fig) => {
   build();
 });
 
-/* ---------- Fig. 9, the corridor ---------- */
+/* ---------- Fig. 8, the corridor ---------- */
 lazy("#museum-fig", (el) => import("./museum.js").then((m) => m.initMuseum(el)).catch((e) => fail(el, e)), "300px 0px");
 
 /* ---------- Fig. 10, the address the page asks for ---------- */

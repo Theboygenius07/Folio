@@ -6,10 +6,10 @@
    the screen (Study.onVisible) and pause when they leave.
 
      Fig. 2  #fig-file   the GLB, every object named, three cameras
-     Fig. 3  #fig-hop    the hop in 2D: per-frame physics + the GSAP squash curve
-     Fig. 4  #fig-floor  the hidden collider, the capsule, the real movement code
-     Fig. 5  #fig-sound  the four sounds and what triggers them
-     Fig. 6  #fig-night  the 1 s theme tween, frame by frame
+     Fig. 3  #fig-night  the 1 s theme tween, frame by frame
+     Fig. 4  #fig-hop    the hop in 2D: per-frame physics + the GSAP squash curve
+     Fig. 5  #fig-floor  the hidden collider, the capsule, the real movement code
+     Fig. 6  #fig-sound  the four sounds and what triggers them
 */
 
 const S = window.Study;
@@ -64,7 +64,7 @@ function analyseHop(jump, move, grav) {
 }
 
 /* =====================================================================
-   The model, shared by Fig. 2 and Fig. 4: one fetch, one parse.
+   The model, shared by Fig. 2 and Fig. 5: one fetch, one parse.
    ===================================================================== */
 let parkP = null;
 function loadPark() {
@@ -526,7 +526,7 @@ function figFile(fig) {
 }
 
 /* =====================================================================
-   Fig. 3  Every step is a hop (2D)
+   Fig. 4  Every step is a hop (2D)
    ===================================================================== */
 function figHop(fig) {
   const host = fig.querySelector(".hop-canvas");
@@ -797,7 +797,7 @@ function figHop(fig) {
 }
 
 /* =====================================================================
-   Fig. 4  The floor you never see
+   Fig. 5  The floor you never see
    ===================================================================== */
 function figFloor(fig) {
   const host = fig.querySelector(".floor-canvas");
@@ -1010,7 +1010,7 @@ function figFloor(fig) {
 }
 
 /* =====================================================================
-   Fig. 5  Four sounds
+   Fig. 6  Four sounds
    ===================================================================== */
 const PEAKS = {
   hop: [0, 0.08, 0.06, 0.11, 0.17, 0.2, 0.17, 0.51, 0.91, 0.76, 0.75, 0.67, 0.95, 0.82, 0.92, 0.85, 0.9, 0.96, 1, 0.76, 0.8, 0.83, 0.73, 0.81, 0.51, 0.57, 0.42, 0.57, 0.41, 0.29, 0.47, 0.31, 0.22, 0.18, 0.12, 0.19, 0.14, 0.1, 0.11, 0.06],
@@ -1165,7 +1165,7 @@ function figSound(fig) {
 }
 
 /* =====================================================================
-   Fig. 6  Night takes a second
+   Fig. 3  Night takes a second
    ===================================================================== */
 function figNight(fig) {
   const svg = fig.querySelector(".night-svg");

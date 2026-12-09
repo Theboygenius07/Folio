@@ -10,7 +10,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Designing Clark: a study workspace that knows what you're studying" />
   <link rel="icon" href="../clark-logo.png" type="image/png" />
-  <link rel="stylesheet" href="study.css?v=20261124" />
+  <link rel="stylesheet" href="study.css?v=20261209" />
   <link rel="stylesheet" href="/assets/island.css?v=4" />
   <link rel="stylesheet" href="clark/page.css?v=20261124" />
 </head>
@@ -55,21 +55,6 @@
     </header>
   </div>
 
-  <nav class="toc" aria-label="Contents">
-    <p class="label">Contents</p>
-    <ol>
-      <li><a href="#intro"><span>01</span> Intro</a></li>
-      <li><a href="#idea"><span>02</span> One idea</a></li>
-      <li><a href="#composer"><span>03</span> The composer</a></li>
-      <li><a href="#onboarding"><span>04</span> Onboarding</a></li>
-      <li><a href="#flashcards"><span>05</span> Flashcards</a></li>
-      <li><a href="#quiet"><span>06</span> Empty and full</a></li>
-      <li><a href="#streak"><span>07</span> The streak</a></li>
-      <li><a href="#brand"><span>08</span> The badge</a></li>
-      <li><a href="#end"><span>09</span> Conclusion</a></li>
-    </ol>
-  </nav>
-
   <main>
     <article>
       <div class="page">
@@ -94,13 +79,16 @@
           <p class="meta"><b>Dec 2024 to May 2025</b><span></span>Lead product designer</p>
         </header>
 
+        <div class="tracks-host">
+
+        <!-- ============================== TL;DR ============================== -->
+        <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
           <div><dt>The problem</dt><dd>Students study across several apps, lose their context every time they switch, and the AI they use doesn&rsquo;t know what they&rsquo;re studying. Most study tools are passive, and built for one person at a time.</dd></div>
           <div><dt>How I framed it</dt><dd>The workspace is the context. Not a chatbot, not a note-taking app, not a flashcard tool: all three, connected.</dd></div>
           <div><dt>The call</dt><dd>One workspace became the thing everything hangs off. I threw away <span class="cut">&ldquo;the all-in-one AI study platform&rdquo; and its list of 10 features</span>, the earlier pitch. A feature list reads like every other app; a workspace explains why the AI already knows what you&rsquo;re studying. Context over prompts, a system over features.</dd></div>
           <div><dt>The numbers</dt><dd>2nd place at the Hult Prize on-campus round. The product runs on <span class="n">3</span> composer modes, <span class="n">7</span> @commands and a <span class="n">5</span>-step onboarding that teaches one command per step, reworked after rounds of usability tests.</dd></div>
         </dl>
-
         <!-- 01 -->
         <section class="g s" id="intro" aria-labelledby="intro-h">
           <p class="num">01</p>
@@ -118,9 +106,29 @@
             <li><div><b>Passive learning</b><p>Most study tools deliver content. Almost none test whether students actually understood it, or adapt when they didn't.</p></div></li>
             <li><div><b>Isolation</b><p>Students learn better together, yet every study tool is built for one person.</p></div></li>
           </ol>
-          <p class="note"><b>The badge.</b> The tag hanging at the top of this page is Clark's logo, built as a small physics model. Section 08 takes it apart.</p>
+          <p class="note"><b>The badge.</b> The tag hanging at the top of this page is Clark's logo, built as a small physics model. Section 08, under Badge, takes it apart.</p>
+        </section>
+        <section class="reel reel--band" style="--ar: 1280 / 712" aria-label="The Clark landing page" data-chapters='[{"title":"Learning made easy","at":0},{"title":"The story","at":3},{"title":"Everything in one place","at":14},{"title":"Imagine one day","at":24},{"title":"Share the vibe","at":28.5},{"title":"Sign it","at":30.5}]'>
+          <video data-src="../videos/clark.mp4" width="1280" height="712" muted loop playsinline preload="none" poster="media/clark/poster.webp" aria-label="A 40 second scroll through the Clark landing page"></video>
+          <div class="reel-cap">
+            <b>The landing page</b>
+            <span>Fig. 2 · 40 seconds of the landing page: the story first, then the features, then the sign-up.</span>
+            <ol class="reel-chapters"></ol>
+          </div>
+        </section>
+        <div class="g s s--doors">
+          <p class="kick">Where to next</p>
+          <h2>Pick the part you came for</h2>
+          <ul class="doors">
+            <li><a class="door" href="#workspace"><span class="k">For product</span><span class="t">Workspace<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Why the workspace is the context, a composer that answers with objects, and onboarding that teaches one command per step.</span></a></li>
+            <li><a class="door" href="#cards"><span class="k">For designers</span><span class="t">Cards<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Everything Clark makes becomes a card: a flashcard that turns over, screens empty and full, and the streak.</span></a></li>
+            <li><a class="door" href="#badge"><span class="k">For brand</span><span class="t">Badge<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The student ID on a lanyard behind the brand, and the small physics model that swings the one on this page.</span></a></li>
+          </ul>
+        </div>
         </section>
 
+        <!-- ============================== WORKSPACE ============================== -->
+        <section data-track="workspace" data-name="Workspace">
         <!-- 02 -->
         <section class="g s" id="idea" aria-labelledby="idea-h">
           <p class="num">02</p>
@@ -146,7 +154,7 @@
             </div>
             <ol class="ck-legend">
               <li data-pin="1"><b>The badge</b>, hanging from the top edge of the screen.</li>
-              <li data-pin="2"><b>The composer.</b> “Ask anything… or type @ to see Clark's magic commands…” (<a href="#composer">Fig. 3</a>)</li>
+              <li data-pin="2"><b>The composer.</b> “Ask anything… or type @ to see Clark's magic commands…” (<a href="#composer">Fig. 4</a>)</li>
               <li data-pin="3"><b>Recently visited</b> workspaces, as two-tone tiles, with New Workspace first.</li>
               <li data-pin="4"><b>The streak card.</b> “5-day streak!!” (<a href="#streak">Fig. 8</a>)</li>
               <li data-pin="5"><b>Clarlender</b>, the calendar: “Keep track of your studies and stay Organized with Clarlender.”</li>
@@ -154,10 +162,9 @@
               <li data-pin="7"><b>Create</b>: Workspace, Chat, Flashcard, Canvas or Material.</li>
               <li data-pin="8"><b>Light and dark</b>, one tap.</li>
             </ol>
-            <figcaption><b>Fig. 2</b> The home screen. <span class="hover-only">Point at a number, or at a line of the key, to match them up.</span><span class="touch-only">Tap a number to find it in the key.</span></figcaption>
+            <figcaption><b>Fig. 3</b> The home screen. <span class="hover-only">Point at a number, or at a line of the key, to match them up.</span><span class="touch-only">Tap a number to find it in the key.</span></figcaption>
           </figure>
         </section>
-
         <!-- 03 -->
         <section class="g s" id="composer" aria-labelledby="composer-h">
           <p class="num">03</p>
@@ -204,11 +211,10 @@
               <li>command <b data-cr="cmd">@flashcard</b></li>
               <li>returns <b data-cr="ret">Flashcard Pack Generated</b></li>
             </ul>
-            <figcaption><b>Fig. 3</b> The composer, rebuilt here from my designs. Type @ to open the commands, pick one with the arrow keys and Enter, then press Enter to send. Each command answers with the object it makes, and its button jumps to that object further down this page. The replies are built from the designs' own cards.</figcaption>
+            <figcaption><b>Fig. 4</b> The composer, rebuilt here from my designs. Type @ to open the commands, pick one with the arrow keys and Enter, then press Enter to send. Each command answers with the object it makes, and its button opens that object in its section of this page. The replies are built from the designs' own cards.</figcaption>
           </figure>
           <p class="note"><b>The placeholder teaches.</b> Every empty composer in Clark says the same thing: “Ask anything… or type @ to see Clark's magic commands…”, with the @ in orange.</p>
         </section>
-
         <!-- 04 -->
         <section class="g s" id="onboarding" aria-labelledby="onboarding-h">
           <p class="num">04</p>
@@ -238,10 +244,13 @@
               </div>
             </div>
             <ol class="ck-steps" aria-label="The 5 steps and their commands" data-o-map></ol>
-            <figcaption><b>Fig. 4</b> The onboarding, rebuilt here from my designs with their copy; the preview shows each step's command. Press Continue or Next, or pick a step from the map under the card. The map pairs each step with its command and its two colours.</figcaption>
+            <figcaption><b>Fig. 5</b> The onboarding, rebuilt here from my designs with their copy; the preview shows each step's command. Press Continue or Next, or pick a step from the map under the card. The map pairs each step with its command and its two colours.</figcaption>
           </figure>
         </section>
+        </section>
 
+        <!-- ============================== CARDS ============================== -->
+        <section data-track="cards" data-name="Cards">
         <!-- 05 -->
         <section class="g s" id="flashcards" aria-labelledby="flashcards-h">
           <p class="num">05</p>
@@ -287,10 +296,9 @@
                 <p class="ck-fc-bez" data-fr="bez">cubic-bezier(0.22, 1, 0.36, 1)</p>
               </div>
             </div>
-            <figcaption><b>Fig. 5</b> A flashcard set, rebuilt here from my designs: 6 cards I wrote from this page. Click the card or Show Back to turn it. The plot is the turn over time; switch curves and flip again to see where the face swaps.</figcaption>
+            <figcaption><b>Fig. 6</b> A flashcard set, rebuilt here from my designs: 6 cards I wrote from this page. Click the card or Show Back to turn it. The plot is the turn over time; switch curves and flip again to see where the face swaps.</figcaption>
           </figure>
         </section>
-
         <!-- 06 -->
         <section class="g s" id="quiet" aria-labelledby="quiet-h">
           <p class="num">06</p>
@@ -311,19 +319,9 @@
                 <li><button type="button" aria-pressed="false" data-state="full">Full</button></li>
               </ul>
             </div>
-            <figcaption><b>Fig. 6</b> Workspaces and quizzes, empty and full, rebuilt here from my designs. Press the orange button to fill a screen, or switch with the tabs. Star a workspace to pin it.</figcaption>
+            <figcaption><b>Fig. 7</b> Workspaces and quizzes, empty and full, rebuilt here from my designs. Press the orange button to fill a screen, or switch with the tabs. Star a workspace to pin it.</figcaption>
           </figure>
         </section>
-
-        <section class="reel reel--band" style="--ar: 1280 / 712" aria-label="The Clark landing page" data-chapters='[{"title":"Learning made easy","at":0},{"title":"The story","at":3},{"title":"Everything in one place","at":14},{"title":"Imagine one day","at":24},{"title":"Share the vibe","at":28.5},{"title":"Sign it","at":30.5}]'>
-          <video data-src="../videos/clark.mp4" width="1280" height="712" muted loop playsinline preload="none" poster="media/clark/poster.webp" aria-label="A 40 second scroll through the Clark landing page"></video>
-          <div class="reel-cap">
-            <b>The landing page</b>
-            <span>Fig. 7 · 40 seconds of the landing page: the story first, then the features, then the sign-up.</span>
-            <ol class="reel-chapters"></ol>
-          </div>
-        </section>
-
         <!-- 07 -->
         <section class="g s" id="streak" aria-labelledby="streak-h">
           <p class="num">07</p>
@@ -367,7 +365,10 @@
           </figure>
           <p class="note"><b>Two voices, one number.</b> The app says “5-day streak!!”. The landing page pads the same 5 to 05 and holds it up against 10. Here the “Halfway” line shows only when you are exactly halfway to the next 10.</p>
         </section>
+        </section>
 
+        <!-- ============================== BADGE ============================== -->
+        <section data-track="badge" data-name="Badge">
         <!-- 08 -->
         <section class="g s" id="brand" aria-labelledby="brand-h">
           <p class="num">08</p>
@@ -407,6 +408,9 @@
             <figcaption><b>Fig. 10</b> Superman saves the day, Clark saves your Grades. A Twitter header, with the badge doing the joke.</figcaption>
           </figure>
         </section>
+        </section>
+
+        </div>
 
         <!-- 09 -->
         <section class="g s end" id="end" aria-labelledby="end-h">
@@ -438,6 +442,6 @@
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
-  <script type="module" src="clark/page.js"></script>
+  <script type="module" src="clark/page.js?v=20261209"></script>
 </body>
 </html>

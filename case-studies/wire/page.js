@@ -3,10 +3,10 @@
    the file named at the top of its module, with the original constants.
 
    Fig. 1  hero.js        app/page.tsx + RepelDotGrid.tsx
-   Fig. 2  engine.js      lib/gateway/types.ts, compile.ts, lib/openai/agent.ts, lib/mcp/server.ts
    Fig. 3  typewriter.js  components/customer/FlowCreator.tsx
    Fig. 4  shapes.js      lib/flow/create.ts
    Fig. 5  dashboard.js   app/dashboard/[slug]/page.tsx
+   Fig. 6  engine.js      lib/gateway/types.ts, compile.ts, lib/openai/agent.ts, lib/mcp/server.ts
    Fig. 7  compiler.js    lib/gateway/parseCurl.ts, parseOpenApi.ts, index.ts (via parse.js)
    Fig. 8  dotsfig.js     HeroParticles.tsx + RepelDotGrid.tsx (via dots.js) */
 import { initHero } from "./hero.js";

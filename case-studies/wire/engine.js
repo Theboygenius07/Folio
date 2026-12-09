@@ -1,4 +1,4 @@
-/* Fig. 2: the engine, drawn from the imports.
+/* Fig. 6: the engine, drawn from the imports.
    Sources:    lib/paystack/tools.ts, lib/whatsapp/agent.ts:52-99, lib/gateway/parseCurl.ts, parseOpenApi.ts
    Compiler:   lib/gateway/compile.ts:88-99 (compileSpec)
    Shape:      lib/gateway/types.ts:43-48 (GatewayTool)

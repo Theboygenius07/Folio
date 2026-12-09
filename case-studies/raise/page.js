@@ -370,8 +370,16 @@ function letterFig() {
   root.querySelectorAll(".rz-chip[data-goto]").forEach((chip) => chip.addEventListener("click", () => {
     const fig = document.getElementById("netfig");
     if (!fig) return;
-    fig.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" });
-    document.dispatchEvent(new CustomEvent("rz:net", { detail: chip.dataset.goto }));
+    const go = () => {
+      fig.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" });
+      document.dispatchEvent(new CustomEvent("rz:net", { detail: chip.dataset.goto }));
+    };
+    // Fig. 4 lives in its own section: ask the island (/assets/island.js) to open it, then go to the graph
+    const track = fig.closest("[data-track]");
+    if (track && track.hidden) {
+      document.addEventListener("track:show", () => requestAnimationFrame(go), { once: true });
+      location.hash = "#" + track.dataset.track;
+    } else go();
   }));
 }
 
@@ -1309,6 +1317,7 @@ function askFig() {
   const xTo = quickTo(() => pos.x, (v) => { pos.x = v; paintBtn(); }, 0.5, E.p3out);
   const yTo = quickTo(() => pos.y, (v) => { pos.y = v; paintBtn(); }, 0.5, E.p3out);
   const placeRest = () => {
+    if (!btn.offsetWidth) return; // hidden with its section: nothing to measure yet
     const rx = btn.offsetLeft + btn.offsetWidth / 2, ry = btn.offsetTop + btn.offsetHeight / 2;
     rest.setAttribute("cx", rx); rest.setAttribute("cy", ry);
     ghost.setAttribute("x", btn.offsetLeft + 0.5); ghost.setAttribute("y", btn.offsetTop + 0.5);
@@ -1317,7 +1326,7 @@ function askFig() {
     paintBtn();
   };
   // hold the button at the email's width, so a shorter label never pulls the edge out from under the cursor
-  const holdWidth = () => { if (label.textContent !== EMAIL) return; label.style.minWidth = ""; label.style.minWidth = Math.ceil(label.getBoundingClientRect().width) + "px"; };
+  const holdWidth = () => { if (label.textContent !== EMAIL || !stage.clientWidth) return; label.style.minWidth = ""; label.style.minWidth = Math.ceil(label.getBoundingClientRect().width) + "px"; };
   holdWidth();
   if (document.fonts) document.fonts.ready.then(() => { holdWidth(); placeRest(); });
   new ResizeObserver(() => { holdWidth(); placeRest(); }).observe(stage);

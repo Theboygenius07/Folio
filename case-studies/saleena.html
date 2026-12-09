@@ -10,7 +10,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Making Saleena: a page in 3 languages" />
   <link rel="icon" href="../images/saleena-logo.png" type="image/png" />
-  <link rel="stylesheet" href="study.css?v=20261124" />
+  <link rel="stylesheet" href="study.css?v=20261209" />
   <link rel="stylesheet" href="/assets/island.css?v=4" />
   <link rel="stylesheet" href="saleena/page.css" />
 </head>
@@ -22,18 +22,6 @@
     </header>
   </div>
 
-  <nav class="toc" aria-label="Contents">
-    <p class="label">Contents</p>
-    <ol>
-      <li><a href="#intro"><span>01</span> Intro</a></li>
-      <li><a href="#languages"><span>02</span> 3 languages</a></li>
-      <li><a href="#objects"><span>03</span> Things to find</a></li>
-      <li><a href="#gate"><span>04</span> The small screen</a></li>
-      <li><a href="#effects"><span>05</span> The image effect</a></li>
-      <li><a href="#end"><span>06</span> Conclusion</a></li>
-    </ol>
-  </nav>
-
   <main>
     <article>
       <div class="page">
@@ -44,13 +32,16 @@
           <p class="meta"><b>2024</b><span></span>Design and Framer, with custom code</p>
         </header>
 
+        <div class="tracks-host">
+
+        <!-- ============================== TL;DR ============================== -->
+        <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
           <div><dt>The problem</dt><dd>A page for a single reader, about distance.</dd></div>
           <div><dt>How I framed it</dt><dd>A gift doesn&rsquo;t need to explain itself to anyone but the person it&rsquo;s for.</dd></div>
           <div><dt>The call</dt><dd>Laptop only. I ruled out <span class="cut">a squeezed phone layout</span>. Under 1,024 px, a phone gets a short note in 3 languages instead, and the page itself is made for one screen.</dd></div>
           <div><dt>The numbers</dt><dd><span class="n">9</span> drawings and photos that each open a card in 220 ms. The note&rsquo;s <span class="n">24</span> words land in 1.275 seconds, 0.025 s apart. On a laptop, the page is 13,213 px tall.</dd></div>
         </dl>
-
         <!-- Fig. 1: the drawings that open, rebuilt from the reveal component -->
         <figure class="stage sl-hero" data-mode="published">
           <div class="stage-canvas sl-field" aria-label="8 drawings from the page. Each one opens a card when you point at it, tap it, or press Enter on it.">
@@ -103,7 +94,6 @@
           </ul>
           <figcaption><b>Fig. 1</b> <span>The 8 drawings from the page that open a card, rebuilt here with the original's numbers. <span class="hover-only">Point at one and its card rises; leave and it drops.</span><span class="touch-only">Tap one and its card rises; tap it again to put it away.</span> On the page, the record is the one that turns. The captions here are placeholders; the real ones stay on her page.</span></figcaption>
         </figure>
-
         <section class="g s" id="intro" aria-labelledby="intro-h">
           <p class="num">01</p>
           <h2 id="intro-h">Intro</h2>
@@ -117,11 +107,30 @@
               <img src="saleena/live-poster.webp" width="1440" height="900" alt="The top of the page: the German headline in the pixel face, a pink Meet Saleena button, and drawings of popcorn, an envelope, a flower and headphones around it" loading="lazy" />
               <button class="live-go" type="button">Open the page here</button>
             </div>
-            <figcaption><b>Fig. 2</b> The live page, in place. Load it, scroll it, and point at the drawings. On a window narrower than 1,024 pixels it shows the note in section 04 instead.</figcaption>
+            <figcaption><b>Fig. 2</b> The live page, in place. Load it, scroll it, and point at the drawings. On a window narrower than 1,024 pixels it shows the note in section 03 instead.</figcaption>
           </div>
           <p class="note"><b>Built with.</b> Framer for the page. On top of it, custom React code components: the reveal in plain CSS, the image effect and the language switch in GSAP.</p>
         </section>
+        <section class="reel sl-reel" aria-label="A 23 second recording of the page" data-chapters='[{"title":"German, then Nepali","at":0},{"title":"The record opens","at":6.2},{"title":"Drawings, opened","at":7.7},{"title":"The long read","at":10.5},{"title":"Photographs","at":13},{"title":"German again","at":19.5}]'>
+          <video data-src="../videos/saleena.mp4" muted loop playsinline preload="none" poster="saleena/reel-poster.webp" aria-label="A screen recording of the Saleena page, from the German headline down through the drawings and photographs to the end"></video>
+          <div class="reel-cap">
+            <b>The page, top to bottom</b>
+            A 23 second screen recording, opening cards on the way down.
+            <ol class="reel-chapters" aria-label="Chapters"></ol>
+          </div>
+        </section>
+        <div class="g s s--doors">
+          <p class="kick">Where to next</p>
+          <h2>Pick the part you came for</h2>
+          <ul class="doors doors--2">
+            <li><a class="door" href="#languages"><span class="k">For designers</span><span class="t">Languages<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">German, Nepali and English on one page, the type that holds them, and the note a phone gets instead.</span></a></li>
+            <li><a class="door" href="#motion"><span class="k">For motion</span><span class="t">Motion<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The cards that rise out of the drawings, the record that stops for them, and the image effect's 6 modes.</span></a></li>
+          </ul>
+        </div>
+        </section>
 
+        <!-- ============================== LANGUAGES ============================== -->
+        <section data-track="languages" data-name="Languages">
         <section class="g s" id="languages" aria-labelledby="languages-h">
           <p class="num">02</p>
           <h2 id="languages-h">3 languages, 1 page</h2>
@@ -152,60 +161,8 @@
           </figure>
           <p class="note"><b>Colours.</b> Text in #111111 on white. #FFD1DC for the pale pink pills, and #FF5279 for its only button, Meet Saleena.</p>
         </section>
-
-        <section class="g s" id="objects" aria-labelledby="objects-h">
-          <p class="num">03</p>
-          <h2 id="objects-h">Things to find</h2>
-          <div class="col">
-            <p>9 things on the page open a card when you point at them. 8 are the drawings in Fig. 1, and the 9th is a photograph. The card is the same each time: a pale pink pill that says "Click to Close", and under it a short line about her.</p>
-            <p>It rises 8 pixels and fades in, both over 220 milliseconds on the browser's standard ease, and hangs just below the drawing so the two read as one object. Move away and it drops back.</p>
-            <p>The record also turns, once every 8 seconds, at a steady speed. The moment you point at it, the spin stops where it is, so the card always opens on a still drawing, and it carries on from the same angle when you leave.</p>
-          </div>
-          <figure class="stage sl-anat">
-            <div class="stage-canvas sl-anat-canvas">
-              <div class="sl-anat-obj">
-                <div class="sl-item sl-item--record sl-item--solo" data-key="record">
-                  <button class="sl-thing" type="button" aria-expanded="false" aria-label="The record. Point at it, tap it, or press Enter to open its card."><img src="saleena/record.webp" width="560" height="560" alt="" draggable="false" /></button>
-                  <div class="sl-card"><button class="sl-pill" type="button">Click to Close</button><div class="sl-note"><p>A line about her goes here.</p></div></div>
-                </div>
-              </div>
-              <div class="sl-anat-plots">
-                <svg class="sl-plot sl-plot-spin" role="img" aria-label="The record's angle over the last 12 seconds. It climbs from 0 to 360 degrees every 8 seconds and goes flat while the card is open."></svg>
-                <svg class="sl-plot sl-plot-card" role="img" aria-label="The card's 220 millisecond reveal: opacity rising from 0 to 1 and the lift falling from 8 pixels to 0, both on the standard ease curve."></svg>
-              </div>
-            </div>
-            <div class="stage-bar">
-              <button class="link-btn sl-anat-open" type="button" data-keep>Open the card</button>
-              <button class="link-btn sl-anat-play" type="button" hidden>Play the spin</button>
-              <div class="tabs tabs--small" role="group" aria-label="Speed">
-                <button type="button" data-slow="1" aria-pressed="true">Real speed</button>
-                <button type="button" data-slow="10" aria-pressed="false">10 times slower</button>
-              </div>
-            </div>
-            <ul class="readout" aria-live="off">
-              <li>angle <b data-a="angle">0°</b></li>
-              <li>opacity <b data-a="op">0.00</b></li>
-              <li>lift <b data-a="ty">8.0 px</b></li>
-              <li>transition <b data-a="dur">220 ms</b> ease</li>
-              <li>pill <b>#FFD1DC</b> PP NeueBit Bold 26 px</li>
-              <li>card min <b>307 px</b>, radius 18, padding 10</li>
-            </ul>
-            <figcaption><b>Fig. 4</b> <span>A single reveal, taken apart. <span class="hover-only">Point at the record</span><span class="touch-only">Tap the record</span> and watch the top line go flat while the spin waits, and the dots run along the card's curve as it rises. Slow it down to see the ease. Rebuilt here with the original's numbers.</span></figcaption>
-          </figure>
-          <p class="note"><b>Everything else that moves</b> is a Framer loop: the headphones bob 32 pixels once a second, and a plane crosses the bottom of the page every 10 seconds.</p>
-        </section>
-
-        <section class="reel sl-reel" aria-label="A 23 second recording of the page" data-chapters='[{"title":"German, then Nepali","at":0},{"title":"The record opens","at":6.2},{"title":"Drawings, opened","at":7.7},{"title":"The long read","at":10.5},{"title":"Photographs","at":13},{"title":"German again","at":19.5}]'>
-          <video data-src="../videos/saleena.mp4" muted loop playsinline preload="none" poster="saleena/reel-poster.webp" aria-label="A screen recording of the Saleena page, from the German headline down through the drawings and photographs to the end"></video>
-          <div class="reel-cap">
-            <b>The page, top to bottom</b>
-            A 23 second screen recording, opening cards on the way down.
-            <ol class="reel-chapters" aria-label="Chapters"></ol>
-          </div>
-        </section>
-
         <section class="g s" id="gate" aria-labelledby="gate-h">
-          <p class="num">04</p>
+          <p class="num">03</p>
           <h2 id="gate-h">The small screen</h2>
           <div class="col">
             <p>The page was made for a laptop, and on anything narrower it says so. Under 1,024 pixels wide, it shows a short note instead: this corner of the internet was made for a bigger screen. It's set in the same pixel face as the headlines, at 50 pixels, so even the note feels like part of the gift.</p>
@@ -242,11 +199,55 @@
               <li>last word lands at <b data-g="total">1.275 s</b></li>
               <li>t <b data-g="t">0.000 s</b></li>
             </ul>
-            <figcaption><b>Fig. 5</b> <span>The phone note, rebuilt at phone size with the original's 3 messages and timing. Tap the pill to change language, and watch each word's bar on the right fill in as it rises. Slow motion runs it 10 times slower.</span></figcaption>
+            <figcaption><b>Fig. 4</b> <span>The phone note, rebuilt at phone size with the original's 3 messages and timing. Tap the pill to change language, and watch each word's bar on the right fill in as it rises. Slow motion runs it 10 times slower.</span></figcaption>
           </figure>
           <p class="note"><b>Type.</b> PP NeueBit Bold at 50 pixels, in a column 468 pixels wide at most. On a 390 pixel phone it gets 333. The headphones in the corner bob just as they do on the big page.</p>
         </section>
+        </section>
 
+        <!-- ============================== MOTION ============================== -->
+        <section data-track="motion" data-name="Motion">
+        <section class="g s" id="objects" aria-labelledby="objects-h">
+          <p class="num">04</p>
+          <h2 id="objects-h">Things to find</h2>
+          <div class="col">
+            <p>9 things on the page open a card when you point at them. 8 are the drawings in Fig. 1, and the 9th is a photograph. The card is the same each time: a pale pink pill that says "Click to Close", and under it a short line about her.</p>
+            <p>It rises 8 pixels and fades in, both over 220 milliseconds on the browser's standard ease, and hangs just below the drawing so the two read as one object. Move away and it drops back.</p>
+            <p>The record also turns, once every 8 seconds, at a steady speed. The moment you point at it, the spin stops where it is, so the card always opens on a still drawing, and it carries on from the same angle when you leave.</p>
+          </div>
+          <figure class="stage sl-anat">
+            <div class="stage-canvas sl-anat-canvas">
+              <div class="sl-anat-obj">
+                <div class="sl-item sl-item--record sl-item--solo" data-key="record">
+                  <button class="sl-thing" type="button" aria-expanded="false" aria-label="The record. Point at it, tap it, or press Enter to open its card."><img src="saleena/record.webp" width="560" height="560" alt="" draggable="false" /></button>
+                  <div class="sl-card"><button class="sl-pill" type="button">Click to Close</button><div class="sl-note"><p>A line about her goes here.</p></div></div>
+                </div>
+              </div>
+              <div class="sl-anat-plots">
+                <svg class="sl-plot sl-plot-spin" role="img" aria-label="The record's angle over the last 12 seconds. It climbs from 0 to 360 degrees every 8 seconds and goes flat while the card is open."></svg>
+                <svg class="sl-plot sl-plot-card" role="img" aria-label="The card's 220 millisecond reveal: opacity rising from 0 to 1 and the lift falling from 8 pixels to 0, both on the standard ease curve."></svg>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <button class="link-btn sl-anat-open" type="button" data-keep>Open the card</button>
+              <button class="link-btn sl-anat-play" type="button" hidden>Play the spin</button>
+              <div class="tabs tabs--small" role="group" aria-label="Speed">
+                <button type="button" data-slow="1" aria-pressed="true">Real speed</button>
+                <button type="button" data-slow="10" aria-pressed="false">10 times slower</button>
+              </div>
+            </div>
+            <ul class="readout" aria-live="off">
+              <li>angle <b data-a="angle">0°</b></li>
+              <li>opacity <b data-a="op">0.00</b></li>
+              <li>lift <b data-a="ty">8.0 px</b></li>
+              <li>transition <b data-a="dur">220 ms</b> ease</li>
+              <li>pill <b>#FFD1DC</b> PP NeueBit Bold 26 px</li>
+              <li>card min <b>307 px</b>, radius 18, padding 10</li>
+            </ul>
+            <figcaption><b>Fig. 5</b> <span>A single reveal, taken apart. <span class="hover-only">Point at the record</span><span class="touch-only">Tap the record</span> and watch the top line go flat while the spin waits, and the dots run along the card's curve as it rises. Slow it down to see the ease. Rebuilt here with the original's numbers.</span></figcaption>
+          </figure>
+          <p class="note"><b>Everything else that moves</b> is a Framer loop: the headphones bob 32 pixels once a second, and a plane crosses the bottom of the page every 10 seconds.</p>
+        </section>
         <section class="g s" id="effects" aria-labelledby="effects-h">
           <p class="num">05</p>
           <h2 id="effects-h">The image effect</h2>
@@ -282,6 +283,9 @@
             <figcaption><b>Fig. 6</b> <span>The image effect, ported with its own code and numbers. <span class="hover-only">Point at the postcard</span><span class="touch-only">Drag across the postcard</span> and switch modes. Tilt with the glare off is what the page uses for all 8 photographs; the postcard is one of the page's drawings, standing in for them.</span></figcaption>
           </figure>
         </section>
+        </section>
+
+        </div>
 
         <section class="g s end" id="end" aria-labelledby="end-h">
           <p class="num">06</p>

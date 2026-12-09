@@ -11,7 +11,7 @@
   <meta property="og:title" content="Building Cohort / Raise: an investor page that isn't a deck" />
   <link rel="icon" href="../images/cohort-work-icon.svg" type="image/svg+xml" />
   <link rel="preload" href="raise/centold.woff" as="font" type="font/woff" crossorigin />
-  <link rel="stylesheet" href="study.css?v=20261124" />
+  <link rel="stylesheet" href="study.css?v=20261209" />
   <link rel="stylesheet" href="/assets/island.css?v=4" />
   <link rel="stylesheet" href="raise/page.css" />
 </head>
@@ -23,22 +23,6 @@
     </header>
   </div>
 
-  <nav class="toc" aria-label="Contents">
-    <p class="label">Contents</p>
-    <ol>
-      <li><a href="#intro"><span>01</span> Intro</a></li>
-      <li><a href="#job"><span>02</span> The job</a></li>
-      <li><a href="#system"><span>03</span> The letters</a></li>
-      <li><a href="#network"><span>04</span> The network</a></li>
-      <li><a href="#wall"><span>05</span> The wall</a></li>
-      <li><a href="#strike"><span>06</span> Not ads</a></li>
-      <li><a href="#phone"><span>07</span> One phone</a></li>
-      <li><a href="#ask"><span>08</span> The button</a></li>
-      <li><a href="#process"><span>09</span> Process</a></li>
-      <li><a href="#end"><span>10</span> Conclusion</a></li>
-    </ol>
-  </nav>
-
   <main>
     <article>
       <div class="page">
@@ -49,13 +33,16 @@
           <p class="meta"><b>2026</b><span></span>Design and front end</p>
         </header>
 
+        <div class="tracks-host">
+
+        <!-- ============================== TL;DR ============================== -->
+        <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
           <div><dt>The problem</dt><dd>Cohort needed to reach pre-seed investors without a deck. An unlisted page had to take an investor from the problem to the opportunity in one sitting, and make them want to reply.</dd></div>
           <div><dt>How I framed it</dt><dd>No sections, no headers, no slide-deck structure. The depth lives inside the pills.</dd></div>
           <div><dt>The call</dt><dd>The questions section started as an iMessage phone mockup. I threw away <span class="cut">the phone mockup</span> for a plain list that opens one answer at a time, set in the letter&rsquo;s own type, so it reads as part of the letter and not as a prop.</dd></div>
           <div><dt>The numbers</dt><dd>The page led to <span class="n">4</span> investor conversations and <span class="n">3</span> signed letters of intent. It answers 13 questions, rotates 3 proof points every 4 seconds, and grows a network graph of 32 nodes as they connect.</dd></div>
         </dl>
-
         <figure class="stage rz-hero" id="letter" aria-label="The opening of the investor letter and the student letter, rebuilt live">
           <div class="rz-letter" data-reader="investor">
             <p class="rz-corner" aria-label="The corner clock"><span class="rz-time">12:00 PM</span><span class="rz-stat">2,083 STUDENTS WAITING</span><svg class="rz-chev" viewBox="0 0 10 6" width="10" height="6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
@@ -86,7 +73,6 @@
           </div>
           <figcaption><b>Fig. 1</b> The opening of both letters, rebuilt live in their day colours and Cohort's own typeface. Switch readers with the tabs. The greeting changes language every 5 seconds; the investor corner changes every 4. <span class="hover-only">Point at a chip to open it the way the page does.</span><span class="touch-only">Tap a chip to open it.</span></figcaption>
         </figure>
-
         <section class="g s" id="intro" aria-labelledby="intro-h">
           <p class="num">01</p>
           <h2 id="intro-h">Intro</h2>
@@ -96,7 +82,19 @@
           </div>
           <p class="note"><b>Rebuilt here.</b> Every figure below rebuilds the investor page's mechanics from its own code and constants, with the 3 proof points it shows in its corner.</p>
         </section>
+        <div class="g s s--doors">
+          <p class="kick">Where to next</p>
+          <h2>Pick the part you came for</h2>
+          <ul class="doors">
+            <li><a class="door" href="#the-letter"><span class="k">For designers</span><span class="t">The letter<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Why the pitch is one letter and not a deck, and how it shares one system with the student page.</span></a></li>
+            <li><a class="door" href="#network"><span class="k">For engineers</span><span class="t">The network<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The graph behind "the network compounds", ported with the original's forces and growth rule.</span></a></li>
+            <li><a class="door" href="#motion"><span class="k">For motion</span><span class="t">Motion<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">A wall of sticky notes, a pen stroke through "ads", a phone that burns in and a button that leans towards you.</span></a></li>
+          </ul>
+        </div>
+        </section>
 
+        <!-- ============================== THE LETTER ============================== -->
+        <section data-track="the-letter" data-name="The letter">
         <section class="g s" id="job" aria-labelledby="job-h">
           <p class="num">02</p>
           <h2 id="job-h">The job</h2>
@@ -113,7 +111,6 @@
             <figcaption><b>Fig. 2</b> The real page in its evening colours, the way an investor meets it after dark.</figcaption>
           </figure>
         </section>
-
         <section class="g s" id="system" aria-labelledby="system-h">
           <p class="num">03</p>
           <h2 id="system-h">Same system, different reader</h2>
@@ -168,9 +165,25 @@
           </figure>
           <p class="note"><b>Two opacities.</b> The corner sits at 50% opacity and the proof point at 70% inside it, so it reads at 35% until you point at it.</p>
         </section>
-
-        <section class="g s" id="network" aria-labelledby="network-h">
+        <section class="g s" id="process" aria-labelledby="process-h">
           <p class="num">04</p>
+          <h2 id="process-h">Process</h2>
+          <div class="col">
+            <p>One rule came first, the system came from the student page, and the build went into the 3 mechanics that carry the argument. Anything that made the letter longer without making it clearer was cut.</p>
+          </div>
+          <ol class="process">
+            <li><b>Brief</b>A rule against slides, written down first.<span>&gt; One letter, depth in the chips</span></li>
+            <li><b>Share</b>Palette, type and chips from the student page.<span>&gt; One system</span></li>
+            <li><b>Build</b>The graph, the notes, the pen stroke.<span>&gt; Canvas, SVG, GSAP</span></li>
+            <li><b>Edit</b>The FAQ became a plain list.<span>&gt; One answer open at a time</span></li>
+          </ol>
+        </section>
+        </section>
+
+        <!-- ============================== THE NETWORK ============================== -->
+        <section data-track="network" data-name="The network">
+        <section class="g s" id="network" aria-labelledby="network-h">
+          <p class="num">05</p>
           <h2 id="network-h">The network, live</h2>
           <div class="col">
             <p>The whole argument rests on one idea: every student who joins makes Cohort better for every other student. That's hard to believe in a sentence. So 2 chips, "shared network" and "the network compounds", don't open text. They fade the letter out and draw a graph across the whole screen.</p>
@@ -224,9 +237,12 @@
           </figure>
           <p class="note"><b>Early nodes become hubs.</b> Each new node picks its parent at index random × random × count, which leans towards the oldest, and links to the first 3 nodes in reach, also oldest first. Across 300 runs of the rule, the biggest hub was one of the first 4 nodes 98% of the time.</p>
         </section>
+        </section>
 
+        <!-- ============================== MOTION ============================== -->
+        <section data-track="motion" data-name="Motion">
         <section class="g s" id="wall" aria-labelledby="wall-h">
-          <p class="num">05</p>
+          <p class="num">06</p>
           <h2 id="wall-h">Research as a wall</h2>
           <div class="col">
             <p>We talked to 500 students. On the page that's a chip, and opening it covers the screen in sticky notes, up to 24, or 12 on a phone, before the findings count up inline after the sentence.</p>
@@ -264,9 +280,8 @@
             <figcaption><b>Fig. 5</b> The wall, rebuilt with the original timings and blank notes. Open the chip. The chart is the run's schedule, drawn before it starts, one row per note: the pop in its colour, the fall in grey. The real page counts up 3 findings at 1.1 s; this one counts its notes instead.</figcaption>
           </figure>
         </section>
-
         <section class="g s" id="strike" aria-labelledby="strike-h">
-          <p class="num">06</p>
+          <p class="num">07</p>
           <h2 id="strike-h">A word crossed out</h2>
           <div class="col">
             <p>The growth plan is one sentence: we grow through experiences, not ads. "Ads" is crossed out rather than argued with. When the sentence is half in view, a pen stroke draws through the word once and stays.</p>
@@ -305,9 +320,8 @@
             <figcaption><b>Fig. 6</b> The strike, with the original path and timing. Scroll it into view, press Replay, or drag through the tween. The bar above the plot is the mechanism: a 300 unit dash sliding into a much shorter path.</figcaption>
           </figure>
         </section>
-
         <section class="g s" id="phone" aria-labelledby="phone-h">
-          <p class="num">07</p>
+          <p class="num">08</p>
           <h2 id="phone-h">Students and businesses on one phone</h2>
           <div class="col">
             <p>Cohort has 2 customers: students, and the businesses that want to reach them. The page closes on one phone that shows both, with a B2C and B2B toggle that crossfades a student's chat into a business's recruiting chat in 0.25 s.</p>
@@ -346,9 +360,8 @@
           </figure>
           <p class="note"><b>Fast in, slow to settle.</b> The burn closes 1.6% of the remaining gap every frame, so most of the picture is in within about a second and the last edges fade in after.</p>
         </section>
-
         <section class="g s" id="ask" aria-labelledby="ask-h">
-          <p class="num">08</p>
+          <p class="num">09</p>
           <h2 id="ask-h">One button to reply</h2>
           <div class="col">
             <p>Before the end there's a FAQ: 13 common investor questions, opened one at a time, so a reader goes straight to the doubt they actually have. Then the letter ends on one line and one button: "If you can see it too, let's talk."</p>
@@ -376,20 +389,9 @@
             <figcaption><b>Fig. 8</b> The button with its original timings, rebuilt as a plain rectangle; the original is a rounded pill with a mail icon. <span class="hover-only">Move across it: the dashed outline is where it rests, the line is the pull. Click to copy.</span><span class="touch-only">Tap it to copy.</span> It copies my email, not Cohort's.</figcaption>
           </figure>
         </section>
-
-        <section class="g s" id="process" aria-labelledby="process-h">
-          <p class="num">09</p>
-          <h2 id="process-h">Process</h2>
-          <div class="col">
-            <p>One rule came first, the system came from the student page, and the build went into the 3 mechanics that carry the argument. Anything that made the letter longer without making it clearer was cut.</p>
-          </div>
-          <ol class="process">
-            <li><b>Brief</b>A rule against slides, written down first.<span>&gt; One letter, depth in the chips</span></li>
-            <li><b>Share</b>Palette, type and chips from the student page.<span>&gt; One system</span></li>
-            <li><b>Build</b>The graph, the notes, the pen stroke.<span>&gt; Canvas, SVG, GSAP</span></li>
-            <li><b>Edit</b>The FAQ became a plain list.<span>&gt; One answer open at a time</span></li>
-          </ol>
         </section>
+
+        </div>
 
         <section class="g s end" id="end" aria-labelledby="end-h">
           <p class="num">10</p>
@@ -419,6 +421,6 @@
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
-  <script type="module" src="raise/page.js"></script>
+  <script type="module" src="raise/page.js?v=2"></script>
 </body>
 </html>

@@ -428,7 +428,7 @@ function tiltFigure() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 4: the 3 panels in miniature. js/main.js:36-98 and 101-119
+   Fig. 5: the 3 panels in miniature. js/main.js:36-98 and 101-119
    ------------------------------------------------------------------ */
 function sideways() {
   const fig = $("#kSide");
@@ -587,7 +587,7 @@ function sideways() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 5: the type cycle. js/main.js:376-430
+   Fig. 6: the type cycle. js/main.js:376-430
    ------------------------------------------------------------------ */
 const FONTS = [
   "'Bebas Neue', sans-serif",
@@ -714,7 +714,7 @@ function typeCycle() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 6: the departures board. js/main.js:553-608
+   Fig. 7: the departures board. js/main.js:553-608
    ------------------------------------------------------------------ */
 function board() {
   const fig = $("#kBoard");
@@ -835,7 +835,7 @@ function board() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 7: the velocity marquee. js/main.js:324-373, on this page's scroll
+   Fig. 8: the velocity marquee. js/main.js:324-373, on this page's scroll
    ------------------------------------------------------------------ */
 function marquee() {
   const fig = $("#kMq");
@@ -922,7 +922,7 @@ function marquee() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 8: the experience cards. js/main.js:500-545 (the desktop branch)
+   Fig. 9: the experience cards. js/main.js:500-545 (the desktop branch)
    ------------------------------------------------------------------ */
 function lineup() {
   const fig = $("#kExp");
@@ -1024,7 +1024,7 @@ function lineup() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 9: the printed passes. tickets/generate.js buildSVG(), in the browser
+   Fig. 4: the printed passes. tickets/generate.js buildSVG(), in the browser
    ------------------------------------------------------------------ */
 const TIERS = [
   { id: "regular", label: "REGULAR", code: "KULTURE26 · REG · OJO", bg: "#EDD9A3", text: "#0E1807", accent: "#C01920", rule: "rgba(14,24,7,0.15)", muted: "rgba(14,24,7,0.45)" },

@@ -283,7 +283,8 @@ export function initStrip(fig) {
     if (html !== lastOut) { out.innerHTML = html; lastOut = html; }
   }
 
-  new ResizeObserver(() => { measure(); render(); drawPlot(); }).observe(stage);
+  // hidden with its section it measures 0 wide: keep the last layout rather than ask for 0 px photos
+  new ResizeObserver(() => { if (!stage.clientWidth) return; measure(); render(); drawPlot(); }).observe(stage);
   Study.onVisible(fig, () => {
     visible = true;
     if (!stopLoop) stopLoop = Study.raf(loop);

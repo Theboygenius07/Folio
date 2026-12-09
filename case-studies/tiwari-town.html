@@ -10,7 +10,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Building Tiwari Town: a birthday you can walk through" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✸</text></svg>" />
-  <link rel="stylesheet" href="study.css?v=20261124" />
+  <link rel="stylesheet" href="study.css?v=20261209" />
   <link rel="stylesheet" href="/assets/island.css?v=4" />
   <link rel="stylesheet" href="tiwari-town/page.css?v=20261124" />
   <script type="importmap">
@@ -28,23 +28,6 @@
     </header>
   </div>
 
-  <nav class="toc" aria-label="Contents">
-    <p class="label">Contents</p>
-    <ol>
-      <li><a href="#intro"><span>01</span> Intro</a></li>
-      <li><a href="#code"><span>02</span> Every shape is code</a></li>
-      <li><a href="#dog"><span>03</span> The dog</a></li>
-      <li><a href="#light"><span>04</span> Light</a></li>
-      <li><a href="#voice"><span>05</span> The voice</a></li>
-      <li><a href="#c4"><span>06</span> Connect 4</a></li>
-      <li><a href="#race"><span>07</span> The race</a></li>
-      <li><a href="#tests"><span>08</span> Tests</a></li>
-      <li><a href="#gate"><span>09</span> The gate</a></li>
-      <li><a href="#live"><span>10</span> Walk it</a></li>
-      <li><a href="#end"><span>11</span> Conclusion</a></li>
-    </ol>
-  </nav>
-
   <main>
     <article>
       <div class="page">
@@ -55,6 +38,10 @@
           <p class="meta"><b>2026</b><span></span>3D world, interaction and code</p>
         </header>
 
+        <div class="tracks-host">
+
+        <!-- ============================== TL;DR ============================== -->
+        <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
           <div><dt>The problem</dt><dd>A birthday present for Saleena, due on 3 August 2026: a small world she walks in a browser tab, on a laptop or a phone held sideways. Places from her life sit at the ends of the roads, and a door at the end opens the next present.</dd></div>
           <div><dt>How I framed it</dt><dd>One rule held throughout: no art files. Everything is made in code from one seed, so every load is identical. And nothing in the world asks her to decide anything.</dd></div>
@@ -108,6 +95,19 @@
           </div>
         </section>
 
+        <div class="g s s--doors">
+          <p class="kick">Where to next</p>
+          <h2>Pick the part you came for</h2>
+          <ul class="doors">
+            <li><a class="door" href="#world"><span class="k">For 3D</span><span class="t">The world<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">No art files: a dog made of spheres that plants its feet, 4 kinds of light, and captions that talk like a vlog.</span></a></li>
+            <li><a class="door" href="#games"><span class="k">For engineers</span><span class="t">Games<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">A Connect 4 engine you can play, live boat races against friends, and the checks that drive a real browser.</span></a></li>
+            <li><a class="door" href="#walk"><span class="k">For a walk</span><span class="t">Walk it<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The door under the tower that opens the next present, then Tiwari Town itself, loaded in this page.</span></a></li>
+          </ul>
+        </div>
+        </section>
+
+        <!-- ============================== THE WORLD ============================== -->
+        <section data-track="world" data-name="The world">
         <section class="g s" id="code" aria-labelledby="code-h">
           <p class="num">02</p>
           <h2 id="code-h">Every shape is code</h2>
@@ -277,7 +277,10 @@
           </figure>
           <p class="note"><b>Its opening line.</b> The moment the world appears, before she has taken a step, it says “Willkommen. Welcome. स्वागतम्.” in German, English and Nepali.</p>
         </section>
+        </section>
 
+        <!-- ============================== GAMES ============================== -->
+        <section data-track="games" data-name="Games">
         <section class="g s" id="c4" aria-labelledby="c4-h">
           <p class="num">06</p>
           <h2 id="c4-h">A Connect 4 board the size of a barn</h2>
@@ -391,7 +394,10 @@
           </ul>
           <p class="note"><b>And the relay.</b> The Cloudflare Worker that carries Connect 4 and the races has its own suites: 87 of 87 across 4, run against a live Worker.</p>
         </section>
+        </section>
 
+        <!-- ============================== WALK IT ============================== -->
+        <section data-track="walk" data-name="Walk it">
         <section class="g s" id="gate" aria-labelledby="gate-h">
           <p class="num">09</p>
           <h2 id="gate-h">The door under the tower</h2>
@@ -448,6 +454,9 @@
             <div><dt>Audio files</dt><dd>0</dd></div>
           </dl>
         </section>
+        </section>
+
+        </div>
 
         <section class="g s end" id="end" aria-labelledby="end-h">
           <p class="num">11</p>
