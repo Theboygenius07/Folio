@@ -12,7 +12,7 @@
   <link rel="icon" href="../images/cohort-work-icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="study.css?v=20261124" />
   <link rel="stylesheet" href="/assets/island.css?v=3" />
-  <link rel="stylesheet" href="cohort/page.css" />
+  <link rel="stylesheet" href="cohort/page.css?v=2" />
 </head>
 <body style="--tint:#1c34f5; --tint-ink:#1c34f5">
   <div class="page">
@@ -22,21 +22,6 @@
     </header>
   </div>
 
-  <nav class="toc" aria-label="Contents">
-    <p class="label">Contents</p>
-    <ol>
-      <li><a href="#intro"><span>01</span> Intro</a></li>
-      <li><a href="#chapters"><span>02</span> 10 chapters, 4 paragraphs</a></li>
-      <li><a href="#light"><span>03</span> The light</a></li>
-      <li><a href="#open"><span>04</span> Words that open</a></li>
-      <li><a href="#words"><span>05</span> Words that act</a></li>
-      <li><a href="#burn-s"><span>06</span> The burn</a></li>
-      <li><a href="#hidden"><span>07</span> Hidden things</a></li>
-      <li><a href="#sky"><span>08</span> The sky</a></li>
-      <li><a href="#sound"><span>09</span> Sound</a></li>
-      <li><a href="#end"><span>10</span> Conclusion</a></li>
-    </ol>
-  </nav>
 
   <main>
     <article>
@@ -48,13 +33,16 @@
           <p class="meta"><b>2026</b><span></span>Co-founder, design and front end</p>
         </header>
 
+        <div class="tracks-host">
+
+        <!-- ============================== TL;DR ============================== -->
+        <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
           <div><dt>The problem</dt><dd>In June 2026, Cohort, an AI assistant for students that lives in iMessage, wasn&rsquo;t ready to demo. The page still had to make students feel how overwhelming university is, and get them to leave their university email.</dd></div>
           <div><dt>How I framed it</dt><dd>A waitlist page that reads like a letter. It sells a feeling, asks for one thing, and lets you open any word for more, so you only get the depth you reach for.</dd></div>
           <div><dt>The call</dt><dd>I kept 4 paragraphs whose words open up. I threw away <span class="cut">the brief&rsquo;s 10-chapter scroll story</span>, including the pinned &ldquo;Tuesday timeline&rdquo; it called the most important part. With no product to show, a long story had nothing to land on, and a short letter let every reader choose how deep to go.</dd></div>
           <div><dt>The numbers</dt><dd><span class="n">2,000+</span> students joined the waitlist before launch. Every sign-up is checked twice, in the app and in the database, so pressing the button again never counts anyone twice.</dd></div>
         </dl>
-
         <figure class="stage burn" id="burn">
           <div class="stage-canvas burn-stage">
             <div class="burn-wrap">
@@ -77,7 +65,6 @@
           </div>
           <figcaption><b>Fig. 1</b> The phone from the top of trycohort.xyz, burning in through the site's own shader. Drag Reveal to scrub it, widen the edge, or point at the phone to tilt it.</figcaption>
         </figure>
-
         <section class="g s" id="intro" aria-labelledby="intro-h">
           <p class="num">01</p>
           <h2 id="intro-h">Intro</h2>
@@ -88,7 +75,27 @@
           </div>
           <p class="note"><b>The waitlist.</b> Cohort's waitlist reached <span class="n">2,083</span> students.</p>
         </section>
+        <section class="reel" aria-label="trycohort.xyz in 18 seconds" data-chapters='[{"title":"The phone burns in","at":0},{"title":"The letter at night","at":4},{"title":"A pull to morning","at":8},{"title":"Evening, from the menu","at":12.5},{"title":"Back to the phone","at":16.5}]'>
+          <video data-src="../videos/cohort.mp4" muted loop playsinline preload="none" poster="media/cohort/poster.webp" aria-label="A screen recording of trycohort.xyz: the phone burns in, the letter at night, the lamp pulled to morning, the menu switched to evening, and back to the phone"></video>
+          <div class="reel-cap">
+            <b>trycohort.xyz, start to finish</b>
+            One letter, 3 times of day, 18 seconds.
+            <ol class="reel-chapters" aria-label="Chapters"></ol>
+          </div>
+        </section>
+        <div class="g s s--doors">
+          <p class="kick">Where to next</p>
+          <h2>Pick the part you came for</h2>
+          <ul class="doors">
+            <li><a class="door" href="#letter"><span class="k">For designers</span><span class="t">The letter<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">How a 10-chapter scroll story became 4 paragraphs, and the words that open inside them.</span></a></li>
+            <li><a class="door" href="#motion"><span class="k">For motion</span><span class="t">Motion<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">A lamp that changes the time of day, a phone that burns in, and the sky behind the letter.</span></a></li>
+            <li><a class="door" href="#sound"><span class="k">For your ears</span><span class="t">Sound<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Every sound on the page, made in the browser with no audio files.</span></a></li>
+          </ul>
+        </div>
+        </section>
 
+        <!-- ============================== THE LETTER ============================== -->
+        <section data-track="letter" data-name="The letter">
         <section class="g s" id="chapters" aria-labelledby="chapters-h">
           <p class="num">02</p>
           <h2 id="chapters-h">10 chapters, 4 paragraphs</h2>
@@ -127,85 +134,8 @@
 
           <p class="note"><b>Also cut.</b> The dark to blue act changes, the deck's yellow, and the DM Serif and Syne pairing the brief suggested. The letter is set in Century Old Style instead, with PP Neue Montreal for the small UI and Caveat on the sticky notes.</p>
         </section>
-
-        <section class="g s" id="light" aria-labelledby="light-h">
-          <p class="num">03</p>
-          <h2 id="light-h">The light follows your clock</h2>
-          <div class="col">
-            <p>The page reads your clock and picks one of 4 times of day: morning from 5am, day from 10am, evening from 5pm and night from 9pm. Each one is a set of colour variables on the html element, so changing one attribute re-themes the paper, the ink, the chips and the particles together, over 1.1 seconds.</p>
-            <p>The lamp in the top corner changes it by hand. It's an SVG pendulum: a shade, a cord drawn as one curve, and a ball on the end. Click the ball and the bulb switches on, with a click made from noise. Drag it down more than 26 units and let go, and the page moves to the next time of day and throws 28 sparks.</p>
-            <p>The lamp below runs the site's code with its numbers. Pull it and this page changes with it.</p>
-          </div>
-
-          <figure class="stage lamp-fig" id="lamp-fig">
-            <div class="stage-canvas lamp-stage">
-              <div class="lamp-hang">
-                <svg class="lamp-svg" viewBox="0 0 80 160" tabindex="0" role="button" aria-label="The lamp. Press Enter to switch the bulb, the down arrow to pull the cord and change the time of day, and the left and right arrows to swing it." aria-describedby="lamp-cap">
-                  <line class="lamp-trig" x1="2" x2="78" y1="130" y2="130" />
-                  <text class="lamp-trig-t" x="78" y="127" text-anchor="end">26</text>
-                  <rect x="36" y="0" width="8" height="4" rx="2" class="lamp-plate" />
-                  <line x1="40" y1="4" x2="40" y2="25" class="lamp-fixed" />
-                  <g class="lp-shade">
-                    <path class="lp-cone" d="M 22 58 L 2 130 Q 40 138 78 130 L 58 58 Z" />
-                    <path class="lp-body" d="M 34 25 Q 24 27 19 44 Q 17 57 40 59 Q 63 57 61 44 Q 56 27 46 25 Z" />
-                    <path class="lp-spec" d="M 27 40 Q 29 31 35 28 Q 31 35 30 43 Z" />
-                    <path class="lp-rim" d="M 34 25 Q 40 23 46 25" />
-                    <ellipse class="lp-open" cx="40" cy="58" rx="21.5" ry="5.2" />
-                    <circle class="lp-bulb" cx="40" cy="51" r="5" />
-                  </g>
-                  <path class="lp-cord" d="M 40 59 Q 40 82 40 104" />
-                  <circle class="lp-ball" cx="40" cy="104" r="5" />
-                  <circle class="lp-ring" cx="40" cy="104" r="9" />
-                </svg>
-                <canvas class="lamp-burst" aria-hidden="true"></canvas>
-              </div>
-              <div class="lamp-plot">
-                <svg class="swing-svg" viewBox="0 0 560 230" role="img" aria-label="The lamp's angle over the last 8 seconds, with the decay envelope">
-                  <g class="swing-grid"></g>
-                  <path class="swing-env" d="" />
-                  <path class="swing-line" d="" />
-                  <circle class="swing-dot" r="3.5" cx="540" cy="115" />
-                </svg>
-                <ul class="readout lamp-readout">
-                  <li>θ <b data-lamp-r="a">0.0°</b></li>
-                  <li>ω <b data-lamp-r="v">0.00</b> rad/s</li>
-                  <li>pull <b data-lamp-r="p">0.0</b> / 26</li>
-                  <li>GRAV <b>220</b></li>
-                  <li>L <b>45</b></li>
-                  <li>DAMP <b>0.984</b></li>
-                  <li>bulb <b data-lamp-r="bulb">off</b></li>
-                </ul>
-              </div>
-            </div>
-            <div class="stage-bar">
-              <div class="tabs vibe-tabs" role="group" aria-label="Time of day for this page">
-                <button type="button" data-vibe="morning" aria-pressed="false">Morning</button>
-                <button type="button" data-vibe="day" aria-pressed="true">Day</button>
-                <button type="button" data-vibe="evening" aria-pressed="false">Evening</button>
-                <button type="button" data-vibe="night" aria-pressed="false">Night</button>
-              </div>
-              <button type="button" class="link-btn" data-vibe-clock>Follow my clock</button>
-            </div>
-            <div class="clock-strip" aria-hidden="true">
-              <div class="clock-bar"></div>
-              <ol class="clock-labels"></ol>
-            </div>
-            <figcaption id="lamp-cap"><b>Fig. 3</b> The lamp, ported with its own constants. Click the ball to switch the bulb, swing it to draw the curve, or pull it below the line and let go to change this page's time of day. The strip is your 24 hours, split the way the site splits them.</figcaption>
-          </figure>
-          <p class="note"><b>The swing.</b> With gravity at 220 and a cord 45 units long, a full swing takes about <span class="n">2.9</span> seconds. Damping of <span class="n">0.984</span> a frame makes each swing about half as wide as the one before.</p>
-        </section>
-
-        <section class="reel" aria-label="trycohort.xyz in 18 seconds" data-chapters='[{"title":"The phone burns in","at":0},{"title":"The letter at night","at":4},{"title":"A pull to morning","at":8},{"title":"Evening, from the menu","at":12.5},{"title":"Back to the phone","at":16.5}]'>
-          <video data-src="../videos/cohort.mp4" muted loop playsinline preload="none" poster="media/cohort/poster.webp" aria-label="A screen recording of trycohort.xyz: the phone burns in, the letter at night, the lamp pulled to morning, the menu switched to evening, and back to the phone"></video>
-          <div class="reel-cap">
-            <b>trycohort.xyz, start to finish</b>
-            One letter, 3 times of day, 18 seconds.
-            <ol class="reel-chapters" aria-label="Chapters"></ol>
-          </div>
-        </section>
-
         <section class="g s" id="open" aria-labelledby="open-h">
-          <p class="num">04</p>
+          <p class="num">03</p>
           <h2 id="open-h">Words that open</h2>
           <div class="col">
             <p>The grey pills in the letter are chips. Click one and it opens into more of the sentence. Opening text in the middle of a paragraph makes everything under it jump, so the page measures the paragraph's height before and after, pins it at the first number, and animates it to the second while the new words fade in. The text reflows once, in one movement.</p>
@@ -239,12 +169,11 @@
               </ul>
             </div>
             <div class="stage-bar"><button type="button" class="link-btn" data-sound aria-pressed="true">Sound on</button></div>
-            <figcaption><b>Fig. 4</b> The first 2 paragraphs of the letter, live, with the site's chips. Click "overwhelming" or "Cohort" and watch the 2 heights and the curve. The words inside the reveals do things too.</figcaption>
+            <figcaption><b>Fig. 3</b> The first 2 paragraphs of the letter, live, with the site's chips. Click "overwhelming" or "Cohort" and watch the 2 heights and the curve. The words inside the reveals do things too.</figcaption>
           </figure>
         </section>
-
         <section class="g s" id="words" aria-labelledby="words-h">
-          <p class="num">05</p>
+          <p class="num">04</p>
           <h2 id="words-h">Each word does what it says</h2>
           <div class="col">
             <p>Inside "overwhelming" are 7 words, and most of them act out what they name. Deadlines throws sticky notes at you. Emails and Group chats burst into emoji. Calendars rains dates. Apps fans out 6 app icons. Further down, "messages" turns into a ticker of things you might ask it, and "Cohort" lifts its logo out of the sentence with a chord.</p>
@@ -326,46 +255,12 @@
             </div>
 
             <div class="stage-bar"><button type="button" class="link-btn" data-sound aria-pressed="true">Sound on</button></div>
-            <figcaption><b>Fig. 5</b> 4 of the effects, rebuilt here with the original's numbers. Pick a word, then point at it, or tap it on a phone.</figcaption>
+            <figcaption><b>Fig. 4</b> 4 of the effects, rebuilt here with the original's numbers. Pick a word, then point at it, or tap it on a phone.</figcaption>
           </figure>
           <p class="note"><b>On a phone.</b> There's no hover, so Apps opens on a <span class="n">500</span> millisecond press and buzzes for <span class="n">14</span> milliseconds when it does. Slide your finger to turn the fan.</p>
         </section>
-
-        <section class="g s" id="burn-s" aria-labelledby="burn-h">
-          <p class="num">06</p>
-          <h2 id="burn-h">The phone burns in</h2>
-          <div class="col">
-            <p>The site opens on the line "the social layer for student life." and the phone in Fig. 1. It doesn't fade in. A WebGL shader compares every pixel with a field of noise. As a threshold climbs, pixels whose noise is under it are drawn and the rest are thrown away. The pixels just under the threshold, a band 0.055 wide, are tinted from pale gold to deep copper, so the edge looks like paper catching.</p>
-            <p>The noise is tilted by 0.3 from top to bottom, so the bottom of the phone comes through first. The threshold closes 1.6% of the remaining distance every frame, so it moves fast at the start and slows as it arrives. Once the phone is there, it tilts toward your mouse: up to 9 degrees sideways and 5 up or down.</p>
-          </div>
-
-          <figure class="stage noise-fig" id="noise-fig">
-            <div class="stage-canvas noise-row">
-              <div class="noise-field">
-                <canvas class="noise-cv" tabindex="0" role="slider" aria-label="Pick a row of pixels. Drag on the field, or use the up and down arrows." aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"></canvas>
-              </div>
-              <div class="noise-plot">
-                <svg class="xsec-svg" viewBox="0 0 520 300" role="img" aria-label="The noise along the chosen row, the threshold line, and the ember band under it"></svg>
-                <ul class="readout">
-                  <li>row <b data-nz-r="v">0.62</b></li>
-                  <li>bias <b data-nz-r="b">−0.186</b></li>
-                  <li>uProg <b data-nz-r="p">0.40</b></li>
-                  <li>drawn <b data-nz-r="d">0%</b> of this row</li>
-                  <li>t <b data-nz-r="t">0.00s</b></li>
-                </ul>
-              </div>
-            </div>
-            <div class="stage-bar">
-              <label class="scrub"><span>Threshold</span><input type="range" min="-350" max="1150" step="1" value="400" data-nz-prog aria-label="Threshold, uProg" /><output data-nz-prog-out>0.40</output></label>
-              <button type="button" class="link-btn" data-nz-play>Play the lerp</button>
-            </div>
-            <figcaption><b>Fig. 6</b> The shader's noise function, worked out on the CPU so you can see inside it. Drag on the field to pick a row, then move the threshold. Graphics cards round differently, so the pattern isn't Fig. 1's, but the rule is the same.</figcaption>
-          </figure>
-          <p class="note"><b>The rule, in one line.</b> <code>if (n &gt; prog) discard;</code> Everything else in the shader is the colour of the edge.</p>
-        </section>
-
         <section class="g s" id="hidden" aria-labelledby="hidden-h">
-          <p class="num">07</p>
+          <p class="num">05</p>
           <h2 id="hidden-h">Things hidden on the page</h2>
           <div class="col">
             <p>Some of the page only shows itself if you go looking. The greeting at the top is a button. It changes language every 5 seconds, through 16 of them, or whenever you click it.</p>
@@ -397,11 +292,112 @@
                 <li>greeting <b data-egg-r="g">1 of 16</b></li>
               </ul>
             </div>
-            <figcaption><b>Fig. 7</b> The end of the letter, rebuilt with the original's numbers. Click the counter or the greeting, type a campus, and press the button. Nothing is sent from here.</figcaption>
+            <figcaption><b>Fig. 5</b> The end of the letter, rebuilt with the original's numbers. Click the counter or the greeting, type a campus, and press the button. Nothing is sent from here.</figcaption>
           </figure>
           <p class="note"><b>Behind the form.</b> On the real page the email goes to a serverless function that checks the address, turns away duplicates, and saves it to Postgres.</p>
         </section>
+        </section>
 
+        <!-- ============================== MOTION ============================== -->
+        <section data-track="motion" data-name="Motion">
+        <section class="g s" id="light" aria-labelledby="light-h">
+          <p class="num">06</p>
+          <h2 id="light-h">The light follows your clock</h2>
+          <div class="col">
+            <p>The page reads your clock and picks one of 4 times of day: morning from 5am, day from 10am, evening from 5pm and night from 9pm. Each one is a set of colour variables on the html element, so changing one attribute re-themes the paper, the ink, the chips and the particles together, over 1.1 seconds.</p>
+            <p>The lamp in the top corner changes it by hand. It's an SVG pendulum: a shade, a cord drawn as one curve, and a ball on the end. Click the ball and the bulb switches on, with a click made from noise. Drag it down more than 26 units and let go, and the page moves to the next time of day and throws 28 sparks.</p>
+            <p>The lamp below runs the site's code with its numbers. Pull it and this page changes with it.</p>
+          </div>
+
+          <figure class="stage lamp-fig" id="lamp-fig">
+            <div class="stage-canvas lamp-stage">
+              <div class="lamp-hang">
+                <svg class="lamp-svg" viewBox="0 0 80 160" tabindex="0" role="button" aria-label="The lamp. Press Enter to switch the bulb, the down arrow to pull the cord and change the time of day, and the left and right arrows to swing it." aria-describedby="lamp-cap">
+                  <line class="lamp-trig" x1="2" x2="78" y1="130" y2="130" />
+                  <text class="lamp-trig-t" x="78" y="127" text-anchor="end">26</text>
+                  <rect x="36" y="0" width="8" height="4" rx="2" class="lamp-plate" />
+                  <line x1="40" y1="4" x2="40" y2="25" class="lamp-fixed" />
+                  <g class="lp-shade">
+                    <path class="lp-cone" d="M 22 58 L 2 130 Q 40 138 78 130 L 58 58 Z" />
+                    <path class="lp-body" d="M 34 25 Q 24 27 19 44 Q 17 57 40 59 Q 63 57 61 44 Q 56 27 46 25 Z" />
+                    <path class="lp-spec" d="M 27 40 Q 29 31 35 28 Q 31 35 30 43 Z" />
+                    <path class="lp-rim" d="M 34 25 Q 40 23 46 25" />
+                    <ellipse class="lp-open" cx="40" cy="58" rx="21.5" ry="5.2" />
+                    <circle class="lp-bulb" cx="40" cy="51" r="5" />
+                  </g>
+                  <path class="lp-cord" d="M 40 59 Q 40 82 40 104" />
+                  <circle class="lp-ball" cx="40" cy="104" r="5" />
+                  <circle class="lp-ring" cx="40" cy="104" r="9" />
+                </svg>
+                <canvas class="lamp-burst" aria-hidden="true"></canvas>
+              </div>
+              <div class="lamp-plot">
+                <svg class="swing-svg" viewBox="0 0 560 230" role="img" aria-label="The lamp's angle over the last 8 seconds, with the decay envelope">
+                  <g class="swing-grid"></g>
+                  <path class="swing-env" d="" />
+                  <path class="swing-line" d="" />
+                  <circle class="swing-dot" r="3.5" cx="540" cy="115" />
+                </svg>
+                <ul class="readout lamp-readout">
+                  <li>θ <b data-lamp-r="a">0.0°</b></li>
+                  <li>ω <b data-lamp-r="v">0.00</b> rad/s</li>
+                  <li>pull <b data-lamp-r="p">0.0</b> / 26</li>
+                  <li>GRAV <b>220</b></li>
+                  <li>L <b>45</b></li>
+                  <li>DAMP <b>0.984</b></li>
+                  <li>bulb <b data-lamp-r="bulb">off</b></li>
+                </ul>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs vibe-tabs" role="group" aria-label="Time of day for this page">
+                <button type="button" data-vibe="morning" aria-pressed="false">Morning</button>
+                <button type="button" data-vibe="day" aria-pressed="true">Day</button>
+                <button type="button" data-vibe="evening" aria-pressed="false">Evening</button>
+                <button type="button" data-vibe="night" aria-pressed="false">Night</button>
+              </div>
+              <button type="button" class="link-btn" data-vibe-clock>Follow my clock</button>
+            </div>
+            <div class="clock-strip" aria-hidden="true">
+              <div class="clock-bar"></div>
+              <ol class="clock-labels"></ol>
+            </div>
+            <figcaption id="lamp-cap"><b>Fig. 6</b> The lamp, ported with its own constants. Click the ball to switch the bulb, swing it to draw the curve, or pull it below the line and let go to change this page's time of day. The strip is your 24 hours, split the way the site splits them.</figcaption>
+          </figure>
+          <p class="note"><b>The swing.</b> With gravity at 220 and a cord 45 units long, a full swing takes about <span class="n">2.9</span> seconds. Damping of <span class="n">0.984</span> a frame makes each swing about half as wide as the one before.</p>
+        </section>
+        <section class="g s" id="burn-s" aria-labelledby="burn-h">
+          <p class="num">07</p>
+          <h2 id="burn-h">The phone burns in</h2>
+          <div class="col">
+            <p>The site opens on the line "the social layer for student life." and the phone in Fig. 1. It doesn't fade in. A WebGL shader compares every pixel with a field of noise. As a threshold climbs, pixels whose noise is under it are drawn and the rest are thrown away. The pixels just under the threshold, a band 0.055 wide, are tinted from pale gold to deep copper, so the edge looks like paper catching.</p>
+            <p>The noise is tilted by 0.3 from top to bottom, so the bottom of the phone comes through first. The threshold closes 1.6% of the remaining distance every frame, so it moves fast at the start and slows as it arrives. Once the phone is there, it tilts toward your mouse: up to 9 degrees sideways and 5 up or down.</p>
+          </div>
+
+          <figure class="stage noise-fig" id="noise-fig">
+            <div class="stage-canvas noise-row">
+              <div class="noise-field">
+                <canvas class="noise-cv" tabindex="0" role="slider" aria-label="Pick a row of pixels. Drag on the field, or use the up and down arrows." aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"></canvas>
+              </div>
+              <div class="noise-plot">
+                <svg class="xsec-svg" viewBox="0 0 520 300" role="img" aria-label="The noise along the chosen row, the threshold line, and the ember band under it"></svg>
+                <ul class="readout">
+                  <li>row <b data-nz-r="v">0.62</b></li>
+                  <li>bias <b data-nz-r="b">−0.186</b></li>
+                  <li>uProg <b data-nz-r="p">0.40</b></li>
+                  <li>drawn <b data-nz-r="d">0%</b> of this row</li>
+                  <li>t <b data-nz-r="t">0.00s</b></li>
+                </ul>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <label class="scrub"><span>Threshold</span><input type="range" min="-350" max="1150" step="1" value="400" data-nz-prog aria-label="Threshold, uProg" /><output data-nz-prog-out>0.40</output></label>
+              <button type="button" class="link-btn" data-nz-play>Play the lerp</button>
+            </div>
+            <figcaption><b>Fig. 7</b> The shader's noise function, worked out on the CPU so you can see inside it. Drag on the field to pick a row, then move the threshold. Graphics cards round differently, so the pattern isn't Fig. 1's, but the rule is the same.</figcaption>
+          </figure>
+          <p class="note"><b>The rule, in one line.</b> <code>if (n &gt; prog) discard;</code> Everything else in the shader is the colour of the edge.</p>
+        </section>
         <section class="g s" id="sky" aria-labelledby="sky-h">
           <p class="num">08</p>
           <h2 id="sky-h">Stars, embers and dust</h2>
@@ -434,7 +430,10 @@
             <figcaption><b>Fig. 8</b> The site's ambient layer, rebuilt with its numbers. Pick a layer, and point at the sky to leave a trail. The stars are drawn in this page's ink, so they're dark by day. The line under them is the shooting star schedule: each tick is a star, each bracket the window the next one falls in. Embers and dust also trace their last 4 seconds of path, which the site doesn't.</figcaption>
           </figure>
         </section>
+        </section>
 
+        <!-- ============================== SOUND ============================== -->
+        <section data-track="sound" data-name="Sound">
         <section class="g s" id="sound" aria-labelledby="sound-h">
           <p class="num">09</p>
           <h2 id="sound-h">Sounds with no files</h2>
@@ -464,6 +463,9 @@
             <figcaption><b>Fig. 9</b> The page's whole sound kit, each note drawn where it falls in time and pitch. Press a sound to play it and draw it. Turn your volume down first.</figcaption>
           </figure>
         </section>
+        </section>
+
+        </div>
 
         <section class="g s end" id="end" aria-labelledby="end-h">
           <p class="num">10</p>

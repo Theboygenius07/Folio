@@ -414,6 +414,29 @@ html[data-vibe="morning"] .imsg-s, html[data-vibe="evening"] .imsg-s { backgroun
 /* the confetti port draws on one fixed canvas, like the original's zIndex 9999 layer */
 .confetti-cv { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
 
+/* ---------- sections: the island carries them (/assets/island.js) ---------- */
+.has-tracks .a-head { padding-bottom: clamp(36px, 5vw, 64px); }
+.has-tracks .tracks > .track > :first-child { margin-top: 0; }
+.has-tracks .track > .s:first-child, .has-tracks .track > .brief:first-child { padding-top: 0; }
+.track-next-t { font-family: var(--font); }
+
+/* the TL;DR's ways in */
+.kick { display: block; margin: 0 0 14px; text-align: center; font: 700 15px/1.3 var(--hand); color: var(--tint-ink); }
+.s > .kick { grid-column: 4 / span 6; }
+.s--doors > h2 { text-align: center; }
+.doors { grid-column: 2 / span 10; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin: 4px 0 0; padding: 0; list-style: none; }
+.door { display: flex; flex-direction: column; height: 100%; padding: 22px 0 0; border-top: 1px solid var(--ink); text-decoration: none; }
+.door .k { color: var(--tint-ink); font: 700 14.5px/1.3 var(--hand); }
+.door .t { display: flex; align-items: center; gap: 12px; margin-top: 8px; font: 400 clamp(28px, 2.6vw, 36px)/1.15 var(--font); letter-spacing: -0.02em; }
+.door .t svg { width: 28px; height: 16px; flex: none; overflow: visible; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.door .t svg path { fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.door .d { margin-top: 10px; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; text-wrap: pretty; }
+.door:hover { text-decoration: none; }
+.door:hover .t svg { transform: translateX(6px); }
+@media (max-width: 1180px) { .doors { grid-column: 1 / -1; } }
+@media (max-width: 860px) { .s > .kick { grid-column: 1 / -1; } .doors { grid-template-columns: 1fr; row-gap: 26px; } }
+@media (prefers-reduced-motion: reduce) { .door .t svg { transition: none; } }
+
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .lamp-stage { grid-template-columns: minmax(0, 1fr); }
