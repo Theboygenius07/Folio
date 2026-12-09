@@ -17,7 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Shantell+Sans:wght@500..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=9" />
+  <script>try{if(localStorage.getItem("seyi-lights")==="off")document.documentElement.classList.add("lights-off")}catch(e){}</script>
+  <link rel="stylesheet" href="assets/site.css?v=10" />
 </head>
 <body>
   <header class="top">
@@ -36,7 +37,7 @@
         <button type="button" data-f="ai" aria-pressed="false">AI<sup>6</sup></button>
         <button type="button" data-f="3d" aria-pressed="false">3D<sup>7</sup></button>
         <button type="button" data-f="motion" aria-pressed="false">Motion<sup>9</sup></button>
-        <button type="button" data-f="brand" aria-pressed="false">Brand<sup>8</sup></button>
+        <button type="button" data-f="brand" aria-pressed="false">Brand<sup>9</sup></button>
         <button type="button" data-f="gifts" aria-pressed="false">Gifts<sup>3</sup></button>
       </div>
     </section>
@@ -55,18 +56,18 @@
           <span class="tile__line">A walkable 3D model of Liverpool&rsquo;s university quarter, measured from open data.</span>
         </a>
       </li>
-      <li data-cat="ai motion brand">
-        <a class="tile" style="--t:#1C34F5; --tf:#FFFFFF" href="case-studies/cohort.html">
-          <span class="tile__media"><img src="assets/img/p/cohort-web.jpg" alt="Cohort" loading="lazy" /><video data-src="videos/cohort.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>
-          <span class="tile__head"><span class="tile__name">Cohort</span><span class="tile__meta">2026 · Co-founder</span></span>
-          <span class="tile__line">The social layer for student life, living in your messages. 2,000+ on the waitlist.</span>
-        </a>
-      </li>
-      <li data-cat="ai">
+      <li data-cat="ai brand">
         <a class="tile" style="--t:#DD3312; --tf:#FFFFFF" href="case-studies/dumpling.html">
-          <span class="tile__media"><img src="assets/img/dumpling.jpg?v=3" alt="Dumpling" loading="lazy" /></span>
+          <span class="tile__media"><img src="assets/img/dumpling.jpg?v=4" alt="Dumpling" loading="lazy" /></span>
           <span class="tile__head"><span class="tile__name">Dumpling</span><span class="tile__meta">2026 · Hackathon</span></span>
           <span class="tile__line">Sole winner, Pfizer AI Studio Hackathon. Testers report bugs in their own words; it folds the duplicates into one ticket.</span>
+        </a>
+      </li>
+      <li data-cat="3d motion">
+        <a class="tile" style="--t:#2E7D4F; --tf:#FFFFFF" href="https://haven-seven-theta.vercel.app" target="_blank" rel="noopener">
+          <span class="tile__media"><img src="assets/img/p/haven-tile.jpg" alt="Haven" loading="lazy" /><video data-src="videos/haven.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="tile__head"><span class="tile__name">Haven</span><span class="tile__meta">2026 · Game</span></span>
+          <span class="tile__line">A game built in 1 day that shows 11 to 16 year olds how vaping takes hold. It led to a contract with Beat Modules.</span>
         </a>
       </li>
       <li data-cat="3d motion brand">
@@ -76,11 +77,11 @@
           <span class="tile__line">A site for Liverpool CompSoc&rsquo;s hackathon. A hand-drawn Liverpool builds itself in 3D as you scroll from 10:00 to 18:00, when ink floods the city and night falls.</span>
         </a>
       </li>
-      <li data-cat="3d motion">
-        <a class="tile" style="--t:#2E7D4F; --tf:#FFFFFF" href="https://haven-seven-theta.vercel.app" target="_blank" rel="noopener">
-          <span class="tile__media"><img src="assets/img/p/haven-tile.jpg" alt="Haven" loading="lazy" /><video data-src="videos/haven.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>
-          <span class="tile__head"><span class="tile__name">Haven</span><span class="tile__meta">2026 · Game</span></span>
-          <span class="tile__line">A game that shows 11 to 16 year olds how vaping takes hold, built on my own in 1 day at a hackathon. It led to a contract to ship games with Beat Modules.</span>
+      <li data-cat="ai motion brand">
+        <a class="tile" style="--t:#1C34F5; --tf:#FFFFFF" href="case-studies/cohort.html">
+          <span class="tile__media"><img src="assets/img/p/cohort-web.jpg" alt="Cohort" loading="lazy" /><video data-src="videos/cohort.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="tile__head"><span class="tile__name">Cohort</span><span class="tile__meta">2026 · Co-founder</span></span>
+          <span class="tile__line">The social layer for student life, living in your messages. 2,000+ on the waitlist.</span>
         </a>
       </li>
       <li data-cat="ai">
@@ -180,7 +181,7 @@
   <footer class="foot"><span>Seyi Ogundipe · Liverpool · 2026</span><a href="/">Back to the start</a></footer>
   <img class="peek" id="peek" alt="" aria-hidden="true" />
   <script src="assets/crayon.js?v=3"></script>
-  <script src="assets/site.js?v=6"></script>
+  <script src="assets/site.js?v=7"></script>
   <script src="assets/work.js?v=2"></script>
 </body>
 </html>

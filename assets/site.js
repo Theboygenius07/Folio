@@ -62,9 +62,19 @@
     if (v[0] === "#") { var h = v.slice(1); if (h.length === 3) h = h.replace(/./g, "$&$&"); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255, 1]; }
     var m = v.match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2], m[3] == null ? 1 : +m[3]];
   };
-  var palette = function (sec) { // parsed once per set of colours (the CompSoc night changes them)
-    var d = sec.dataset, key = d.bg + d.fg + d.muted + d.accent;
-    if (sec._key !== key) { sec._key = key; sec._pal = {}; KEYS.forEach(function (k) { sec._pal[k] = rgba(d[k]); }); }
+  // with the lights off (the cord in the top corner), a light section swaps its own two colours, the way CompSoc's night
+  // does; a dark one, or one marked data-lights="keep", stays as it is
+  var lum = function (c) { var g = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * g(c[0]) + 0.7152 * g(c[1]) + 0.0722 * g(c[2]); };
+  var contrast = function (a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  var inTheDark = function (sec, p) {
+    if (sec.dataset.lights === "keep" || !p.bg || !p.fg || lum(p.bg) < 0.4) return p;
+    var bg = [p.fg[0], p.fg[1], p.fg[2], 1], fg = [p.bg[0], p.bg[1], p.bg[2], 1];
+    var accent = sec.dataset.darkAccent ? rgba(sec.dataset.darkAccent) : p.accent && contrast(p.accent, bg) >= 3 ? p.accent : fg;
+    return { bg: bg, fg: fg, muted: [fg[0], fg[1], fg[2], Math.max(0.58, p.muted ? p.muted[3] : 0)], accent: accent };
+  };
+  var palette = function (sec) { // parsed once per set of colours (the CompSoc night and the lights change them)
+    var d = sec.dataset, dark = root.classList.contains("lights-off"), key = dark + d.bg + d.fg + d.muted + d.accent;
+    if (sec._key !== key) { sec._key = key; var p = {}; KEYS.forEach(function (k) { p[k] = rgba(d[k]); }); sec._pal = dark ? inTheDark(sec, p) : p; }
     return sec._pal;
   };
   var mix = function (a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]; };
@@ -97,6 +107,59 @@
     addEventListener("load", paint);
     paint();
   }
+
+  /* ---------- the lights: a cord hangs in the top corner. Pull it, tap it or press L, and the page goes dark ----------
+     Remembered across pages (the head of each page reads it before anything paints, so there's no flash of light). */
+  (function () {
+    var top = $(".top");
+    if (!top) return;
+    var KEY = "seyi-lights", cord = document.createElement("button");
+    cord.type = "button"; cord.className = "cord"; cord.setAttribute("aria-label", "Lights off");
+    cord.innerHTML = '<svg viewBox="0 0 28 62" aria-hidden="true" focusable="false"><path class="cord__line" d="M14 -2C13.1 10 14.9 25 14 40"/>' +
+      '<g class="cord__end"><path class="cord__pull" d="M14 38.6C10.5 42.2 9.9 48.4 11.1 52.2Q14 55.8 16.9 52.2C18.1 48.4 17.5 42.2 14 38.6Z"/></g></svg>';
+    top.appendChild(cord);
+    function set(off, save) {
+      root.classList.toggle("lights-off", off);
+      cord.setAttribute("aria-pressed", String(off));
+      if (save) { try { localStorage.setItem(KEY, off ? "off" : "on"); } catch (e) {} }
+      paint();
+    }
+    var flip = function () { set(!root.classList.contains("lights-off"), true); };
+    var stretch = function (px) { cord.style.setProperty("--pull", px.toFixed(1) + "px"); cord.style.setProperty("--stretch", (1 + px / 40).toFixed(3)); };
+    // a tap gives it a tug: down quickly, then it springs back up past where it hung
+    var tug = function () {
+      if (reduce) return;
+      cord.classList.add("is-down"); stretch(15);
+      setTimeout(function () { cord.classList.remove("is-down"); stretch(0); }, 130);
+    };
+    // or pull it down yourself: it gives less the further it goes, and lets go past about 12px
+    var y0 = null, pulled = 0, skip = false;
+    cord.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      y0 = e.clientY; pulled = 0; cord.classList.add("is-pulling");
+      try { cord.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    cord.addEventListener("pointermove", function (e) {
+      if (y0 === null) return;
+      pulled = 34 * (1 - Math.exp(-Math.max(0, e.clientY - y0) / 34)); stretch(pulled);
+    });
+    var letGo = function (e) {
+      if (y0 === null) return;
+      y0 = null; cord.classList.remove("is-pulling"); stretch(0); cord.blur();
+      if (e.type === "pointerup" && pulled > 12) { skip = true; flip(); setTimeout(function () { skip = false; }, 0); }
+    };
+    cord.addEventListener("pointerup", letGo); cord.addEventListener("pointercancel", letGo);
+    cord.addEventListener("click", function (e) { if (e.detail) cord.blur(); if (skip) return; tug(); flip(); });
+    addEventListener("keydown", function (e) {
+      if ((e.key !== "l" && e.key !== "L") || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      tug(); flip();
+    });
+    // another tab flicks the switch: this one follows
+    addEventListener("storage", function (e) { if (e.key === KEY) set(e.newValue === "off"); });
+    set(root.classList.contains("lights-off"));
+  })();
 
   /* ---------- the work plays while it's on screen ---------- */
   var vids = Array.prototype.slice.call(document.querySelectorAll(".media video[data-src]"));
@@ -791,6 +854,175 @@
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
       build(); setHint(); if (was) start();
     });
+  })();
+
+  /* ---------- Dumpling: the painted vine from its home page; each click grows it to the next flowers ----------
+     Ported from Dumpling's own vine: one smooth line down the margin (centripetal Catmull-Rom, so it never loops),
+     leaves that unfurl and tendrils that uncoil as the line passes them, and its home page's flower clusters, which
+     open when the vine reaches them and fold away if it's cut back past them. */
+  (function () {
+    var sec = $("#dumpling"), hint = $("#dumplingHint"), chip = sec && $(".name--dumpling", sec), work = sec && $(".work", sec), media = work && $(".media", work);
+    if (!sec || !hint || !chip || !media) return;
+    var NS = "http://www.w3.org/2000/svg", LEAF = ["#1FA35C", "#127A40", "#7FCB6A", "#0C5B33"], JX = 70 / 240, JY = 90 / 220;
+    var planter = $(".planter", chip);
+    var svg = document.createElementNS(NS, "svg"), lineG = document.createElementNS(NS, "g"), leafG = document.createElementNS(NS, "g");
+    svg.setAttribute("class", "dl-vine"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+    svg.appendChild(lineG); svg.appendChild(leafG); sec.insertBefore(svg, sec.firstChild);
+    var stem = document.createElementNS(NS, "path"), shine = document.createElementNS(NS, "path");
+    stem.setAttribute("class", "dl-line is-stem"); shine.setAttribute("class", "dl-line is-shine");
+    lineG.appendChild(stem); lineG.appendChild(shine);
+    // the two clusters, at the picture's corners, drawn from the same files as Dumpling's home page
+    var blooms = ["a", "b"].map(function (k, i) {
+      var d = document.createElement("div");
+      d.className = "dl-bloom dl-bloom--" + k; d.setAttribute("aria-hidden", "true");
+      work.appendChild(d);
+      fetch("assets/img/dumpling/bloom-" + (i ? 1 : 2) + ".svg").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) { if (t) d.innerHTML = t; }).catch(function () {});
+      return d;
+    });
+
+    function seg(a, b, c, d) {
+      var d1 = Math.sqrt(Math.hypot(b.x - a.x, b.y - a.y)) || 1e-3, d2 = Math.sqrt(Math.hypot(c.x - b.x, c.y - b.y)) || 1e-3, d3 = Math.sqrt(Math.hypot(d.x - c.x, d.y - c.y)) || 1e-3;
+      var m1 = 3 * d1 * (d1 + d2), m2 = 3 * d3 * (d3 + d2);
+      var p1 = function (u) { return (d1 * d1 * c[u] - d2 * d2 * a[u] + (2 * d1 * d1 + 3 * d1 * d2 + d2 * d2) * b[u]) / m1; };
+      var p2 = function (u) { return (d3 * d3 * b[u] - d2 * d2 * d[u] + (2 * d3 * d3 + 3 * d3 * d2 + d2 * d2) * c[u]) / m2; };
+      return [b, { x: p1("x"), y: p1("y") }, { x: p2("x"), y: p2("y") }, c];
+    }
+    function bez(c, t) { var u = 1 - t; return { x: u * u * u * c[0].x + 3 * u * u * t * c[1].x + 3 * u * t * t * c[2].x + t * t * t * c[3].x, y: u * u * u * c[0].y + 3 * u * u * t * c[1].y + 3 * u * t * t * c[2].y + t * t * t * c[3].y }; }
+    function curlPath(r0, turns) {
+      var reach = r0 * 2.6, d = "M0,0 Q" + f(reach * 0.55) + "," + f(r0 * 0.15) + " " + f(reach) + "," + f(-r0 * 0.1), cx = reach, cy = -r0 * 1.1;
+      for (var j = 1; j <= 34; j++) { var t = j / 34, th = Math.PI / 2 - t * turns * 2 * Math.PI, r = r0 * (1 - 0.78 * t); d += " L" + f(cx + r * Math.cos(th)) + "," + f(cy + r * Math.sin(th)); }
+      return d;
+    }
+
+    var total = 0, stops = [0, 0, 0, 0], leaves = [], curls = [], flowers = [], D = 0, stage = 0, raf = 0, began = false;
+    function layout() {
+      var W = sec.clientWidth, H = sec.offsetHeight, sr = sec.getBoundingClientRect();
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.style.height = H + "px";
+      var phone = matchMedia("(max-width: 720px)").matches;
+      var R = function (el) { var r = el.getBoundingClientRect(); return { l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top, w: r.width, h: r.height }; };
+      var c = R(chip), m = R(media), A = R(blooms[0]), B = R(blooms[1]);
+      var lane = phone ? 7 : Math.max(10, m.l - 46), ap = phone ? 34 : 80;
+      var words = [".kicker", ".voice", ".more"].map(function (s) { var r = R($(s, sec)); return { l: r.l - 8, r: r.r + 8, t: r.t - 8, b: r.b + 8 }; });
+      var clear = function () { for (var i = 0; i < arguments.length; i++) { var p = arguments[i]; if (words.some(function (w) { return p.x > w.l && p.x < w.r && p.y > w.t && p.y < w.b; })) return false; } return true; };
+      var a = { x: A.l + A.w * JX, y: A.t + A.h * JY }, b = { x: B.l + B.w * JX, y: B.t + B.h * JY };
+      var rand = rng(1208), pts = [], flip = 1, at = {};
+      var add = function (x, y, name) { pts.push({ x: x, y: y }); if (name) at[name] = pts.length - 1; };
+      var sway = function (to) { var from = pts[pts.length - 1].y, n = Math.floor((to - from) / 280); for (var i = 1; i <= n; i++) { flip = -flip; add(lane + flip * (phone ? 3 : 9 + rand() * 9), from + ((to - from) * i) / (n + 1)); } };
+      // out from behind the name, down the margin, into each cluster and back out, then a little further
+      add(c.l + 4, c.t + c.h * 0.62);
+      add(lane, c.t + c.h * 0.62 + ap * 0.7, "sprout");
+      sway(a.y - ap); add(lane, a.y - ap); add(a.x, a.y, "a"); add(lane, a.y + ap);
+      sway(b.y - ap); add(lane, b.y - ap); add(b.x, b.y, "b"); add(lane, b.y + ap);
+      add(lane + (phone ? 3 : 6), Math.min(H - 12, b.y + ap + 110));
+
+      var xs = [pts[0].x], ys = [pts[0].y], ls = [0], atWp = [0], len = 0, dd = "M" + f(pts[0].x) + "," + f(pts[0].y);
+      for (var i = 0; i < pts.length - 1; i++) {
+        var P = pts[i], Q = pts[i + 1], A0 = pts[i - 1] || { x: 2 * P.x - Q.x, y: 2 * P.y - Q.y }, B0 = pts[i + 2] || { x: 2 * Q.x - P.x, y: 2 * Q.y - P.y };
+        var cc = seg(A0, P, Q, B0), n = Math.max(8, Math.ceil(Math.hypot(Q.x - P.x, Q.y - P.y) / 10)), prev = cc[0];
+        for (var j = 1; j <= n; j++) { var p = bez(cc, j / n); len += Math.hypot(p.x - prev.x, p.y - prev.y); xs.push(p.x); ys.push(p.y); ls.push(len); prev = p; }
+        atWp.push(len);
+        dd += "C" + f(cc[1].x) + "," + f(cc[1].y) + " " + f(cc[2].x) + "," + f(cc[2].y) + " " + f(cc[3].x) + "," + f(cc[3].y);
+      }
+      total = len;
+      [stem, shine].forEach(function (pth) { pth.setAttribute("d", dd); pth.setAttribute("pathLength", total.toFixed(2)); pth.style.strokeDasharray = total.toFixed(2) + " " + (total + 2).toFixed(2); });
+      stops = [atWp[at.sprout] + 70, atWp[at.a], atWp[at.b], total];
+
+      // leaves along it, clear of the clusters and the words, alternating sides; now and then a tendril
+      leafG.replaceChildren(); leaves = []; curls = [];
+      var near = [atWp[at.a], atWp[at.b]];
+      var tangent = function (i) { return (Math.atan2(ys[i] - ys[i - 1], xs[i] - xs[i - 1]) * 180) / Math.PI; };
+      var out = function (i, ang, reach) { return { x: xs[i] + Math.cos((ang * Math.PI) / 180) * reach, y: ys[i] + Math.sin((ang * Math.PI) / 180) * reach }; };
+      var addCurl = function (i, ang, r0, mirror, lead) {
+        if (!clear(out(i, ang, r0 * 1.5), out(i, ang, r0 * 3.2))) return;
+        var pth = document.createElementNS(NS, "path");
+        pth.setAttribute("d", curlPath(r0, 1.6)); pth.setAttribute("class", "dl-curl"); pth.setAttribute("pathLength", "1");
+        pth.setAttribute("transform", "translate(" + f(xs[i]) + " " + f(ys[i]) + ") rotate(" + f(ang) + ")" + (mirror ? " scale(1 -1)" : ""));
+        leafG.appendChild(pth); curls.push({ p: pth, at: ls[i] - (lead || 0), s: -1 });
+      };
+      var next = 60, nextCurl = 300;
+      flip = 1;
+      for (var k = 1; k < ls.length; k++) {
+        if (ls[k] >= nextCurl) {
+          nextCurl = ls[k] + 520 + rand() * 300;
+          if (!near.some(function (q) { return Math.abs(q - ls[k]) < 140; })) addCurl(k, tangent(k) + flip * 52, phone ? 6 : 8 + rand() * 3, flip > 0);
+        }
+        if (ls[k] < next) continue;
+        next = ls[k] + (phone ? 150 : 170) + rand() * 90;
+        if (near.some(function (q) { return Math.abs(q - ls[k]) < 110; })) continue;
+        var ang = tangent(k) + flip * (50 + rand() * 20);
+        flip = -flip;
+        var sz = (phone ? 0.7 : 1) * (0.8 + rand() * 0.45);
+        if (!clear(out(k, ang, 11 * sz), out(k, ang, 22 * sz))) continue;
+        var g = document.createElementNS(NS, "g"), L = 22 * sz, w = L * 0.36, col = LEAF[Math.floor(rand() * LEAF.length)];
+        g.innerHTML = '<path d="M0,0 C' + f(L * 0.25) + "," + f(-w) + " " + f(L * 0.75) + "," + f(-w * 0.7) + " " + f(L) + ",0 C" + f(L * 0.7) + "," + f(w * 0.75) + " " + f(L * 0.25) + "," + f(w) + ' 0,0Z" fill="' + col + '"/><path d="M' + f(L * 0.1) + ",0 L" + f(L * 0.85) + ',0" stroke="#C3DF63" stroke-width="1" stroke-linecap="round" opacity="0.7"/>';
+        leafG.appendChild(g);
+        leaves.push({ g: g, at: ls[k], base: "translate(" + f(xs[k]) + " " + f(ys[k]) + ") rotate(" + f(ang) + ")", s: -1 });
+      }
+      // the growing tip ends in a curl
+      addCurl(ls.length - 1, tangent(ls.length - 1) - 20, phone ? 7 : 10, false, 90);
+      flowers = blooms.map(function (el, i) { return { el: el, at: near[i], open: el.hasAttribute("data-open") }; });
+      draw(true);
+    }
+
+    function draw(force) {
+      var off = (D <= 0 ? total + 1 : total - D).toFixed(2);
+      stem.style.strokeDashoffset = off; shine.style.strokeDashoffset = off;
+      leaves.forEach(function (l) {
+        var s = Math.max(0, Math.min(1, (D - l.at) / 70));
+        if (!force && Math.abs(s - l.s) < 0.01 && !(s === 1 && l.s !== 1) && !(s === 0 && l.s !== 0)) return;
+        l.s = s;
+        // a leaf unfurls from its base: it grows and swings out from against the stem
+        l.g.setAttribute("transform", l.base + " rotate(" + ((1 - s) * -60).toFixed(1) + ") scale(" + (0.02 + s * 0.98).toFixed(3) + ")");
+      });
+      curls.forEach(function (c) {
+        var s = Math.max(0, Math.min(1, (D - c.at) / 90));
+        if (!force && Math.abs(s - c.s) < 0.01 && !(s === 1 && c.s !== 1) && !(s === 0 && c.s !== 0)) return;
+        c.s = s; c.p.style.strokeDashoffset = (1 - s).toFixed(3); c.p.style.visibility = s > 0 ? "visible" : "hidden";
+      });
+      // a cluster grows once the vine reaches it, and folds away if the vine is cut back well past it
+      flowers.forEach(function (fl) {
+        var open = fl.open ? D > Math.max(0, fl.at - 60) : D >= fl.at - 1;
+        if (open === fl.open) return;
+        fl.open = open; fl.el.toggleAttribute("data-open", open);
+      });
+    }
+
+    function growTo(to) {
+      cancelAnimationFrame(raf);
+      if (reduce) { D = to; draw(); return; }
+      var from = D, t0 = performance.now(), ms = Math.max(600, Math.min(1900, Math.abs(to - from) * 1.5));
+      (function step(now) {
+        var t = Math.min(1, (now - t0) / ms), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        D = from + (to - from) * e; draw();
+        if (t < 1) raf = requestAnimationFrame(step);
+      })(t0);
+    }
+    function setHint() {
+      if (stage >= 3) hint.innerHTML = 'In full bloom, the way it grows on Dumpling&rsquo;s home page. <button type="button" class="hint-btn" data-act="cut">Cut it back</button>';
+      else if (stage === 0) hint.innerHTML = '<button type="button" class="hint-btn" data-act="grow">Grow the vine</button> or ' + press + " anywhere here";
+      else hint.innerHTML = '<button type="button" class="hint-btn" data-act="grow">Grow it more</button> · ' + stage + " of 3";
+    }
+    function grow() { if (stage >= 3) return; began = true; stage++; growTo(stops[stage]); setHint(); }
+    function cut() { stage = 0; growTo(stops[0]); setHint(); }
+    hint.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-act]");
+      if (!b) return; e.stopPropagation();
+      if (b.dataset.act === "grow") grow(); else cut();
+    });
+    sec.addEventListener("click", function (e) { if (interactive(e.target)) return; grow(); });
+
+    layout(); setHint();
+    if (reduce) { stage = 3; D = total; if (planter) planter.setAttribute("data-open", ""); draw(true); setHint(); }
+    else once(sec, function () {
+      if (planter) planter.setAttribute("data-open", "");
+      // the first shoot comes out on its own, once the flowers on the name have opened
+      setTimeout(function () { if (!began) growTo(stops[0]); }, 900);
+    }, 0.35);
+    var pending = 0;
+    var relayout = function () { cancelAnimationFrame(pending); pending = requestAnimationFrame(function () { cancelAnimationFrame(raf); layout(); D = began || reduce ? stops[stage] : D > 0 ? stops[0] : 0; draw(true); }); };
+    // the picture loading, the fonts arriving and the window changing all move the margin: lay it out again
+    if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(sec);
+    addEventListener("resize", relayout);
   })();
 
   /* ================= the drawn hand: the name, the nav, the marks and the buttons ================= */
