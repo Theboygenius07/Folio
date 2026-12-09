@@ -105,9 +105,16 @@
   let bar = { x: 0, y: 0, w: BAR.w, h: BAR.h, r: BAR.h / 2 };
   function measure() {
     safe = probe.offsetHeight || 0;
-    const h = H_ITEM(), pad = PAD_X(), W = vw();
+    const h = H_ITEM() + (level === "say" ? 8 : 0), W = vw();
     const maxRow = Math.min(W - 16, 1100) - PAD * 2;
-    const widths = [...list.children].map((b, i) => (items[i].kind === "mark" ? h : Math.ceil(b.querySelector(".isle-t").getBoundingClientRect().width) + pad * 2));
+    // offsetWidth, not the box on screen: the words are scaled down while they're covered.
+    const textW = [...list.children].map((b, i) => (items[i].kind === "mark" ? 0 : b.querySelector(".isle-t").offsetWidth + 1));
+    const widthsAt = (pad) => textW.map((tw, i) => (items[i].kind === "mark" ? h : items[i].kind === "say" ? tw + 40 : tw + pad * 2));
+    const total = (ws) => ws.reduce((s, w) => s + w, 0) + GAP * (ws.length - 1);
+    // The padding gives way before a row breaks, so a short set of places stays on one line on a phone.
+    let pad = PAD_X(), widths = widthsAt(pad);
+    while (total(widths) > maxRow && pad > 7) widths = widthsAt(--pad);
+    if (total(widths) > maxRow) widths = widthsAt(PAD_X()); // too many for one line anyway: wrap, at full size
     const rows = [[]];
     let rw = 0;
     widths.forEach((iw, i) => {
@@ -141,12 +148,13 @@
   function buildUI() {
     list.innerHTML = "";
     items.forEach((it, i) => {
-      const tag = it.href ? "a" : "button";
+      const tag = it.href ? "a" : it.kind === "say" ? "div" : "button";
       const b = document.createElement(tag);
       b.className = `isle-item isle-${it.kind}`;
-      if (tag === "a") b.href = it.href; else b.type = "button";
+      if (tag === "a") b.href = it.href; else if (tag === "button") b.type = "button";
       b.dataset.i = i;
       if (it.kind === "mark") { b.innerHTML = FLOWER + `<span class="isle-t isle-sr">${it.label}</span>`; b.setAttribute("aria-label", it.label); }
+      else if (it.kind === "say") b.innerHTML = `<span class="isle-t">${it.html}</span>`;
       else b.innerHTML = `<span class="isle-t">${it.label}</span>`;
       if (here(it)) b.setAttribute("aria-current", it.kind === "track" ? "true" : "page");
       if (it.kind === "mark" && hasTracks) b.setAttribute("aria-expanded", String(level === "site"));
@@ -256,6 +264,7 @@
     root.classList.toggle("is-xray", xrayOn);
     if (xrayOn) { drawXray(); console.log("%cisland x-ray", "font:600 12px ui-monospace", "dashed: where the island is headed; solid: where it is; thin: each place inside it. Scroll to fold and open it."); }
     else xray.innerHTML = "";
+    say(xrayOn ? "<span>X-ray on. Scroll and watch the springs</span>" : "<span>X-ray off</span>", xrayOn ? 2800 : 1400);
   }
 
   /* ---------- shape changes ---------- */
@@ -268,15 +277,19 @@
     aim();
   };
   const open = () => setShape("open");
-  const fold = () => { if (!pinned()) setShape("bar"); };
+  const fold = () => { if (!pinned() && level !== "say") setShape("bar"); }; // a message stays out until it's said
   const pinned = () => (root.matches(":hover") && fine) || (root.contains(document.activeElement) && document.activeElement !== hit);
 
-  /* ---------- switching level (sections <-> site) ---------- */
-  function switchLevel(to) {
-    if (to === level) return;
+  /* ---------- switching level (sections <-> site, and a message for a moment) ---------- */
+  let said = "";
+  const itemsFor = (l) => (l === "sections" ? sectionItems() : l === "say" ? [{ kind: "say", html: said }] : siteItems());
+  function switchLevel(to, force) {
+    if (to === level && !force) return;
     level = to;
-    items = to === "sections" ? sectionItems() : siteItems();
+    items = itemsFor(to);
     hover = -1; press = -1;
+    // Folded, it changes what it holds quietly, and stays folded.
+    if (shape === "bar" && to !== "say") { buildUI(); measure(); aim(); return; }
     // The old words leave quickly; the island springs to its new size; the new words arrive from the middle.
     const ghost = list.cloneNode(true);
     ghost.className = "isle-items isle-ghost";
@@ -285,6 +298,8 @@
     buildUI();
     measure();
     shape = "open";
+    root.dataset.shape = "opening";
+    hit.tabIndex = -1;
     // A small squeeze first, the way an island changes what it's showing.
     if (!reduce) { S.h.vel -= 260; S.w.vel -= 200; }
     aim();
@@ -293,6 +308,35 @@
     if (document.activeElement === document.body || !root.contains(document.activeElement)) return;
     list.querySelector(".isle-mark")?.focus({ preventScroll: true });
   }
+
+  /* ---------- a message for a moment ----------
+     The way the iPhone's island grows to show a timer or a call: it says one short thing, then turns back into the
+     menu. Copying an email, the x-ray, a swatch: anything that would have been a toast is said here instead. */
+  let back = level, sayT = 0, started = false, queued = null;
+  const live = document.createElement("span");
+  live.className = "isle-sr";
+  live.setAttribute("aria-live", "polite");
+  root.appendChild(live);
+  function say(html, ms = 2400) {
+    if (!started) { queued = [html, ms]; return; }
+    clearTimeout(sayT);
+    if (level !== "say") back = level;
+    said = html;
+    switchLevel("say", true);
+    const t = document.createElement("i");
+    t.innerHTML = html;
+    live.textContent = t.textContent;
+    sayT = setTimeout(unsay, ms);
+  }
+  function unsay() { clearTimeout(sayT); if (level === "say") switchLevel(back); }
+  const TICK = `<svg class="isle-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6 6.4 11.6 12.8 4.6"/></svg>`;
+  // Anything with data-copy copies its text (or the value it names) and the island says so.
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest("[data-copy]");
+    if (!c) return;
+    const text = c.dataset.copy || c.textContent.trim();
+    (navigator.clipboard?.writeText(text) || Promise.reject()).then(() => say(`${TICK}<span>${c.dataset.copied || "Copied"}</span>`), () => say(`<span>${text}</span>`, 3200));
+  });
 
   /* ---------- sections (case studies) ---------- */
   let host = null;
@@ -365,6 +409,7 @@
     if (!b) return;
     const it = items[+b.dataset.i];
     if (shape === "bar") { e.preventDefault(); open(); return; }
+    if (it.kind === "say") { unsay(); return; }
     if (it.kind === "mark" && hasTracks) { e.preventDefault(); switchLevel(level === "sections" ? "site" : "sections"); return; }
     if (it.kind === "mark" && onHome) { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" }); return; }
     if (it.kind === "track") { show(it.i, true); return; }
@@ -431,6 +476,21 @@
   }
   addEventListener("scroll", () => { clearTimeout(retone.t); retone.t = setTimeout(retone, 120); }, { passive: true });
 
+  /* ---------- the flower's colour: on the home page it takes each project's colour as you scroll ----------
+     The home page paints --accent and --bg on <html> as it scrolls. A colour too dark to see on the black island
+     (Wire's ink) gives way to that project's background (Wire's lime). */
+  let tintKey = "";
+  function tint() {
+    const a = doc.style.getPropertyValue("--accent").trim();
+    if (!a.startsWith("rgb") || a === tintKey) return;
+    tintKey = a;
+    let c = a;
+    if (lum(a) < 0.2) { const b = doc.style.getPropertyValue("--bg").trim(); c = b.startsWith("rgb") && lum(b) > 0.3 ? b : "rgb(246,242,233)"; }
+    root.style.setProperty("--isle-accent", c);
+  }
+  new MutationObserver(tint).observe(doc, { attributes: true, attributeFilter: ["style"] });
+  tint();
+
   /* ---------- start ---------- */
   function start() {
     buildUI();
@@ -446,11 +506,21 @@
     aim();
     retone();
     progress();
-    setTimeout(() => { shape = "open"; root.dataset.shape = "opening"; born = performance.now() + 60; aim(); }, reduce ? 0 : 320);
+    // A page can say hello with it, once a visit: <template class="isle-hello" data-ms="3400">...</template>
+    const hello = document.querySelector("template.isle-hello");
+    const key = "isle-hello:" + path;
+    let seen = true;
+    try { seen = sessionStorage.getItem(key) === "1"; sessionStorage.setItem(key, "1"); } catch {}
+    if (hello && !seen && !queued) queued = [hello.innerHTML.trim(), +hello.dataset.ms || 3200];
+    setTimeout(() => {
+      started = true;
+      if (queued) { const [h, ms] = queued; queued = null; say(h, ms); return; }
+      shape = "open"; root.dataset.shape = "opening"; born = performance.now() + 60; aim();
+    }, reduce ? 0 : 320);
   }
   (document.fonts?.ready || Promise.resolve()).then(start);
   document.fonts?.addEventListener?.("loadingdone", () => { measure(); aim(); });
 
-  window.__isle = { open, fold, show: (i) => show(i, true), xray: toggleXray, level: (l) => switchLevel(l), get state() { return { level, shape, current, w: S.w.v, h: S.h.v }; } };
+  window.__isle = { open, fold, say, unsay, show: (i) => show(i, true), xray: toggleXray, level: (l) => switchLevel(l), get state() { return { level, shape, current, w: S.w.v, h: S.h.v }; } };
   console.log("%c✿ Seyi Ogundipe%c  You opened the console, so you build things too. Press ` for the island's x-ray, and 1-9 to jump between sections.", "font:700 13px ui-rounded,system-ui;color:#E4492A", "font:12px ui-monospace,monospace;color:inherit");
 })();

@@ -22,7 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&text=%20%2C01246789ABCDHLMPRSTVabcdefghiklmnoprtuvwy&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,540,100&text=dumpling&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Lilita+One&text=%20!%27%2C%E2%80%99HINOacdefghklmnostuvy&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=11" />
+  <link rel="stylesheet" href="assets/site.css?v=12" />
+  <link rel="stylesheet" href="/assets/island.css?v=3" />
 </head>
 <body>
   <!-- chalk's crayon grain, for its name and for what its nib draws -->
@@ -45,8 +46,8 @@
 
   <header class="top">
     <a class="top__name" href="#hello" data-seyi>Seyi Ogundipe</a>
-    <nav class="top__nav" aria-label="Primary">
-      <a href="work.html">Work</a><a href="skills.html">Skills</a><a href="cool.html">/cool</a><a href="#worked">Experience</a><a href="#hello-again">Contact</a>
+    <nav class="top__nav" aria-label="CV">
+      <a href="assets/Seyi_Ogundipe_CV.pdf" target="_blank" rel="noopener">My CV</a>
     </nav>
   </header>
 
@@ -241,7 +242,7 @@
     <section class="sec sec--end" id="hello-again" data-bg="#15140F" data-fg="#F3F1EA" data-muted="rgba(243,241,234,.56)" data-accent="#F5B21E">
       <p class="kicker">Say hello</p>
       <p class="voice">Building something? I probably want to hear about it.</p>
-      <p class="email"><a href="mailto:ogemgoldsmith07@gmail.com">ogemgoldsmith07@gmail.com</a></p>
+      <p class="email"><a href="mailto:ogemgoldsmith07@gmail.com" data-copy="ogemgoldsmith07@gmail.com" data-copied="Email copied">ogemgoldsmith07@gmail.com</a></p>
       <p class="links">
         <a href="https://www.linkedin.com/in/oluwaseyiogundipe/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="https://github.com/Theboygenius07" target="_blank" rel="noopener">GitHub ↗</a>
@@ -254,9 +255,12 @@
 
   <footer class="foot" data-bg="#15140F"><span>Seyi Ogundipe · Liverpool · 2026</span><a href="#hello">Back to top ↑</a></footer>
 
+  <!-- the island says this once a visit, before it turns into the menu -->
+  <template class="isle-hello" data-ms="3600"><i class="isle-dot"></i><span>Looking for a Summer 2027 internship</span></template>
   <img class="peek" id="peek" alt="" aria-hidden="true" />
   <div class="caption" id="caption" aria-live="polite" hidden></div>
   <script src="assets/crayon.js?v=3"></script>
   <script src="assets/site.js?v=8"></script>
+  <script src="/assets/island.js?v=3"></script>
 </body>
 </html>

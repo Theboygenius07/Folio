@@ -21,6 +21,7 @@
   /* ---------- a toast ---------- */
   let toastEl, toastT;
   const toast = (msg) => {
+    if (window.__isle?.say) { window.__isle.say(`<span>${msg}</span>`, 1800); return; } // the island says it, where there is one
     if (!toastEl) { toastEl = document.createElement("p"); toastEl.className = "kit-toast"; toastEl.setAttribute("role", "status"); document.body.appendChild(toastEl); }
     toastEl.textContent = msg;
     toastEl.classList.add("is-on");

@@ -76,6 +76,13 @@
 
 @media (max-width: 599px) { .isle-item { font-size: 14px; } }
 
+/* A message for a moment: what the island says before it turns back into the menu. */
+.isle-say { color: var(--isle-fg); font-size: 14px; cursor: default; }
+.isle-say .isle-t { display: inline-flex; align-items: center; gap: 9px; }
+.isle-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #30d158; }
+.isle-tick { width: 15px; height: 15px; flex: none; overflow: visible; }
+.isle-tick path { fill: none; stroke: var(--isle-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* The flower: Seyi's mark, the way into the rest of the site. */
 .isle-flower { width: 17px; height: 17px; overflow: visible; }
 .isle-flower g { fill: var(--isle-accent); }
