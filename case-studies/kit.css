@@ -237,17 +237,6 @@ figure.ph > figcaption { margin-top: 14px; }
 .has-tracks .tracks > .track > :first-child { margin-top: 0; }
 .has-tracks .track > .s:first-child, .has-tracks .track > .brief:first-child { padding-top: 0; }
 
-/* ---------- redlines: hold ⌥ (Alt) and point at anything ---------- */
-.rl { position: fixed; z-index: 120; pointer-events: none; inset: 0; display: none; }
-.rl.is-on { display: block; }
-.rl-box { position: absolute; outline: 1px solid var(--redline); }
-.rl-pad { position: absolute; background: color-mix(in srgb, var(--redline) 10%, transparent); }
-.rl-gap { position: absolute; background: var(--redline); }
-.rl-gap.v { width: 1px; }
-.rl-gap.h { height: 1px; }
-.rl-tag { position: absolute; padding: 2px 5px; border-radius: 3px; background: var(--redline); color: #fff; font: 600 11px/1.3 var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.rl-say { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); padding: 6px 10px; border-radius: 6px; background: #1d1b18; color: #f3f1ea; font: 500 12px/1.3 var(--mono); }
-
 /* ---------- a quiet line at the end for the curious ---------- */
 .eggs { color: var(--ink-3); font-size: 13px; }
 .eggs kbd { font-size: 12px; }

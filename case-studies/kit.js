@@ -10,7 +10,7 @@
      .sw                     swatches that copy their colour
      .mark-big, .buns        Dumpling's mark folds its notes; its character changes mood
 
-   And one for designers: hold ⌥ (Alt) and point at anything for Figma's redlines.
+   The redlines for designers (hold ⌥) moved to /assets/island.js, with the island, so every page has them.
 */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -344,58 +344,7 @@
     });
   });
 
-  /* ---------- redlines: hold ⌥ ---------- */
-  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (fine) {
-    const rl = document.createElement("div");
-    rl.className = "rl"; rl.setAttribute("aria-hidden", "true");
-    document.body.appendChild(rl);
-    let on = false, x = -1, y = -1, told = false;
-    const r1 = (n) => Math.round(n);
-    const draw = () => {
-      if (!on) return;
-      let t = document.elementFromPoint(x, y);
-      if (!t || t === document.documentElement || t === document.body || t.closest(".rl")) { rl.innerHTML = ""; return; }
-      if (t.closest(".isle")) t = t.closest(".isle-item") || t;
-      const a = t.getBoundingClientRect();
-      const par = t.parentElement && t.parentElement !== document.body ? t.parentElement.getBoundingClientRect() : null;
-      let h = `<i class="rl-box" style="left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px"></i>`;
-      h += `<span class="rl-tag" style="left:${a.left + a.width / 2}px;top:${a.bottom + 6}px;transform:translateX(-50%)">${r1(a.width)} × ${r1(a.height)}</span>`;
-      if (par) {
-        const midX = a.left + a.width / 2, midY = a.top + a.height / 2;
-        const gaps = [
-          ["v", midX, par.top, a.top - par.top], ["v", midX, a.bottom, par.bottom - a.bottom],
-          ["h", par.left, midY, a.left - par.left], ["h", a.right, midY, par.right - a.right],
-        ];
-        gaps.forEach(([k, gx, gy, len]) => {
-          if (len < 1) return;
-          h += k === "v"
-            ? `<i class="rl-gap v" style="left:${gx}px;top:${gy}px;height:${len}px"></i><span class="rl-tag" style="left:${gx + 5}px;top:${gy + len / 2 - 9}px">${r1(len)}</span>`
-            : `<i class="rl-gap h" style="left:${gx}px;top:${gy}px;width:${len}px"></i><span class="rl-tag" style="left:${gx + len / 2}px;top:${gy - 22}px;transform:translateX(-50%)">${r1(len)}</span>`;
-        });
-      }
-      const own = [...t.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-      if (own) {
-        const cs = getComputedStyle(t);
-        const fam = cs.fontFamily.split(",")[0].replace(/["']/g, "");
-        h += `<span class="rl-tag" style="left:${a.left}px;top:${a.top - 22}px">${fam} ${cs.fontWeight} · ${parseFloat(cs.fontSize)}/${cs.lineHeight === "normal" ? "auto" : r1(parseFloat(cs.lineHeight))}</span>`;
-      }
-      rl.innerHTML = h;
-    };
-    const set = (v) => {
-      if (v === on) return;
-      on = v; rl.classList.toggle("is-on", on);
-      if (on) {
-        draw();
-        if (!told) { told = true; const s = document.createElement("span"); s.className = "rl-say"; s.textContent = "Redlines: point at anything for its size and its distance to its parent, like Figma."; rl.appendChild(s); setTimeout(() => s.remove(), 2600); }
-      } else rl.innerHTML = "";
-    };
-    addEventListener("keydown", (e) => { if (e.key === "Alt") { e.preventDefault(); set(true); } });
-    addEventListener("keyup", (e) => { if (e.key === "Alt") set(false); });
-    addEventListener("blur", () => set(false));
-    addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; if (on) draw(); else if (e.altKey) set(true); }, { passive: true });
-    addEventListener("scroll", () => on && draw(), { passive: true });
-  }
+  /* The redlines (hold ⌥) live in /assets/island.js now, so they work on every page. */
 
   window.Kit = { toast };
 })();

@@ -80,6 +80,10 @@
 .isle-say { color: var(--isle-fg); font-size: 14px; cursor: default; }
 .isle-say .isle-t { display: inline-flex; align-items: center; gap: 9px; }
 .isle-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #30d158; }
+/* a face, the way a live activity shows its app: with a green dot for "available" cut into its corner */
+.isle-face { position: relative; width: 26px; height: 26px; flex: none; margin-left: -8px; }
+.isle-face img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.isle-face .isle-dot { position: absolute; right: -2px; bottom: -1px; width: 9px; height: 9px; box-shadow: 0 0 0 2px #0a0a09; }
 .isle-tick { width: 15px; height: 15px; flex: none; overflow: visible; }
 .isle-tick path { fill: none; stroke: var(--isle-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -107,6 +111,19 @@
 .isle-xray .x-now { outline: 1px solid #ff4d8d; }
 .isle-xray .x-item { outline: 1px solid rgba(47, 168, 255, 0.55); }
 .isle-xray .x-read { position: absolute; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 6px 8px; border-radius: 6px; background: #161513; color: #f6f2e9; font: 500 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* redlines: hold ⌥ (Alt) and point at anything, like Figma */
+.rl { position: fixed; z-index: 120; inset: 0; display: none; pointer-events: none; }
+.rl.is-on { display: block; }
+.rl-box { position: absolute; outline: 1px solid #f24822; }
+.rl-gap { position: absolute; background: #f24822; }
+.rl-gap.v { width: 1px; }
+.rl-gap.h { height: 1px; }
+.rl-tag { position: absolute; padding: 2px 5px; border-radius: 3px; background: #f24822; color: #fff; font: 600 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* The line in the footer for the curious: only where there's a mouse and a keyboard to try it with. */
+:where(.eggs) kbd { display: inline-block; min-width: 1.6em; padding: 1px 5px; border: 1px solid currentColor; border-radius: 4px; font: 600 0.88em/1.25 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; }
+@media (hover: none), (pointer: coarse) { .eggs { display: none !important; } }
 
 /* ---------- sections ---------- */
 .track[hidden] { display: none !important; }

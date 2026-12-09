@@ -17,7 +17,8 @@
    - A lighter capsule sits under the place you are, slides to whatever you point at, and back,
      on its own spring.
 
-   Keys: 1-9 open a section, [ and ] step through them, ` shows the springs (x-ray).
+   Keys: 1-9 open a section, [ and ] step through them, ` shows the springs (x-ray), and holding ⌥ shows
+   redlines on anything you point at.
    ============================================================ */
 (() => {
   if (window.__isle) return;
@@ -490,6 +491,56 @@
   }
   new MutationObserver(tint).observe(doc, { attributes: true, attributeFilter: ["style"] });
   tint();
+
+  /* ---------- redlines, for designers: hold ⌥ (Alt) and point at anything ----------
+     Like Figma: its size, its distance to the edges of its parent, and its type if it holds words. */
+  if (fine) {
+    const rl = document.createElement("div");
+    rl.className = "rl";
+    rl.setAttribute("aria-hidden", "true");
+    document.body.appendChild(rl);
+    let on = false, x = -1, y = -1, told = false;
+    const r1 = (n) => Math.round(n);
+    const tag = (l, t, txt, mid) => `<span class="rl-tag" style="left:${l}px;top:${t}px${mid ? ";transform:translateX(-50%)" : ""}">${txt}</span>`;
+    const draw = () => {
+      if (!on) return;
+      let t = document.elementFromPoint(x, y);
+      if (!t || t === doc || t === document.body || t.closest(".rl")) { rl.innerHTML = ""; return; }
+      if (t.closest(".isle")) t = t.closest(".isle-item") || root.querySelector(".isle-body");
+      const a = t.getBoundingClientRect();
+      const pe = t.closest(".isle") ? root.querySelector(".isle-body") : t.parentElement;
+      const par = pe && pe !== t && pe !== document.body ? pe.getBoundingClientRect() : null;
+      let h = `<i class="rl-box" style="left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px"></i>` + tag(a.left + a.width / 2, a.bottom + 6, `${r1(a.width)} × ${r1(a.height)}`, true);
+      if (par) {
+        const mx = a.left + a.width / 2, my = a.top + a.height / 2;
+        [["v", mx, par.top, a.top - par.top], ["v", mx, a.bottom, par.bottom - a.bottom], ["h", par.left, my, a.left - par.left], ["h", a.right, my, par.right - a.right]].forEach(([k, gx, gy, len]) => {
+          if (len < 1) return;
+          h += k === "v"
+            ? `<i class="rl-gap v" style="left:${gx}px;top:${gy}px;height:${len}px"></i>` + tag(gx + 5, gy + len / 2 - 9, r1(len))
+            : `<i class="rl-gap h" style="left:${gx}px;top:${gy}px;width:${len}px"></i>` + tag(gx + len / 2, gy - 22, r1(len), true);
+        });
+      }
+      const words = t.querySelector?.(".isle-t") || t;
+      if ([...words.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) {
+        const cs = getComputedStyle(words);
+        h += tag(a.left, a.top - 22, `${cs.fontFamily.split(",")[0].replace(/["']/g, "")} ${cs.fontWeight} · ${parseFloat(cs.fontSize)}/${cs.lineHeight === "normal" ? "auto" : r1(parseFloat(cs.lineHeight))}`);
+      }
+      rl.innerHTML = h;
+    };
+    const set = (v) => {
+      if (v === on) return;
+      on = v;
+      rl.classList.toggle("is-on", on);
+      if (!on) { rl.innerHTML = ""; return; }
+      draw();
+      if (!told) { told = true; say("<span>Redlines. Point at anything, like in Figma</span>", 2600); }
+    };
+    addEventListener("keydown", (e) => { if (e.key === "Alt") { e.preventDefault(); set(true); } });
+    addEventListener("keyup", (e) => { if (e.key === "Alt") set(false); });
+    addEventListener("blur", () => set(false));
+    addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; if (on) draw(); else if (e.altKey) set(true); }, { passive: true });
+    addEventListener("scroll", () => on && draw(), { passive: true });
+  }
 
   /* ---------- start ---------- */
   function start() {
