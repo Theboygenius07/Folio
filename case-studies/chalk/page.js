@@ -955,4 +955,147 @@
     if ("ResizeObserver" in window) new ResizeObserver(settle).observe(pad); else window.addEventListener("resize", settle);
     settle();
   })();
+
+  /* ================================================================ 7. the sections' own figures */
+
+  /** The crayons, as swatches: each a crayon blob with its streaks and grain, the way chalk lays colour down. */
+  document.querySelectorAll(".sw button[data-crayon]").forEach((b, i) => {
+    b.innerHTML = `<svg viewBox="0 0 100 110" aria-hidden="true">${shape(`sw${i}`, blob(5, 6, 90, 98, 16, 3), b.dataset.crayon, [5, 6, 95, 104], 410 + i * 7, 15)}</svg>`;
+  });
+
+  /**
+   * Less colour means less of it. One header, 3 ways: every crayon everywhere; the first pass, every crayon
+   * mixed toward the paper; and the fix, the field turned to paper and the bands to thin lines at full strength.
+   */
+  (function lessColour() {
+    const fig = document.getElementById("fig-less");
+    if (!fig) return;
+    const svg = fig.querySelector(".lc-svg"), say = fig.querySelector(".lc-say");
+    const PAPER = "#F6F0E2", SKY = "#B6DFE6";
+    const CRAYONS = ["#E4492A", "#F8A81B", "#148F48", "#8A8BCB"];
+    const mix = (hex, t) => {
+      const a = parseInt(hex.slice(1), 16), p = parseInt(PAPER.slice(1), 16);
+      const ch = (s) => Math.round(((a >> s) & 255) * t + ((p >> s) & 255) * (1 - t));
+      return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
+    };
+    const WAYS = {
+      loud: { field: SKY, bands: CRAYONS, w: 40, r: [330, 290, 250, 210], say: "Every crayon, everywhere. It’s loud, and the words have to fight it." },
+      pale: { field: mix(SKY, 0.4), bands: CRAYONS.map((c) => mix(c, 0.4)), w: 40, r: [330, 290, 250, 210], say: "The first pass: every crayon mixed toward the paper. Quieter, but it read as faded, and the whole app looked cheaper." },
+      less: { field: PAPER, bands: CRAYONS, w: 9, r: [318, 298, 278, 258], say: "The fix: the field becomes the paper, the bands become thin crayon lines, and every crayon stays at full strength." },
+    };
+    svg.innerHTML =
+      `<defs><clipPath id="lc-clip"><rect width="800" height="360" rx="22"/></clipPath></defs>` +
+      `<g clip-path="url(#lc-clip)"><rect class="lc-field" width="800" height="360"/>` +
+      `<g class="lc-bands">${CRAYONS.map((_, i) => `<circle class="lc-band" cx="400" cy="420" fill="none"/>`).join("")}</g>` +
+      `<g class="lc-page"><rect x="232" y="176" width="336" height="220" rx="16" fill="#fff" stroke="rgba(30,43,64,.17)" stroke-width="1.5"/>` +
+      `<text x="262" y="226" class="lc-k">COURSE · BEGINNER</text><text x="262" y="262" class="lc-t">Spanish for my trip</text>` +
+      `<rect x="262" y="284" width="230" height="9" rx="4.5" fill="#E7E3DA"/><rect x="262" y="304" width="180" height="9" rx="4.5" fill="#E7E3DA"/>` +
+      `<rect x="262" y="328" width="96" height="30" rx="15" fill="#22344E"/><text x="281" y="348" class="lc-b">Start class 1</text></g></g>`;
+    const field = svg.querySelector(".lc-field"), bands = [...svg.querySelectorAll(".lc-band")];
+    function set(k) {
+      const w = WAYS[k];
+      field.style.fill = w.field;
+      bands.forEach((b, i) => { b.style.stroke = w.bands[i]; b.style.strokeWidth = `${w.w}px`; b.style.r = `${w.r[i]}px`; b.setAttribute("r", w.r[i]); });
+      say.textContent = w.say;
+      fig.dataset.way = k;
+      fig.querySelectorAll("[data-lc]").forEach((o) => o.setAttribute("aria-checked", String(o.dataset.lc === k)));
+    }
+    fig.querySelectorAll("[data-lc]").forEach((b) => b.addEventListener("click", () => set(b.dataset.lc)));
+    set("less");
+  })();
+
+  /** The boil, on its own: 3 drawings that boil, words that don't, and the seed it's on. */
+  (function boil() {
+    const fig = document.getElementById("fig-boil");
+    if (!fig) return;
+    const DRAW = {
+      flower: () => shape("bo1", flower(60, 60, 50), INK.pink, [10, 10, 110, 110], 501, 15) + shape("bo1c", circle(60, 60, 9), INK.gold, [50, 50, 70, 70], 502, 6),
+      star: () => shape("bo2", star(60, 63, 54), INK.gold, [6, 9, 114, 117], 503, 30),
+      daisy: () => shape("bo3", daisy(60, 60, 52, 12), INK.blue, [8, 8, 112, 112], 504, 10) + shape("bo3c", circle(60, 60, 14), INK.gold, [46, 46, 74, 74], 505, 6),
+    };
+    fig.querySelectorAll("[data-bo]").forEach((el) => { el.innerHTML = DRAW[el.dataset.bo](); });
+    const sw = fig.querySelector("[data-bo-switch]"), seedEl = fig.querySelector(".bo-seed b");
+    const SEEDS = [11, 23, 37, 41];
+    let n = 0, timer = 0, seen = false, on = !reduce;
+    const run = () => { clearInterval(timer); if (on && seen) timer = setInterval(() => { n = (n + 1) % 4; seedEl.textContent = SEEDS[n]; }, 150); };
+    const set = (v) => { on = v; sw.setAttribute("aria-pressed", String(v)); fig.classList.toggle("is-still", !v); if (!v) { n = 0; seedEl.textContent = SEEDS[0]; } run(); };
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { seen = !!e && e.isIntersecting; run(); }).observe(fig);
+    sw.addEventListener("click", () => set(!on));
+    set(on);
+  })();
+
+  /** chalk's how-to films, one player and a list, each film in its own crayon. */
+  (function films() {
+    const fig = document.getElementById("fig-films");
+    if (!fig) return;
+    const v = fig.querySelector("video"), opts = [...fig.querySelectorAll("[data-film]")];
+    opts.forEach((b) => b.addEventListener("click", () => {
+      if (b.getAttribute("aria-selected") === "true") return;
+      opts.forEach((o) => o.setAttribute("aria-selected", String(o === b)));
+      const k = b.dataset.film;
+      v.poster = `chalk/media/films/${k}.jpg`;
+      v.src = `chalk/media/films/${k}.mp4`;
+      v.setAttribute("aria-label", `chalk's how-to film: ${b.querySelector("span").textContent}`);
+      if (!reduce) { const p = v.play(); if (p && p.catch) p.catch(() => { v.controls = true; }); }
+    }));
+  })();
+
+  /**
+   * For everyone: press D and the page is paper. You draw in navy, because jade is chalk's and navy is yours,
+   * and your line boils like chalk's does. D again to stop, Esc to rub it out. Your marks stay where you
+   * drew them as the page scrolls.
+   */
+  (function drawOnThePage() {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let on = false, cv, cx, hint, strokes = [], cur = null, dpr = 1, frame = 0;
+    function build() {
+      cv = document.createElement("canvas");
+      cv.className = "ch-draw";
+      cv.setAttribute("aria-hidden", "true");
+      hint = document.createElement("p");
+      hint.className = "ch-draw-hint";
+      hint.setAttribute("role", "status");
+      hint.innerHTML = "You’re drawing. Your marks are navy; jade is chalk’s. <kbd>D</kbd> to stop, <kbd>Esc</kbd> to rub it out.";
+      document.body.append(cv, hint);
+      cx = cv.getContext("2d");
+      size();
+      addEventListener("resize", size);
+      addEventListener("scroll", paint, { passive: true });
+      cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); cur = [[e.clientX, e.clientY + scrollY]]; strokes.push(cur); paint(); });
+      cv.addEventListener("pointermove", (e) => { if (!cur) return; cur.push([e.clientX, e.clientY + scrollY]); if (!frame) frame = requestAnimationFrame(() => { frame = 0; paint(); }); });
+      const end = () => { cur = null; };
+      cv.addEventListener("pointerup", end);
+      cv.addEventListener("pointercancel", end);
+      cv.addEventListener("wheel", (e) => scrollBy(0, e.deltaY), { passive: true });
+    }
+    function size() {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+      paint();
+    }
+    function paint() {
+      cx.setTransform(dpr, 0, 0, dpr, 0, -scrollY * dpr);
+      cx.clearRect(0, scrollY, innerWidth, innerHeight);
+      cx.strokeStyle = "#1E2B40"; cx.lineWidth = 4; cx.lineCap = "round"; cx.lineJoin = "round";
+      for (const s of strokes) {
+        cx.beginPath();
+        cx.moveTo(s[0][0], s[0][1]);
+        if (s.length === 1) cx.lineTo(s[0][0] + 0.1, s[0][1]);
+        for (let i = 1; i < s.length - 1; i++) { const mx = (s[i][0] + s[i + 1][0]) / 2, my = (s[i][1] + s[i + 1][1]) / 2; cx.quadraticCurveTo(s[i][0], s[i][1], mx, my); }
+        if (s.length > 1) cx.lineTo(s.at(-1)[0], s.at(-1)[1]);
+        cx.stroke();
+      }
+    }
+    function toggle() {
+      if (!cv) build();
+      on = !on;
+      document.documentElement.classList.toggle("is-drawing", on);
+      if (on) paint();
+    }
+    addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+      if (e.key === "d" || e.key === "D") toggle();
+      else if (e.key === "Escape" && cv) { strokes = []; paint(); if (on) toggle(); }
+    });
+  })();
 })();
