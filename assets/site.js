@@ -62,19 +62,9 @@
     if (v[0] === "#") { var h = v.slice(1); if (h.length === 3) h = h.replace(/./g, "$&$&"); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255, 1]; }
     var m = v.match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2], m[3] == null ? 1 : +m[3]];
   };
-  // with the lights off (the cord in the top corner), a light section swaps its own two colours, the way CompSoc's night
-  // does; a dark one, or one marked data-lights="keep", stays as it is
-  var lum = function (c) { var g = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * g(c[0]) + 0.7152 * g(c[1]) + 0.0722 * g(c[2]); };
-  var contrast = function (a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-  var inTheDark = function (sec, p) {
-    if (sec.dataset.lights === "keep" || !p.bg || !p.fg || lum(p.bg) < 0.4) return p;
-    var bg = [p.fg[0], p.fg[1], p.fg[2], 1], fg = [p.bg[0], p.bg[1], p.bg[2], 1];
-    var accent = sec.dataset.darkAccent ? rgba(sec.dataset.darkAccent) : p.accent && contrast(p.accent, bg) >= 3 ? p.accent : fg;
-    return { bg: bg, fg: fg, muted: [fg[0], fg[1], fg[2], Math.max(0.58, p.muted ? p.muted[3] : 0)], accent: accent };
-  };
-  var palette = function (sec) { // parsed once per set of colours (the CompSoc night and the lights change them)
-    var d = sec.dataset, dark = root.classList.contains("lights-off"), key = dark + d.bg + d.fg + d.muted + d.accent;
-    if (sec._key !== key) { sec._key = key; var p = {}; KEYS.forEach(function (k) { p[k] = rgba(d[k]); }); sec._pal = dark ? inTheDark(sec, p) : p; }
+  var palette = function (sec) { // parsed once per set of colours (the CompSoc night and Dumpling's light mode change them)
+    var d = sec.dataset, key = d.bg + d.fg + d.muted + d.accent;
+    if (sec._key !== key) { sec._key = key; sec._pal = {}; KEYS.forEach(function (k) { sec._pal[k] = rgba(d[k]); }); }
     return sec._pal;
   };
   var mix = function (a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]; };
@@ -107,59 +97,6 @@
     addEventListener("load", paint);
     paint();
   }
-
-  /* ---------- the lights: a cord hangs in the top corner. Pull it, tap it or press L, and the page goes dark ----------
-     Remembered across pages (the head of each page reads it before anything paints, so there's no flash of light). */
-  (function () {
-    var top = $(".top");
-    if (!top) return;
-    var KEY = "seyi-lights", cord = document.createElement("button");
-    cord.type = "button"; cord.className = "cord"; cord.setAttribute("aria-label", "Lights off");
-    cord.innerHTML = '<svg viewBox="0 0 28 62" aria-hidden="true" focusable="false"><path class="cord__line" d="M14 -2C13.1 10 14.9 25 14 40"/>' +
-      '<g class="cord__end"><path class="cord__pull" d="M14 38.6C10.5 42.2 9.9 48.4 11.1 52.2Q14 55.8 16.9 52.2C18.1 48.4 17.5 42.2 14 38.6Z"/></g></svg>';
-    top.appendChild(cord);
-    function set(off, save) {
-      root.classList.toggle("lights-off", off);
-      cord.setAttribute("aria-pressed", String(off));
-      if (save) { try { localStorage.setItem(KEY, off ? "off" : "on"); } catch (e) {} }
-      paint();
-    }
-    var flip = function () { set(!root.classList.contains("lights-off"), true); };
-    var stretch = function (px) { cord.style.setProperty("--pull", px.toFixed(1) + "px"); cord.style.setProperty("--stretch", (1 + px / 40).toFixed(3)); };
-    // a tap gives it a tug: down quickly, then it springs back up past where it hung
-    var tug = function () {
-      if (reduce) return;
-      cord.classList.add("is-down"); stretch(15);
-      setTimeout(function () { cord.classList.remove("is-down"); stretch(0); }, 130);
-    };
-    // or pull it down yourself: it gives less the further it goes, and lets go past about 12px
-    var y0 = null, pulled = 0, skip = false;
-    cord.addEventListener("pointerdown", function (e) {
-      if (e.button) return;
-      y0 = e.clientY; pulled = 0; cord.classList.add("is-pulling");
-      try { cord.setPointerCapture(e.pointerId); } catch (x) {}
-    });
-    cord.addEventListener("pointermove", function (e) {
-      if (y0 === null) return;
-      pulled = 34 * (1 - Math.exp(-Math.max(0, e.clientY - y0) / 34)); stretch(pulled);
-    });
-    var letGo = function (e) {
-      if (y0 === null) return;
-      y0 = null; cord.classList.remove("is-pulling"); stretch(0); cord.blur();
-      if (e.type === "pointerup" && pulled > 12) { skip = true; flip(); setTimeout(function () { skip = false; }, 0); }
-    };
-    cord.addEventListener("pointerup", letGo); cord.addEventListener("pointercancel", letGo);
-    cord.addEventListener("click", function (e) { if (e.detail) cord.blur(); if (skip) return; tug(); flip(); });
-    addEventListener("keydown", function (e) {
-      if ((e.key !== "l" && e.key !== "L") || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
-      var t = e.target;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      tug(); flip();
-    });
-    // another tab flicks the switch: this one follows
-    addEventListener("storage", function (e) { if (e.key === KEY) set(e.newValue === "off"); });
-    set(root.classList.contains("lights-off"));
-  })();
 
   /* ---------- the work plays while it's on screen ---------- */
   var vids = Array.prototype.slice.call(document.querySelectorAll(".media video[data-src]"));
@@ -856,13 +793,16 @@
     });
   })();
 
-  /* ---------- Dumpling: the painted vine from its home page; each click grows it to the next flowers ----------
+  /* ---------- Dumpling: its painted vine, grown by the scroll, and its light and dark ----------
      Ported from Dumpling's own vine: one smooth line down the margin (centripetal Catmull-Rom, so it never loops),
      leaves that unfurl and tendrils that uncoil as the line passes them, and its home page's flower clusters, which
-     open when the vine reaches them and fold away if it's cut back past them. */
+     open when the vine reaches them. As on Dumpling's page, its tip follows the scroll, 62% down the window, so it grows
+     as you read down and draws back if you scroll up. With reduced motion it's fully grown and open.
+     The easter egg is Dumpling's own switch: the hint, or the sun in the picture's nav, turns its lights on, and the
+     section, the picture, the name and the vine all go to its light mode (the moon turns them off again). */
   (function () {
-    var sec = $("#dumpling"), hint = $("#dumplingHint"), chip = sec && $(".name--dumpling", sec), work = sec && $(".work", sec), media = work && $(".media", work);
-    if (!sec || !hint || !chip || !media) return;
+    var sec = $("#dumpling"), chip = sec && $(".name--dumpling", sec), work = sec && $(".work", sec), media = work && $(".media", work), hint = $("#dumplingHint");
+    if (!sec || !chip || !media) return;
     var NS = "http://www.w3.org/2000/svg", LEAF = ["#1FA35C", "#127A40", "#7FCB6A", "#0C5B33"], JX = 70 / 240, JY = 90 / 220;
     var planter = $(".planter", chip);
     var svg = document.createElementNS(NS, "svg"), lineG = document.createElementNS(NS, "g"), leafG = document.createElementNS(NS, "g");
@@ -894,7 +834,7 @@
       return d;
     }
 
-    var total = 0, stops = [0, 0, 0, 0], leaves = [], curls = [], flowers = [], D = 0, stage = 0, raf = 0, began = false;
+    var total = 0, ls = [], ks = [], leaves = [], curls = [], flowers = [], D = -1, raf = 0;
     function layout() {
       var W = sec.clientWidth, H = sec.offsetHeight, sr = sec.getBoundingClientRect();
       svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.style.height = H + "px";
@@ -905,27 +845,28 @@
       var words = [".kicker", ".voice", ".more"].map(function (s) { var r = R($(s, sec)); return { l: r.l - 8, r: r.r + 8, t: r.t - 8, b: r.b + 8 }; });
       var clear = function () { for (var i = 0; i < arguments.length; i++) { var p = arguments[i]; if (words.some(function (w) { return p.x > w.l && p.x < w.r && p.y > w.t && p.y < w.b; })) return false; } return true; };
       var a = { x: A.l + A.w * JX, y: A.t + A.h * JY }, b = { x: B.l + B.w * JX, y: B.t + B.h * JY };
+      // each waypoint carries the scroll depth at which the tip reaches it: its own height, never going back
       var rand = rng(1208), pts = [], flip = 1, at = {};
-      var add = function (x, y, name) { pts.push({ x: x, y: y }); if (name) at[name] = pts.length - 1; };
+      var add = function (x, y, name) { pts.push({ x: x, y: y, k: Math.max(y, pts.length ? pts[pts.length - 1].k : -Infinity) }); if (name) at[name] = pts.length - 1; };
       var sway = function (to) { var from = pts[pts.length - 1].y, n = Math.floor((to - from) / 280); for (var i = 1; i <= n; i++) { flip = -flip; add(lane + flip * (phone ? 3 : 9 + rand() * 9), from + ((to - from) * i) / (n + 1)); } };
       // out from behind the name, down the margin, into each cluster and back out, then a little further
       add(c.l + 4, c.t + c.h * 0.62);
-      add(lane, c.t + c.h * 0.62 + ap * 0.7, "sprout");
+      add(lane, c.t + c.h * 0.62 + ap * 0.7);
       sway(a.y - ap); add(lane, a.y - ap); add(a.x, a.y, "a"); add(lane, a.y + ap);
       sway(b.y - ap); add(lane, b.y - ap); add(b.x, b.y, "b"); add(lane, b.y + ap);
       add(lane + (phone ? 3 : 6), Math.min(H - 12, b.y + ap + 110));
 
-      var xs = [pts[0].x], ys = [pts[0].y], ls = [0], atWp = [0], len = 0, dd = "M" + f(pts[0].x) + "," + f(pts[0].y);
+      var xs = [pts[0].x], ys = [pts[0].y], atWp = [0], len = 0, dd = "M" + f(pts[0].x) + "," + f(pts[0].y);
+      ls = [0]; ks = [pts[0].k];
       for (var i = 0; i < pts.length - 1; i++) {
         var P = pts[i], Q = pts[i + 1], A0 = pts[i - 1] || { x: 2 * P.x - Q.x, y: 2 * P.y - Q.y }, B0 = pts[i + 2] || { x: 2 * Q.x - P.x, y: 2 * Q.y - P.y };
         var cc = seg(A0, P, Q, B0), n = Math.max(8, Math.ceil(Math.hypot(Q.x - P.x, Q.y - P.y) / 10)), prev = cc[0];
-        for (var j = 1; j <= n; j++) { var p = bez(cc, j / n); len += Math.hypot(p.x - prev.x, p.y - prev.y); xs.push(p.x); ys.push(p.y); ls.push(len); prev = p; }
+        for (var j = 1; j <= n; j++) { var p = bez(cc, j / n); len += Math.hypot(p.x - prev.x, p.y - prev.y); xs.push(p.x); ys.push(p.y); ls.push(len); ks.push(P.k + (Q.k - P.k) * (j / n)); prev = p; }
         atWp.push(len);
         dd += "C" + f(cc[1].x) + "," + f(cc[1].y) + " " + f(cc[2].x) + "," + f(cc[2].y) + " " + f(cc[3].x) + "," + f(cc[3].y);
       }
       total = len;
       [stem, shine].forEach(function (pth) { pth.setAttribute("d", dd); pth.setAttribute("pathLength", total.toFixed(2)); pth.style.strokeDasharray = total.toFixed(2) + " " + (total + 2).toFixed(2); });
-      stops = [atWp[at.sprout] + 70, atWp[at.a], atWp[at.b], total];
 
       // leaves along it, clear of the clusters and the words, alternating sides; now and then a tendril
       leafG.replaceChildren(); leaves = []; curls = [];
@@ -961,68 +902,96 @@
       // the growing tip ends in a curl
       addCurl(ls.length - 1, tangent(ls.length - 1) - 20, phone ? 7 : 10, false, 90);
       flowers = blooms.map(function (el, i) { return { el: el, at: near[i], open: el.hasAttribute("data-open") }; });
-      draw(true);
+      D = -1; draw();
     }
 
-    function draw(force) {
+    // how much of the vine is drawn: the length whose scroll depth is 62% down the window. The section's top is read
+    // live, so pictures loading above it never leave the vine out of step
+    function drawnAt() {
+      if (reduce) return total;
+      var target = innerHeight * 0.62 - sec.getBoundingClientRect().top;
+      if (!ks.length || target <= ks[0]) return 0;
+      if (target >= ks[ks.length - 1]) return total;
+      var lo = 0, hi = ks.length - 1;
+      while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (ks[mid] <= target) lo = mid; else hi = mid; }
+      var t = ks[hi] === ks[lo] ? 0 : (target - ks[lo]) / (ks[hi] - ks[lo]);
+      return ls[lo] + (ls[hi] - ls[lo]) * t;
+    }
+    function draw() {
+      raf = 0;
+      var to = drawnAt();
+      if (Math.abs(to - D) < 0.25) return;
+      D = to;
       var off = (D <= 0 ? total + 1 : total - D).toFixed(2);
       stem.style.strokeDashoffset = off; shine.style.strokeDashoffset = off;
       leaves.forEach(function (l) {
         var s = Math.max(0, Math.min(1, (D - l.at) / 70));
-        if (!force && Math.abs(s - l.s) < 0.01 && !(s === 1 && l.s !== 1) && !(s === 0 && l.s !== 0)) return;
+        if (Math.abs(s - l.s) < 0.01 && !(s === 1 && l.s !== 1) && !(s === 0 && l.s !== 0)) return;
         l.s = s;
         // a leaf unfurls from its base: it grows and swings out from against the stem
         l.g.setAttribute("transform", l.base + " rotate(" + ((1 - s) * -60).toFixed(1) + ") scale(" + (0.02 + s * 0.98).toFixed(3) + ")");
       });
       curls.forEach(function (c) {
         var s = Math.max(0, Math.min(1, (D - c.at) / 90));
-        if (!force && Math.abs(s - c.s) < 0.01 && !(s === 1 && c.s !== 1) && !(s === 0 && c.s !== 0)) return;
+        if (Math.abs(s - c.s) < 0.01 && !(s === 1 && c.s !== 1) && !(s === 0 && c.s !== 0)) return;
         c.s = s; c.p.style.strokeDashoffset = (1 - s).toFixed(3); c.p.style.visibility = s > 0 ? "visible" : "hidden";
       });
-      // a cluster grows once the vine reaches it, and folds away if the vine is cut back well past it
+      // a cluster grows once the vine reaches it, and folds away if the vine draws back well past it,
+      // so a scroll that hovers at the point doesn't flicker it
       flowers.forEach(function (fl) {
-        var open = fl.open ? D > Math.max(0, fl.at - 60) : D >= fl.at - 1;
+        var open = reduce || (fl.open ? D > Math.max(0, fl.at - 60) : D >= fl.at + 1);
         if (open === fl.open) return;
         fl.open = open; fl.el.toggleAttribute("data-open", open);
       });
     }
+    var ask = function () { if (!raf) raf = requestAnimationFrame(draw); };
 
-    function growTo(to) {
-      cancelAnimationFrame(raf);
-      if (reduce) { D = to; draw(); return; }
-      var from = D, t0 = performance.now(), ms = Math.max(600, Math.min(1900, Math.abs(to - from) * 1.5));
-      (function step(now) {
-        var t = Math.min(1, (now - t0) / ms), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        D = from + (to - from) * e; draw();
-        if (t < 1) raf = requestAnimationFrame(step);
-      })(t0);
-    }
-    function setHint() {
-      if (stage >= 3) hint.innerHTML = 'In full bloom, the way it grows on Dumpling&rsquo;s home page. <button type="button" class="hint-btn" data-act="cut">Cut it back</button>';
-      else if (stage === 0) hint.innerHTML = '<button type="button" class="hint-btn" data-act="grow">Grow the vine</button> or ' + press + " anywhere here";
-      else hint.innerHTML = '<button type="button" class="hint-btn" data-act="grow">Grow it more</button> · ' + stage + " of 3";
-    }
-    function grow() { if (stage >= 3) return; began = true; stage++; growTo(stops[stage]); setHint(); }
-    function cut() { stage = 0; growTo(stops[0]); setHint(); }
-    hint.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("[data-act]");
-      if (!b) return; e.stopPropagation();
-      if (b.dataset.act === "grow") grow(); else cut();
-    });
-    sec.addEventListener("click", function (e) { if (interactive(e.target)) return; grow(); });
-
-    layout(); setHint();
-    if (reduce) { stage = 3; D = total; if (planter) planter.setAttribute("data-open", ""); draw(true); setHint(); }
-    else once(sec, function () {
-      if (planter) planter.setAttribute("data-open", "");
-      // the first shoot comes out on its own, once the flowers on the name have opened
-      setTimeout(function () { if (!began) growTo(stops[0]); }, 900);
-    }, 0.35);
+    layout();
+    // the flowers on the name open as the section comes in
+    if (planter) { if (reduce) planter.setAttribute("data-open", ""); else once(sec, function () { planter.setAttribute("data-open", ""); }, 0.2); }
+    if (!reduce) addEventListener("scroll", ask, { passive: true });
     var pending = 0;
-    var relayout = function () { cancelAnimationFrame(pending); pending = requestAnimationFrame(function () { cancelAnimationFrame(raf); layout(); D = began || reduce ? stops[stage] : D > 0 ? stops[0] : 0; draw(true); }); };
+    var relayout = function () { cancelAnimationFrame(pending); pending = requestAnimationFrame(layout); };
     // the picture loading, the fonts arriving and the window changing all move the margin: lay it out again
     if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(sec);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
     addEventListener("resize", relayout);
+
+    // ---- its light and dark: Dumpling's own two palettes, its two home pages, and its own switch in the picture ----
+    var img = $("img", media), dark = true;
+    var THEMES = {
+      dark: { bg: sec.dataset.bg, fg: sec.dataset.fg, muted: sec.dataset.muted, accent: sec.dataset.accent, src: img.getAttribute("src"), alt: img.getAttribute("alt") },
+      light: { bg: "#F4F4EF", fg: "#121210", muted: "rgba(18,18,16,.6)", accent: "#DD3312", src: "assets/img/dumpling/light.jpg", alt: "Dumpling\u2019s home page in light mode: get clear feedback from every tester, above the app\u2019s review screen" }
+    };
+    // the switch, laid over the sun (or moon) in the picture's own nav
+    var sw = document.createElement("button");
+    sw.type = "button"; sw.className = "dl-switch";
+    media.appendChild(sw);
+    // the other picture, fetched once the section is near, so the switch never shows a blank
+    once(sec, function () { var im = new Image(); im.src = THEMES.light.src; }, 0.01);
+    function setHint() {
+      if (!hint) return;
+      hint.innerHTML = "Dumpling comes in dark and light. " + '<button type="button" class="hint-btn" data-act="theme">' + (dark ? "Turn the lights on" : "Turn them off") + "</button>";
+    }
+    function theme(toDark) {
+      dark = toDark;
+      var t = THEMES[dark ? "dark" : "light"];
+      root.classList.add("no-tx");
+      sec.dataset.bg = t.bg; sec.dataset.fg = t.fg; sec.dataset.muted = t.muted; sec.dataset.accent = t.accent;
+      sec.classList.toggle("is-light", !dark);
+      img.src = t.src; img.alt = t.alt;
+      sw.setAttribute("aria-label", dark ? "Switch Dumpling to light" : "Switch Dumpling to dark");
+      paint(); setHint();
+      void root.offsetWidth;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove("no-tx"); }); });
+    }
+    sw.addEventListener("click", function (e) { e.stopPropagation(); theme(!dark); });
+    if (hint) hint.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-act]");
+      if (!b) return; e.stopPropagation(); theme(!dark);
+    });
+    sw.setAttribute("aria-label", "Switch Dumpling to light");
+    setHint();
   })();
 
   /* ================= the drawn hand: the name, the nav, the marks and the buttons ================= */
