@@ -119,7 +119,9 @@ a:hover > .ul path, button:hover > .ul path, a:focus-visible > .ul path { stroke
 .name:hover { opacity: .86; }
 .name--chalk { padding-inline: .04em; font-family: "Londrina Solid", var(--sans); font-weight: 900; color: #1F43D9; letter-spacing: .01em; filter: url(#cr-text); font-size: 1.1em; line-height: .95; }
 .name--redbrick { background: #FFF3E6; color: #A3381D; border-radius: .1em; font-weight: 600; }
-.name--dumpling { background: #F26B3A; color: #fff; border-radius: 999px; font-weight: 600; }
+/* Dumpling: its wordmark as its own header shows it, the red bun and "dumpling" in Fraunces on white */
+.name--dumpling { padding: .02em .3em .1em .24em; background: #FFFFFF; color: #121210; border-radius: .14em; font-family: "Fraunces", Georgia, serif; font-weight: 540; font-variation-settings: "SOFT" 100, "WONK" 0; letter-spacing: -.02em; }
+.name--dumpling::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .14em; vertical-align: -.02em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='0' y='0' width='32' height='32'%3E%3Crect width='32' height='32' fill='white'/%3E%3Cpath d='M15.9 8.3L14.6 8.6L13.4 9L12.2 9.5L11.1 10.1L10 10.8L9.1 11.7L8.2 12.6L7.4 13.7A0.95 0.95 0 0 0 9 14.7L9 14.7L9.6 13.7L10.3 12.7L11 11.9L11.8 11.1L12.7 10.4L13.8 9.8L14.9 9.3L16.1 8.9Z' fill='black'/%3E%3Cpath d='M15.8 8.4L15 9.1L14.2 9.9L13.5 10.8L13 11.7L12.5 12.7L12.1 13.7L11.8 14.8L11.7 16A0.95 0.95 0 0 0 13.5 16L13.5 16L13.6 15L13.7 14.1L13.9 13.1L14.1 12.2L14.5 11.3L15 10.5L15.5 9.6L16.2 8.8Z' fill='black'/%3E%3Cpath d='M15.7 8.6L15.7 9.5L15.7 10.4L15.8 11.4L15.9 12.4L16 13.4L16.2 14.5L16.4 15.6L16.7 16.7A0.95 0.95 0 0 0 18.5 16.1L18.5 16.1L18.1 15.1L17.8 14.1L17.4 13.1L17.1 12.1L16.9 11.2L16.7 10.3L16.5 9.4L16.3 8.6Z' fill='black'/%3E%3Cpath d='M15.9 8.8L16.7 9.5L17.6 10.1L18.4 10.9L19.2 11.7L19.9 12.5L20.6 13.5L21.3 14.5L22 15.5A0.95 0.95 0 0 0 23.6 14.5L23.6 14.5L22.7 13.4L21.9 12.4L21 11.5L20 10.7L19.1 10L18.1 9.4L17.1 8.8L16.1 8.4Z' fill='black'/%3E%3C/mask%3E%3Cg mask='url(%23m)' fill='%23DD3312'%3E%3Cpath d='M16 7.6C24.4 7.6 30 14 30 20.2C30 24.3 27.3 26.8 23.2 26.8H8.8C4.7 26.8 2 24.3 2 20.2C2 14 7.6 7.6 16 7.6Z'/%3E%3Cpath d='M13.6 9C13.9 6.4 14.8 4.6 16 4.6C17.2 4.6 18.1 6.4 18.4 9Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
 .name--cohort { position: relative; margin-left: .16em; padding-inline: .44em; background: #fff; color: #1C34F5; border-radius: .66em; font-weight: 600; }
 .name--cohort::after { content: ""; position: absolute; left: -.13em; bottom: 0; width: .4em; height: .4em; background: #fff; border-bottom-right-radius: .4em; }
 .name--kulture {
@@ -392,3 +394,29 @@ a:hover > .ul path, button:hover > .ul path, a:focus-visible > .ul path { stroke
 .flood.is-up { transform: translateY(0); }
 .no-tx, .no-tx * { transition: none !important; }
 
+
+/* ---------- Haven: its title, and the kingdom you keep VYBE's clouds off (site.js) ---------- */
+/* the game's title type, ink on its paper */
+.name--haven { padding: .04em .3em .1em; font-family: "Lilita One", var(--sans); font-weight: 400; color: #1D2A20; background: #F3F5EE; border-radius: .22em; letter-spacing: .01em; }
+.keep { position: relative; height: 176px; margin: 34px auto 0; color: var(--fg); }
+.keep svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.keep path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.keep .bk, .keep .win { fill: var(--bg); }
+.keep .fl { fill: var(--accent); }
+/* VYBE's pink: the well's roof, the clouds, and the windows of anyone hooked */
+.keep .pk, .keep .is-hooked .win { fill: #E26BB3; }
+.keep .cl { fill: #E26BB3; stroke: none; }
+.keep .hv-in { transform-box: fill-box; transform-origin: 50% 70%; animation: hv-in .32s steps(4, end) both; }
+.keep .hv-puff { transform-box: fill-box; transform-origin: center; animation: hv-puff .5s steps(5, end) forwards; }
+@keyframes hv-in { from { transform: scale(.2); } }
+@keyframes hv-puff { to { transform: translate(var(--dx), var(--dy)) scale(0); } }
+/* what your people say, in the game's own card */
+.hv-say {
+  position: absolute; z-index: 1; padding: 5px 11px 6px; white-space: nowrap; pointer-events: none;
+  font: 400 16px/1.1 "Lilita One", var(--sans); letter-spacing: .01em; color: #1D2A20; background: #FFFFFF; border-radius: 10px;
+  transform: translate(-50%, -100%); animation: callpop .3s steps(3, end) both;
+}
+.hv-say::after { content: ""; position: absolute; left: calc(50% - 6px); top: 100%; border: 6px solid transparent; border-top-color: #FFFFFF; border-bottom: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .keep .hv-in, .keep .hv-puff, .hv-say { animation: none; }
+}

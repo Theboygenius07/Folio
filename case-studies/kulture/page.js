@@ -134,9 +134,9 @@ function hero() {
 
   /* tiers, js/main.js:255-258 and 263-280 */
   const tierData = {
-    earlybird: { label: "EARLY BIRD", code: "KULTURE25 · EB · OJO" },
-    vip: { label: "VIP", code: "KULTURE25 · VIP · OJO" },
-    table: { label: "TABLE", code: "KULTURE25 · TBL · OJO" },
+    earlybird: { label: "EARLY BIRD", code: "KULTURE26 · EB · OJO" },
+    vip: { label: "VIP", code: "KULTURE26 · VIP · OJO" },
+    table: { label: "TABLE", code: "KULTURE26 · TBL · OJO" },
   };
   const tierVal = $("#ticketTierVal"), stubTier = $("#stubTier"), code = $("#ticketCode");
   const tabs = $(".tabs", fig);
@@ -236,7 +236,7 @@ function anatomy() {
 
   // 3. gate, departs, date
   const gate = part([[PAD - 4, 150, 362, 40]], [PAD - 10, 146, 374, 48]);
-  [["GATE", "A1", PAD], ["DEPARTS", "21:00", 144], ["DATE", "JUL 2025", 280]].forEach(([l, v, x]) => {
+  [["GATE", "A1", PAD], ["DEPARTS", "21:00", 144], ["DATE", "JUL 2026", 280]].forEach(([l, v, x]) => {
     T(gate.built, x, 164, l, 11, "fu ink-2", { "letter-spacing": 2 });
     T(gate.built, x, 184, v, 17, "fd ink");
   });
@@ -251,7 +251,7 @@ function anatomy() {
   const qg = el("g", { class: "ink" }, qr.built);
   const u = 70 / 21;
   QR.forEach(([x, y, w, h]) => el("rect", { x: PAD + x * u, y: 208 + y * u, width: w * u, height: h * u }, qg));
-  T(qr.built, PAD + 88, 230, "KULTURE25 · VIP · OJO", 12, "fu ink", { "letter-spacing": 1 });
+  T(qr.built, PAD + 88, 230, "KULTURE26 · VIP · OJO", 12, "fu ink", { "letter-spacing": 1 });
   T(qr.built, PAD + 88, 250, "SCAN TO VERIFY", 11, "fu ink-2", { "letter-spacing": 1.5 });
 
   // 6. the stub
@@ -263,7 +263,7 @@ function anatomy() {
   el("line", { x1: STUB_X + 20, y1: 128, x2: W - 20, y2: 128, stroke: "var(--rule)", "stroke-width": 1.2 }, stub.built);
   const stubTier = T(stub.built, STUB_X + 20, 160, "VIP", 20, "fd red");
   T(stub.built, STUB_X + 20, 186, "YOUR NAME", 12, "fu ink", { "letter-spacing": 1 });
-  T(stub.built, STUB_X + 20, 210, "JUL 2025", 11, "fu ink-2", { "letter-spacing": 2 });
+  T(stub.built, STUB_X + 20, 210, "JUL 2026", 11, "fu ink-2", { "letter-spacing": 2 });
   const bg = el("g", { class: "ink" }, stub.built);
   BARS.forEach(([x, w]) => el("rect", { x: STUB_X + 20 + x * 2.8, y: 255, width: w * 2.8, height: 32 }, bg));
   T(stub.built, STUB_X + 20, 304, "OJO LAG · JUL25", 10, "fu ink-2", { "letter-spacing": 1 });
@@ -1027,9 +1027,9 @@ function lineup() {
    Fig. 9: the printed passes. tickets/generate.js buildSVG(), in the browser
    ------------------------------------------------------------------ */
 const TIERS = [
-  { id: "regular", label: "REGULAR", code: "KULTURE25 · REG · OJO", bg: "#EDD9A3", text: "#0E1807", accent: "#C01920", rule: "rgba(14,24,7,0.15)", muted: "rgba(14,24,7,0.45)" },
-  { id: "vip", label: "VIP", code: "KULTURE25 · VIP · OJO", bg: "#080C05", text: "#EDD9A3", accent: "#C01920", rule: "rgba(237,217,163,0.15)", muted: "rgba(237,217,163,0.45)" },
-  { id: "table", label: "TABLE", code: "KULTURE25 · TBL · OJO", bg: "#C01920", text: "#EDD9A3", accent: "#080C05", rule: "rgba(237,217,163,0.2)", muted: "rgba(237,217,163,0.5)" },
+  { id: "regular", label: "REGULAR", code: "KULTURE26 · REG · OJO", bg: "#EDD9A3", text: "#0E1807", accent: "#C01920", rule: "rgba(14,24,7,0.15)", muted: "rgba(14,24,7,0.45)" },
+  { id: "vip", label: "VIP", code: "KULTURE26 · VIP · OJO", bg: "#080C05", text: "#EDD9A3", accent: "#C01920", rule: "rgba(237,217,163,0.15)", muted: "rgba(237,217,163,0.45)" },
+  { id: "table", label: "TABLE", code: "KULTURE26 · TBL · OJO", bg: "#C01920", text: "#EDD9A3", accent: "#080C05", rule: "rgba(237,217,163,0.2)", muted: "rgba(237,217,163,0.5)" },
 ]; // tickets/generate.js:42-73
 
 function buildSVG(tier) {
@@ -1065,7 +1065,7 @@ function buildSVG(tier) {
   <text x="144" y="163" ${FU} font-size="8" fill="${muted}" letter-spacing="2">DEPARTS</text>
   <text x="144" y="182" ${FD} font-size="17" fill="${text}">21:00</text>
   <text x="280" y="163" ${FU} font-size="8" fill="${muted}" letter-spacing="2">DATE</text>
-  <text x="280" y="182" ${FD} font-size="17" fill="${text}">JUL 2025</text>
+  <text x="280" y="182" ${FD} font-size="17" fill="${text}">JUL 2026</text>
   <text x="420" y="163" ${FU} font-size="8" fill="${muted}" letter-spacing="2">CLASS</text>
   <text x="420" y="182" ${FD} font-size="17" fill="${text}">${label}</text>
   <line x1="${PAD}" y1="198" x2="${PERF_X - 20}" y2="198" stroke="${rule}" stroke-width="1"/>
@@ -1078,7 +1078,7 @@ function buildSVG(tier) {
   <text x="${STUB_X + 20}" y="114" ${FU} font-size="10" fill="${text}" letter-spacing="2.5">PASS</text>
   <line x1="${STUB_X + 20}" y1="128" x2="${W - 20}" y2="128" stroke="${rule}" stroke-width="1"/>
   <text x="${STUB_X + 20}" y="160" ${FD} font-size="20" fill="${text}">${label}</text>
-  <text x="${STUB_X + 20}" y="200" ${FU} font-size="9" fill="${muted}" letter-spacing="2">JUL 2025</text>
+  <text x="${STUB_X + 20}" y="200" ${FU} font-size="9" fill="${muted}" letter-spacing="2">JUL 2026</text>
   <text x="${STUB_X + 20}" y="230" ${FU} font-size="8" fill="${muted}" letter-spacing="1.5">ADMITS ONE</text>
   <g fill="${text}">${barRects}</g>
   <text x="${BAR_X_START}" y="${BAR_Y + BAR_H + 14}" ${FU} font-size="7" fill="${muted}" letter-spacing="1">OJO LAG · JUL25</text>

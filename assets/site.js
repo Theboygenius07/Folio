@@ -575,6 +575,224 @@
     addEventListener("resize", function () { if (city.clientWidth !== W) size(); });
   })();
 
+  /* ---------- Haven: VYBE's clouds drift over the kingdom, and every click says no ----------
+     The kingdom, drawn: the palisade, the castle, the houses and VYBE's well. Pink clouds puff out of the well and drift
+     to someone's house; if one settles there, the windows go pink and that person is hooked. Every click says no, in the
+     game's own words: the cloud nearest a house bursts. A settled cloud can still be cleared, the way the game asks you
+     to get everyone off the clouds. Asked for less motion, the clouds hold still over the houses and burst at once. */
+  (function () {
+    var sec = $("#haven"), keep = $("#keep"), hint = $("#havenHint");
+    if (!sec || !keep || !hint) return;
+    var H = 176, SAY = ["Not today!", "No thanks, I’m good!"];
+    var W = 0, G = H - 10, sky = null, homes = [], spout = null, clouds = [], bubble = null, bubbleT = 0;
+    var per = 6, spawned = 0, said = 0, nextAt = 0, clock = 0, last = 0, raf = 0;
+    var began = false, ended = false, acted = false, visible = false;
+    var seed = 5, rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    var R = function (x, y, w, h) { return "M" + f(x) + " " + f(y) + "h" + f(w) + "v" + f(h) + "h" + f(-w) + "Z"; };
+    var P = function (d, cls) { return '<path d="' + d + '"' + (cls ? ' class="' + cls + '"' : "") + "/>"; };
+    var CLOUD = "M-18 9Q-26 9-24 2Q-23-5-15-4Q-13-14-3-12Q3-19 10-11Q19-12 19-3Q26-2 24 5Q23 10 16 9Z";
+
+    // the buildings, each drawn from its left edge on the ground line; a home is somewhere a cloud can settle
+    function tower(x) {
+      return { w: 34, svg: P(R(x, G - 92, 34, 92), "bk") + P("M" + x + " " + (G - 92) + "v-9h7v5h6v-5h8v5h6v-5h7v9", "bk") +
+        P(R(x + 15, G - 74, 4, 12) + "M" + x + " " + (G - 58) + "h34M" + (x + 11) + " " + G + "v-13q6-8 12 0v13") };
+    }
+    function castle(x, cw) {
+      var t = Math.round(cw * 0.2), c = Math.round(cw * 0.27), cx = x + cw / 2, cren = "";
+      for (var k = x + t; k < x + cw - t - 6; k += 12) cren += "M" + k + " " + (G - 62) + "v-6h6v6";
+      var side = function (sx) {
+        return P(R(sx, G - 84, t, 84), "bk") + P("M" + (sx - 4) + " " + (G - 84) + "L" + f(sx + t / 2) + " " + (G - 106) + "L" + (sx + t + 4) + " " + (G - 84) + "Z", "bk") +
+          P(R(sx + t / 2 - 2, G - 70, 4, 11), "win");
+      };
+      return { w: cw, home: { cx: x + t / 2, top: G - 106 },
+        svg: P(cren, "bk") + P(R(x + t - 4, G - 62, cw - 2 * t + 8, 62), "bk") +
+          P(R(cx - c / 2, G - 112, c, 50), "bk") + P("M" + f(cx - c / 2 - 5) + " " + (G - 112) + "L" + f(cx) + " " + (G - 144) + "L" + f(cx + c / 2 + 5) + " " + (G - 112) + "Z", "bk") +
+          P("M" + f(cx) + " " + (G - 144) + "v-12") + P("M" + f(cx) + " " + (G - 156) + "l14 4l-14 4Z", "fl") +
+          P(R(cx - 4, G - 102, 8, 12), "win") + P(R(cx - c / 2 - 14, G - 46, 8, 10), "win") + P(R(cx + c / 2 + 6, G - 46, 8, 10), "win") +
+          P("M" + f(cx - 9) + " " + G + "v-17q9-12 18 0v17", "bk") + side(x) + side(x + cw - t) };
+    }
+    function house(x, v) {
+      var w = v === 2 ? 58 : 46, m = w / 2;
+      return { w: w, home: { cx: x + m, top: G - 58 - (v === 2 ? 3 : 0) },
+        svg: (v === 1 ? P(R(x + w - 14, G - 58, 7, 16), "bk") : "") +
+          P(R(x, G - 34, w, 34), "bk") + P("M" + (x - 5) + " " + (G - 33) + "L" + (x + m) + " " + (G - 58 - (v === 2 ? 3 : 0)) + "L" + (x + w + 5) + " " + (G - 33) + "Z", "bk") +
+          P(R(x + w - 19, G - 26, 11, 10), "win") + (v === 2 ? P(R(x + 8, G - 26, 11, 10), "win") : "") +
+          P("M" + (x + w - 13.5) + " " + (G - 26) + "v10M" + (x + w - 19) + " " + (G - 21) + "h11" + (v === 2 ? "M" + (x + 13.5) + " " + (G - 26) + "v10M" + (x + 8) + " " + (G - 21) + "h11" : "") +
+            (v === 2 ? R(x + m - 5, G - 19, 10, 19) : R(x + 8, G - 19, 10, 19))) };
+    }
+    function market(x) {
+      var sc = ""; for (var k = 0; k < 6; k++) sc += "q5 6 10 0";
+      return { w: 54, svg: P("M" + (x + 3) + " " + G + "V" + (G - 30) + "M" + (x + 51) + " " + G + "V" + (G - 30)) + P(R(x, G - 14, 54, 14), "bk") +
+        P("M" + (x - 3) + " " + (G - 30) + "h60l-6-12h-48Z", "bk") + P("M" + (x - 3) + " " + (G - 30) + sc) + P("M" + (x + 12) + " " + (G - 14) + "v-6h9v6M" + (x + 30) + " " + (G - 14) + "v-5h8v5") };
+    }
+    function vybeWell(x) {
+      spout = { x: x + 20, y: G - 76, l: x };
+      return { w: 40, svg: P("M" + (x + 4) + " " + (G - 22) + "V" + (G - 48) + "M" + (x + 36) + " " + (G - 22) + "V" + (G - 48) + "M" + (x + 4) + " " + (G - 40) + "h32M" + (x + 20) + " " + (G - 40) + "v10") +
+        P(R(x + 16, G - 30, 8, 6), "bk") + P(R(x, G - 20, 40, 20), "bk") + P("M" + x + " " + (G - 20) + "q20-8 40 0q-20 8-40 0Z", "bk") +
+        P("M" + x + " " + (G - 10) + "h40M" + (x + 11) + " " + (G - 16) + "v6M" + (x + 28) + " " + (G - 16) + "v6M" + (x + 19) + " " + (G - 10) + "v10M" + (x + 33) + " " + (G - 10) + "v10") +
+        P("M" + (x - 6) + " " + (G - 46) + "L" + (x + 20) + " " + (G - 64) + "L" + (x + 46) + " " + (G - 46) + "Z", "pk") };
+    }
+
+    function build() {
+      W = keep.clientWidth;
+      var plan = W >= 760 ? [tower, function (x) { return castle(x, 150); }, house, house, function (x) { return house(x, 2); }, market, house, tower, vybeWell]
+        : W >= 560 ? [function (x) { return castle(x, 130); }, house, function (x) { return house(x, 2); }, market, house, vybeWell]
+        : [function (x) { return castle(x, 108); }, house, function (x) { return house(x, 2); }, vybeWell];
+      var parts = plan.map(function (mk, i) { return mk === house ? house(0, i % 2) : mk(0); }); // measured at 0, drawn in place below
+      var used = parts.reduce(function (a, p) { return a + p.w; }, 0), gap = (W - 16 - used) / (parts.length - 1), x = 8, art = "";
+      homes = [];
+      plan.forEach(function (mk, i) {
+        var p = mk === house ? house(Math.round(x), i % 2) : mk(Math.round(x));
+        if (p.home) homes.push({ cx: p.home.cx, top: p.home.top, n: 0, b: i });
+        art += '<g class="bld">' + p.svg + "</g>";
+        x += p.w + gap;
+      });
+      // the palisade the game rings Haven with, behind everything
+      var stakes = "";
+      for (var s = 2; s < W - 6; s += 11) if (s < spout.l - 10 || s > spout.l + 44) stakes += "M" + s + " " + G + "V" + (G - 22) + "l3.5-6l3.5 6V" + G + "Z";
+      var boilAnim = reduce ? "" : '<animate attributeName="seed" values="2;8;13;19" dur="0.6s" calcMode="discrete" repeatCount="indefinite"/>';
+      keep.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true" focusable="false">' +
+        '<defs><filter id="hv-wob" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="2">' + boilAnim + '</feTurbulence><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>' +
+        '<g filter="url(#hv-wob)">' + P(stakes, "bk") + P("M0 " + (G - 8) + "H" + W + "M0 " + (G - 16) + "H" + W) + art + P("M0 " + G + "H" + W) + "</g>" +
+        '<g class="sky"></g></svg>';
+      sky = $(".sky", keep);
+      var blds = keep.querySelectorAll(".bld");
+      homes.forEach(function (h) { h.el = blds[h.b]; });
+      per = W >= 560 ? 6 : 4;
+      if (reduce) per = Math.min(per, homes.length);
+    }
+
+    // a cloud: puffs out of the well, drifts along an arc to its house, bobbing; settles if nobody says no in time
+    function spawn() {
+      spawned++;
+      var free = homes.filter(function (h) { return !h.n && !clouds.some(function (c) { return c.home === h; }); });
+      if (!free.length) free = homes.filter(function (h) { return !h.n; });
+      if (!free.length) free = homes;
+      var h = free[Math.floor(rnd() * free.length)], c = { home: h, p: 0, ph: rnd() * 6, s: 0.92 + rnd() * 0.22, fx: rnd() < 0.5 ? -1 : 1, set: false };
+      c.sx = spout.x; c.sy = spout.y; c.tx = h.cx; c.ty = Math.max(18, h.top - 16);
+      c.len = Math.abs(c.tx - c.sx) + 40;
+      c.el = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      c.el.innerHTML = '<g class="' + (reduce ? "" : "hv-in") + '"><g filter="url(#hv-wob)"><path class="cl" filter="url(#cr-fill)" d="' + CLOUD + '"/><path d="' + CLOUD + '"/></g></g>';
+      sky.appendChild(c.el);
+      if (reduce) { c.p = 1; c.ty -= 6; }
+      clouds.push(c); place(c);
+    }
+    function pos(c) {
+      var e = c.p, x = c.sx + (c.tx - c.sx) * e, y = c.sy + (c.ty - c.sy) * e - Math.sin(Math.PI * e) * 22;
+      if (!c.set && !reduce) y += Math.sin(c.ph + clock * 3.2) * 2.5;
+      return { x: x, y: Math.max(16, y) };
+    }
+    function place(c) { var q = pos(c); c.el.setAttribute("transform", "translate(" + f(q.x) + " " + f(q.y) + ") scale(" + (c.fx * c.s).toFixed(2) + " " + c.s.toFixed(2) + ")"); }
+    function settle(c) {
+      c.set = true; c.home.n++;
+      if (c.home.n > 1) c.ty -= 12 * (c.home.n - 1);
+      c.home.el.classList.add("is-hooked");
+      place(c); setHint();
+    }
+
+    function frame(t) {
+      raf = 0;
+      var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+      clock += dt;
+      if (spawned < per && clock >= nextAt) { spawn(); nextAt = clock + 2.6; }
+      var speed = Math.max(W / 8, 64);
+      clouds.forEach(function (c) {
+        if (c.set) return;
+        c.p = Math.min(1, c.p + speed * dt / c.len);
+        if (c.p >= 1) settle(c); else place(c);
+      });
+      check();
+      if (running()) raf = requestAnimationFrame(frame);
+    }
+    // only while there's a cloud in the air or one still to come, and only while you can see it
+    function running() { return !reduce && visible && began && (spawned < per || clouds.some(function (c) { return !c.set; })); }
+    function loop() { if (!raf && running()) { last = 0; raf = requestAnimationFrame(frame); } }
+    function check() {
+      if (!ended && spawned >= per && !clouds.some(function (c) { return !c.set; })) { ended = true; setHint(); }
+    }
+
+    function start() {
+      if (began) return;
+      began = true; ended = false; spawned = 0; said = 0; clock = 0; nextAt = 0.6;
+      if (reduce) { while (spawned < per) spawn(); }
+      setHint(); loop();
+    }
+    function say(x, y, words) {
+      if (bubble) bubble.remove();
+      clearTimeout(bubbleT);
+      bubble = document.createElement("span");
+      bubble.className = "hv-say"; bubble.textContent = words;
+      bubble.style.left = Math.max(70, Math.min(W - 70, x)) + "px"; bubble.style.top = Math.max(30, y - 18) + "px";
+      keep.appendChild(bubble);
+      var b = bubble; bubbleT = setTimeout(function () { b.remove(); if (bubble === b) bubble = null; }, 1300);
+    }
+    function burst(q) {
+      if (reduce) return;
+      var g = document.createElementNS("http://www.w3.org/2000/svg", "g"), h = "";
+      for (var k = 0; k < 6; k++) {
+        var a = k / 6 * Math.PI * 2 + rnd() * 0.6, d = 16 + rnd() * 12;
+        h += '<circle class="cl hv-puff" cx="' + f(q.x + Math.cos(a) * 6) + '" cy="' + f(q.y + Math.sin(a) * 4) + '" r="' + f(5 + rnd() * 3) + '" style="--dx:' + f(Math.cos(a) * d) + "px;--dy:" + f(Math.sin(a) * d * 0.7) + 'px"/>';
+      }
+      g.innerHTML = h; g.setAttribute("filter", "url(#cr-fill)");
+      sky.appendChild(g);
+      setTimeout(function () { g.remove(); }, 560);
+    }
+    // say no: the drifting cloud nearest its house goes first; with none drifting, help someone off theirs
+    function no() {
+      if (!began) start();
+      if (!clouds.length) { if (reduce || ended) return; }
+      acted = true;
+      var pick = null;
+      clouds.forEach(function (c) { if (!c.set && (!pick || c.len * (1 - c.p) < pick.len * (1 - pick.p))) pick = c; });
+      if (!pick) pick = clouds.filter(function (c) { return c.set; }).pop();
+      if (!pick) { setHint(); return; }
+      var q = pos(pick);
+      clouds.splice(clouds.indexOf(pick), 1);
+      pick.el.remove();
+      if (pick.set) { pick.home.n--; if (!pick.home.n) pick.home.el.classList.remove("is-hooked"); }
+      said++;
+      burst(q);
+      say(q.x, q.y - 12 * pick.s, pick.set ? "Off the clouds!" : SAY[said % 2 ? 0 : 1]);
+      if (reduce && !clouds.length) ended = true;
+      check(); setHint();
+    }
+    function again() {
+      clouds.forEach(function (c) { c.el.remove(); });
+      clouds = []; homes.forEach(function (h) { h.n = 0; h.el.classList.remove("is-hooked"); });
+      began = false; acted = false; start();
+    }
+
+    function setHint() {
+      var hooked = clouds.filter(function (c) { return c.set; }).length, btn = function (act, words) { return '<button type="button" class="hint-btn" data-act="' + act + '">' + words + "</button>"; }, t;
+      if (!began) t = "Haven is growing.";
+      else if (ended && !hooked) t = "Haven&rsquo;s clear. You said no " + said + (said === 1 ? " time. " : " times. ") + btn("again", "Another season");
+      else if (ended) t = hooked + (hooked === 1 ? " person" : " people") + " hooked. " + btn("no", "Get them off the clouds");
+      else if (!acted) t = "VYBE&rsquo;s clouds are drifting in. " + btn("no", "Say no") + " or " + press + " anywhere here";
+      else t = "Said no " + said + (said === 1 ? " time" : " times") + (hooked ? ", " + hooked + " hooked" : "") + ". " + btn("no", "Say no");
+      hint.innerHTML = t;
+    }
+
+    hint.setAttribute("aria-live", "polite");
+    hint.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("[data-act]");
+      if (!a) return; e.stopPropagation();
+      if (a.dataset.act === "no") no(); else if (a.dataset.act === "again") again();
+    });
+    sec.addEventListener("click", function (e) { if (!interactive(e.target)) no(); });
+    build(); setHint();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; if (visible) loop(); }); }).observe(keep);
+      once(keep, function () { setTimeout(start, 500); }, 0.6);
+    }
+    addEventListener("resize", function () {
+      if (keep.clientWidth === W) return;
+      var was = began;
+      clouds = []; began = false; ended = false; acted = false; spawned = 0; said = 0;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      build(); setHint(); if (was) start();
+    });
+  })();
+
   /* ================= the drawn hand: the name, the nav, the marks and the buttons ================= */
   var SVGNS = "http://www.w3.org/2000/svg", T0 = Date.now();
   // the crayon grains, on pages that don't carry them inline
