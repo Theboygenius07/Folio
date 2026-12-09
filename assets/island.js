@@ -573,5 +573,5 @@
   document.fonts?.addEventListener?.("loadingdone", () => { measure(); aim(); });
 
   window.__isle = { open, fold, say, unsay, show: (i) => show(i, true), xray: toggleXray, level: (l) => switchLevel(l), get state() { return { level, shape, current, w: S.w.v, h: S.h.v }; } };
-  console.log("%c✿ Seyi Ogundipe%c  You opened the console, so you build things too. Press ` for the island's x-ray, and 1-9 to jump between sections.", "font:700 13px ui-rounded,system-ui;color:#E4492A", "font:12px ui-monospace,monospace;color:inherit");
+  console.log(`%c✿ Seyi Ogundipe%c  You opened the console, so you build things too. Press \` for the island's x-ray${hasTracks ? `, 1-${Math.min(9, tracks.length)} to jump between sections` : ""}, and hold ⌥ for redlines. The island is /assets/island.js: springs, no library.`, "font:700 13px ui-rounded,system-ui;color:#E4492A", "font:12px ui-monospace,monospace;color:inherit");
 })();
