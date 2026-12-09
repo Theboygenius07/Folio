@@ -159,7 +159,8 @@
   const go = (id, smooth) => {
     if (id === "top") { window.scrollTo({ top: 0, behavior: smooth && !calm ? "smooth" : "auto" }); return true; }
     const t = document.getElementById(id);
-    if (!t) return false;
+    // On a page with sections the island owns the address: a link into a hidden section is its job.
+    if (!t || t.closest("[hidden]")) return false;
     t.scrollIntoView({ behavior: smooth && !calm ? "smooth" : "auto", block: "start" });
     return true;
   };
@@ -172,8 +173,9 @@
   let back = null;
   try { back = sessionStorage.getItem("return-to"); sessionStorage.removeItem("return-to"); } catch (err) {}
   const arrived = location.hash ? decodeURIComponent(location.hash.slice(1)) : back;
-  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  if (arrived) {
+  const sectioned = !!document.querySelector("[data-track]");
+  if (location.hash && !sectioned) history.replaceState(null, "", location.pathname + location.search);
+  if (arrived && !sectioned) {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     addEventListener("load", () => requestAnimationFrame(() => go(arrived, false)), { once: true });
   }

@@ -49,3 +49,42 @@
 @media (pointer: coarse), (max-width: 560px) {
   .dp-sev button { min-height: 40px; }
 }
+
+/* ============================================================
+   v3: the sectioned page (TL;DR, Design, Mobile, How it works)
+   ============================================================ */
+
+/* the TL;DR's picture: the laptop, with a phone stood in front of it */
+.lock { width: min(100%, 1120px); margin: 0 auto clamp(64px, 8vw, 112px); }
+.lock-stage { position: relative; padding: 0 9% 7% 0; }
+.lock-desk { width: 100%; }
+.lock-ph.ph { position: absolute; right: 0; bottom: 0; --ph-w: clamp(118px, 22vw, 262px); }
+
+/* the landing, on a laptop and a phone */
+.s > .land { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 3vw, 40px); align-items: end; width: min(100%, 1120px); margin: var(--gap-f) auto 0; }
+.land .ph { --ph-w: clamp(150px, 18vw, 230px); }
+
+/* everything the kit adds sits out of the reading column, with the same air as a figure */
+.s > :is(.anno, .spec, .film, .proto, .qr-row) { grid-column: 1 / -1; margin-top: var(--gap-f); }
+.s > .doors { margin-top: 4px; }
+.s > .film-bar { grid-column: 1 / -1; display: flex; justify-content: center; margin-top: 36px; }
+.s > .film-bar + .film, .s > .film-bar + .decs { margin-top: 40px; }
+.s > .rows + .qr-row { margin-top: clamp(64px, 8vw, 104px); }
+.dec-tool { margin: 18px 0 0; text-align: center; }
+.qr-row .touch-only { margin: 0; }
+
+/* the character */
+.bun .bun-dough { fill: #fbf1e3; }
+.bun .bun-cheek { fill: rgba(221, 51, 18, 0.22); }
+.bun .e-b { display: none; }
+.bun.is-alt .e-a { display: none; }
+.bun.is-alt .e-b { display: inline; }
+
+@media (max-width: 860px) {
+  .lock-stage { padding: 0 6% 10% 0; }
+  .s > .land { grid-template-columns: 1fr; justify-items: center; }
+}
+@media (max-width: 560px) {
+  .lock-stage { padding: 0 0 46% 0; }
+  .lock-ph.ph { --ph-w: 42vw; right: 4%; }
+}
