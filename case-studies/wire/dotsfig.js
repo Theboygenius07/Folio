@@ -1,6 +1,6 @@
-/* Fig. 8: both dot grids, opened up. The fields are dots.js (ports of HeroParticles.tsx
-   and RepelDotGrid.tsx). On top: the radius each one uses, the real pointer (a cross),
-   the eased pointer HeroParticles actually measures from (the ring's centre), and two
+/* Both dot grids, opened up. The fields are dots.js (ports of the brightening field and
+   the repelling grid). On top: the radius each one uses, the real pointer (a cross),
+   the eased pointer the brightening field measures from (the ring's centre), and two
    plots: the falloff by distance and how far behind the easing runs. */
 import { S, $, $$, svgEl, tabs, clamp, playGate } from "./util.js";
 import { brightGrid, repelGrid, track, BRIGHT, REPEL } from "./dots.js";
@@ -42,8 +42,8 @@ export function initDots(fig) {
   });
   box.addEventListener("blur", () => { pointer = null; });
 
-  // reduced motion: HeroParticles holds the breathing still (HeroParticles.tsx:86) and
-  // RepelDotGrid turns the repel off (RepelDotGrid.tsx:55). Play turns both back on.
+  // reduced motion: the brightening field holds its breathing still and
+  // the repelling grid turns its push off. Play turns both back on.
   if (S().reduce) {
     bright.breathe = false; repel.setEnabled(false);
     playGate($("[data-fg-play]", fig), () => { bright.breathe = true; repel.setEnabled(true); ghostOn = true; });
@@ -148,9 +148,9 @@ export function initDots(fig) {
     if (mode === "brighten") {
       const m = bright.mouse;
       const cr = bright.copyRect;
-      if (p) { m.targetX = p.x; m.targetY = p.y; m.active = true; } else { m.active = false; m.targetX = -9999; m.targetY = -9999; } // HeroParticles.tsx:131-141
+      if (p) { m.targetX = p.x; m.targetY = p.y; m.active = true; } else { m.active = false; m.targetX = -9999; m.targetY = -9999; }
       bright.draw(dt);
-      if (cr) { // the headline's dimmed box and its 48px feather (HeroParticles.tsx:17-18, 90-101)
+      if (cr) { // the headline's dimmed box and its 48px feather
         ctx.save(); ctx.setLineDash([2, 4]); ctx.strokeStyle = "rgba(11, 11, 12, 0.22)"; ctx.lineWidth = 1;
         ctx.strokeRect(cr.left, cr.top, cr.right - cr.left, cr.bottom - cr.top);
         const f = BRIGHT.COPY_FEATHER;

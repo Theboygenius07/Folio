@@ -4,7 +4,7 @@
    site's fixed 60 steps a second so the numbers match. Drag is added here; the site
    used the wheel, the arrow keys and a 30 px swipe. */
 import { WEEKS } from "./data.js";
-import { cloudinaryUrl, fitCanvas, css, fmt, clamp } from "./util.js";
+import { cloudinaryUrl, fitCanvas, css, fmt, clamp } from "./util.js?v=2";
 
 const K = 240, D = 30, HZ = 60;      // horizontal.js:73, vel += (dx * 240 - vel * 30) / 60
 const LERP = 0.15;                    // horizontal.js:69

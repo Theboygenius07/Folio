@@ -94,7 +94,7 @@ export function mountLight(fig) {
       [0, 0.3, 0.6].forEach((v) => { mk("line", { x1: L, x2: Wc - R, y1: Yv(v), y2: Yv(v), class: "pl-grid" }); t(L - 6, Yv(v) + 4, Math.round(v * 100) + "%", "end"); });
       mk("line", { x1: L, x2: Wc - R, y1: Hc - B, y2: Hc - B, class: "pl-axis" });
       [0, 4, 8, 12, 16].forEach((d) => t(X(d), Hc - B + 17, d + " m", "middle"));
-      const line = (D, cls) => { const p = []; for (let i = 0; i <= 120; i++) { const d = (i / 120) * maxD; p.push(X(d).toFixed(1) + "," + Yv(Math.min(0.6, amount(d, D))).toFixed(1)); } mk("polyline", { points: p.join(" "), class: cls }); };
+      const line = (D, cls) => { const p = []; for (let i = 0; i <= 120; i++) { const d = (i / 120) * maxD, v = amount(d, D); p.push(X(d).toFixed(1) + "," + Yv(Math.min(0.6, v)).toFixed(1)); if (v >= 0.6) break; } mk("polyline", { points: p.join(" "), class: cls }); }; // stops at the top of the plot instead of running flat along it
       line(0.062, "pl-line pl-thin");
       line(0.012, "pl-line pl-line--tint");
       mk("line", { x1: X(dHer), x2: X(dHer), y1: Tp, y2: Hc - B, class: "pl-grid pl-dash" });

@@ -12,6 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✸</text></svg>" />
   <link rel="stylesheet" href="study.css?v=20261209" />
   <link rel="stylesheet" href="/assets/island.css?v=4" />
+  <link rel="stylesheet" href="/case-studies/kit.css?v=3" />
   <link rel="stylesheet" href="saleena-tiwari/page.css" />
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
@@ -40,10 +41,13 @@
         <!-- ============================== TL;DR ============================== -->
         <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
-          <div><dt>The problem</dt><dd>The last stop of the birthday present, opened from Tiwari Town&rsquo;s gate. A statue of her stands still while 21 memories wind around her as you scroll.</dd></div>
-          <div><dt>How I framed it</dt><dd>Like a spiral stair, with a model in the middle, and rules you can check by eye. The build order was fixed: one card on its path, then its size, then all 21.</dd></div>
-          <div><dt>The call</dt><dd>Hover is tested on a 4 cm grid instead of three.js&rsquo;s ray test. I threw away <span class="cut">raycasting against the statue</span>, which cost 8.4 ms a test, half a 60fps frame. The grid costs under 0.003 ms, and across 700 pointer positions at 7 scroll points it agreed with the ray test 97.3 to 99.3% of the time, with no missed hovers. The trade is a hit area about 4 cm bigger than her outline.</dd></div>
-          <div><dt>The numbers</dt><dd><span class="n">21</span> memories, <span class="n">7</span> of them videos, each shown whole with no crop. Her model is held to <span class="n">90,000</span> triangles and the rock to <span class="n">60,000</span>, and on screens under 760 px the pixel ratio is capped at 1.5.</dd></div>
+          <div><dt>What it is</dt><dd>A scroll-driven 3D page. A pale marble statue of her stands on a rock in a green void, and <span class="n">21</span> memories, 14 photos and 7 videos, wind round her like the steps of a spiral staircase. One scroll walks the camera once round her.</dd></div>
+          <div><dt>Who it&rsquo;s for</dt><dd>Her, on her birthday, 3 August 2026. It&rsquo;s the last stop of Project Tiwari, a small 3D world you walk through. At the end of the walk there&rsquo;s a gate, and the gate opens this.</dd></div>
+          <div><dt>The problem</dt><dd>21 phone memories, most of them portrait, had to share one scene with her without turning into a wall of cards or a slideshow. Every card had to read as an object in her world, stay on the screen and get one moment to itself, on a laptop and on a phone.</dd></div>
+          <div><dt>The idea</dt><dd>Hold her still and move everything else round her. I wrote the card motion as one line, a spiral stair with a model in the middle, and turned it into 7 rules you can check by eye.</dd></div>
+          <div><dt>The work</dt><dd>3D, motion, lighting and the look. The camera path, the light, the sky and the type were measured against a reference site and tuned until the numbers matched.</dd></div>
+          <div><dt>The call</dt><dd>Hover is tested on a 4&nbsp;cm grid instead of three.js&rsquo;s ray test. I threw away <span class="cut">raycasting against the statue</span>, which cost 8.4&nbsp;ms a test, half a 60fps frame. The grid costs under 0.003&nbsp;ms, and across 700 pointer positions at 7 scroll points it agreed with the ray test 97.3 to 99.3% of the time, with no missed hovers.</dd></div>
+          <div><dt>The result</dt><dd>The camera turns <span class="n">360°</span> over 420vh of scroll. At most <span class="n">9</span> cards are alive at once, one featured, and the last is gone by 0.953 of the scroll, so she holds the screen alone. Her model is <span class="n">89,999</span> triangles, and the whole scene is 1.73&nbsp;MB.</dd></div>
         </dl>
 
         <!-- Fig. 1: the staircase, live. Pinned while you scroll through it. -->
@@ -70,8 +74,8 @@
             </div>
             <ul class="readout st-read" aria-live="off">
               <li>orbit <b data-r="orbit">60.0°</b></li>
-              <li>distance <b data-r="dist">10.77 m</b></li>
-              <li>lens <b data-r="lens">60 mm</b></li>
+              <li>distance <b data-r="dist">10.77&nbsp;m</b></li>
+              <li>lens <b data-r="lens">60&nbsp;mm</b></li>
               <li>cards alive <b data-r="alive">0</b></li>
               <li>featured <b data-r="feat">none</b></li>
             </ul>
@@ -83,11 +87,10 @@
           <p class="num">01</p>
           <h2 id="intro-h">Intro</h2>
           <div class="col">
-            <p>This was the last stop of a bigger gift. For her birthday on 3 August 2026 I built Project Tiwari, a small 3D world you walk through. At the end of the walk there's a gate, and the gate opens the showcase. The gate went live that evening.</p>
             <p>The idea is easy to say. She stands still in the middle, and the memories go round her. The camera, the cards and the light all exist to make that one sentence feel true as you scroll.</p>
             <p>Fig. 1 is the whole system with her photos taken out. Scroll through it and the camera walks once round her, the way the real page does. The green frame shows what that camera sees.</p>
           </div>
-          <p class="note"><b>The reference.</b> The look was modelled on <a href="https://theyearofgreta.com" target="_blank" rel="noopener">theyearofgreta.com</a>. The camera path was measured against it, so it's credited here.</p>
+          <p class="note"><b>The reference.</b> The look was modelled on <a href="https://theyearofgreta.com" target="_blank" rel="noopener">theyearofgreta.com</a>. The camera path, the sky and the light were measured against it, so it&rsquo;s credited here.</p>
         </section>
 
         <section class="reel" id="reel" aria-label="The showcase, recorded" data-chapters='[{"title":"The push in","at":0},{"title":"Round her back","at":6.5},{"title":"Back to the front","at":10.5},{"title":"The hold","at":17.5}]'>
@@ -103,9 +106,9 @@
           <p class="kick">Where to next</p>
           <h2>Pick the part you came for</h2>
           <ul class="doors">
-            <li><a class="door" href="#brief"><span class="k">For designers</span><span class="t">The brief<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">A spiral stair in one line, the 7 rules that came out of it, and 5 approaches that each failed in their own way.</span></a></li>
-            <li><a class="door" href="#motion"><span class="k">For motion</span><span class="t">Motion<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">One card first, why each card walks the spiral, a camera measured against the reference, and a bend that follows your scroll.</span></a></li>
-            <li><a class="door" href="#look"><span class="k">For 3D</span><span class="t">The look<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Her marble and the fog that greyed the rock, 21 phone photos in one green world, and the showcase, live in this page.</span></a></li>
+            <li><a class="door" href="#brief"><span class="k">For designers</span><span class="t">The brief<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">A spiral stair in one line, the 7 rules it became, 5 approaches that failed, and the shape of one scroll.</span></a></li>
+            <li><a class="door" href="#motion"><span class="k">For motion</span><span class="t">Motion<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">One card first, one big moment each, a measured camera, the phone fit, every timing as a curve, and a cheap way to point at her.</span></a></li>
+            <li><a class="door" href="#look"><span class="k">For 3D</span><span class="t">The look<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The fog, the light and the sky, measured. Marble, stone and type, and the showcase live in this page.</span></a></li>
           </ul>
         </div>
         </section>
@@ -120,16 +123,16 @@
           </div>
           <p class="quote">Like a spiral stair design, with a model in the middle.</p>
           <div class="col">
-            <p>Then the rules that came out of that picture. Each one is something you can check by eye, which is what made them useful.</p>
+            <p>Then the rules that came out of that picture. Each one is something you can check by eye, which is what made them useful. Under each rule is what it turned into in the build.</p>
           </div>
           <ol class="rows rows--n st-rules">
-            <li><div><b>Start at the bottom left.</b><p>Wrap behind her, come round the front, leave at the top right.</p></div></li>
-            <li><div><b>Nothing off the screen.</b><p>Except while it's arriving or leaving.</p></div></li>
-            <li><div><b>Closer to her than to the camera.</b></div></li>
-            <li><div><b>Move like a rope.</b><p>One after another, in sequence. Never stacked.</p></div></li>
-            <li><div><b>Small, then big, then small.</b><p>Grow near the middle of the screen, shrink on the way out.</p></div></li>
-            <li><div><b>Nothing fades.</b><p>The motion does the revealing.</p></div></li>
-            <li><div><b>Flexible, like card.</b><p>Not too much bending. Subtle.</p></div></li>
+            <li><div><b>Start at the bottom left.</b><p>Wrap behind her, come round the front, leave at the top right.</p><p class="st-so">So every card is born 135° round from the camera, behind her on the left, and turns 800° while it climbs from 0.05 to 2.75&nbsp;m.</p></div></li>
+            <li><div><b>Nothing off the screen.</b><p>Except while it's arriving or leaving.</p><p class="st-so">So the spiral draws in on narrow screens, and the last card's life is solved backwards so it ends at 0.953 of the cards&rsquo; clock, before the scroll runs out.</p></div></li>
+            <li><div><b>Closer to her than to the camera.</b><p class="st-so">So the spiral runs 1.55&nbsp;m from her at the ankles to 1.00&nbsp;m at the head, while the camera stays 7.56 to 10.77&nbsp;m away.</p></div></li>
+            <li><div><b>Move like a rope.</b><p>One after another, in sequence. Never stacked.</p><p class="st-so">So the 21 big moments are spaced evenly, 0.0295 of the cards' clock apart, always in order.</p></div></li>
+            <li><div><b>Small, then big, then small.</b><p>Grow near the middle of the screen, shrink on the way out.</p><p class="st-so">So a card's height runs from 15% of the frame to 40% and back, measured on screen, not in the world.</p></div></li>
+            <li><div><b>Nothing fades.</b><p>The motion does the revealing.</p><p class="st-so">So every card is fully opaque for its whole life. It arrives by climbing out from 1.9&nbsp;m below its path, behind her.</p></div></li>
+            <li><div><b>Flexible, like card.</b><p>Not too much bending. Subtle.</p><p class="st-so">So the card hangs with a bow 4.3 times slacker than the spiral, and the bend from scrolling is capped.</p></div></li>
           </ol>
         </section>
 
@@ -153,12 +156,107 @@
             <p class="fl-cap"><b>Fig. 3</b> Five rejected approaches and the one that shipped. Rebuilt here as diagrams on the real camera path; the sixth runs the shipped card code.</p>
           </div>
         </section>
+
+        <section class="g s" id="shape" aria-labelledby="shape-h">
+          <p class="num">04</p>
+          <h2 id="shape-h">The shape of one scroll</h2>
+          <div class="col">
+            <p>The brief is about cards, but the page round them needed a shape too. The scene sits in a track 6 screens tall with a sticky stage inside it, so you scroll through 500vh while the stage stays put. The camera's turn takes the first 420vh. The cards run on their own clock inside that, and the last 80vh is a hold.</p>
+            <p>Fig. 4 lays every timer on one axis. Drag along it and Figs. 1, 5 and 8 follow, because they share the same scroll.</p>
+          </div>
+          <figure class="stage tl-fig" id="tlFig" aria-label="Every timer in the showcase on one axis of page scroll: the camera push and turn, the opening spring, cards alive, the 21 featured moments, her name's opacity and the hold">
+            <svg class="tl-svg" role="img" aria-label="The scroll's timers, plotted against 500vh of page travel"></svg>
+            <label class="scrub tl-scrub"><span>Page</span><input type="range" min="0" max="1000" step="1" value="0" aria-label="How far down the page's 500vh of travel, 0 to 1" /><output>0.000</output></label>
+            <ul class="readout tl-read"></ul>
+            <figcaption><b>Fig. 4</b> One scroll, from the showcase's own constants. Bars are spans, lines are values, ticks are the 21 featured moments. The first card's moment comes early because the opening spring fast-forwards the cards. The camera never speeds up.</figcaption>
+          </figure>
+
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><figure class="dec-fig"><div class="frame saleena-void"><img src="media/saleena-tiwari/turntable.webp" width="1800" height="566" loading="lazy" alt="4 renders of the statue on a turntable, at 0, 45, 90 and 135 degrees" /></div><figcaption>The turntable I measured her facing on.</figcaption></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>The turn starts on her face</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>An orbit from 60° to 420°, one full turn that starts and ends with her facing the camera.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>An orbit from 0° to 360°, the round numbers.</s></dd></div>
+                  <div><dt>Why</dt><dd>Her face points along 60°, not 0°. I measured it off a turntable render. Starting at 0 would open and close the turn 60° off her face.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="dec-fig"><div class="frame"><img src="media/saleena-tiwari/hold.webp" width="2000" height="1250" loading="lazy" alt="The last frame of the showcase: the statue close up, face on, with her name behind her and no cards" /></div><figcaption>The hold, at the end of the turn.</figcaption></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>The ending holds still</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The turn completes at 84% of the track. The last 16%, 80vh, holds her at the final framing before the stage lets go.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Turning right up to the last pixel of the track.</s></dd></div>
+                  <div><dt>Why</dt><dd>Without the hold, the turn completes and the page yanks her straight off. That reads as a glitch, not an ending.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>One memory at a time</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Each card lives for 0.24 of the cards' clock. With 21 moments 0.0295 apart, about 8 are alive at once, at most 9, and only 1 is big.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A life of 0.667, which put about 18 on screen together.</s></dd></div>
+                  <div><dt>Why</dt><dd>18 cards was an unreadable wall. At 8, one card is featured and the rest wait near their smallest size, which is the reference's density.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>The scene leaves with the page</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A sticky stage inside the track. When the track runs out, the whole scene scrolls up like any other element and hands the page to what comes after it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A fixed stage with the page scrolling past behind it.</s></dd></div>
+                  <div><dt>Why</dt><dd>A fixed stage never leaves. Everything that was fixed is now placed inside the stage, so it goes when the stage goes, and nothing is left floating over the next part.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>The last card clears before the end</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The first card's moment at 0.19 of the cards' clock and the last at 0.78. Card 20 then ends at 0.953, before the clock runs out.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The last moment at 0.94.</s></dd></div>
+                  <div><dt>Why</dt><dd>A card lives 0.24 past its start, so a moment at 0.94 left the last card mid-flight when the scroll ended. It never cleared the frame. I solved it backwards from &ldquo;every card is gone by 1.0&rdquo;.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>The cards get a head start</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>For the first 5.5% of the scroll, the cards' clock runs fast to 0.19 on a cubic ease-out, then settles to the page's pace.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Starting the cards' clock at the page's pace, with an empty opening.</s></dd></div>
+                  <div><dt>Why</dt><dd>Card 0&rsquo;s moment sits late enough on its clock to have a life before it. The spring races the cards there on your first flick, so the page opens with card 0 in focus. 5.5% is small on purpose: it should feel like a spring, not a dead zone. The camera keeps the page&rsquo;s pace.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="st-small-h">The small things</h3>
+          <ul class="st-small">
+            <li><b>The scale reads START to NOW.</b> The reference runs JAN to DEC. Ours names no dates at all. <img class="st-scale" src="media/saleena-tiwari/scale.webp" width="960" height="96" loading="lazy" alt="The scroll scale at the top of the showcase: START, a thin line with a yellow-green fill, NOW" /></li>
+            <li><b>The scale&rsquo;s fill, #D6E27A, is used nowhere else.</b> It runs along a 1px line.</li>
+            <li><b>Her name sits behind the canvas,</b> so the statue covers it rather than the other way round.</li>
+            <li><b>The page doesn&rsquo;t bounce at either end.</b> Overscroll is switched off for the whole page.</li>
+            <li><b>The corner mark is her name on 2 lines,</b> the way the reference sets its own mark, so it reads as a mark and not a caption.</li>
+          </ul>
+        </section>
         </section>
 
         <!-- ============================== MOTION ============================== -->
         <section data-track="motion" data-name="Motion">
         <section class="g s" id="one" aria-labelledby="one-h">
-          <p class="num">04</p>
+          <p class="num">05</p>
           <h2 id="one-h">One card first</h2>
           <div class="col">
             <p>The rule that finally got it working was about order, not maths. Tuning every card at once, and fixing path and size together, kept moving the problem around. So the work went in a fixed order:</p>
@@ -169,12 +267,12 @@
               <div class="one-svgwrap"><svg class="one-svg" viewBox="0 0 640 400" role="img" aria-label="Plot for the current step"></svg></div>
               <ul class="readout one-read"></ul>
               <label class="scrub one-scrub"><span>Scroll</span><input type="range" min="0" max="1000" step="1" value="0" aria-label="Scroll progress, 0 to 1" /><output>0.000</output></label>
-              <figcaption><b>Fig. 4</b> <span class="one-cap">Card 10's path across the screen, as measured. Dot size is its size on screen; the dashed box is the edge of the frame.</span></figcaption>
+              <figcaption><b>Fig. 5</b> <span class="one-cap">Card 10's path across the screen, as measured. Dot size is its size on screen; the dashed box is the edge of the frame.</span></figcaption>
             </figure>
             <ol class="scrolly-steps" data-wide>
               <li class="step">
                 <h3>1. One card, path only</h3>
-                <p>Card 10 on its own, isolated by adding <code>?only=10</code> to the address. A test harness drove the scroll in a headless browser and recorded where the card landed on screen at 41 points along the scroll. This is that recording, taken while the path was still being tuned.</p>
+                <p>Card 10 on its own, with the other 20 switched off. I drove the scroll from a script and recorded where the card landed on screen at 41 points along the scroll. This is that recording, taken while the path was still being tuned.</p>
               </li>
               <li class="step">
                 <h3>2. Then its size</h3>
@@ -193,7 +291,7 @@
         </section>
 
         <section class="g s" id="move" aria-labelledby="move-h">
-          <p class="num">05</p>
+          <p class="num">06</p>
           <h2 id="move-h">Why the cards had to move</h2>
           <div class="col">
             <p>In the first version the cards didn't move at all. They hung on a fixed spiral 1.8 metres out from her, one full turn from below her feet to over her head, and the camera's orbit made the rope flow past. It looked like the right model. Nothing could bounce, because nothing could double back.</p>
@@ -206,16 +304,72 @@
               <div class="mv-one"><p class="label mv-h">What shipped</p><svg class="mv-svg" data-model="ship" viewBox="0 0 400 260" role="img" aria-label="Card 10 under the shipped sweep: it rises from below the bottom left, winds behind and round the front, and leaves over the top"></svg><ul class="readout mv-read" data-model="ship"></ul></div>
             </div>
             <label class="scrub mv-scrub"><span>Card 10's life</span><input type="range" min="0" max="1000" step="1" value="300" aria-label="How far through its life card 10 is, 0 to 1" /><output>0.300</output></label>
-            <figcaption><b>Fig. 5</b> Card 10's centre across the camera frame, computed from both versions of the code at 16:9. Dot size is its size on screen. Drag along its life; the faint dots are the rest of it.</figcaption>
+            <figcaption><b>Fig. 6</b> Card 10's centre across the camera frame, computed from both versions of the code at 16:9. Dot size is its size on screen. Drag along its life; the faint dots are the rest of it.</figcaption>
           </figure>
+          <div class="decs">
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>Each card walks the spiral</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Cards that travel: each one sweeps 800° round her on its own clock, its angle and height only ever moving forward.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Cards fixed on a spiral, with the camera's orbit making the rope flow.</s></dd></div>
+                  <div><dt>Why</dt><dd>A still card can only cross the screen the way the camera turns. Every one entered on the right, at x +0.47 to +0.48, and the brief says bottom left.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="g s" id="moment" aria-labelledby="moment-h">
+          <p class="num">07</p>
+          <h2 id="moment-h">One big moment each</h2>
+          <div class="col">
+            <p>A card turns 800 degrees in its life, so it comes square-on to the camera twice: at 0.281 of its life, and again at 0.731. Only the first is its moment. Its size, its lean and its caption all key off that first crossing. After it they fall away and can't rise again, whatever the card's angle does on the way out.</p>
+            <p>Fig. 7 follows one card through its life three ways: where it is round her, seen from above; its height on screen; and its lean. The dashed lines are what I ruled out.</p>
+          </div>
+          <figure class="stage mo-fig" id="momentFig" aria-label="One card's life: its position round her from above, its height on screen, and its lean, with the rejected rules dashed">
+            <div class="mo-grid">
+              <svg class="mo-ring" role="img" aria-label="Top-down view: her in the middle, the camera below, and the card's path round her"></svg>
+              <svg class="mo-size" role="img" aria-label="The card's height on screen over its life. Shipped peaks once at the first crossing; dashed peaks at both"></svg>
+              <svg class="mo-bank" role="img" aria-label="The card's lean over its life. Shipped eases back after the crossing; dashed snaps"></svg>
+            </div>
+            <label class="scrub mo-scrub"><span>Its life</span><input type="range" min="0" max="1000" step="1" value="281" aria-label="How far through its life the card is, 0 to 1" /><output>0.281</output></label>
+            <ul class="readout mo-read"></ul>
+            <figcaption><b>Fig. 7</b> One card, from the shipped update. Solid is what shipped. Dashed on the size plot peaks whenever the card faces you; dashed on the lean plot snaps straight at the crossing.</figcaption>
+          </figure>
+          <div class="decs">
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Peak once, then stay down</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The size envelope rises to the first square-on crossing and then only falls. At the second crossing the card is 22.9% of the frame, not 40%.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Peaking whenever the card faces you.</s></dd></div>
+                  <div><dt>Why</dt><dd>That grows and captions the card twice. The second pass is the card turning away and leaving, not a second showing, and it would compete with the next card's moment.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>The lean eases, it never snaps</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A lean of up to 13° into the direction of travel, unwinding to dead straight for the card's moment and easing back over the same turn the caption fades across.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Switching the lean back on the instant the card passed its crossing.</s></dd></div>
+                  <div><dt>Why</dt><dd>That snapped the card through the whole 13° in one frame. 13° is enough to read as travelling, and short of looking like the card is falling over.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section class="g s" id="camera" aria-labelledby="camera-h">
-          <p class="num">06</p>
+          <p class="num">08</p>
           <h2 id="camera-h">The camera was measured, not set by eye</h2>
           <div class="col">
             <p>The camera is a table of keyframes, solved against frames of the reference by measurement. Over the whole scroll it orbits from 60 to 420 degrees, because her face points along 60, not 0. It moves in from 10.77 to 7.56 metres and lengthens its lens from 60 to 92 millimetres, so she grows from 55% of the frame to 95%.</p>
-            <p>The first version turned from the very start. What shipped spends the first 12% of the scroll on a push instead: 10.77 to 9.95 metres, a quarter of the whole push in, against only 12 degrees of turn. Then the orbit speeds up to make up the arc, and both ends stay where they were.</p>
+            <p>The first version turned from the very start. What shipped spends the first 12% of the scroll on a push instead: 10.77 to 9.95 metres, a quarter of the whole push in, against only 12 degrees of turn. Then the orbit speeds up to make up the arc, and both ends stay where they were. The same table drives the Blender renders and the browser, so the two always agree.</p>
           </div>
           <figure class="stage cam-fig" id="camFig" aria-label="The camera's orbit, distance and lens plotted over the scroll, what shipped against the first version">
             <div class="cam-plots"></div>
@@ -223,16 +377,88 @@
               <ul class="readout cam-read"></ul>
             </div>
             <label class="scrub cam-scrub"><span>Scroll</span><input type="range" min="0" max="1000" step="1" value="0" aria-label="Scroll progress, 0 to 1" /><output>0.000</output></label>
-            <figcaption><b>Fig. 6</b> The camera&rsquo;s keyframe tables, plotted. Solid is what shipped, dashed is the first version; dots are keyframes. <span class="hover-only">Drag across a plot</span><span class="touch-only">Drag the slider</span> to move the camera. It's the same scroll as Fig. 1.</figcaption>
+            <figcaption><b>Fig. 8</b> The camera&rsquo;s keyframe tables, plotted. Solid is what shipped, dashed is the first version; dots are keyframes. <span class="hover-only">Drag across a plot</span><span class="touch-only">Drag the slider</span> to move the camera. It's the same scroll as Fig. 1.</figcaption>
           </figure>
-          <p class="note"><b>On a phone.</b> The lens is set vertically, so her framing survives any screen shape. The spiral doesn't: on narrow screens it draws in, down to 0.46 of its radius, and no card is ever wider than 82% of the screen.</p>
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><figure class="dec-fig"><div class="frame saleena-void"><img src="media/saleena-tiwari/endpoints.webp" width="1800" height="546" loading="lazy" alt="2 renders: the opening frame, with the statue small on her rock, and the closing frame, with her close up from the waist" /></div><figcaption>The 2 ends of the push, rendered in Blender from the same table.</figcaption></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>Push first, then turn</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The first 12% of the scroll spent on distance, 10.77 to 9.95&nbsp;m, with only 12° of turn. The orbit then speeds up and lands on the same ends.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Orbit and dolly running evenly from the first pixel.</s></dd></div>
+                  <div><dt>Why</dt><dd>The turn began before you had settled on her. Pushing first gives you a beat to find her before the world starts to move.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>Orbit her middle, not her feet</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Orbit round the centre of her bounding box, 3.7&nbsp;cm and 3.2&nbsp;cm off the spot she stands on, set once at load.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Orbiting the point she stands on.</s></dd></div>
+                  <div><dt>Why</dt><dd>Her outstretched arm pulls her mass to one side, so orbiting her feet swings her across the frame. A fixed offset keeps her put, and the camera only ever rotates.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="g s" id="phone" aria-labelledby="phone-h">
+          <p class="num">09</p>
+          <h2 id="phone-h">On a phone</h2>
+          <div class="col">
+            <p>The lens is set vertically, so her framing survives any screen shape. A 390 by 844 phone sees her as tall as a laptop does. The spiral doesn't survive: at an aspect of 0.46, the sides of the rope fall outside the frame.</p>
+            <p>Two lines fix it. The rope's radius is multiplied by 0.46 + 0.54 × (aspect ÷ 1.6), which is 0.62 on that phone. And no card may be wider than 82% of the screen, which caps its height at 21% of the frame. Without the cap, a card at its peak, 40% of an 844px screen, would be 600px wide on a 390px screen.</p>
+            <p>Phones also get less to draw. The pixel ratio is capped at 1.5 under 760px wide, against 2 above it. And the grid that tests the pointer (section 12) is never built on a touch screen, because nothing will ever ask it anything.</p>
+          </div>
+          <figure class="stage ph-fig" id="phoneFig" aria-label="Every alive card's outline through the shipped camera, on a laptop screen and on a phone screen, with the phone fit on or off">
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="Which screen">
+                <button type="button" role="tab" aria-selected="false" data-ph="laptop">Laptop</button>
+                <button type="button" role="tab" aria-selected="true" data-ph="phone">Phone</button>
+                <button type="button" role="tab" aria-selected="false" data-ph="raw">Phone, no fit</button>
+              </div>
+            </div>
+            <svg class="ph-svg" role="img" aria-label="The camera frame with each alive card drawn as its outline and her as a column in the middle"></svg>
+            <label class="scrub ph-scrub"><span>Scroll</span><input type="range" min="0" max="1000" step="1" value="300" aria-label="Scroll progress, 0 to 1" /><output>0.30</output></label>
+            <ul class="readout ph-read"></ul>
+            <figcaption><b>Fig. 9</b> Every alive card, placed by the shipped update and drawn through the shipped camera. The tall grey bar is her. Faint outlines are the parts that fall off the screen. &ldquo;No fit&rdquo; runs the laptop&rsquo;s rules on the phone.</figcaption>
+          </figure>
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><figure class="dec-fig dec-fig--phone"><div class="frame saleena-void"><img src="media/saleena-tiwari/phone-end.webp" width="600" height="1160" loading="lazy" alt="The closing frame on a phone: the statue close up, face on, with her name behind her" /></div><figcaption>The closing frame, on a 390px phone.</figcaption></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>The same scene, drawn in</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>One scene for every screen. The rope draws in and the cards are capped, and the flat type gets smaller and tighter under 760px.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A different layout for phones.</s></dd></div>
+                  <div><dt>Why</dt><dd>The 3D framing takes care of itself because the lens is vertical. Only the flat parts need adjusting, and they need less room, not a new arrangement.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>Parallax from a pointer only</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>On a computer the camera slides up to 0.24&nbsp;m with the pointer, eased at 3 per second. On a phone it stays where the scroll puts it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Driving the slide from touch.</s></dd></div>
+                  <div><dt>Why</dt><dd>A touch screen has no hover. Driving it from touch would make the scene lurch every time she scrolled with a thumb.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section class="g s" id="flex" aria-labelledby="flex-h">
-          <p class="num">07</p>
+          <p class="num">10</p>
           <h2 id="flex-h">Like card, not cloth</h2>
           <div class="col">
-            <p>The cards bend with how fast you scroll. One vertex shader bows a card along its width, twists its corners a little and adds a slow ripple, all scaled by one number, <code>uFlex</code>, which comes from your scroll speed.</p>
+            <p>The cards bend with how fast you scroll. One vertex shader bows a card along its width, twists its corners a little and adds a slow ripple, all scaled by a single bend value that comes from your scroll speed.</p>
             <p>That speed is damped twice before it reaches the card. The scroll position glides toward where you are, and the bend eases toward that speed, so a flick becomes a swell instead of a snap. When you stop, it settles to a faint ripple. The card itself already hangs with a slight bow, an arc of 4.3 times the spiral's tightest radius, so it reads as a panel on a curve, not a moulded shell.</p>
           </div>
           <figure class="stage fx-fig" id="flexFig" aria-label="One card running the showcase's flex shader, bent by scroll speed">
@@ -246,19 +472,101 @@
               <label class="scrub fx-scrub"><span>Speed</span><input type="range" min="-300" max="300" step="1" value="0" aria-label="Scroll speed in scroll units per second" disabled /><output>0.000/s</output></label>
             </div>
             <ul class="readout fx-read"></ul>
-            <figcaption><b>Fig. 7</b> Card 10 with the shipped bow and the card&rsquo;s flex shader, verbatim. Scroll this page and it bends as it would in the showcase, where the scene is a 600vh track. Thin line: speed. Thick line: the bend that reaches the card.</figcaption>
+            <figcaption><b>Fig. 10</b> Card 10 with the shipped bow and the card&rsquo;s flex shader, verbatim. Scroll this page and it bends as it would in the showcase, where the scene is a 600vh track. Thin line: speed. Thick line: the bend that reaches the card.</figcaption>
           </figure>
+          <div class="decs">
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>A slight bow, not a barrel</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A bow 4.3 times slacker than the spiral it hangs on, plus a 1.5&nbsp;cm belly top to bottom so it reads as card and not an extruded strip.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The exact arc of the spiral, and then a slack of 1.35.</s></dd></div>
+                  <div><dt>Why</dt><dd>The exact arc looked like pressed tin. At 1.35 the arc radius was 1.15&nbsp;m across a card about 1.4&nbsp;m wide, a 24&nbsp;cm sag: a barrel, not a card. At 4.5 the sag drops to 6.4&nbsp;cm, a slight, readable bow.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="g s" id="timing" aria-labelledby="timing-h">
+          <p class="num">11</p>
+          <h2 id="timing-h">Every timing, as a curve</h2>
+          <div class="col">
+            <p>Almost nothing in the showcase runs on a fixed duration. Each value eases toward a target at a rate per second, so it can be interrupted at any moment and never jumps. The loader is the exception, because it has a start and an end. Fig. 11 plots each one from its real constant, and the dots run in real time.</p>
+            <p>With reduced motion on, the camera&rsquo;s 1% ease toward her and the card's swell under the pointer are dropped. The rim and the colour still answer, because they tell you what you're pointing at. The loading letter stops turning and rests at −10°.</p>
+          </div>
+          <figure class="stage sp-fig" id="specFig" aria-label="Every animation in the showcase plotted from its constant: the camera smoothing, the opening spring, the bend, hover, caption swaps, the card's breath, her name, the loading letter and the loading counter">
+            <ul class="sp-grid"></ul>
+            <div class="stage-bar"><button type="button" class="link-btn sp-play" hidden>Play them again</button></div>
+            <figcaption><b>Fig. 11</b> The motion spec, drawn from the code. Time rows are stepped at 60fps with the showcase&rsquo;s own update rules; scroll rows are the functions themselves. Dashed lines are first versions. The loader&rsquo;s load times are examples, since they depend on your connection.</figcaption>
+          </figure>
+          <div class="decs">
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">09</p>
+                <h3>Captions swap fast</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>One caption panel, faded out and back in at a rate of 12 per second whenever the featured card changes. The new words are on at 0.27&nbsp;s and settled by 0.50&nbsp;s.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A rate of 5.5, and a panel for each of the 21 cards.</s></dd></div>
+                  <div><dt>Why</dt><dd>At 5.5 the swap took 1.13&nbsp;s, close to a second of the wrong words or none. And 21 panels would be 21 textures sitting idle for one that's ever seen.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="g s" id="pick" aria-labelledby="pick-h">
+          <p class="num">12</p>
+          <h2 id="pick-h">Pointing at her, cheaply</h2>
+          <div class="col">
+            <p>Pointing at her lifts her rim. To do that, the page has to know whether the pointer is on her every time the pointer or the camera moves, which during a scroll is every frame. three.js answers by testing the ray against every triangle: 89,999 of them, 8.4&nbsp;ms a test, half of a 60fps frame.</p>
+            <p>So the answer is baked once, at load. Her vertices fill a grid of 4&nbsp;cm cells, and the ray steps through it half a cell at a time until it lands in a filled one. She never moves after load, so one bake covers the whole piece. Fig. 12 runs both answers in your browser on a stand-in built to her triangle count, and times them.</p>
+          </div>
+          <figure class="stage pk-fig" id="pickFig" aria-label="A live render of a column of 90,000 triangles. Pointing at it runs both hit tests and times them; a button runs the audit over 700 positions">
+            <div class="stage-canvas pk-canvas"><canvas class="pk-gl" aria-hidden="true"></canvas><canvas class="pk-over" aria-hidden="true"></canvas></div>
+            <ul class="readout pk-read" aria-live="off"></ul>
+            <div class="stage-bar">
+              <div class="tabs tabs--small" role="group" aria-label="Overlay"><button type="button" aria-pressed="false" data-pk-show>Show the grid&rsquo;s hit area</button></div>
+              <button type="button" class="link-btn" data-pk-audit>Run the check, 700 positions</button>
+            </div>
+            <ul class="readout pk-audit" aria-live="polite"></ul>
+            <figcaption><b>Fig. 12</b> The shipped grid and ray march against three.js&rsquo;s own ray test, both measured here. <span class="hover-only">Point at the column.</span><span class="touch-only">Tap the column.</span> The check runs my audit&rsquo;s comparison at one camera position, on 700 random points across the frame. The stand-in isn&rsquo;t her, so its agreement won&rsquo;t match my 97.3 to 99.3% exactly, but the grid should never miss.</figcaption>
+          </figure>
+          <div class="decs">
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">10</p>
+                <h3>A grid, not a ray test</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A 4&nbsp;cm occupancy grid, marched at half a cell: 0.0007 to 0.0023&nbsp;ms a query.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Testing the ray against her 89,999 triangles: 0.78 to 2.7&nbsp;ms a query, 8.4&nbsp;ms when the ray goes into her.</s></dd></div>
+                  <div><dt>Why</dt><dd>Across 700 pointer positions at each of 7 scroll points, it agreed 97.3 to 99.3% of the time and never missed her. Every disagreement is a hit just outside her outline, so she's a slightly forgiving target and never a wrong one.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="st-small-h">The small things</h3>
+          <ul class="st-small">
+            <li><b>4&nbsp;cm is about 11px</b> at the closest framing, so the forgiving edge round her is never wider than that.</li>
+            <li><b>A card under the pointer breathes.</b> It grows 1.6%, then swells 0.7% either way, 0.38 times a second.</li>
+            <li><b>Colour wipes on a diagonal</b> across the featured card, a soft band from one corner to the other, as you point at it.</li>
+            <li><b>A video card keeps its poster</b> until a real frame is ready, so it never flashes empty while the video starts.</li>
+            <li><b>On a phone the featured card colours itself</b> and plays, since there&rsquo;s no pointer to wait for.</li>
+            <li><b>The loader fades out over 0.9&nbsp;s</b> after a 0.15&nbsp;s wait, and the counter holds 100 for 0.26&nbsp;s first, so you see it finish.</li>
+          </ul>
         </section>
         </section>
 
         <!-- ============================== THE LOOK ============================== -->
         <section data-track="look" data-name="The look">
         <section class="g s" id="light" aria-labelledby="light-h">
-          <p class="num">08</p>
+          <p class="num">13</p>
           <h2 id="light-h">Her, and the light</h2>
           <div class="col">
-            <p>The statue isn't sculpted by hand. It came from one photograph through an image-to-3D tool, and I decimated it and compressed it with Draco in Blender: 89,999 triangles for her, 60,000 for the rock, 1.73 MB for the whole scene.</p>
-            <p>What I made is the surface. A pale green marble with veins drawn procedurally on a canvas, a clearcoat of 0.18, a little sheen, and a fresnel rim so her edge lifts off the green. Point at her and the rim rises from 1.00 to 1.26 while the camera eases in by 1% of its distance. Testing the pointer against 89,999 triangles took 8.4 ms, so it marches a 4 cm grid of her baked at load instead.</p>
+            <p>Her model was decimated in Blender and compressed with Draco: 89,999 triangles for her, 60,000 for the rock, 1.73&nbsp;MB for the whole scene. What I made is everything that lights it. The rig mirrors the Blender setup: a hemisphere light, a key from the front right, a faint fill and a rim from behind.</p>
+            <p>Every value was checked against the reference with numbers, not by eye. The reference's shadow side measures rgb(78, 98, 91), a brightness of 94, the same as its brightest sky, so her dark side dissolves into the green. Ours measured 141 and never touched the sky anywhere. So the whole rig came down together with the exposure, from 1.18 to 0.82, and then the key went back up on its own.</p>
             <p>The biggest single fix was the fog. At a density of 0.062 it lifted the rock's darkest tones by 14 and greyed everything evenly, because fog works on distance and the rock sits at the same depth as she does. It couldn't fade the base without fading her. At 0.012 the rock measures within half a point of where it sat with no fog at all.</p>
           </div>
           <figure class="stage lt-fig" id="lightFig" aria-label="A live render of an abstract column on a rock in the green void, with the fog density switchable and the rim responding to the pointer">
@@ -279,25 +587,275 @@
             </div>
             <label class="scrub lt-scrub"><span>0.062</span><input type="range" min="0" max="1000" step="1" value="500" aria-label="Where the before and after views meet: fog 0.062 on the left, 0.012 on the right" /><span>0.012</span></label>
             <ul class="readout lt-read"></ul>
-            <figcaption><b>Fig. 8</b> The light rig, marble and fog from the source, on an abstract column, at 0.107 of the scroll. Left of the line is fog 0.062, right is 0.012. <span class="hover-only">Drag across it to compare, and point at the column to lift the rim.</span><span class="touch-only">Drag across it to compare, and tap the column to lift the rim.</span> The cards' shader ignores fog, so only the column and the rock change.</figcaption>
+            <figcaption><b>Fig. 13</b> The light rig, marble and fog from the source, on an abstract column, at 0.107 of the scroll. Left of the line is fog 0.062, right is 0.012. <span class="hover-only">Drag across it to compare, and point at the column to lift the rim.</span><span class="touch-only">Drag across it to compare, and tap the column to lift the rim.</span> The cards' shader ignores fog, so only the column and the rock change.</figcaption>
           </figure>
+          <table class="lt-rig">
+            <caption>The rig, before measuring, after the first pass, and shipped</caption>
+            <thead><tr><th scope="col">Light</th><th scope="col">Before</th><th scope="col">First pass</th><th scope="col">Shipped</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Exposure</th><td>1.18</td><td>0.82</td><td>0.82</td></tr>
+              <tr><th scope="row">Key, front right</th><td>3.1</td><td>2.6</td><td>3.7</td></tr>
+              <tr><th scope="row">Rim, behind</th><td>2.0</td><td>1.15</td><td>1.0</td></tr>
+              <tr><th scope="row">Hemisphere sky</th><td>#93B09B</td><td>#9FB6A4 at 0.20</td><td>#B4C6BD at 0.10</td></tr>
+              <tr><th scope="row">Reflections on her</th><td>1.05</td><td>0.5</td><td>0.28</td></tr>
+            </tbody>
+          </table>
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><figure class="dec-fig"><div class="frame saleena-void"><img src="media/saleena-tiwari/fog-ab.webp" width="1262" height="376" loading="lazy" alt="2 renders of the statue on her rock: on the left with fog at 0.062, the rock greyed and flat; on the right at 0.012, the rock dark and sharp" /></div><figcaption>The real scene at both densities.</figcaption></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>Fog that only works far away</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A fog density of 0.012. From the opening distance, 10.8&nbsp;m, that puts 1.7% of fog over her.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A density of 0.062, which put 36% over her.</s></dd></div>
+                  <div><dt>Why</dt><dd>Fog works on distance, and the rock is as far away as she is. At 0.062 it lifted the rock's darkest tones by 14 and flattened her too. At 0.012 the rock is back within half a point of no fog.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>A darker shadow side</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Exposure 0.82, a hemisphere light at half strength and a fill at 0.07, then the key raised to 3.7 so her lit side stays bright.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Exposure 1.18, and lowering everything evenly.</s></dd></div>
+                  <div><dt>Why</dt><dd>At 1.18 her darkest to brightest spanned 64 levels, against the reference's 112. Cutting everything evenly left the span at 63. Only a darker shadow with a brighter key widened it.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>A rim, not a second key</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A rim light of 1.0 from behind, there only to draw her outline, plus a faint fresnel edge in the marble itself.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A rim of 2.0.</s></dd></div>
+                  <div><dt>Why</dt><dd>At 2.0, when the camera came round behind her at about 240°, the rim did the job of a second key. It flooded her back and collapsed the shadow side. At 1.0 it only separates her edge from the green.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="g s" id="sky" aria-labelledby="sky-h">
+          <p class="num">14</p>
+          <h2 id="sky-h">The sky</h2>
+          <div class="col">
+            <p>There's no 3D sky. The canvas is transparent, and behind it sits a CSS radial gradient with a vignette over the top. That's how the glow behind her and the soft corners are done, and it's why the fog colour matters: the fog has to land on the same green as the sky, or the rock reads as a separate layer.</p>
+            <p>Both versions of the sky were solved from frames of the reference, not picked by eye. The first matched its brightness from the glow to the corner. The second kept the hue and widened the range: between the 5th and 95th percentiles, ours spanned 19 to 39 levels where the reference spanned 45 to 71. Every stop now holds the reference's ratios, red at 0.775 of green and blue at 0.792.</p>
+          </div>
+          <figure class="stage sk-fig" id="skyFig" aria-label="The first and shipped skies side by side, split by a line you drag, and a plot of their brightness from the glow to the corner">
+            <div class="sk-pair">
+              <div class="sk-box">
+                <div class="sk-layer sk-first"><div class="sk-world"></div><div class="sk-vig"></div></div>
+                <div class="sk-layer sk-ship"><div class="sk-world"></div><div class="sk-vig"></div></div>
+                <span class="sk-tag sk-tag--l" aria-hidden="true">first</span><span class="sk-tag sk-tag--r" aria-hidden="true">shipped</span>
+                <span class="sk-split" aria-hidden="true"></span>
+              </div>
+              <svg class="sk-plot" role="img" aria-label="Brightness from the glow to the bottom-left corner: first version, shipped, and the reference's measured points"></svg>
+            </div>
+            <label class="scrub sk-scrub"><span>first</span><input type="range" min="0" max="1000" step="1" value="500" aria-label="Where the first and shipped skies meet" /><span>shipped</span></label>
+            <ul class="readout sk-read"></ul>
+            <figcaption><b>Fig. 14</b> Both skies, from the source&rsquo;s own CSS, gradient and vignette. <span class="hover-only">Drag to compare, and point anywhere to read the colour there.</span><span class="touch-only">Drag to compare, and tap to read the colour.</span> Dots are the reference&rsquo;s profile, which the first ramp was solved against.</figcaption>
+          </figure>
+          <ul class="sws" aria-label="The showcase's colours">
+            <li class="sw"><button type="button" style="--c:#5D785F" aria-label="Copy glow"></button><b>Glow</b><code>#5D785F</code><span>Behind her head. The brightest the sky gets.</span></li>
+            <li class="sw"><button type="button" style="--c:#3F5140" aria-label="Copy fog"></button><b>Fog</b><code>#3F5140</code><span>What distance fades to, on the sky&rsquo;s own hue.</span></li>
+            <li class="sw"><button type="button" style="--c:#263127" aria-label="Copy corner"></button><b>Corner</b><code>#263127</code><span>The last stop. Still green, never black.</span></li>
+            <li class="sw"><button type="button" style="--c:#16281A" aria-label="Copy name"></button><b>Name</b><code>#16281A</code><span>Her name behind her, at 44%.</span></li>
+            <li class="sw"><button type="button" style="--c:#D6E27A" aria-label="Copy scale"></button><b>Scale</b><code>#D6E27A</code><span>The scroll scale&rsquo;s fill, and nothing else.</span></li>
+            <li class="sw"><button type="button" style="--c:#A3CF6A" aria-label="Copy letter"></button><b>Letter</b><code>#A3CF6A</code><span>The loading letter&rsquo;s lines, on #1C2E1F.</span></li>
+          </ul>
+          <div class="decs">
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>A sky with depth in it</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>6 stops from 112 at the glow to 54 in the bottom corners, with a vignette that starts at 46%.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The first ramp, 95 to 67, which matched the reference&rsquo;s profile and only half its range.</s></dd></div>
+                  <div><dt>Why</dt><dd>Same middle, half the range made the void read as a flat green card instead of air. Holding the hue fixed while widening it meant the colour didn't drift.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>Fog on the sky&rsquo;s hue</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Fog #3F5140: red at 0.778 of green and blue at 0.790, the sky's own ratios, at a brightness of 76.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>#2B4733, and then #3B4E3C.</s></dd></div>
+                  <div><dt>Why</dt><dd>#2B4733 was darker and bluer than the sky. Matching the hue means things far away recede into the sky instead of toward a greener layer that reads as separate.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="g s" id="stone" aria-labelledby="stone-h">
+          <p class="num">15</p>
+          <h2 id="stone-h">Marble and stone</h2>
+          <div class="col">
+            <p>Her surface is a pale celadon marble: base colour #E2EBEA, roughness 0.58, a clearcoat of 0.18 and a sheen of 0.35. The veins are drawn at load on a 512px canvas, so the texture costs nothing to download. Fig. 15 builds it a step at a time. The green comes from the environment, a ramp from pale green above to near-black green below, which is the same reason the reference reads green and not white.</p>
+            <p>The rock is the opposite: granite #2B302C, roughness 0.97, flat shaded so each face catches the key on its own. It's 3.5&nbsp;m across, stretched 1.6 times front to back, and turned −95° so its craggy face meets the opening camera and its smooth side stays behind, where the path never dwells. She stands where a grid of 46 by 46 downward rays found the rock highest, flattest and nearest the middle.</p>
+          </div>
+          <figure class="stage mb-fig" id="marbleFig" aria-label="The marble texture built in 5 steps, and the fresnel rim plotted for its 3 colours">
+            <div class="mb-pair">
+              <div class="mb-left">
+                <canvas class="mb-tex" role="img" aria-label="The marble texture at the chosen step"></canvas>
+                <p class="mb-read" aria-live="polite"></p>
+              </div>
+              <svg class="mb-rim" role="img" aria-label="Rim light added against the angle between surface and view, for the 3 rim colours, and the hover boost"></svg>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="Which step of the marble">
+                <button type="button" role="tab" aria-selected="false" data-mb="one">Noise</button>
+                <button type="button" role="tab" aria-selected="false" data-mb="five">5 octaves</button>
+                <button type="button" role="tab" aria-selected="false" data-mb="vein">Veins</button>
+                <button type="button" role="tab" aria-selected="false" data-mb="lift">Lifted</button>
+                <button type="button" role="tab" aria-selected="true" data-mb="color">Coloured</button>
+              </div>
+            </div>
+            <figcaption><b>Fig. 15</b> The marble, from the source&rsquo;s own recipe, at 256px here, and the rim the shader adds at grazing angles, in each version&rsquo;s colour.</figcaption>
+          </figure>
+          <figure class="fig fig--w">
+            <div class="frame saleena-void"><img src="media/saleena-tiwari/rock-grid.webp" width="2000" height="635" loading="lazy" alt="4 renders of the rock in a grid: 3.5 or 5 metres across, stretched 1.6 or 2.4 times front to back" /></div>
+            <figcaption><b>Fig. 16</b> The rock at 2 sizes and 2 stretches. 3.5&nbsp;m across and 1.6 times deeper than wide is what shipped.</figcaption>
+          </figure>
+          <div class="decs">
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>Fix her colour in the marble</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Blue in the base colour raised from 224 to 234, and the environment's strength cut from 1.05 to 0.28.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Taking the green out of the environment.</s></dd></div>
+                  <div><dt>Why</dt><dd>She rendered at a blue-to-green of 0.829 against the reference&rsquo;s 0.865 to 0.923. The environment does other work, so I corrected her colour rather than draining it. At full strength the environment also tinted her lit side green; less of it keeps the green in her shadows and her falloff.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="dec-fig"><div class="frame saleena-void"><img src="media/saleena-tiwari/rocks-v1.webp" width="1400" height="1330" loading="lazy" alt="6 procedural rocks in a grid, lumpy and smooth, each from a different seed" /></div><figcaption>Before it: 6 procedural rocks, from 6 seeds.</figcaption></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>The rock&rsquo;s best side forward</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A detailed rock model, 60,000 triangles, roughened with fine grit and turned −95° so its craggy face meets the opening camera.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The model as it came, with its smooth side forward.</s></dd></div>
+                  <div><dt>Why</dt><dd>The rock fills the bottom of the opening frame, so it&rsquo;s the first surface you see. The smooth side is parked behind her, where the camera path never dwells.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="g s" id="type" aria-labelledby="type-h">
+          <p class="num">16</p>
+          <h2 id="type-h">Type over the scene</h2>
+          <div class="col">
+            <p>There are only 4 pieces of flat type over the scene: her name behind her, a 2-line mark in the corner, the START to NOW scale, and the captions. All but the scale changed once, each for a reason I could see on screen. Fig. 17 lays the first 3 out at real screen sizes, from the source&rsquo;s own values.</p>
+            <p>The captions moved into the scene. They began as screen text beside the card, which tracked the card well and still went wrong: the card is bowed and bends as you scroll, so flat text over it pokes through as it turns. Now the caption is a second surface, the card's own shape moved a little toward you, running the same bend. The gap between them is the same everywhere, so the words can never cut into the card.</p>
+          </div>
+          <figure class="stage ty-fig" id="typeFig" aria-label="The wordmark, corner mark and scroll scale laid out at a real screen size, first version against shipped">
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="Which version">
+                <button type="button" role="tab" aria-selected="false" data-ty-v="first">First version</button>
+                <button type="button" role="tab" aria-selected="true" data-ty-v="ship">Shipped</button>
+              </div>
+              <div class="tabs tabs--small" role="group" aria-label="Screen size">
+                <button type="button" aria-pressed="false" data-ty-s="phone">390 × 844</button>
+                <button type="button" aria-pressed="true" data-ty-s="laptop">1440 × 900</button>
+                <button type="button" aria-pressed="false" data-ty-s="wide">1920 × 1080</button>
+              </div>
+            </div>
+            <div class="ty-box">
+              <div class="ty-vp">
+                <div class="ty-world"></div>
+                <div class="ty-word"><span>Saleena Tiwari</span></div>
+                <div class="ty-mark">Saleena<br />Tiwari</div>
+                <div class="ty-scrub"><span>start</span><i><em></em></i><span>now</span></div>
+              </div>
+            </div>
+            <ul class="readout ty-read"></ul>
+            <figcaption><b>Fig. 17</b> Her name, the corner mark and the scale, laid out at full size and scaled to fit. Widths are measured from the text as your browser sets it.</figcaption>
+          </figure>
+          <figure class="stage cp-fig" id="captionFig" aria-label="A stand-in card with a caption: the first version's screen text beside it, or the shipped caption drawn on its surface">
+            <canvas class="cp-cv" role="img" aria-label="The caption on a stand-in card"></canvas>
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="Which caption">
+                <button type="button" role="tab" aria-selected="false" data-cp-v="first">First version</button>
+                <button type="button" role="tab" aria-selected="true" data-cp-v="ship">Shipped</button>
+              </div>
+              <div class="tabs tabs--small" role="group" aria-label="Caption length">
+                <button type="button" aria-pressed="false" data-cp-w="short">Short</button>
+                <button type="button" aria-pressed="true" data-cp-w="mid">Medium</button>
+                <button type="button" aria-pressed="false" data-cp-w="long">Long</button>
+              </div>
+            </div>
+            <label class="scrub cp-scrub"><span>Card height</span><input type="range" min="0" max="1000" step="1" value="760" aria-label="The card's height on screen, from 15% to 40% of the frame" /><output>34%</output></label>
+            <ul class="readout cp-read"></ul>
+            <figcaption><b>Fig. 18</b> The shipped caption layout, ported to a flat canvas, on a stand-in card with neutral words. The real one is drawn on a curved surface. The first version was 13px whatever the card&rsquo;s size.</figcaption>
+          </figure>
+          <div class="pair st-loaders">
+            <figure><div class="frame saleena-void"><img src="media/saleena-tiwari/loader-v1.webp" width="932" height="520" loading="lazy" alt="The first loading screen: a striped letter S, a 2-line quote in italic capitals, and the number 42" /></div><figcaption>The first loader: the quote in capitals.</figcaption></figure>
+            <figure><div class="frame saleena-void"><img src="media/saleena-tiwari/loader.webp" width="1400" height="875" loading="lazy" alt="The shipped loading screen: a finely lined letter S, the quote in italic sentence case, and the number 34 cut off by the bottom edge" /></div><figcaption>Shipped: sentence case, the number cut by the edge.</figcaption></figure>
+          </div>
+          <p class="st-pair-cap"><b>Fig. 19</b> The loading screen, first version and shipped, from the live site.</p>
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><figure class="dec-fig dec-fig--phone"><div class="frame saleena-void"><img src="media/saleena-tiwari/phone-start.webp" width="600" height="1160" loading="lazy" alt="The opening frame on a phone: the statue on her rock, with her name set large and faint behind her" /></div><figcaption>Her name at the opening, on a 390px phone.</figcaption></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>Her name sits back</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Weight 600, tracking −0.005em, 44% opacity, at most 176px and never wider than 88% of the screen.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Weight 700 at −0.03em and 55%, sized at 12vw up to 210px, with no limit on its width.</s></dd></div>
+                  <div><dt>Why</dt><dd>Unbounded, it ran past both edges and read as clipped text. Set solid and tight, she looked pasted over a headline instead of standing in front of a wall. And at 55% it was close enough to the sky to flicker against it.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">09</p>
+                <h3>Captions sized by the card</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Type 0.111 of the card&rsquo;s height, 7em wide, hanging 20% off the card&rsquo;s left edge into the void, with 2 soft shadow passes and a clean one.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>13px screen text, right-aligned beside the card, with one shadow.</s></dd></div>
+                  <div><dt>Why</dt><dd>All of it was measured off the reference, where the caption breaks the card&rsquo;s edge. One shadow pass let the words drop out where they crossed from a dark part of a photo onto a lit wall.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">10</p>
+                <h3>A loader with fine lines</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>An S built from 8 stroked copies at weight 500, turning ±26° over 9&nbsp;s, with the quote in sentence case.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>11 copies at weight 700, and the quote in capitals.</s></dd></div>
+                  <div><dt>Why</dt><dd>At 11 and 700 the strokes filled the letter&rsquo;s counters and read as a striped ribbon. The capitals were never meant: an old style was still reaching the loader. The reference sets both in sentence case.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section class="g s" id="media" aria-labelledby="media-h">
-          <p class="num">09</p>
+          <p class="num">17</p>
           <h2 id="media-h">The memories</h2>
           <div class="col">
-            <p>Real photos from real phones are messy, and each problem needed its own answer. The filenames are the captions: I named each file the way I wanted it read, and the prep script turns the name into the caption instead of inventing text.</p>
+            <p>Real photos from real phones are messy, and each problem needed its own answer. The filenames are the captions: I named each file the way I wanted it read, and the media prep turns the name into the caption instead of inventing text.</p>
           </div>
           <ol class="rows">
             <li><div><b>Most of them are portrait.</b><p>15 of the 21 are tall, and every frame is 1440 by 1080. A centre crop was tried first and rejected, because it cut out what the photo was about. So each one is shown whole, over a blurred, darkened copy of itself.</p></div></li>
             <li><div><b>Phones store rotation in odd places.</b><p>6 clips are stored landscape with a rotation of −90 in their side data. iPhone photos keep it in a HEIC tag that some tools read past. Both are applied before anything reaches the browser.</p></div></li>
             <li><div><b>They share one green world.</b><p>At rest each card is near mono, 16% colour, pulled 13% toward the world's green, with its shadows lifted, so 21 photos sit together without fighting. Point at the featured card and colour sweeps across it on a diagonal; a video memory starts playing as the sweep begins.</p></div></li>
+            <li><div><b>They had to be light.</b><p>The video masters are 54&nbsp;MB at 1440 by 1080. The cards play muted, so what ships is a 960px encode with the audio stripped: 12&nbsp;MB for all 7. The stills are JPEG at quality 92, and with the posters they add 4.2&nbsp;MB.</p></div></li>
           </ol>
           <figure class="stage md-fig" id="mediaFig" aria-label="A test image put through the frame treatments: centre crop, or fit whole over a blurred fill">
             <div class="md-row">
-              <div class="md-src"><canvas class="md-srcc" aria-hidden="true"></canvas><p class="label md-l">Source</p></div>
-              <div class="md-out"><canvas class="md-outc" role="img" aria-label="The test image in the 1440 by 1080 frame"></canvas><p class="label md-l">Frame, 1440 × 1080</p></div>
+              <div class="md-src"><canvas class="md-srcc" width="1080" height="1440" aria-hidden="true"></canvas><p class="label md-l">Source</p></div>
+              <div class="md-out"><canvas class="md-outc" width="1440" height="1080" role="img" aria-label="The test image in the 1440 by 1080 frame"></canvas><p class="label md-l">Frame, 1440 × 1080</p></div>
             </div>
             <div class="stage-bar">
               <div class="tabs" role="tablist" aria-label="Frame treatment">
@@ -314,43 +872,53 @@
               </div>
             </div>
             <ul class="readout md-read"></ul>
-            <figcaption><b>Fig. 9</b> A made-up test image, not one of hers, through the frame treatments from the media prep, rebuilt here. A and B mark its top and bottom edges. "What the card shows" outlines the 16:9 window the card shader takes from the middle of each 4:3 frame.</figcaption>
+            <figcaption><b>Fig. 20</b> A made-up test image, not one of hers, through the frame treatments from the media prep, rebuilt here. A and B mark its top and bottom edges. "What the card shows" outlines the 16:9 window the card shader takes from the middle of each 4:3 frame.</figcaption>
           </figure>
           <p class="note"><b>Before the statue.</b> An earlier gift, For Saleena, was a scrapbook: a 7-spread flipbook that turned on scroll, keys or a click, with 8 easter eggs hidden in it, and a ring of 11 photos and videos round a low-poly voxel figure of 1,895 triangles.</p>
         </section>
 
         <section class="g s" id="live" aria-labelledby="live-h">
-          <p class="num">10</p>
+          <p class="num">18</p>
           <h2 id="live-h">Try it</h2>
           <div class="col">
             <p>The real thing, running in this page. Scroll inside it to walk round her. On a computer, point at her, or at the card in front of her.</p>
           </div>
           <div class="live" data-src="https://saleena-3dshowcase.vercel.app/" data-title="The Saleena Tiwari showcase, live">
             <div class="frame live-frame">
-              <img src="media/saleena-tiwari/close.webp" width="2000" height="947" alt="" loading="lazy" />
+              <img src="media/saleena-tiwari/hold.webp" width="2000" height="1250" alt="" loading="lazy" />
               <button class="live-go" type="button">Load the showcase here</button>
             </div>
-            <figcaption><b>Fig. 10</b> Loads the live site in place. It's heavier than the rest of this page, so it waits until you ask.</figcaption>
+            <figcaption><b>Fig. 21</b> Loads the live site in place. It's heavier than the rest of this page, so it waits until you ask.</figcaption>
           </div>
           <dl class="facts">
             <div><dt>Memories</dt><dd>21</dd></div>
             <div><dt>Photos and videos</dt><dd>14 and 7</dd></div>
             <div><dt>Triangles in her</dt><dd>89,999</dd></div>
             <div><dt>Triangles in the rock</dt><dd>60,000</dd></div>
-            <div><dt>Whole scene, compressed</dt><dd>1.73 MB</dd></div>
+            <div><dt>Whole scene, compressed</dt><dd>1.73&nbsp;MB</dd></div>
             <div><dt>Cards alive at once, at most</dt><dd>9</dd></div>
           </dl>
+
+          <h3 class="st-small-h">The small things</h3>
+          <ul class="st-small">
+            <li><b>The scene renders at most 2 pixels per point,</b> and 1.5 under 760px wide. 2x on a phone is 4 times the pixels of 1x, for a screen held at arm&rsquo;s length.</li>
+            <li><b>Caption textures are 1152px tall,</b> about 1.9 times what a featured card needs on a 2x screen, so canvas text stays sharp.</li>
+            <li><b>Captions only face forward.</b> The photo is worth seeing mirrored from behind. The words aren&rsquo;t.</li>
+            <li><b>Each card shows a 16:9 window</b> from the middle of its 4:3 frame, with corners rounded at 4.5% of its height.</li>
+            <li><b>The veins are faintly warm.</b> Blue runs at 98.6% of red in the light streaks, so the marble never reads blue-white.</li>
+            <li><b>The counter is cropped by the bottom edge</b> of the loader, set large in a serif, so it reads as a number on a wall, not a progress bar.</li>
+          </ul>
         </section>
         </section>
 
         </div>
 
         <section class="g s end" id="end" aria-labelledby="end-h">
-          <p class="num">11</p>
+          <p class="num">19</p>
           <h2 id="end-h">Conclusion</h2>
           <div class="col">
             <p>At the start I thought the answer was to hold the cards still and walk the camera round them, the way you'd walk round a staircase. That gave a rope that couldn't bounce, and it could only ever cross the screen one way.</p>
-            <p>What shipped keeps the staircase and lets each card walk it. Every card climbs the same spiral in its own turn, born low behind her on the left, and its angle and its height only ever move forward. Once that held, what was left was making her look like she was worth walking round.</p>
+            <p>What shipped keeps the staircase and lets each card walk it. Every card climbs the same spiral in its own turn, born low behind her on the left, and its angle and its height only ever move forward. Once that held, what was left was making her look like she was worth walking round: a darker shadow side, a sky with depth, and fog that stays out of her way.</p>
           </div>
           <div class="actions"><a class="button" href="https://saleena-3dshowcase.vercel.app/" target="_blank" rel="noopener">Open the showcase</a></div>
         </section>
@@ -375,6 +943,7 @@
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
+  <script src="/case-studies/kit.js?v=4" defer></script>
   <script type="module" src="saleena-tiwari/page.js"></script>
 </body>
 </html>

@@ -1,10 +1,5 @@
-/* Fig. 6: the engine, drawn from the imports.
-   Sources:    lib/paystack/tools.ts, lib/whatsapp/agent.ts:52-99, lib/gateway/parseCurl.ts, parseOpenApi.ts
-   Compiler:   lib/gateway/compile.ts:88-99 (compileSpec)
-   Shape:      lib/gateway/types.ts:43-48 (GatewayTool)
-   Consumers:  lib/openai/agent.ts:28 (runAgent), lib/mcp/server.ts:9 (createMcpServer)
-   Surfaces:   lib/flow/create.ts:98, lib/whatsapp/agent.ts:101, lib/openai/sellerAction.ts:19,
-               app/api/chat/route.ts:46, app/api/mcp/route.ts + app/api/gateway/[id]/mcp */
+/* The engine, drawn from what imports what: where tools come from, the one shape they
+   share, what calls them, and where a person meets them. */
 import { S, $, $$, svgEl, tabs, wirePath, relRect } from "./util.js";
 
 // [from, to, start column, columns spanned] for the moving marker
@@ -20,13 +15,13 @@ const PATHS = {
   flow: { nodes: ["paystack", "shape", "agent", "flow"],
     say: "Flow runs the loop with the 6 Paystack tools for up to 6 turns. Its last message has to be JSON in one of 4 shapes, and that JSON becomes the page." },
   whatsapp: { nodes: ["paystack", "wa", "shape", "agent", "whatsapp"],
-    say: "WhatsApp runs the same loop with create_flow, edit_flow and Paystack's initiate_refund. create_flow calls Flow's pipeline inside it. The reply goes back as plain text." },
+    say: "WhatsApp runs the same loop with 3 tools: make a page, edit one, and Paystack's refund. Making a page runs Flow's whole pipeline inside it. The reply goes back as plain text." },
   connect: { nodes: ["curl", "openapi", "compile", "shape", "agent", "connect"],
     say: "Connect compiles the seller's own API, then runs the loop for 4 turns after each sale. The prompt allows it to do nothing if no tool fits." },
   playground: { nodes: ["paystack", "curl", "openapi", "compile", "shape", "agent", "playground"],
     say: "The playground runs the Paystack preset or a compiled API for up to 6 turns, streamed as server-sent events: reasoning, tool_call, tool_result, then done or error." },
   relay: { nodes: ["paystack", "curl", "openapi", "compile", "shape", "mcp", "relay"],
-    say: "Relay registers the tools on an MCP server. Any MCP client calls the handlers directly: the Paystack preset at /api/mcp, a compiled API at /api/gateway/[id]/mcp." },
+    say: "Relay registers the tools on an MCP server. Any MCP client calls the handlers directly: the Paystack preset at one address, each compiled API at its own." },
 };
 
 export function initEngine(fig) {

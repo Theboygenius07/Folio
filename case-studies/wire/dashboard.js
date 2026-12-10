@@ -1,9 +1,7 @@
-/* Fig. 5: the seller's dashboard, rebuilt from app/dashboard/[slug]/page.tsx.
-   What's ported: the poll (page.tsx:56-61, once on load and then every 3000ms), the
-   numbers (page.tsx:133-134 and 197-214), the bar's transition (page.tsx:220, Tailwind
-   transition-all duration-500, so cubic-bezier(0.4, 0, 0.2, 1) over 500ms), the empty
-   line (page.tsx:228-233), the connected-system line (page.tsx:235-241), the side card
-   (page.tsx:253-335) and the RepelDotGrid behind it all (page.tsx:154).
+/* The seller's dashboard, rebuilt. What's ported: the poll (once on load and then every
+   3000ms), the numbers, the bar's transition (Tailwind's transition-all duration-500, so
+   cubic-bezier(0.4, 0, 0.2, 1) over 500ms), the empty line, the connected-system line,
+   the side card and the repelling dot grid behind it all.
    What's simulated: the sales. They arrive at random, and the record only reaches the
    page when the next poll asks for it, exactly as it would over the network. */
 import { S, $, $$, svgEl, tabs, clamp, naira, bezier, playGate } from "./util.js";
@@ -11,8 +9,8 @@ import { repelGrid, track } from "./dots.js";
 
 const POLL = 3000;
 const ease = bezier(0.4, 0, 0.2, 1);
-const FREQUENCY_LABEL = { daily: "day", weekly: "week", monthly: "month" }; // page.tsx:23
-const formatDate = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); // page.tsx:19-21
+const FREQUENCY_LABEL = { daily: "day", weekly: "week", monthly: "month" };
+const formatDate = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 const hex = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
 const KINDS = {
@@ -36,7 +34,7 @@ export function initDashboard(fig) {
     truth = { ...KINDS[kind](), ticketsSold: 0, revenueNaira: 0 };
     if (truth.tiers) truth.tiers = truth.tiers.map((t) => ({ ...t }));
     shown = JSON.parse(JSON.stringify(truth));
-    slug = hex(4); apiKey = `flow_${hex(24)}`; // lib/flow/create.ts:64-66, lib/store/flow.ts:80-82
+    slug = hex(4); apiKey = `flow_${hex(24)}`; // an 8-character hex slug; flow_ plus 24 random bytes as hex
     clock = 0; nextPoll = 0; polls = []; sales = []; pollN = 0; saleAcc = 0;
     pct = prevPct = 0; tStart = -1;
     fill.style.transition = "none"; fill.style.width = "0%"; void fill.offsetWidth; fill.style.transition = "";
@@ -57,7 +55,7 @@ export function initDashboard(fig) {
     return true;
   };
 
-  // page.tsx:40-51 and 56-61: fetch the record, then every 3s
+  // fetch the record, then every 3s
   const poll = () => {
     pollN++;
     polls.push(clock);
@@ -68,9 +66,9 @@ export function initDashboard(fig) {
 
   function render(initial) {
     const r = shown;
-    // page.tsx:133 counts subscriberCount for a subscription; this simulation keeps both in ticketsSold
+    // the real page counts subscribers for a subscription; this simulation keeps both in one count
     const primaryCount = r.ticketsSold;
-    const p = r.ticketCap > 0 ? Math.min(100, (primaryCount / r.ticketCap) * 100) : 0; // page.tsx:134
+    const p = r.ticketCap > 0 ? Math.min(100, (primaryCount / r.ticketCap) * 100) : 0;
     F("title").textContent = r.title;
     F("sold").textContent = `${primaryCount}/${r.ticketCap}`;
     F("soldlabel").textContent = r.recurring ? "subscribers" : "sold";
@@ -79,7 +77,7 @@ export function initDashboard(fig) {
     F("cap").textContent = r.ticketCap;
     const empty = F("empty");
     empty.hidden = primaryCount !== 0;
-    empty.textContent = r.recurring ? "No subscribers yet — share the checkout link to get started." : "No sales yet — share the checkout link to get started.";
+    empty.textContent = r.recurring ? "No subscribers yet. Share the checkout link to get started." : "No sales yet. Share the checkout link to get started.";
     F("action").hidden = primaryCount === 0;
     if (p !== pct || initial) {
       prevPct = pct; pct = p;
@@ -96,7 +94,7 @@ export function initDashboard(fig) {
     if (r.tiers) top = `<div><span class="fd-k">TIERS</span><ul class="fd-tiers">${r.tiers.map((t) => `<li><span>${t.name}</span><span>${naira(t.priceNaira)} · ${t.sold}/${t.cap}</span></li>`).join("")}</ul></div>`;
     else if (r.recurring) top = `<div><span class="fd-k">SUBSCRIPTION</span><p class="fd-price">${naira(r.priceNaira)}</p><p class="fd-per">per ${FREQUENCY_LABEL[r.recurring.frequency]}</p><p class="fd-subs">${r.ticketsSold} active subscriber${r.ticketsSold === 1 ? "" : "s"}</p></div>`;
     else top = `<div><span class="fd-k">PRODUCT</span><p class="fd-price">${naira(r.priceNaira)}</p><p class="fd-per">per ticket</p></div>`;
-    return `${top}<div class="fd-co"><p class="fd-co-k">API key — call this Flow from your own app</p><div class="fd-co-row"><code>${apiKey}</code><span>Copy</span></div><p class="fd-co-k" style="margin-top:8px"><code style="background:none;padding:0">GET /api/flow/${slug}</code></p></div>`;
+    return `${top}<div class="fd-co"><p class="fd-co-k">API key, to call this Flow from your own app</p><div class="fd-co-row"><code>${apiKey}</code><span>Copy</span></div></div>`;
   };
 
   // ---- instruments ----

@@ -662,7 +662,7 @@
         const it = { el, s: Number(el.dataset.s) };
         if (el.tagName === "line") { it.kind = "line"; it.p = [Number(el.dataset.x1), Number(el.dataset.y1), Number(el.dataset.x2), Number(el.dataset.y2)]; it.len = Math.hypot(it.p[2] - it.p[0], it.p[3] - it.p[1]); }
         else if (el.tagName === "path") { it.kind = "path"; it.len = el.getTotalLength(); }
-        else { it.kind = "write"; it.clip = svg.querySelector(`#db-w${el.dataset.w} rect`); it.len = el.getComputedTextLength() + 4; it.x = Number(el.getAttribute("x")); it.y = Number(el.getAttribute("y")); }
+        else { it.kind = "write"; it.clip = svg.querySelector(`#db-w${el.dataset.w} rect`); it.len = el.getComputedTextLength() + 4; it.chars = el.textContent.length; it.x = Number(el.getAttribute("x")); it.y = Number(el.getAttribute("y")); }
         return it;
       });
       factsEl.innerHTML = `<b>What chalk worked out:</b> AC ${t.perfect ? "=" : "≈"} ${fmt(t.AC)} · angle A ≈ ${deg(t.A)} · angle C ≈ ${deg(t.C)} · area ≈ ${fmt(t.area)} · perimeter ≈ ${fmt(t.perimeter)}`;
@@ -723,8 +723,12 @@
         const talk = tick(spans.length * WORD_MS, (p) => { const n = Math.ceil(p * spans.length); spans.forEach((s, i) => s.classList.toggle("is-lit", i < n)); }, token);
         await tick(160, () => {}, token);
         for (const it of items.filter((x) => x.s === k)) {
-          const dur = it.kind === "write" ? Math.max(500, it.len * 5.5) : Math.max(420, it.len * 3.2);
+          /* chalk's own pace: a stroke at 0.7px a millisecond, held between 160 and 900ms, then 40ms before the next;
+             a line of working at 32ms a character, between 560 and 1800ms. */
+          const chars = it.kind === "write" ? (it.chars || Math.round(it.len / 9)) : 0;
+          const dur = it.kind === "write" ? Math.min(1800, Math.max(560, chars * 32)) : Math.min(900, Math.max(160, it.len / 0.7));
           if (!(await tick(dur, (p) => { const at = drawItem(it, p); putNib(at.x, at.y); }, token))) return;
+          if (it.kind !== "write" && !(await tick(40, () => {}, token))) return;
         }
         svg.querySelectorAll(`.db-lb[data-s="${k}"]`).forEach((el) => { el.style.opacity = 1; });
         if (k === 5) { const ask = svg.querySelector(".db-ask"); if (ask) ask.style.opacity = 0; }

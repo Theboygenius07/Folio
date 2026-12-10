@@ -186,3 +186,154 @@
 .lt-scrub { margin-top: 16px; }
 .lt-scrub span { font: 600 12.5px/1 var(--mono); color: var(--ink-2); }
 .lt-read { display: flex; justify-content: center; margin-top: 10px; }
+
+/* ============ the deeper version: decisions, small things and the new figures ============ */
+
+/* kit.css sets the TL;DR's doors further down than this page had them */
+.s--doors .doors { margin-top: 4px; }
+
+/* the brief's rules: what each one became */
+.st-so { margin-top: 6px; color: var(--tint-ink); font-size: 15px; line-height: 1.55; }
+
+/* decisions: screenshots in a frame, and text-only ones centred */
+.dec-fig { margin: 0; }
+.dec-fig figcaption { margin-top: 10px; font-size: 13px; }
+.dec-fig--phone { width: min(100%, 260px); margin: 0 auto; }
+.dec--solo .dec-text, .dec--solo:nth-child(even) .dec-text { grid-column: 4 / span 6; }
+@media (max-width: 1180px) { .dec--solo .dec-text, .dec--solo:nth-child(even) .dec-text { grid-column: 3 / span 8; } }
+@media (max-width: 860px) { .dec--solo .dec-text, .dec--solo:nth-child(even) .dec-text { grid-column: 1 / -1; } }
+.decs .dec--solo + .dec--solo { margin-top: calc(-1 * clamp(30px, 5vw, 70px)); }
+
+/* the small things */
+.st-small-h { grid-column: 1 / -1; margin: var(--gap-f) 0 0; text-align: center; font: 400 clamp(26px, 2.5vw, 34px)/1.2 var(--font); letter-spacing: -0.014em; }
+.st-small { grid-column: 1 / -1; list-style: none; width: min(100%, 860px); margin: 28px auto 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 48px; }
+.st-small li { padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+.st-small b { color: var(--ink); font-weight: 600; }
+.st-scale { display: block; width: 100%; height: auto; margin-top: 12px; border-radius: 4px; background: #3f5140; }
+@media (max-width: 760px) { .st-small { grid-template-columns: 1fr; gap: 20px; } }
+
+/* Fig. 4, the timeline */
+.tl-svg { display: block; width: 100%; height: clamp(330px, 34vw, 400px); overflow: visible; touch-action: pan-y; }
+.tl-bar { fill: var(--tint); opacity: 0.45; }
+.tl-tick { stroke: var(--tint-ink); stroke-width: 1.5; }
+.tl-play { stroke: var(--tint-ink); stroke-width: 1.5; }
+.tl-scrub { margin-top: 14px; }
+.tl-read { display: flex; justify-content: center; margin-top: 8px; }
+@media (max-width: 560px) { .tl-svg { height: 420px; } }
+
+/* Fig. 7, one card's moment */
+.mo-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); align-items: stretch; }
+.mo-grid svg { display: block; width: 100%; aspect-ratio: 4 / 3.4; overflow: visible; }
+.mo-ring { aspect-ratio: 1 / 1 !important; }
+.mo-card { stroke: var(--tint-ink); stroke-width: 4; stroke-linecap: round; }
+.mo-trail { fill: none; stroke: var(--tint-ink); stroke-width: 2; stroke-linejoin: round; opacity: 0.55; } /* the way it has come, over its path round her */
+.mo-scrub { margin-top: 16px; }
+.mo-read { display: flex; justify-content: center; margin-top: 8px; }
+@media (max-width: 760px) { .mo-grid { grid-template-columns: 1fr; gap: 22px; } .mo-ring { width: min(100%, 300px) !important; margin: 0 auto; } }
+
+/* Fig. 9, on a phone */
+.ph-fig .stage-bar { margin: 0 0 12px; }
+.ph-svg { display: block; width: 100%; height: clamp(380px, 46vw, 520px); overflow: visible; }
+.ph-frame { fill: none; stroke: var(--ink); stroke-width: 1; }
+.ph-out { opacity: 0.5; }
+.ph-ghost { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.ph-card { fill: #f1efe8; stroke: var(--ink-2); stroke-width: 1; }
+.ph-card.is-behind { fill: #e6e9e1; stroke: var(--ink-3); }
+.ph-card.is-feat { fill: var(--tint); fill-opacity: 0.35; stroke: var(--tint-ink); stroke-width: 2; }
+.ph-her { fill: #d6dccf; stroke: var(--ink-3); stroke-width: 1; }
+.ph-scrub { margin-top: 12px; }
+.ph-read { display: flex; justify-content: center; margin-top: 8px; }
+
+/* Fig. 11, the spec */
+.sp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px clamp(18px, 2.6vw, 36px); }
+.sp-row { min-width: 0; }
+.sp-row > b { display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 600; }
+.sp-svg { display: block; width: 100%; aspect-ratio: 16 / 9; overflow: visible; }
+.sp-row p { margin: 6px 0 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.5; text-wrap: pretty; }
+.sp-fig .stage-bar { margin-top: 18px; }
+@media (max-width: 960px) { .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .sp-grid { grid-template-columns: 1fr; } }
+
+/* Fig. 12, pointing at her */
+.pk-canvas { aspect-ratio: 16 / 9; min-height: 0; cursor: crosshair; }
+.pk-canvas canvas { position: absolute; inset: 0; }
+.pk-over { pointer-events: none; }
+.pk-read, .pk-audit { display: flex; justify-content: center; margin-top: 10px; }
+.pk-audit:empty { display: none; }
+.pk-fig .stage-bar { margin-top: 12px; }
+
+/* Fig. 13, the rig table */
+.lt-rig { grid-column: 3 / span 8; width: 100%; margin-top: 36px; border-collapse: collapse; font: 500 13.5px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+.lt-rig caption { margin-bottom: 8px; text-align: left; color: var(--ink-2); font: 600 12px/1.3 var(--font); letter-spacing: 0.08em; text-transform: uppercase; }
+.lt-rig th, .lt-rig td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); text-align: right; }
+.lt-rig th:first-child { text-align: left; }
+.lt-rig thead th { color: var(--ink-2); font: 600 12px/1.3 var(--font); border-bottom-color: var(--ink); }
+.lt-rig tbody th { font: 600 13.5px/1.4 var(--font); }
+.lt-rig td:last-child { color: var(--tint-ink); font-weight: 600; }
+@media (max-width: 860px) { .lt-rig { grid-column: 1 / -1; font-size: 12px; } .lt-rig tbody th { font-size: 12.5px; } }
+
+/* Fig. 14, the sky: the source's own gradients */
+.sk-pair { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(20px, 3.4vw, 48px); align-items: center; }
+.sk-box { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; touch-action: pan-y; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.sk-layer, .sk-world, .sk-vig { position: absolute; inset: 0; }
+.sk-first .sk-world { background: radial-gradient(120% 90% at 50% 44%, #4d664f 0%, #475f49 26%, #405541 52%, #384b3a 76%, #324333 100%); }
+.sk-first .sk-vig { background: radial-gradient(115% 85% at 50% 48%, rgba(0,0,0,0) 52%, rgba(8,17,10,0.07) 78%, rgba(6,13,8,0.16) 100%); }
+.sk-ship .sk-world { background: radial-gradient(108% 84% at 50% 44%, #5d785f 0%, #546c56 20%, #475c49 45%, #38493a 70%, #2e3c2f 88%, #263127 100%); }
+.sk-ship .sk-vig { background: radial-gradient(112% 82% at 50% 48%, rgba(0,0,0,0) 46%, rgba(8,17,10,0.10) 72%, rgba(6,13,8,0.24) 88%, rgba(5,11,7,0.38) 100%); }
+.sk-tag { position: absolute; top: 10px; color: rgba(255, 255, 255, 0.86); font: 600 12px/1.3 var(--mono); pointer-events: none; }
+.sk-tag--l { left: 12px; }
+.sk-tag--r { right: 12px; }
+.sk-split { position: absolute; top: 0; bottom: 0; left: 50%; width: 0; border-left: 1px solid rgba(255, 255, 255, 0.75); pointer-events: none; }
+.sk-plot { display: block; width: 100%; aspect-ratio: 16 / 11; overflow: visible; }
+.sk-scrub { margin-top: 16px; }
+.sk-scrub span { font: 600 12.5px/1 var(--mono); color: var(--ink-2); }
+.sk-read { display: flex; justify-content: center; margin-top: 10px; }
+@media (max-width: 760px) { .sk-pair { grid-template-columns: 1fr; } }
+
+/* Fig. 15, the marble */
+.mb-pair { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(20px, 3.4vw, 48px); align-items: center; width: min(100%, 960px); margin: 0 auto; }
+.mb-left { min-width: 0; }
+.mb-tex { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; image-rendering: auto; }
+.mb-read { margin: 10px 0 0; min-height: 3em; color: var(--ink-2); font: 500 12.5px/1.5 var(--mono); text-align: center; }
+.mb-rim { display: block; width: 100%; aspect-ratio: 16 / 12; overflow: visible; }
+.mb-fig .stage-bar { margin-top: 16px; }
+@media (max-width: 760px) { .mb-pair { grid-template-columns: 1fr; } .mb-left { width: min(100%, 320px); margin: 0 auto; } }
+
+/* Fig. 17, type at real size */
+.ty-fig .stage-bar { margin: 0 0 14px; }
+.ty-box { position: relative; width: 100%; overflow: hidden; }
+.ty-vp { position: absolute; top: 0; transform-origin: 0 0; overflow: hidden; border-radius: 10px; color: #cfd8cd; font-family: ui-sans-serif, -apple-system, "Helvetica Neue", sans-serif; }
+.ty-world { position: absolute; inset: 0; background: radial-gradient(108% 84% at 50% 44%, #5d785f 0%, #546c56 20%, #475c49 45%, #38493a 70%, #2e3c2f 88%, #263127 100%); }
+.ty-word { position: absolute; inset: 0; display: grid; place-items: center; }
+.ty-word span { color: #16281a; text-align: center; line-height: 1.15; }
+.ty-mark { position: absolute; top: 0; left: 0; color: #cfd8cd; }
+.ty-scrub { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.65; }
+.ty-scrub i { display: block; height: 1px; background: rgba(207, 216, 205, 0.28); }
+.ty-scrub em { display: block; width: 40%; height: 100%; background: #d6e27a; }
+.ty-read { display: flex; justify-content: center; margin-top: 12px; }
+
+/* Fig. 18, the caption */
+.cp-cv { display: block; width: 100%; aspect-ratio: 16 / 7; border-radius: 8px; }
+.cp-fig .stage-bar { margin-top: 14px; }
+.cp-scrub { margin-top: 10px; }
+.cp-read { display: flex; justify-content: center; margin-top: 8px; }
+@media (max-width: 760px) { .cp-cv { aspect-ratio: 4 / 3; } }
+
+/* Fig. 19, the loaders */
+.st-loaders { grid-column: 1 / -1; margin-top: var(--gap-f); align-items: start; grid-template-columns: minmax(0, 1.792fr) minmax(0, 1.6fr); } /* widths in proportion to the 2 shots, so they stand the same height */
+.st-loaders figure { margin: 0; }
+.st-pair-cap { grid-column: 1 / -1; max-width: 64ch; margin: 16px auto 0; text-align: center; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+.st-pair-cap b { margin-right: 8px; color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .st-loaders { grid-template-columns: 1fr; } }
+
+/* room held for the figures that build their plots when they come near the
+   screen, so the page doesn't jump when they do. Ratios measured from the built
+   figures; the type stage's is the default 1440 × 900 screen, as type.js sizes it */
+.cam-plots:empty { aspect-ratio: 30 / 7; }
+.sp-grid:empty { aspect-ratio: 6 / 5; }
+.ty-box { aspect-ratio: 16 / 10; max-height: min(460px, max(300px, 55vh)); }
+@media (max-width: 960px) { .sp-grid:empty { aspect-ratio: 10 / 21; } }
+@media (max-width: 760px) { .cam-plots:empty { aspect-ratio: 3 / 7; } }
+@media (max-width: 600px) { .sp-grid:empty { aspect-ratio: 10 / 77; } }
+.readout:empty { min-height: 1.6em; } /* readouts fill in once their figure draws */
+@media (max-width: 600px) { .readout:empty { min-height: 3.2em; } } /* most wrap to 2 lines on a phone */

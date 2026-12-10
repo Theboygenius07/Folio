@@ -7,7 +7,7 @@ import {
   PINCH, DEAD, PAGE_DEAD, TIP_INDEX, TIP_THUMB, WRIST, PINKY_BASE,
   joystick, pinchDist, spanOf, depthOf, BONES,
 } from "./handmath.js";
-import { fitCanvas, css, fmt, clamp, tween } from "./util.js";
+import { fitCanvas, css, fmt, clamp, tween } from "./util.js?v=2";
 
 // A resting open hand, drawn as offsets from the wrist in frame units (x already
 // squeezed by 3/4 so it looks right in a 4:3 frame, as the camera's numbers would).

@@ -1,7 +1,7 @@
 /* Subtitles case study. Each figure is built the first time it comes near the screen;
    three.js and MediaPipe load only for the figures that need them. */
 import { WEEKS } from "./data.js";
-import { cloudinaryUrl, formatSubtitle, fmt, clamp, tween, DPR_SITE_MAX } from "./util.js";
+import { cloudinaryUrl, fmt, tween, DPR_SITE_MAX, unDash } from "./util.js?v=2";
 import { R, COUNT, fib } from "./fib.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -21,74 +21,111 @@ const fail = (el, err) => {
   el.classList.add("is-failed");
 };
 
-/* ---------- Fig. 1, the globe (hero) ---------- */
-lazy("#globe-fig", (el) => import("./globe.js?v=2").then((m) => m.initGlobe(el)).catch((e) => fail(el, e)), "200px 0px");
+/* A link to a section inside a part (/subtitles#hands): the island opens that part and
+   scrolls to it, but the figures above it are still settling their heights while it
+   does. Once they have, if the reader hasn't moved, put the section at the top. */
+{
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id && document.getElementById(id);
+  if (target && !target.matches("[data-track]") && target.closest("[data-track]")) {
+    let moved = false;
+    const stop = () => { moved = true; };
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => addEventListener(t, stop, { once: true, passive: true }));
+    const land = () => {
+      if (moved || target.closest("[hidden]")) return;
+      if (Math.abs(target.getBoundingClientRect().top) > 24) target.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+    const later = () => { setTimeout(land, 700); setTimeout(land, 1600); };
+    if (document.readyState === "complete") later(); else addEventListener("load", later, { once: true });
+  }
+}
+
+/* ---------- Fig. 1, the globe (hero) ----------
+   three.js is fetched once the page is idle, so the globe is ready before you reach it.
+   It's built a screen early, and its fly-in waits until it's actually in view. */
+const globeMod = () => import("./globe.js?v=4");
+(window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(() => { globeMod().catch(() => {}); });
+lazy("#globe-fig", (el) => globeMod().then((m) => m.initGlobe(el)).catch((e) => fail(el, e)), "900px 0px");
 
 /* ---------- hand control: MediaPipe loads on the first press ---------- */
 document.querySelectorAll("[data-hand-toggle]").forEach((b) => {
   b.addEventListener("click", async () => {
-    const m = await import("./hands.js");
-    m.toggle(b.getAttribute("aria-pressed") !== "true");
+    try {
+      const m = await import("./hands.js?v=2");
+      m.toggle(b.getAttribute("aria-pressed") !== "true");
+    } catch (e) {
+      console.warn(e);
+      document.querySelectorAll("[data-hand-msg]").forEach((m) => { m.textContent = "Hand control couldn't load here. The rest of the page works without it."; m.hidden = false; });
+    }
   });
 });
 
-/* ---------- Fig. 2, a line as data and as set ---------- */
+/* ---------- Fig. 3, one line in 2 forms ----------
+   Measured from the original PNGs: the yellow (#ffff00) pixels' extent, as a share of the frame. */
+const MEASURED = {
+  5: { x: [0.300, 0.700], y: [0.877, 0.917], lines: 1 },
+  16: { x: [0.234, 0.769], y: [0.822, 0.917], lines: 2 },
+  1: { x: [0.329, 0.667], y: [0.821, 0.917], lines: 2 },
+  8: { x: [0.219, 0.792], y: [0.767, 0.917], lines: 3 },
+};
 (() => {
   const fig = $("#type-fig");
   if (!fig) return;
-  const raw = $("[data-type-raw]", fig), rule = $("[data-type-rule]", fig), out = $("[data-type-out]", fig);
-  const spec = $("[data-type-spec]", fig), img = $("[data-type-img]", fig), set = $(".type-set", fig);
-  const weekTabs = [...fig.querySelectorAll("[data-week]")], themeTabs = [...fig.querySelectorAll("[data-theme-set]")];
-  let theme = "dark";
+  const raw = $("[data-type-raw]", fig), rule = $("[data-type-rule]", fig), img = $("[data-type-img]", fig);
+  const guides = $("[data-type-guides]", fig), read = $("[data-type-readout]", fig);
+  const weekTabs = [...fig.querySelectorAll("[data-week]")];
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const NS = "http://www.w3.org/2000/svg";
   function show(week) {
-    const p = WEEKS.find((w) => w.week === week);
+    const p = WEEKS.find((w) => w.week === week), m = MEASURED[week];
     weekTabs.forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.week === week)));
-    img.src = cloudinaryUrl(p.url, 560);
-    img.alt = `Week ${week}, with its subtitle burned in: ${p.subtitle.replace(/\n/g, " ")}`;
-    // the string exactly as data.json stores it, escapes and all
-    const json = JSON.stringify(p.subtitle);
-    const marked = esc(json).replace(/\\n/g, "<mark>\\n</mark>").replace(/^"—/, '"<mark>—</mark>');
+    img.src = cloudinaryUrl(p.url, 720);
+    img.alt = `Week ${week}, with its line burned in near the bottom of the frame`;
+    // the string as the data file stores it; the speaker dash shown as its escape
+    const json = JSON.stringify(p.subtitle).replace(/\u2014/g, "\\u2014");
+    const marked = esc(json).replace(/\\n/g, "<mark>\\n</mark>").replace(/\\u2014/g, "<mark>\\u2014</mark>");
     raw.innerHTML = `<span class="k">"subtitle": </span>${marked}`;
-    const dialogue = p.subtitle.trim().startsWith("—");
     const rows = p.subtitle.split(/\n/).filter(Boolean).length;
-    rule.innerHTML = dialogue
-      ? `starts with a dash? <b>yes</b><br>split at \\n into <b>${rows} rows</b>, Courier New`
-      : `starts with a dash? <b>no</b><br>one paragraph, Satoshi`;
-    out.innerHTML = "";
-    out.appendChild(formatSubtitle(p.subtitle));
-    paintSpec(dialogue);
-  }
-  function paintSpec(dialogue) {
-    const col = theme === "dark" ? "#ffff00" : "#d4a800";
-    spec.innerHTML = `<i style="--sw:${col}"></i>--subtitle-color ${col}<br>${dialogue ? "Courier New 13/1.55" : "Satoshi 14/1.65"} on the site, drawn here at 1.4×`;
+    const talk = p.subtitle.trim().startsWith("\u2014");
+    rule.innerHTML = talk
+      ? `a conversation: <b>${rows} rows</b> in the data, 1 per speaker<br>on the picture: <b>${m.lines} ${m.lines === 1 ? "line" : "lines"}</b>, a hyphen per speaker`
+      : `1 voice: <b>1 row</b> in the data<br>on the picture: <b>${m.lines} ${m.lines === 1 ? "line" : "lines"}</b>`;
+    guides.innerHTML = "";
+    const W = 1600, H = 900;
+    const add = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); guides.appendChild(e); };
+    add("line", { class: "tg-axis", x1: W / 2, x2: W / 2, y1: H * 0.62, y2: H });
+    add("rect", { class: "tg-band", x: m.x[0] * W - 10, y: m.y[0] * H - 8, width: (m.x[1] - m.x[0]) * W + 20, height: (m.y[1] - m.y[0]) * H + 16 });
+    add("line", { class: "tg-line", x1: 0, x2: W, y1: m.y[1] * H, y2: m.y[1] * H });
+    read.innerHTML = `<li>${m.lines} ${m.lines === 1 ? "line" : "lines"} on the picture</li><li>ends <b>${(m.y[1] * 100).toFixed(1)}%</b> down</li><li>starts <b>${(m.y[0] * 100).toFixed(1)}%</b> down</li><li>centre <b>${(((m.x[0] + m.x[1]) / 2) * 100).toFixed(1)}%</b> across</li>`;
   }
   weekTabs.forEach((b) => b.addEventListener("click", () => show(+b.dataset.week)));
-  themeTabs.forEach((b) => b.addEventListener("click", () => {
-    theme = b.dataset.themeSet;
-    themeTabs.forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
-    set.dataset.theme = theme;
-    paintSpec(!!out.querySelector(".dialogue"));
-  }));
-  show(3);
+  show(5);
 })();
 
-/* ---------- Fig. 3, the five views (scrollytelling) ---------- */
-lazy("#views-fig", (el) => import("./views.js").then((m) => m.initViews(el)).catch((e) => fail(el, e)), "600px 0px");
+/* ---------- Fig. 2, 4, 14, 16 and 18: the figures in deep.js ---------- */
+const deep = () => import("./deep.js?v=2");
+lazy("#ticks-fig", (el) => deep().then((m) => m.initTicks(el)).catch((e) => fail(el, e)));
+lazy("#about-fig", (el) => deep().then((m) => m.initAbout(el)).catch((e) => fail(el, e)));
+lazy("#walls-fig", (el) => deep().then((m) => m.initWalls(el)).catch((e) => fail(el, e)));
+lazy("#arch-fig", (el) => deep().then((m) => m.initArch(el)).catch((e) => fail(el, e)));
+lazy("#joy-fig", (el) => deep().then((m) => m.initJoy(el)).catch((e) => fail(el, e)));
 
-/* ---------- Fig. 9, the hand ---------- */
-lazy("#hand-fig", (el) => import("./handfig.js").then((m) => m.initHandFig(el)).catch((e) => fail(el, e)));
+/* ---------- Fig. 7, the five views (scrollytelling) ---------- */
+lazy("#views-fig", (el) => import("./views.js?v=4").then((m) => m.initViews(el)).catch((e) => fail(el, e)), "600px 0px");
 
-/* ---------- Fig. 4, the strip ---------- */
-lazy("#strip-fig", (el) => import("./strip.js?v=2").then((m) => m.initStrip(el)).catch((e) => fail(el, e)));
+/* ---------- Fig. 17, the hand ---------- */
+lazy("#hand-fig", (el) => import("./handfig.js?v=2").then((m) => m.initHandFig(el)).catch((e) => fail(el, e)));
 
-/* ---------- Fig. 5, the canvas ---------- */
-lazy("#canvas-fig", (el) => import("./canvas.js").then((m) => m.initCanvas(el)).catch((e) => fail(el, e)));
+/* ---------- Fig. 9, the strip ---------- */
+lazy("#strip-fig", (el) => import("./strip.js?v=3").then((m) => m.initStrip(el)).catch((e) => fail(el, e)));
 
-/* ---------- Fig. 6, the card ---------- */
-lazy("#card-fig", (el) => import("./cardfig.js").then((m) => m.initCardFig(el)).catch((e) => fail(el, e)));
+/* ---------- Fig. 10, the canvas ---------- */
+lazy("#canvas-fig", (el) => import("./canvas.js?v=2").then((m) => m.initCanvas(el)).catch((e) => fail(el, e)));
 
-/* ---------- Fig. 7, the globe from the side ---------- */
+/* ---------- Fig. 11, the card ---------- */
+lazy("#card-fig", (el) => import("./cardfig.js?v=2").then((m) => m.initCardFig(el)).catch((e) => fail(el, e)));
+
+/* ---------- Fig. 12, the globe from the side ---------- */
 lazy("#side-fig", (fig) => {
   const svg = $("svg", fig), scrub = $("input", fig), outV = $("output", fig), read = $("[data-side-readout]", fig);
   const NS = "http://www.w3.org/2000/svg";
@@ -183,10 +220,10 @@ lazy("#side-fig", (fig) => {
   build();
 });
 
-/* ---------- Fig. 8, the corridor ---------- */
-lazy("#museum-fig", (el) => import("./museum.js").then((m) => m.initMuseum(el)).catch((e) => fail(el, e)), "300px 0px");
+/* ---------- Fig. 13, the corridor ---------- */
+lazy("#museum-fig", (el) => import("./museum.js?v=2").then((m) => m.initMuseum(el)).catch((e) => fail(el, e)), "300px 0px");
 
-/* ---------- Fig. 10, the address the page asks for ---------- */
+/* ---------- Fig. 19, the address the page asks for ---------- */
 lazy("#pipe-fig", (fig) => {
   const photo = WEEKS.find((p) => p.week === 16);   // a 1280 px original
   const img = $("img", fig), scrub = $("input", fig), outW = $("output", fig);
@@ -215,7 +252,7 @@ lazy("#pipe-fig", (fig) => {
     const li = $("[data-got]", fig);
     if (li) li.innerHTML = `Cloudinary sent <b>${got} × ${img.naturalHeight}</b>${got < asked ? ", the original's full width (c_limit never enlarges)" : ""}`;
   });
-  img.alt = `Week 16, with its subtitle burned in: ${photo.subtitle}`;
+  img.alt = `Week 16, with its subtitle burned in: ${unDash(photo.subtitle).replace(/\n/g, " ")}`;
   scrub.addEventListener("input", paint);
   dprTabs.forEach((b) => b.addEventListener("click", () => { dpr = +b.dataset.dpr; paint(); }));
   paint();

@@ -1,17 +1,17 @@
 /* Wire's two dot grids, ported to plain canvas.
 
-   repelGrid    components/landing/RepelDotGrid.tsx   (home, product cards, checkout, dashboard)
-   brightGrid   components/landing/HeroParticles.tsx  (Relay's hero, the developer page)
+   repelGrid    the repelling grid  (home, product cards, checkout, dashboard)
+   brightGrid   the brightening field  (Relay's hero, the developer page)
 
    The constants are the originals. Each per-frame rate is applied as a 60fps frame,
    scaled by dt, so the feel is the same on every display. */
 
-export const REPEL = { // RepelDotGrid.tsx:5-11
+export const REPEL = {
   SPACING: 16, RADIUS: 1, DOT_COLOR: "11, 11, 12", DOT_ALPHA: 0.16,
   REPEL_RADIUS: 130, REPEL_STRENGTH: 60, EASE: 0.12,
 };
 
-export const BRIGHT = { // HeroParticles.tsx:5-18
+export const BRIGHT = {
   SPACING: 15, RADIUS: 1, ALPHA_MIN: 0.05, ALPHA_MAX: 0.28,
   HOVER_RADIUS: 160, HOVER_ALPHA_MAX: 0.85, HOVER_RADIUS_BOOST: 1.6, EASE: 0.12,
   COPY_DIM_FACTOR: 0.7, COPY_FEATHER: 48,
@@ -52,7 +52,7 @@ export function track(el, onMove, onLeave) {
   el.addEventListener("pointerup", (e) => { if (e.pointerType === "touch") leave(e); });
 }
 
-/* ---------- RepelDotGrid ---------- */
+/* ---------- the repelling grid ---------- */
 export function repelGrid(canvas, { fade = 0 } = {}) {
   const C = REPEL;
   let ctx, w = 0, h = 0, dots = [];
@@ -67,14 +67,14 @@ export function repelGrid(canvas, { fade = 0 } = {}) {
       w = width; h = height;
       ctx = sizeCanvas(canvas, w, h);
       dots = [];
-      // RepelDotGrid.tsx:43-47
+     
       for (let y = C.SPACING / 2; y < h; y += C.SPACING) {
         for (let x = C.SPACING / 2; x < w; x += C.SPACING) dots.push({ hx: x, hy: y, x, y, a: edge(x, y, w, h, fade) });
       }
       g.idle = false;
       g.draw(0);
     },
-    // RepelDotGrid.tsx:50-73. Returns true while anything is still moving.
+    // one frame. Returns true while anything is still moving.
     draw(dt) {
       if (!ctx || g.idle) return false;
       const m = g.enabled ? g.mouse : null;
@@ -126,12 +126,12 @@ export function repelGrid(canvas, { fade = 0 } = {}) {
   return g;
 }
 
-/* ---------- HeroParticles ---------- */
+/* ---------- the brightening field ---------- */
 export function brightGrid(canvas, { fade = 0 } = {}) {
   const C = BRIGHT;
   let ctx, w = 0, h = 0, dots = [], frame = 0;
   const g = {
-    // target and eased pointer, HeroParticles.tsx:38-40
+    // target and eased pointer, the original
     mouse: { targetX: -9999, targetY: -9999, x: -9999, y: -9999, active: false },
     copyRect: null,       // { left, top, right, bottom } of the headline, or null
     breathe: true,        // false with reduced motion: t is held at 0.5, as in the original
@@ -139,7 +139,7 @@ export function brightGrid(canvas, { fade = 0 } = {}) {
       w = width; h = height;
       ctx = sizeCanvas(canvas, w, h);
       dots = [];
-      // HeroParticles.tsx:64-74
+     
       for (let y = C.SPACING / 2; y < h; y += C.SPACING) {
         for (let x = C.SPACING / 2; x < w; x += C.SPACING) {
           dots.push({ x, y, phase: Math.random() * Math.PI * 2, speed: 0.006 + Math.random() * 0.01, e: edge(x, y, w, h, fade), alpha: 0, r: C.RADIUS, base: 0 });
@@ -147,7 +147,7 @@ export function brightGrid(canvas, { fade = 0 } = {}) {
       }
       g.draw(0);
     },
-    // HeroParticles.tsx:78-119
+   
     draw(dt) {
       if (!ctx) return;
       frame += dt * 60;

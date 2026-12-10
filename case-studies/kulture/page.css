@@ -2,7 +2,7 @@
    KULTURE* case study: the live figures.
    Everything here is scoped to this page. The brand pieces (the
    pass, the flip tiles, the marquee bands, the experience cards)
-   are ported from Kulture/css/main.css; the diagrams around them
+   are ported from the event site's stylesheet; the diagrams around them
    are drawn in the case study's own ink.
    ============================================================ */
 
@@ -44,14 +44,15 @@
   min-height: 0; padding: clamp(28px, 4vw, 56px) 0 clamp(56px, 6vw, 84px);
 }
 .k-float { position: relative; width: min(720px, 100%); }
+/* a flat shadow: the pass's own shape, one solid tone, no blur, offset by the tilt */
 .k-shadow {
-  position: absolute; left: 4%; right: 4%; top: 10%; bottom: 0; z-index: 0;
-  border-radius: 14px; background: rgba(46, 34, 6, 0.27); filter: blur(22px);
-  transform: translate3d(0, 24px, 0) scale(0.97); will-change: transform;
+  position: absolute; inset: 0; z-index: 0;
+  border-radius: 8px; background: rgba(46, 34, 6, 0.16);
+  transform: translate3d(0, 14px, 0); will-change: transform;
   pointer-events: none;
 }
 
-/* the site's own pass, from Kulture/index.html + css/main.css:549-820 */
+/* the site's own pass, its markup and styles */
 .k .ticket-card {
   --stub: 110px;
   position: relative; z-index: 1; display: flex; width: 100%; overflow: hidden;
@@ -106,11 +107,11 @@
   .k .ticket-stub { padding: 20px 8px; }
   .k .ticket-route { display: none; }
   .k .ticket-name { min-width: 0; font-size: 18px; }
-  .k .ticket-info-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; } /* main.css:2085 */
+  .k .ticket-info-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
   .k .ticket-qr-svg { width: 60px; height: 60px; }
 }
 
-/* ---------- Fig. 2: the pass as a build plan ---------- */
+/* ---------- Fig. 3: the pass as a build plan ---------- */
 .k-anat .scrolly-fig { z-index: 3; }
 @media (min-width: 861px) { .k-anat .scrolly-fig { top: calc(50vh - 190px); } } /* the drawing is short, so centre it on the step being read */
 .k-anat-fig { position: relative; width: 100%; }
@@ -135,16 +136,16 @@
   .k-anat .scrolly-fig figcaption { display: none; }
 }
 
-/* ---------- Fig. 3: the tilt, drawn out ---------- */
+/* ---------- Fig. 4: the tilt, drawn out ---------- */
 .k-tilt-grid {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 64px);
   align-items: center; min-height: 0; touch-action: pan-y;
 }
 .k-pad-wrap { position: relative; width: min(100%, 460px); margin: 0 auto; padding: 24px 0 48px; }
 .k-pad-shadow {
-  position: absolute; left: 5%; right: 5%; top: calc(24px + 10%); bottom: 48px;
-  border-radius: 12px; background: rgba(46, 34, 6, 0.30); filter: blur(16px);
-  transform: translate3d(0, 20px, 0) scale(0.97); pointer-events: none;
+  position: absolute; left: 0; right: 0; top: 24px; bottom: 48px;
+  border-radius: 8px; background: rgba(46, 34, 6, 0.16);
+  transform: translate3d(0, 12px, 0); pointer-events: none;
 }
 .k-pad {
   position: relative; aspect-ratio: 850 / 350; border-radius: 8px; background: var(--k-cream);
@@ -154,7 +155,7 @@
 .k-plots { display: grid; gap: 22px; min-width: 0; }
 .k-eases { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 3vw, 22px); }
 
-/* ---------- Fig. 4: the sideways hero in miniature ---------- */
+/* ---------- Fig. 7: the sideways hero in miniature ---------- */
 .k-side-canvas { display: grid; justify-items: center; gap: 18px; min-height: 0; touch-action: pan-y; }
 .k-side-view {
   position: relative; width: min(100%, 760px); aspect-ratio: 16 / 9;
@@ -192,7 +193,7 @@
 .k-p3-clock span b { display: grid; place-items: center; width: 6.4cqw; height: 9.6cqw; border-radius: 0.6cqw; background: #23271d; font: 900 7cqw/1 var(--font-display); color: var(--k-cream); box-shadow: inset 0 -4.8cqw 0 #1c1f18; }
 .k-p3-clock i { font: 900 3.4cqw/1 var(--font-display); font-style: normal; color: var(--k-red); }
 .k-p3-btn { padding: 1.3cqw 1.6cqw; border-radius: 0.5cqw; background: var(--k-cream); color: var(--k-black); font: 300 1.1cqw/1 var(--font-ui); letter-spacing: 0.18em; text-transform: uppercase; }
-/* the site's cursor, main.css:182-194, scoped to the miniature */
+/* the site's cursor, scoped to the miniature */
 .k-cur-dot, .k-cur-ring { position: absolute; top: 0; left: 0; z-index: 4; border-radius: 50%; pointer-events: none; mix-blend-mode: difference; opacity: 0; transition: opacity 0.15s; }
 .k-cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; }
 .k-cur-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid rgba(255,255,255,0.65); }
@@ -200,7 +201,7 @@
 @media (hover: none) { .k-cur-dot, .k-cur-ring { display: none; } }
 .k-side-track-svg { width: min(100%, 760px) !important; }
 
-/* ---------- Fig. 5: the type cycle ---------- */
+/* ---------- Fig. 8: the type cycle ---------- */
 .k-cycle-canvas { display: grid; justify-items: center; gap: clamp(28px, 4vw, 48px); min-height: 0; }
 .k-cycle-words { margin: 0; width: min(100%, 760px); color: var(--k-red); }
 .k-cycle-words span {
@@ -210,14 +211,14 @@
 .k-cycle-words .k-in { padding-left: 8%; }
 .k-cycle-svg { width: min(100%, 760px) !important; }
 
-/* ---------- Fig. 6: the departures board ---------- */
+/* ---------- Fig. 9: the departures board ---------- */
 .k-board-canvas { display: grid; justify-items: center; gap: clamp(22px, 3vw, 36px); min-height: 0; }
 .k-board-eye { margin: 0; font: 700 11px/1 var(--font-ui); letter-spacing: 0.3em; text-transform: uppercase; color: var(--k-red); }
 .k-board { --fd-h: clamp(36px, 4.6vw, 60px); --fd-w: calc(var(--fd-h) * 1.36); }
 .k-clock { display: flex; align-items: center; gap: clamp(8px, 1.6vw, 22px); }
 .k .flip-group { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .k .fd-pair { display: flex; gap: 3px; }
-.k .flip-digit { position: relative; width: var(--fd-w); perspective: 700px; border-radius: 6px; box-shadow: 0 10px 18px -10px rgba(20, 16, 4, 0.55); }
+.k .flip-digit { position: relative; width: var(--fd-w); perspective: 700px; border-radius: 6px; }
 .k .fd-top, .k .fd-bot, .k .fd-flap { width: var(--fd-w); height: var(--fd-h); overflow: hidden; display: flex; justify-content: center; }
 .k .fd-top { align-items: flex-start; background: #2a2e24; border-radius: 6px 6px 0 0; border-bottom: 2px solid #0b0d08; }
 .k .fd-bot { align-items: flex-end; background: #1c1f18; border-radius: 0 0 6px 6px; }
@@ -236,7 +237,7 @@
   .k-flap-plots { grid-template-columns: 1fr; }
 }
 
-/* ---------- Fig. 7: the velocity marquee, main.css:1044-1113 ---------- */
+/* ---------- Fig. 11: the velocity marquee ---------- */
 .k-mq-bands {
   position: relative; display: flex; flex-direction: column; overflow: hidden; user-select: none;
   margin: 0 calc(50% - 50vw); padding: max(32px, 8.5vw) 0;
@@ -264,7 +265,7 @@
 .k-mq-formula { grid-column: 1 / -1; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
 .k-mq-formula code { font-size: 12.5px; }
 
-/* ---------- Fig. 8: the experience cards, main.css:1279-1384 ----------
+/* ---------- Fig. 12: the experience cards ----------
    The stage runs edge to edge, so the cards come in from the edge of the window as they did on the site. */
 .k-exp-stage {
   height: clamp(290px, 40vw, 600px); overflow: clip visible; touch-action: pan-y; container-type: inline-size;
@@ -272,10 +273,9 @@
 }
 .k-exp-scene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .k .exp-scene-card {
-  position: absolute; width: min(54cqw, 660px); aspect-ratio: 1.55; /* main.css:1296, clamp(300px, 54vw, 660px) */ border-radius: 4px; overflow: hidden;
+  position: absolute; width: min(54cqw, 660px); aspect-ratio: 1.55; /* the site's clamp(300px, 54vw, 660px) */ border-radius: 4px; overflow: hidden;
   container-type: inline-size;
   padding: min(3.56cqw, 44px); display: flex; flex-direction: column; gap: min(1.08cqw, 13px); will-change: transform;
-  box-shadow: 0 18px 30px -22px rgba(20, 16, 4, 0.55);
 }
 .k .exp-scene-card > * { position: relative; }
 .k .exp-sc--1 { background: var(--k-red); color: var(--k-cream); }
@@ -291,10 +291,10 @@
 .k-exp .k-exp-gantt { width: min(100%, 760px) !important; margin: clamp(18px, 3vw, 28px) auto 6px; }
 .k-exp .scrub { margin-top: 4px; width: min(100%, 560px); }
 .k-exp .scrub label { color: var(--ink-2); }
-@media (max-width: 960px) { .k .exp-scene-card { width: min(70cqw, 620px); padding: min(4.6cqw, 41px); gap: min(1.4cqw, 12px); } } /* main.css:1932 */
+@media (max-width: 960px) { .k .exp-scene-card { width: min(70cqw, 620px); padding: min(4.6cqw, 41px); gap: min(1.4cqw, 12px); } }
 @media (max-width: 560px) { .k .exp-sc-body { display: none; } }
 
-/* ---------- Fig. 9: the printed passes ---------- */
+/* ---------- Fig. 13: the printed passes ---------- */
 .k-print-stack { display: grid; justify-items: center; min-height: 0; padding: 12px 0 34px; }
 .k-pt { position: relative; width: min(100%, 700px); cursor: pointer; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); outline-offset: 6px; }
 .k-pt + .k-pt { margin-top: -12%; }
@@ -304,10 +304,99 @@
 .k-pt { transform: translate(var(--x), 0) rotate(var(--r)); }
 .k-pt.is-up { transform: translate(var(--x), -14px) rotate(calc(var(--r) * 0.5)); }
 .k-pt svg { position: relative; display: block; width: 100%; height: auto; }
-.k-pt-shadow { position: absolute; left: 3%; right: 3%; top: 14%; bottom: 0; background: rgba(46, 34, 6, 0.32); filter: blur(14px); transform: translate3d(0, 14px, 0); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s; pointer-events: none; }
-.k-pt.is-up .k-pt-shadow { transform: translate3d(0, 30px, 0) scale(0.96); opacity: 0.8; }
+.k-pt-shadow { position: absolute; inset: 0; background: rgba(46, 34, 6, 0.16); transform: translate3d(0, 10px, 0); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s; pointer-events: none; }
+.k-pt.is-up .k-pt-shadow { transform: translate3d(0, 22px, 0); }
 
-/* ---------- Fig. 10: the backdrop generator ---------- */
+
+/* ---------- Fig. 2: the room, a pass per place ---------- */
+.k-seats-canvas { display: grid; justify-items: center; gap: 20px; min-height: 0; padding-top: 6px; }
+.k-seats-svg { display: block; max-width: 100%; height: auto; }
+.k-seats-svg .s-on { fill: var(--ink); }
+.k-seats-svg .s-off { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+.k-seats-svg .s-perf { stroke: var(--paper); stroke-width: 1; stroke-dasharray: 1.5 1.5; }
+.k-seats-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font: 500 13.5px/1.3 var(--font); }
+.k-seats-key li { display: flex; align-items: center; gap: 8px; }
+.k-seats-key i { width: 24px; height: 10px; border-radius: 1.5px; border: 1px solid var(--ink-3); }
+.k-seats-key i.on { background: var(--ink); border-color: var(--ink); }
+.k-seats-key b { color: var(--ink); font: 600 13.5px/1 var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- the real screens: the phone's frame takes the screen's own colour ---------- */
+.ph.k-ph { --ph-bg: #080c05; --ph-fg: #edd9a3; --ph-foot: #080c05; }
+.ph.k-ph--red { --ph-bg: #c01920; --ph-fg: #edd9a3; --ph-foot: #c01920; }
+.ph.k-ph--cream { --ph-bg: #edd9a3; --ph-fg: #080c05; --ph-foot: #edd9a3; }
+.k-shot img { display: block; width: 100%; height: auto; }
+/* close crops of the real phone screens, at about a phone's width */
+.k-shot--ph { width: min(100%, 340px); margin-inline: auto; }
+.k-shot--tall { width: min(100%, 250px); margin-inline: auto; }
+.k-flyer { width: min(100%, 380px); margin: 0 auto; }
+
+/* ---------- the TL;DR's 4 ways in, 2 by 2 ---------- */
+.s--doors .doors { margin-top: 4px; }
+.s--doors .doors.doors--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 3 / span 8; row-gap: 44px; }
+@media (max-width: 1180px) { .s--doors .doors.doors--2 { grid-column: 1 / -1; } }
+@media (max-width: 860px) { .s--doors .doors.doors--2 { grid-template-columns: 1fr; row-gap: 26px; } }
+
+/* ---------- Fig. 5: the wait ---------- */
+.k-wait-canvas { min-height: 0; width: min(100%, 860px); margin: 0 auto; }
+.k-wait-svg { display: block; width: 100%; overflow: visible; }
+.k .w-gap { fill: color-mix(in srgb, var(--ink) 22%, transparent); }
+.k .w-tick { stroke: var(--ink-2); stroke-width: 1; }
+.k .w-tick.is-on { stroke: var(--live); stroke-width: 2.5; }
+.k-wait .scrub { margin-top: 18px; width: min(100%, 620px); }
+.k-wait .scrub label { flex: none; }
+
+/* ---------- Fig. 6: the type map ---------- */
+.k-type-canvas { display: grid; justify-items: center; gap: 10px; min-height: 0; }
+.k-type-svg { display: block; width: min(100%, 860px); overflow: visible; outline-offset: 6px; touch-action: pan-y; cursor: crosshair; }
+.k .t-f { fill: var(--ink); }
+.k .t-r { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.k-type-spec { display: grid; justify-items: center; align-content: center; width: min(100%, 860px); min-height: 150px; margin: 18px 0 0; overflow: hidden; color: var(--ink); text-align: center; }
+.k-type-spec span { display: block; max-width: none; white-space: nowrap; line-height: 1.05; }
+.k-type-spec::after { content: attr(data-note); display: block; margin-top: 10px; color: var(--ink-3); font: 500 12px/1.2 var(--mono); }
+.k-type .scrub { margin-top: 10px; }
+@media (max-width: 560px) { .k-type-spec { min-height: 96px; } }
+
+/* ---------- Fig. 10: every scroll moment ---------- */
+.k-map-canvas { display: grid; gap: 20px; min-height: 0; }
+.k-map-svg { display: block; width: 100%; overflow: visible; }
+.k .m-sec { fill: color-mix(in srgb, var(--ink) 5%, transparent); stroke: var(--ink); stroke-width: 1; }
+.k .m-sec--b { fill: color-mix(in srgb, var(--ink) 11%, transparent); }
+.k .m-pin { fill: var(--ink); }
+.k .m-tick { stroke: var(--ink-3); stroke-width: 1; }
+.k .m-num { fill: var(--ink-3); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.k .m-num.is-on { fill: var(--live); font-weight: 700; }
+.k .m-win { fill: none; stroke: var(--live); stroke-width: 2.5; }
+.k-map-list { width: min(100%, 980px); justify-self: center; margin: 4px 0 0; padding: 0; list-style: none; columns: 2; column-gap: 44px; }
+.k-map-list li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); padding: 10px 0; border-top: 1px solid var(--rule); color: var(--ink-3); break-inside: avoid; transition: color 0.2s; }
+.k-map-list li.is-on { color: var(--ink-2); }
+.k-map-n { font: 500 12px/1.6 var(--mono); font-variant-numeric: tabular-nums; }
+.k-map-list li.is-on .k-map-n { color: var(--live); }
+.k-map-t b { display: block; color: inherit; font: 600 14.5px/1.4 var(--font); }
+.k-map-list li.is-on .k-map-t b { color: var(--ink); }
+.k-map-t span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.5; }
+@media (max-width: 760px) { .k-map-list { columns: 1; } }
+@media (max-width: 560px) {
+  .k-map-list li { grid-template-columns: 1.6rem minmax(0, 1fr); padding: 7px 0; }
+  .k-map-t b { font-size: 13.5px; }
+  .k-map-t span { margin-top: 1px; font-size: 12px; line-height: 1.45; }
+}
+
+/* ---------- Fig. 14: the backdrop ---------- */
+.k-bd-canvas { display: grid; justify-items: center; min-height: 0; }
+.k-bd-sheet { width: min(100%, 720px); }
+.k-bd-svg { display: block; width: 100%; height: auto; max-height: min(76vh, 700px); margin: 0 auto; }
+
+/* ---------- the print decisions ---------- */
+.k-dec-pass svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+.k-dec-pass--stub { width: min(100%, 170px); margin: 0 auto; }
+.k-dec-pass--three { display: grid; padding: 10px 0; }
+.k-dec-pass--three .k-dp + .k-dp { margin-top: -20%; }
+.k-dec-pass--three .k-dp:nth-child(1) { transform: translateX(-3%) rotate(-2deg); }
+.k-dec-pass--three .k-dp:nth-child(2) { transform: translateX(3%) rotate(1.4deg); }
+.k-dec-pass--three .k-dp:nth-child(3) { transform: rotate(-0.8deg); }
+.k-dec-mark { display: flex; align-items: center; justify-content: center; gap: 3%; padding: 14% 8%; border-radius: 8px; background: #080c05; }
+.k-dec-mark img:first-child { width: 68%; height: auto; }
+.k-dec-mark img:last-child { width: 20%; height: auto; }
 
 /* ---------- the contents list and the wide figures ----------
    On wide screens the contents float in the left margin, where the widest figures
@@ -321,7 +410,7 @@
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .k-anat-fig .pt, .k-anat-fig .pt .plan, .k-anat-fig .pt .built, .k-anat-fig .pt .hl-box,
-  .k-pt, .k-pt-shadow { transition: none; }
+  .k-pt, .k-pt-shadow, .k-map-list li { transition: none; }
 }
 
 /* ---------- narrow screens ---------- */

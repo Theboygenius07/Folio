@@ -4,7 +4,7 @@
    instead of rgba(0,0,0,0.65). The numbers are the site's: 90% wide, 16:9, at most
    80% tall, 0.7 s expo.inOut out, 0.55 s expo.inOut back, corners 3 to 22 px,
    rotateX 5 at rest, tilt 5 - dy*10 and dx*9, perspective 1100 px, elastic.out(1, 0.55). */
-import { tween, formatSubtitle, cloudinaryUrl, clamp } from "./util.js";
+import { tween, formatSubtitle, unDash, cloudinaryUrl, clamp } from "./util.js?v=2";
 
 export const CARD = { W: 0.9, H: 0.8, OPEN: 0.7, CLOSE: 0.55, R0: 3, R1: 22, REST_X: 5, TILT_X: 10, TILT_Y: 9, PERSP: 1100 };
 
@@ -22,7 +22,7 @@ export function openFocus({ host, photo, fromRect, getRect, onOpen, onClose }) {
   card.setAttribute("role", "dialog");
   card.setAttribute("aria-label", `Week ${photo.week}`);
   const img = document.createElement("img");
-  img.alt = `Week ${photo.week}, with its subtitle burned in: ${photo.subtitle.replace(/\n/g, " ")}`;
+  img.alt = `Week ${photo.week}, with its subtitle burned in: ${unDash(photo.subtitle).replace(/\n/g, " ")}`;
   img.src = cloudinaryUrl(photo.url, Math.min(1600, Math.round(hw * 0.9)));
   img.draggable = false;
   card.appendChild(img);

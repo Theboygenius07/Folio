@@ -311,7 +311,8 @@ const toggles = () => [...document.querySelectorAll("[data-hand-toggle]")];
 const msg = (t) => document.querySelectorAll("[data-hand-msg]").forEach((m) => { m.textContent = t; m.hidden = !t; });
 const label = (state) => toggles().forEach((b) => {
   b.setAttribute("aria-pressed", String(state === "on"));
-  b.textContent = state === "on" ? "Turn off hand control" : state === "loading" ? "Starting the camera" : "Control this page with your hand";
+  // the crayon buttons keep their label in a span of its own, beside the wax
+  (b.querySelector(".btn-t") || b).textContent = state === "on" ? "Turn off hand control" : state === "loading" ? "Starting the camera" : "Control this page with your hand";
   b.disabled = state === "loading";
 });
 

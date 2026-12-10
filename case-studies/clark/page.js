@@ -1,17 +1,19 @@
 /* Clark, the live figures.
 
-   Clark has no codebase I can port: these are rebuilds of my own design files, with
-   the numbers measured off them. Where a value comes from a file, the comment says
-   which one. Where the designs are still frames (motion, timing, physics), the value
-   is mine and the page says so.
+   Clark has no codebase I can port: these are rebuilds of my own designs, with the
+   numbers measured off them. Where the designs are still frames (motion, timing,
+   physics), the value is mine and the page says so.
 
-     Fig. 1, 9  the badge: a rigid tag on two cords        (clark-logo.png, the cover slide)
-     Fig. 3     the home screen, keyed                      (Clark-home.png)
-     Fig. 4     the composer                                (Onclark1 iio.png, Clark-home.png)
-     Fig. 5     onboarding                                  (Onclark1.png, Onclark2 to 5.png)
-     Fig. 6     the flashcard viewer                        (Onclark1jghky.png)
-     Fig. 7     empty and full                              (Onclark1 t/r/y/yyy.png, Clark-folder.svg)
-     Fig. 8     the streak                                  (clark-card-streak.png, Clark Main Landing Page.pdf)
+     the badge, twice           a rigid tag on two cords            (the logo, the deck's cover)
+     the waitlist               4,000 squares in streak cards       (the streak card's grid)
+     the home screen, keyed     pins and a key                      (the home screen)
+     the 10 features            the first pitch joined to the MVP   (the pitch, the onboarding copy)
+     the composer               commands, modes, Create             (the chat screens)
+     onboarding                 5 steps, one command each           (the onboarding screens)
+     the flashcard viewer       a card that turns over              (the flashcard screens)
+     empty and full             workspaces, materials, quizzes      (their empty and full screens)
+     the streak                 the count walks back                (the streak card, the landing page)
+     only the orange            orange counted on real screens      (4 exported screens)
 */
 
 const S = window.Study || {
@@ -37,12 +39,12 @@ const goTo = (sel) => {
   el.scrollIntoView({ behavior: S.reduce ? "auto" : "smooth", block: "center" });
 };
 
-/* A Start Quiz press in the composer (Fig. 4), kept for Fig. 7 in case that figure isn't built yet. */
+/* A Start Quiz press in the composer, kept for the empty and full figure in case it isn't built yet. */
 let efWant = null;
 
-/* Shared state: the streak (Fig. 8) is also what @track shows in the composer (Fig. 4). */
+/* Shared state: the streak figure is also what @track shows in the composer. */
 const streak = {
-  days: new Set([1, 2, 3, 4, 5]), // clark-card-streak.png: the first 5 of 31 filled
+  days: new Set([1, 2, 3, 4, 5]), // the designed card: the first 5 of 31 filled
   subs: new Set(),
   set(days) { this.days = new Set(days); this.subs.forEach((f) => f()); },
   count() {
@@ -56,9 +58,9 @@ const streak = {
 };
 
 /* =====================================================================
-   Fig. 1 and Fig. 9: the badge.
+   The badge, at the top of the page and x-rayed in the Badge section.
 
-   Measured off clark-logo.png (426×310): the tag is 405×148 px, so its height is
+   Measured off the logo export (426×310): the tag is 405×148 px, so its height is
    0.37 of its width; the punch hole sits 0.11 of the height below the top edge,
    at 0.49 of the width; the tag is drawn 2.4° anticlockwise of level; the cord is
    16 px, 0.04 of the tag's width; the wordmark's cap height is 0.31 of the tag's
@@ -418,7 +420,7 @@ function rigFigure(root, mode) {
   return api;
 }
 
-/* Fig. 9's right half: the tag's angle over the last 8 seconds, with each turning point marked. */
+/* The x-ray's right half: the tag's angle over the last 8 seconds, with each turning point marked. */
 function traceFigure(root) {
   const svg = $("[data-trace]", root);
   const VW = 360, VH = 220, L = 40, Rm = 12, T = 14, B = 30, SPAN = 8;
@@ -478,7 +480,7 @@ function traceFigure(root) {
 }
 
 /* =====================================================================
-   Fig. 3: the home screen with a key. Pins and key lines light each other.
+   The home screen with a key. Pins and key lines light each other.
    ===================================================================== */
 function homeKey() {
   const fig = $("#home-fig");
@@ -504,7 +506,7 @@ function homeKey() {
 }
 
 /* =====================================================================
-   Fig. 4: the composer. The commands and their tips are the designs' own copy
+   The composer. The commands and their tips are the designs' own copy
    (the onboarding tips, the quiz empty state, the flashcard tip).
    ===================================================================== */
 const CMDS = [
@@ -520,7 +522,7 @@ const MAKE = {
   workspace: "a new workspace", chat: "a new chat", flashcard: "Flashcard Pack Generated", canvas: "a shared whiteboard", material: "the material, to open in Canvas",
 };
 
-// Clark-folder.svg, ported: the back panel and the tab-shaped front, in the file's own greys
+// the workspace folder, ported from its vector: the back panel and the tab-shaped front, in the file's own greys
 const FOLDER_BACK = "M149.659 0.486C159.588 0.486 167.637 8.536 167.637 18.465V119.533C167.637 129.462 159.588 137.512 149.659 137.512H18.465C8.536 137.512 0.486 129.462 0.486 119.533V18.465C0.486 8.536 8.536 0.487 18.465 0.486H149.659Z";
 const FOLDER_FRONT = "M59.313 10.69C65.887 10.69 71.628 14.726 76.469 19.174C77.821 20.416 79.299 21.545 80.895 22.542L83.713 24.302C88.499 27.291 94.029 28.876 99.672 28.876H154.519C164.18 28.876 172.011 36.708 172.011 46.369V120.504C172.011 130.165 164.179 137.996 154.518 137.996H17.494C7.833 137.996 0.002 130.165 0.002 120.504V28.182C0.002 18.521 7.833 10.69 17.494 10.69H59.313Z";
 const folderSVG = (globe = "#9a5bff") => `<svg class="ck-fsvg" viewBox="-1 -1 174 140" aria-hidden="true"><path d="${FOLDER_BACK}" fill="#2C2C2C" stroke="#525252" stroke-width="0.97"/><path d="${FOLDER_FRONT}" fill="#404040" stroke="#525252" stroke-width="0.97"/><g transform="translate(13 108) scale(0.85)" style="color:${globe}"><use href="#i-globe" width="24" height="24" style="fill:none;stroke:currentColor;stroke-width:1.8"/></g></svg>`;
@@ -723,7 +725,7 @@ function composer() {
     goTo(b.dataset.go);
   });
 
-  // the design's own exchange, Onclark1 iio.png
+  // the design's own exchange, from the Create menu screen
   const seed = [document.createTextNode("Can you help me generate a "), chip("flashcard"), document.createTextNode(" on Keynesian economics?")];
   seed[1].textContent = "@Flashcard";
   const sb = userBubble(seed); sb.classList.add("is-in"); convo.append(sb);
@@ -732,7 +734,7 @@ function composer() {
 }
 
 /* =====================================================================
-   Fig. 5: onboarding. Copy from Onclark1.png and Onclark2 to 5.png; the designs'
+   Onboarding. Copy from the 5 onboarding screens; the designs'
    em dashes became commas and full stops. Dark or light per the screens.
    ===================================================================== */
 const STEPS = [
@@ -793,7 +795,7 @@ function onboarding() {
 }
 
 /* =====================================================================
-   Fig. 6: the flashcard viewer (Onclark1jghky.png). The cards are mine, written
+   The flashcard viewer. The cards are mine, written
    from this page. The flip's timing is mine too; the plot shows it.
    ===================================================================== */
 const CARDS = [
@@ -939,16 +941,17 @@ function flashcards() {
 }
 
 /* =====================================================================
-   Fig. 7: empty and full. Copy from Onclark1 t.png, r.png, y.png and yyy.png.
+   Empty and full. Copy from the workspaces, materials and quizzes screens.
    ===================================================================== */
 function emptyFull() {
   const fig = $("#ef-fig");
   if (!fig) return;
   const stage = $("[data-ef-stage]", fig);
   const screenTabs = $$("[data-screen]", fig), stateBtns = $$("[data-state]", fig);
-  const st = { screen: "workspaces", full: { workspaces: false, quizzes: false } };
+  const st = { screen: "workspaces", full: { workspaces: false, materials: false, quizzes: false } };
   if (efWant) { st.screen = efWant.screen; st.full[st.screen] = efWant.full; } // Start Quiz was pressed before this figure was built
   const starred = new Set(["Bio Revision"]);
+  const starredM = new Set([0]); // the first file is starred in the design
   const FOLDERS = ["Bio Revision", "Math Revision", "CS Revision", "Calculus 101 Prep", "Calculus 104 Prep"];
   const GLOBES = ["#9a5bff", "#3b82f6", "#ff7a1a", "#9a5bff", "#22a3e8"];
 
@@ -963,6 +966,14 @@ function emptyFull() {
   const qcard = (ghost) => ghost
     ? `<div class="ck-qcard ck-ghost ck-qghost"><ul><li>${icon("i-quiz")}<span>Your Created Quizzes go here</span></li></ul></div>`
     : `<div class="ck-qcard"><ul><li>${icon("i-quiz")}<span>Intro to Photosynthesis</span></li><li>${icon("i-file")}<span>Source - <u>biology_notes.pdf</u></span></li><li>${icon("i-cal")}<span>Created Date - June 29, 2025</span></li><li><i class="ck-sw"></i><span>Score - <span class="ck-o">8/10 (80%)</span></span></li></ul><div class="acts" aria-hidden="true">${icon("i-open")}${icon("i-quiz")}${icon("i-share")}${icon("i-trash")}</div></div>`;
+  // a material: a light file tile with a folded corner and a star, its name cut in the middle as designed
+  const tile = (j, ghost) => `
+    <div class="ck-mat${ghost ? " ck-ghost" : ""}">
+      <div class="ck-doc">${ghost ? `<span class="ck-star" aria-hidden="true">${icon("i-star")}</span>`
+        : `<button type="button" class="ck-star" aria-pressed="${starredM.has(j)}" aria-label="Star file ${j + 1}, Bio45.pdf" data-mstar="${j}">${icon("i-star")}</button>`}</div>
+      <p class="nm">${ghost ? "Your Material goes here" : "Bio45.....pdf"}</p>
+    </div>`;
+  const mstats = (full) => `<ul class="ck-stats"><li>${full ? 20 : 0} Mat. Uploaded</li><li>${icon("i-link")}${full ? 4 : 0} links</li><li>${icon("i-file")}${full ? 10 : 0} Docs</li><li>${icon("i-scan")}${full ? 6 : 0} Scans</li></ul>`;
   const stats = (full) => `<ul class="ck-stats"><li>${full ? 10 : 0} Quizzes Created</li><li>${icon("i-quiz")}${full ? 4 : 0} taken</li><li>${icon("i-share")}${full ? 8 : 0} shared</li><li>${icon("i-file")}${full ? 83 : 0}% Average Score</li></ul>`;
 
   const render = (animate) => {
@@ -972,6 +983,10 @@ function emptyFull() {
       html = full
         ? `<div class="ck-ef-pane"><div class="ck-folders">${FOLDERS.map((n, j) => folder(n, j)).join("")}</div></div>`
         : `<div class="ck-ef-pane"><div class="ck-folders is-one">${folder("", 0, true)}</div><div class="ck-empty"><h3>Looks a little quiet in here… ${icon("i-globe")}</h3><p>Workspaces help you organize everything you're learning, from subjects to side projects, into custom spaces built for deep focus, collaboration, and creativity.</p><button type="button" class="ck-cta" data-fill>Create Workspace</button></div></div>`;
+    } else if (st.screen === "materials") {
+      html = full
+        ? `<div class="ck-ef-pane">${mstats(true)}<div class="ck-mats">${Array.from({ length: 8 }, (_, j) => tile(j)).join("")}</div></div>`
+        : `<div class="ck-ef-pane">${mstats(false)}<div class="ck-mats is-one">${tile(0, true)}</div><div class="ck-empty"><h3>Upload your First Material ${icon("i-globe")}</h3><p>Upload PDFs, videos, or notes to start building your learning flow.</p><p>We help you organize every material you add, so everything stays structured, easy to access, and focused on what matters.</p><p>You'll also be able to reference them in chats using the <span class="ck-chip">@materials</span> and <span class="ck-chip">@update</span> tags to ask questions about them, and turn them into flashcards, quizzes, and more.</p><button type="button" class="ck-cta" data-fill>Upload a Material</button></div></div>`;
     } else {
       html = full
         ? `<div class="ck-ef-pane">${stats(true)}<div class="ck-quizzes">${qcard() + qcard() + qcard()}</div></div>`
@@ -981,13 +996,15 @@ function emptyFull() {
     screenTabs.forEach((b) => { const on = b.dataset.screen === st.screen; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
     stateBtns.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.state === "full") === full)));
     if (animate && full && !S.reduce) {
-      $$(".ck-folder, .ck-qcard", stage).forEach((el, j) => { el.classList.add("ck-drop"); arrive(el, 40 + j * 45); });
+      $$(".ck-folder, .ck-qcard, .ck-mat", stage).forEach((el, j) => { el.classList.add("ck-drop"); arrive(el, 40 + j * 45); });
     }
   };
   stage.addEventListener("click", (e) => {
     if (e.target.closest("[data-fill]")) { st.full[st.screen] = true; render(true); const f = $("[data-star], .ck-qcard", stage); return; }
     const s = e.target.closest("[data-star]");
     if (s) { const n = s.dataset.star; if (starred.has(n)) starred.delete(n); else starred.add(n); s.setAttribute("aria-pressed", String(starred.has(n))); }
+    const m = e.target.closest("[data-mstar]");
+    if (m) { const n = +m.dataset.mstar; if (starredM.has(n)) starredM.delete(n); else starredM.add(n); m.setAttribute("aria-pressed", String(starredM.has(n))); }
   });
   screenTabs.forEach((b, j) => {
     b.addEventListener("click", () => { st.screen = b.dataset.screen; render(); });
@@ -1004,8 +1021,8 @@ function emptyFull() {
 }
 
 /* =====================================================================
-   Fig. 8: the streak. clark-card-streak.png: 31 squares, 10 to a row, #262626 on a
-   #404040 card. The landing card (Clark Main Landing Page.pdf) lays the same 31
+   The streak. The designed card: 31 squares, 10 to a row, #262626 on a
+   #404040 card. The landing page's card lays the same 31
    out 7 to a row, the last 3 pushed to the right.
    ===================================================================== */
 function streakFig() {
@@ -1078,6 +1095,236 @@ function streakFig() {
   paint();
 }
 
+
+/* =====================================================================
+   The waitlist: 4,000 squares, one per sign-up, in the streak card's own layout.
+   A card is 31 squares, 10 to a row (rows of 10, 10, 10 and 1), so 4,000 is
+   129 full cards and 1 square on the 130th. Drawn once per width; nothing moves.
+   ===================================================================== */
+function waitlist() {
+  const fig = $("#waitlist-fig");
+  if (!fig) return;
+  const box = $(".ck-wl-box", fig), cv = $("[data-wl]", fig);
+  const N = 4000, PER = 31, COLS = 10;
+  const CARDS = Math.ceil(N / PER); // 130
+  let lastW = 0;
+  const draw = () => {
+    const W = Math.floor(box.clientWidth);
+    if (!W || W === lastW) return;
+    lastW = W;
+    const across = W >= 900 ? 13 : W >= 600 ? 10 : 6;
+    const gapC = W >= 600 ? 10 : 7;
+    const cw = (W - gapC * (across - 1)) / across; // a card's width
+    const sq = cw / (COLS + (COLS - 1) * 0.3);      // a square, with gaps of 0.3 of a square
+    const g = sq * 0.3;
+    const ch = sq * 4 + g * 3;                      // 4 rows of squares
+    const rows = Math.ceil(CARDS / across);
+    const H = Math.ceil(rows * ch + (rows - 1) * gapC);
+    const dpr = DPR();
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    const c = cv.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    c.fillStyle = "#ff3d00";
+    const r = Math.min(sq * 0.28, 2.4);
+    c.beginPath();
+    let k = 0;
+    for (let i = 0; i < CARDS; i++) {
+      const cx = (i % across) * (cw + gapC), cy = Math.floor(i / across) * (ch + gapC);
+      for (let j = 0; j < PER && k < N; j++, k++) {
+        const x = cx + (j % COLS) * (sq + g), y = cy + Math.floor(j / COLS) * (sq + g);
+        if (c.roundRect) c.roundRect(x, y, sq, sq, r); else c.rect(x, y, sq, sq);
+      }
+    }
+    c.fill();
+  };
+  draw();
+  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(box);
+  else addEventListener("resize", draw);
+}
+
+/* =====================================================================
+   Where the 10 features went. The 10 are the first pitch's list, in its order.
+   What each became follows the onboarding copy: each step teaches one command
+   and says what it does. The lines under the map are the designs' own copy.
+   ===================================================================== */
+const FEATURES = [
+  ["AI-Powered Study Assistant", ["ask"]],
+  ["Quizzes & Flashcards", ["quiz", "flashcard"]],
+  ["Generate Study Materials", ["update"]],
+  ["Gamified Learning", ["track"]],
+  ["Smart PDF Tools", ["update"]],
+  ["Organized & Beautiful PDFs", ["materials"]],
+  ["Collaborative Whiteboard", ["board"]],
+  ["Teacher & School Integration", []],
+  ["Study Groups & Sessions", ["board"]],
+  ["All-in-One Platform", ["ws"]],
+];
+const TARGETS = ["ask", "update", "materials", "board", "track", "quiz", "flashcard", "ws"];
+const TEACH = {
+  ask: ["“Talk to your materials. Get instant clarity.”", "onboarding, step 1"],
+  update: ["“Turn PDFs into smart, editable materials.”", "onboarding, step 2"],
+  materials: ["“All your study files, perfectly organized.”", "onboarding, step 3"],
+  board: ["“Group study, redefined.”", "onboarding, step 4"],
+  track: ["“Accountability, minus the stress.”", "onboarding, step 5"],
+  quiz: ["“Use the @quiz tag or ‘create’ button in chat to generate one instantly.”", "the empty quizzes screen"],
+  flashcard: ["“You can also generate a quiz based on this set, just type @quiz or generate another Flashcard set using @flashcard”", "the flashcard viewer's tip"],
+  ws: ["“Workspaces help you organize everything you're learning, from subjects to side projects, into custom spaces built for deep focus, collaboration, and creativity.”", "the empty workspaces screen"],
+};
+const tName = (t) => (t === "ws" ? "the workspace" : "@" + t);
+const tChip = (t) => (t === "ws" ? "<b>the workspace</b>" : '<span class="ck-chip">@' + t + "</span>");
+
+function featureMap() {
+  const fig = $("#map-fig");
+  if (!fig) return;
+  const grid = $("[data-map]", fig), L = $("[data-map-l]", fig), R = $("[data-map-r]", fig);
+  const svg = $("[data-map-wires]", fig), say = $("[data-map-say]", fig);
+  L.innerHTML = FEATURES.map(([name, to], i) => '<li><button type="button" data-f="' + i + '"' + (to.length ? "" : ' class="is-cut"') + ">" + name.replace("&", "&amp;") + "</button></li>").join("");
+  R.innerHTML = TARGETS.map((t) => '<li><button type="button" data-t="' + t + '">' + (t === "ws" ? "The workspace" : '<span class="ck-chip">@' + t + "</span>") + "</button></li>").join("");
+  const fBtns = $$("[data-f]", L), tBtns = $$("[data-t]", R);
+  const SAY0 = "8 features became commands, 1 became the workspace, and 1 was left out of the MVP.";
+  let sel = null; // { f: index } or { t: key }
+
+  const draw = () => {
+    const g = grid.getBoundingClientRect();
+    if (!g.width) return;
+    svg.setAttribute("viewBox", "0 0 " + g.width + " " + g.height);
+    svg.setAttribute("width", g.width); svg.setAttribute("height", g.height);
+    const tRect = {};
+    tBtns.forEach((b) => { const r = b.getBoundingClientRect(); tRect[b.dataset.t] = { x: r.left - g.left - 8, y: r.top - g.top + r.height / 2 }; });
+    let paths = "";
+    FEATURES.forEach(([, to], i) => {
+      const r = fBtns[i].getBoundingClientRect();
+      const x0 = r.right - g.left + 8, y0 = r.top - g.top + r.height / 2;
+      const onF = sel && ((sel.f === i) || (sel.t && to.includes(sel.t)));
+      if (!to.length) {
+        const x1 = x0 + Math.min(46, (tRect.ask.x - x0) * 0.4);
+        const cls = "cut" + (onF ? " on" : "") + (sel && !onF ? " dim" : "");
+        paths += '<path class="' + cls + '" d="M' + x0 + " " + y0 + "H" + x1 + '"/><path class="' + cls + ' x" d="M' + (x1 + 2) + " " + (y0 - 4) + "l8 8m0 -8l-8 8" + '"/>';
+        return;
+      }
+      to.forEach((t) => {
+        const e = tRect[t], mx = (x0 + e.x) / 2;
+        const on = onF || (sel && sel.t === t && to.includes(t));
+        const cls = on ? "on" : sel ? "dim" : "";
+        paths += '<path class="' + cls + '" d="M' + x0 + " " + y0 + "C" + mx + " " + y0 + " " + mx + " " + e.y + " " + e.x + " " + e.y + '"/>';
+      });
+    });
+    svg.innerHTML = paths;
+  };
+
+  const show = () => {
+    fBtns.forEach((b, i) => b.classList.toggle("is-on", !!sel && (sel.f === i || (sel.t != null && FEATURES[i][1].includes(sel.t)))));
+    tBtns.forEach((b) => b.classList.toggle("is-on", !!sel && (sel.t === b.dataset.t || (sel.f != null && FEATURES[sel.f][1].includes(b.dataset.t)))));
+    if (!sel) say.innerHTML = SAY0;
+    else if (sel.f != null) {
+      const [name, to] = FEATURES[sel.f];
+      if (!to.length) say.innerHTML = "<b>" + name.replace("&", "&amp;") + "</b> has no command. It stayed out of the MVP, where every screen is for the student.";
+      else say.innerHTML = "<b>" + name.replace("&", "&amp;") + "</b> became " + to.map(tChip).join(" and ") + ". " + to.map((t) => TEACH[t][0] + " <span>(" + TEACH[t][1] + ")</span>").join(" ");
+    } else {
+      const from = FEATURES.filter(([, to]) => to.includes(sel.t)).map(([n]) => "<b>" + n.replace("&", "&amp;") + "</b>");
+      say.innerHTML = tChip(sel.t) + " took in " + from.join(" and ") + ". " + TEACH[sel.t][0] + " <span>(" + TEACH[sel.t][1] + ")</span>";
+    }
+    draw();
+  };
+  const pick = (v) => { sel = v; show(); };
+  const same = (v) => sel && ((v.f != null && sel.f === v.f) || (v.t != null && sel.t === v.t));
+  // a tap focuses the button before it clicks; let the click decide, so a second tap can clear it
+  let pressing = false;
+  grid.addEventListener("pointerdown", () => { pressing = true; });
+  grid.addEventListener("pointerup", () => setTimeout(() => { pressing = false; }, 600));
+  const wire = (b, v) => {
+    if (S.hover) b.addEventListener("pointerenter", () => pick(v));
+    b.addEventListener("focus", () => { if (!pressing) pick(v); });
+    b.addEventListener("click", () => { pressing = false; S.hover ? pick(v) : pick(same(v) ? null : v); });
+  };
+  fBtns.forEach((b, i) => wire(b, { f: i }));
+  tBtns.forEach((b) => wire(b, { t: b.dataset.t }));
+  if (S.hover) grid.addEventListener("pointerleave", () => { if (!grid.contains(document.activeElement)) pick(null); });
+  grid.addEventListener("focusout", (e) => { if (!grid.contains(e.relatedTarget)) pick(null); });
+  show();
+  if ("ResizeObserver" in window) new ResizeObserver(() => draw()).observe(grid);
+  else addEventListener("resize", draw);
+  (document.fonts?.ready || Promise.resolve()).then(draw);
+  document.addEventListener("track:show", () => requestAnimationFrame(draw));
+}
+
+/* =====================================================================
+   Only the orange. 4 exported screens; every pixel that isn't Clark's orange
+   family (the 2 oranges, the peach chip and their blends) is turned to a dim grey,
+   and the share that is orange is counted here, on the image in front of you.
+   ===================================================================== */
+const OR = {
+  home: { src: "media/clark/sy-home.webp", name: "the home screen", marks: "the avatar, the badge, Home, Create, the @, 5 streak days, 2 links" },
+  builder: { src: "media/clark/sy-builder.webp", name: "the quiz builder beside the chat", marks: "the avatar, the open workspace, Create, the @, Continue, the progress line, some workspace globes" },
+  quizzes: { src: "media/clark/sy-quizzes.webp", name: "the quizzes panel", marks: "the avatar, the open workspace, Create, the @, the scores, a suggestion, some workspace globes" },
+  onb: { src: "media/clark/sy-onb.webp", name: "onboarding, step 1", marks: "Continue, the @ask chip, step 1 in the pager" },
+};
+const isOrange = (r, g, b) => r >= 200 && r - g >= 40 && r - b >= 90 && g <= 200;
+
+function onlyOrange() {
+  const fig = $("#orange-fig");
+  if (!fig) return;
+  const cv = $("[data-or-canvas]", fig), tabs = $$("[data-or]", fig), tog = $("[data-or-only]", fig);
+  const pct = $("[data-or-pct]", fig), marks = $("[data-or-marks]", fig);
+  const cache = {};
+  let cur = "home", only = true;
+  const load = (k) => cache[k] || (cache[k] = new Promise((done, fail) => {
+    const im = new Image();
+    im.decoding = "async";
+    im.onload = () => {
+      const w = im.naturalWidth, h = im.naturalHeight;
+      const off = document.createElement("canvas"); off.width = w; off.height = h;
+      const c = off.getContext("2d", { willReadFrequently: true });
+      c.drawImage(im, 0, 0);
+      const full = c.getImageData(0, 0, w, h), mono = c.createImageData(w, h);
+      const a = full.data, o = mono.data;
+      let n = 0;
+      for (let i = 0; i < a.length; i += 4) {
+        const r = a[i], g = a[i + 1], b = a[i + 2];
+        if (isOrange(r, g, b)) { n++; o[i] = r; o[i + 1] = g; o[i + 2] = b; }
+        else { const l = Math.round((0.2126 * r + 0.7152 * g + 0.0722 * b) * 0.3 + 18); o[i] = o[i + 1] = o[i + 2] = l; }
+        o[i + 3] = 255;
+      }
+      done({ w, h, full, mono, share: (100 * n) / (w * h) });
+    };
+    im.onerror = fail;
+    im.src = OR[k].src;
+  }));
+  const paint = async () => {
+    const k = cur;
+    const d = await load(k);
+    if (k !== cur) return;
+    if (cv.width !== d.w) { cv.width = d.w; cv.height = d.h; }
+    cv.getContext("2d").putImageData(only ? d.mono : d.full, 0, 0);
+    pct.textContent = d.share.toFixed(1) + "%";
+    marks.textContent = OR[k].marks;
+    cv.setAttribute("aria-label", (only ? "Everything but the orange turned grey on " : "") + OR[k].name + ". Orange covers " + d.share.toFixed(1) + "% of it.");
+  };
+  tabs.forEach((b, j) => {
+    const go = () => {
+      cur = b.dataset.or;
+      tabs.forEach((x) => { const on = x === b; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; });
+      paint();
+    };
+    b.addEventListener("click", go);
+    b.addEventListener("keydown", (e) => {
+      const m = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!m) return;
+      e.preventDefault();
+      const n = tabs[(j + m + tabs.length) % tabs.length];
+      n.focus(); n.click();
+    });
+  });
+  tog.addEventListener("click", () => {
+    only = !only;
+    tog.textContent = only ? "Show the whole screen" : "Show only the orange";
+    paint();
+  });
+  paint();
+}
+
 /* =====================================================================
    boot: each figure builds the first time it comes near the screen
    ===================================================================== */
@@ -1085,7 +1332,10 @@ const lazy = (sel, fn) => { const el = $(sel); if (!el) return; let done = false
 
 const hero = $("#badge-fig");
 if (hero) rigFigure(hero, "hero");
+lazy("#waitlist-fig", waitlist);
 lazy("#home-fig", homeKey);
+lazy("#map-fig", featureMap);
+lazy("#orange-fig", onlyOrange);
 lazy("#composer-fig", composer);
 lazy("#onb-fig", onboarding);
 lazy("#flashcards-fig", flashcards);

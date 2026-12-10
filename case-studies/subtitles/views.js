@@ -1,11 +1,11 @@
 /* Fig. 3: the five views, small, and how the site switches between them.
    Each small view is laid out with its view's own numbers, scaled down to this screen:
    horizontal.js:100-123, vertical.js:94-128, freeform.js:9-14, globe.js:52-57,
-   gallery.js:5-26. Switching follows main.js:47-84: fade the old view out over 0.1 s,
-   build the new one only the first time, then two animation frames later fade it in
-   over 0.2 s. */
+   gallery.js:5-26. Switching follows main.js:47-84: fade the old view out over 0.1 s and
+   take it down, build the new one from scratch, then two animation frames later fade it
+   in over 0.2 s. Every view on the site has a cleanup, so every visit is a fresh build. */
 import { WEEKS } from "./data.js";
-import { cloudinaryUrl, shuffle, fitCanvas } from "./util.js";
+import { cloudinaryUrl, shuffle, fitCanvas } from "./util.js?v=2";
 import { fib } from "./fib.js";
 import { layoutPhotos } from "./roomlayout.js";
 
@@ -69,11 +69,11 @@ const builders = {
     });
     layer.appendChild(tick);
   },
-  canvas(layer) {
+  canvas(layer, visit = 0) {
     const W = layer.clientWidth, H = layer.clientHeight;
     const s = W / 1440;
     const cw = 280 * s, ch = Math.round(280 * 9 / 16) * s, gx = 200 * s;
-    const list = shuffle(WEEKS, 11);
+    const list = shuffle(WEEKS, 11 + visit);   // freeform.js shuffles on every build
     const ox = W / 2 - (3 * (cw + gx) + cw / 2), oy = H / 2 - (1 * (ch + gx) + ch / 2);
     list.forEach((p, i) => {
       const x = ox + (i % 7) * (cw + gx), y = oy + Math.floor(i / 7) * (ch + gx);
@@ -83,10 +83,10 @@ const builders = {
       layer.appendChild(im);
     });
   },
-  globe(layer) {
+  globe(layer, visit = 0) {
     const cv = document.createElement("canvas");
     layer.appendChild(cv);
-    const list = shuffle(WEEKS, 7);
+    const list = shuffle(WEEKS, 7 + visit);    // globe.js shuffles on every build too
     const draw = () => {
       const { ctx, w, h } = fitCanvas(cv);
       ctx.clearRect(0, 0, w, h);
@@ -161,47 +161,53 @@ export function initViews(fig) {
   const scrolly = fig.closest(".scrolly");
   const screen = fig.querySelector(".vw-screen");
   const layers = Object.fromEntries(NAMES.map((n) => [n, screen.querySelector(`[data-vw="${n}"]`)]));
-  const built = new Set();
+  const visits = Object.fromEntries(NAMES.map((n) => [n, 0]));
   const marks = Object.fromEntries(NAMES.map((n) => [n, fig.querySelector(`[data-built="${n}"]`)]));
   const head = fig.querySelector(".tm-head");
-  const tmOut = fig.querySelector(".tm-out"), tmIn = fig.querySelector(".tm-in");
   const label = fig.querySelector("[data-vw-label]");
   let active = null, token = 0;
 
-  const markBuilt = (n) => { built.add(n); marks[n].classList.add("is-built"); marks[n].querySelector("span").textContent = "built"; };
+  const mark = (n, state) => {
+    marks[n].classList.toggle("is-built", state === "running");
+    marks[n].querySelector("span").textContent = state;
+  };
 
   async function show(name) {
     if (name === active) return;
     const my = ++token;
+    const prevName = active;
     const prev = active ? layers[active] : null;
     active = name;
     label.textContent = name[0].toUpperCase() + name.slice(1);
     Object.values(marks).forEach((m) => m.removeAttribute("aria-current"));
     marks[name].setAttribute("aria-current", "true");
     const t0 = performance.now();
-    let stopHead = null;
     if (!Study.reduce) {
       head.style.opacity = 1;
-      stopHead = Study.raf(() => {
+      Study.raf(() => {
         const ms = performance.now() - t0;
         const x = Math.min(1, ms / 360);
         head.setAttribute("transform", `translate(${(x * 360).toFixed(1)} 0)`);
         if (x >= 1) { head.style.opacity = 0.35; return false; }
       });
     }
-    if (prev) {   // main.js:51-55
+    if (prev) {   // main.js:51-58: fade out, then take the view down
       prev.style.transition = Study.reduce ? "none" : `opacity ${OUT_MS / 1000}s ease`;
       prev.style.opacity = "0";
       if (!Study.reduce) await new Promise((r) => setTimeout(r, OUT_MS));
       prev.classList.remove("is-on");
+      prev.innerHTML = "";
+      mark(prevName, "taken down");
     }
     if (my !== token) return;
     const layer = layers[name];
     layer.style.transition = "none";
     layer.style.opacity = "0";
     layer.classList.add("is-on");
-    if (!built.has(name)) { builders[name](layer); markBuilt(name); }   // main.js:69-72
-    requestAnimationFrame(() => requestAnimationFrame(() => {             // main.js:76
+    layer.innerHTML = "";
+    builders[name](layer, visits[name]++);   // main.js:66-69: a fresh build every time
+    mark(name, "running");
+    requestAnimationFrame(() => requestAnimationFrame(() => {             // main.js:72
       if (my !== token) return;
       layer.style.transition = Study.reduce ? "none" : `opacity ${IN_MS / 1000}s ease`;
       layer.style.opacity = "1";
@@ -211,7 +217,7 @@ export function initViews(fig) {
   scrolly.addEventListener("step", (e) => show(NAMES[e.detail.index] || NAMES[0]));
   show(NAMES[+scrolly.dataset.step || 0]);
   new ResizeObserver(() => {
-    // rebuild what has been built, at the new size
-    NAMES.forEach((n) => { if (built.has(n)) { layers[n].innerHTML = ""; builders[n](layers[n]); } });
+    // only the running view exists; lay it out again at the new size
+    if (active) { layers[active].innerHTML = ""; builders[active](layers[active], Math.max(0, visits[active] - 1)); }
   }).observe(screen);
 }

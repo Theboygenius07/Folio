@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Building Wire · Seyi Ogundipe</title>
-  <meta name="description" content="How Wire works: a payment page from one sentence, and any API turned into tools an AI agent can use. With live ports of its compiler, prompt, dashboard and dot grids." />
+  <meta name="description" content="How Wire works: a payment page from one sentence, and any API turned into tools an AI agent can use. With live ports of its compiler, prompt, dashboard, payment checks, billing and dot grids." />
   <meta name="author" content="Seyi Ogundipe" />
   <meta name="theme-color" content="#f3f1ea" />
   <meta property="og:type" content="article" />
@@ -12,8 +12,9 @@
   <meta property="og:description" content="Two products on one engine, built for APIConf 2026." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✸</text></svg>" />
   <link rel="stylesheet" href="study.css?v=20261209" />
+  <link rel="stylesheet" href="/case-studies/kit.css?v=3" />
   <link rel="stylesheet" href="/assets/island.css?v=4" />
-  <link rel="stylesheet" href="wire/page.css" />
+  <link rel="stylesheet" href="wire/page.css?v=20261210" />
 </head>
 <body style="--tint:#e4f222; --tint-ink:#5c6400">
   <div class="page">
@@ -38,10 +39,13 @@
         <!-- ============================== TL;DR ============================== -->
         <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
-          <div><dt>The problem</dt><dd>Selling something once shouldn&rsquo;t need a merchant setup, a checkout page and a stock sheet. And before an AI agent can call any API, a developer has to write its tools by hand. Both are the same gap: turning a description into something you can call.</dd></div>
-          <div><dt>How I framed it</dt><dd>Every API becomes the same shape. Describe it once, and both a seller and an agent can use it: Flow for sellers and Relay for developers, on one engine.</dd></div>
+          <div><dt>What it is</dt><dd>Wire is 2 products on one engine. <b>Flow</b> turns a sentence like &ldquo;Create a payment page for hackathon tickets, ₦5,000, cap 100&rdquo; into a checkout page, a QR code and a sales dashboard, on the web or over WhatsApp. <b>Relay</b> turns a pasted <code>curl</code> command or an OpenAPI spec into tools an AI agent can call, from any MCP client.</dd></div>
+          <div><dt>Who it's for</dt><dd>People in Nigeria selling one specific thing: tickets to a Saturday event, an ebook, a workshop, a monthly book club. They price in naira and have no developer, so Flow asks for nothing but a sentence. Relay is for the developers on the other side, who want an agent to use an API without writing its tools by hand.</dd></div>
+          <div><dt>The problem</dt><dd>Taking money for one thing still means a merchant setup, a checkout page, a way to count sales and somewhere to keep stock. And before an agent can call an API, someone writes its tools one schema at a time. Both are the same gap: turning a description into something you can call.</dd></div>
+          <div><dt>How I framed it</dt><dd>Every API becomes one shape: a name, a description, a typed input schema and a handler that makes the real call. Write Paystack in that shape once, compile anything else into it, and the same loop can serve a seller in a text box, a seller on WhatsApp and a developer's agent.</dd></div>
           <div><dt>The call</dt><dd>A seller&rsquo;s payout routing is looked up and attached in code. I ruled out <span class="cut">letting the model fill in the payment split</span>. Who gets paid isn&rsquo;t something a model should decide, and a model isn&rsquo;t a reliable source of unique payment references either.</dd></div>
-          <div><dt>The numbers</dt><dd>Built in a day and a half for the APIConf 2026 hackathon. One sentence becomes a Paystack checkout with a live sales dashboard that updates every <span class="n">3</span> seconds, and an agent gets <span class="n">6</span> hand-written Paystack tools to work with.</dd></div>
+          <div><dt>The scope</dt><dd>Flow covers one price, named tiers and subscriptions that bill themselves, with a bank account for transfers, edits by chat, refunds over WhatsApp, and the seller&rsquo;s own stock system updated after each sale. Relay covers <code>curl</code> and OpenAPI in, MCP out, and a playground that streams every step of the agent.</dd></div>
+          <div><dt>The numbers</dt><dd>Built in a day and a half for the APIConf 2026 hackathon. One sentence becomes a Paystack checkout with a dashboard that updates every <span class="n">3</span> seconds. An agent gets <span class="n">6</span> hand-written Paystack tools, and WhatsApp gets <span class="n">3</span>. The 2 pieces of code that decide whether a payment really came from Paystack and which sale it belongs to have <span class="n">11</span> tests between them.</dd></div>
         </dl>
         <figure class="stage w-hero" id="hero" aria-label="Wire's home page, rebuilt: two product cards on a field of dots that move away from the pointer">
           <div class="stage-canvas w-hero-field" data-overlay>
@@ -78,21 +82,20 @@
           </div>
           <figcaption><b>Fig. 1</b> Wire's front door, rebuilt here with the original's numbers. <span class="hover-only">Move across it and the dots part around the pointer, then spring back.</span><span class="touch-only">Drag sideways across it and the dots part around your finger, then spring back.</span> Pick a card to jump to that half of the story.</figcaption>
         </figure>
-        <section class="g s" id="intro" aria-labelledby="intro-h">
-          <p class="num">01</p>
-          <h2 id="intro-h">Intro</h2>
-          <div class="col">
-            <p>Wire is 2 products on one engine. <b>Flow</b> is for people selling something: describe the sale in a sentence, on the web or over WhatsApp, and Wire builds the payment page. <b>Relay</b> is for people building AI agents: paste a raw <code>curl</code> command or an OpenAPI spec and get back tools an agent can call straight away.</p>
-            <p>Wire was built for the APIConf 2026 hackathon. The result: a seller goes from one sentence to a live checkout link with no code and no invoice setup, and a developer hands an agent a new API without writing a tool schema by hand.</p>
-            <p>Each section below takes one piece of Wire apart and puts the working version on the page, ported from the repo with its own numbers.</p>
+        <div class="g s">
+          <div class="film w-film">
+            <figure><div class="ph" data-shot="wire/m/light-home.webp" data-alt="Wire's home page on a phone: two product cards, Flow and Relay"></div><figcaption><b>The front door</b>2 products, one page. This one is the live site.</figcaption></figure>
+            <figure><div class="ph" data-shot="wire/m/light-s-typed.webp" data-alt="Flow's page with a sentence typed into the box"></div><figcaption><b>Say it</b>One sentence, in naira.</figcaption></figure>
+            <figure><div class="ph" data-shot="wire/m/light-b-one.webp" data-alt="A Flow checkout page with a QR code, a price, a bank account and a pay button"></div><figcaption><b>The page</b>A QR code, the price, a transfer account, one button.</figcaption></figure>
+            <figure><div class="ph" data-shot="wire/m/light-s-dash.webp" data-alt="The sales dashboard: 12 of 100 sold, ₦60,000 revenue"></div><figcaption><b>The dashboard</b>Sold, revenue and the share of the cap, every 3 seconds.</figcaption></figure>
           </div>
-          <p class="note"><b>Where it works.</b> On the web and over WhatsApp for sellers, and in any MCP client for developers, Claude Desktop and Cursor included.</p>
-        </section>
+          <p class="note w-film-cap"><b>Fig. 2</b> Wire on a phone, from the front door to the first sales. The last 3 are rendered from Wire&rsquo;s own code and styles with example data, and the QR code opens Wire&rsquo;s real Flow page.</p>
+        </div>
         <section class="reel" id="reel" aria-label="Wire as it was demoed" data-chapters='[{"title":"The home page","at":0},{"title":"Flow&#39;s prompt","at":5.5},{"title":"3 steps","at":11.5},{"title":"Connect, Relay, the Flow API","at":13},{"title":"Typing a sale","at":17.5}]'>
           <video data-src="../videos/wire.mp4" muted loop playsinline preload="none" poster="media/wire/poster.webp" aria-label="A screen recording of Wire: the home page, then Flow's prompt, then the sections under it"></video>
           <div class="reel-cap">
             <b>Wire, as it was demoed</b>
-            <span>Fig. 2 · The hackathon build, 20 seconds. Pick a chapter to jump.</span>
+            <span>Fig. 3 · The hackathon build, 20 seconds. Pick a chapter to jump.</span>
             <ol class="reel-chapters"></ol>
           </div>
         </section>
@@ -100,9 +103,9 @@
           <p class="kick">Where to next</p>
           <h2>Pick the part you came for</h2>
           <ul class="doors">
-            <li><a class="door" href="#flow"><span class="k">For product</span><span class="t">Flow<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">One sentence becomes a payment page: the prompt box, the 4 shapes a sale can take, and a dashboard that updates every 3 seconds.</span></a></li>
-            <li><a class="door" href="#engine"><span class="k">For engineers</span><span class="t">Engine<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The one shape every tool in Wire shares, and Relay, which turns a pasted curl command into a tool an agent can call.</span></a></li>
-            <li><a class="door" href="#design"><span class="k">For designers</span><span class="t">Design<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The design rules, the 2 dot grids that move with your pointer, and what changed from the first version.</span></a></li>
+            <li><a class="door" href="#flow"><span class="k">For product</span><span class="t">Flow<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Every step from one sentence to a paid sale, as screens you can tap through, with the edge cases and the decisions behind each.</span></a></li>
+            <li><a class="door" href="#engine"><span class="k">For engineers</span><span class="t">Engine<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The one shape every tool shares, the compiler, and how a payment is checked, decoded and counted exactly once.</span></a></li>
+            <li><a class="door" href="#design"><span class="k">For designers</span><span class="t">Design<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The type, the one loud colour, the dot grids, the components and their timing, and how the dashboard fits a phone.</span></a></li>
           </ul>
         </div>
         </section>
@@ -110,11 +113,11 @@
         <!-- ============================== FLOW ============================== -->
         <section data-track="flow" data-name="Flow">
         <section class="g s" id="flow" aria-labelledby="flow-h">
-          <p class="num">02</p>
+          <p class="num">01</p>
           <h2 id="flow-h">Say what you're selling</h2>
           <div class="col">
             <p>Flow's page asks one question: what are you selling? The box answers it for you while you think. It types an example at 35 milliseconds a character, holds it for 1.8 seconds, deletes it at 18 milliseconds a character, waits 0.4 seconds, and starts the next. There are 5 examples, from a party with 2 ticket tiers to a single ebook.</p>
-            <p>A placeholder can't animate, so the box doesn't swap one. It runs a chain of timeouts that sets the placeholder text a character at a time, and the chain stops the moment you type, because the placeholder isn't visible then and there's nothing left to show. Enter sends what you wrote.</p>
+            <p>A placeholder can't animate, so the box doesn't swap one. It runs a chain of timeouts that sets the placeholder text a character at a time, and the chain stops the moment you type, because the placeholder isn't visible then and there's nothing left to show. Enter sends what you wrote; Shift and Enter starts a new line.</p>
           </div>
           <figure class="stage ft" id="ft" aria-label="Flow's prompt box typing its examples, with a timing diagram of each example">
             <div class="ft-card w-ui">
@@ -135,16 +138,27 @@
               </ul>
               <button type="button" class="link-btn" data-ft-play hidden>Play</button>
             </div>
-            <figcaption><b>Fig. 3</b> The prompt box, ported from the site with its exact timings. The line under it is the current example's life: type, hold, delete, wait. The 5 marks below are the whole loop; pick one to jump there. Type in the box and it stops, as the real one does.</figcaption>
+            <figcaption><b>Fig. 4</b> The prompt box, ported from the site with its exact timings. The line under it is the current example's life: type, hold, delete, wait. The 5 marks below are the whole loop; pick one to jump there. Type in the box and it stops, as the real one does.</figcaption>
           </figure>
           <p class="note"><b>The arithmetic.</b> An example of <i>n</i> characters lasts (<i>n</i> − 1) × 53 + 2,200 milliseconds. The longest has <span class="n">82</span> characters and lasts <span class="n">6.5</span> seconds. The loop of 5 takes <span class="n">24.3</span> seconds.</p>
+          <div class="col">
+            <p>Create sends the sentence to one agent holding Paystack's tools. While it works, the button greys out and reads &ldquo;Setting things up&hellip;&rdquo;, which also stops a second press from making a second page. What comes back takes the box's place: the link with a Copy button beside it, the page, and the dashboard. If the agent needs something before it can build, its question appears under the box instead, and the sentence stays where you left it.</p>
+          </div>
+          <div class="film">
+            <figure><div class="ph" data-shot="wire/m/light-s-typed.webp" data-alt="A sentence in the box, with the lime Create button"></div><figcaption><b>Ready</b>The only lime on the page is the button.</figcaption></figure>
+            <figure><div class="ph" data-shot="wire/m/light-s-working.webp" data-alt="The button greyed out, reading Setting things up"></div><figcaption><b>Working</b>Greyed out, so one press makes one page.</figcaption></figure>
+            <figure><div class="ph" data-shot="wire/m/light-s-ask.webp" data-alt="A sentence with no price, and the question under the box: What's the price per ticket?"></div><figcaption><b>A question</b>No price, so it asks rather than guesses.</figcaption></figure>
+            <figure><div class="ph" data-shot="wire/m/light-s-live.webp" data-alt="The result: your payment page is live, with the link, View payment page and View dashboard"></div><figcaption><b>Live</b>The link first, because sharing it is the next job.</figcaption></figure>
+          </div>
+          <p class="note w-film-cap"><b>Fig. 5</b> The box&rsquo;s 4 states, rendered from Wire&rsquo;s own code and styles. The sentences are examples.</p>
         </section>
+
         <section class="g s" id="shapes" aria-labelledby="shapes-h">
-          <p class="num">03</p>
+          <p class="num">02</p>
           <h2 id="shapes-h">One of 4 shapes</h2>
           <div class="col">
             <p>Behind the box, the agent has one decision to make before it touches Paystack: which of 4 shapes the sentence describes. One price. Several named tiers. A subscription, if the words say so. Or none of them, because the price is missing, in which case it has to ask rather than guess.</p>
-            <p>Each shape has its own script. One price creates an invoice, plus a reserved bank account for transfers if Paystack will give one. Tiers call nothing at all: each tier's payment link is made later, when a buyer picks it. A subscription skips the bank account, because recurring billing only works off a card. A missing cap is fine and becomes 100. A missing price is not.</p>
+            <p>Each shape has its own script. One price creates an invoice that lasts 30 days, plus a reserved bank account for transfers if Paystack will give one; if it won't, the page is card only and carries on. Tiers call nothing at all: each tier's payment is made later, when a buyer picks it. A subscription's first invoice lasts 7 days and skips the bank account, because recurring billing only works off a card. A missing cap is fine and becomes 100. A missing price is not.</p>
             <p>One decision never goes to the model. The comment in the code says it plainly: "a seller's payout routing isn't something an LLM should decide". Neither tool's schema mentions the split. It's spliced onto the call in code, after the model has chosen what to make.</p>
           </div>
           <figure class="stage fs" id="fs" aria-label="Walkthrough of how a sentence becomes one of Flow's 4 shapes">
@@ -172,23 +186,177 @@
                 <button type="button" aria-pressed="false" data-payout="0">No payout account</button>
               </div>
             </div>
-            <figcaption><b>Fig. 4</b> A walkthrough of how a sale is set up, not a live model call. Pick a sentence to see which shape the prompt's rules point to, what gets called, and where the payout split joins in code. The first 5 sentences are Flow's own examples.</figcaption>
+            <figcaption><b>Fig. 6</b> A walkthrough of how a sale is set up, not a live model call. Pick a sentence to see which shape the prompt's rules point to, what gets called, and where the payout split joins in code. The first 5 sentences are Flow's own examples.</figcaption>
           </figure>
           <p class="note"><b>Uniqueness.</b> The page's reference and its customer email are made in code as well, because, in the code's words, "an LLM is not a reliable source of uniqueness."</p>
         </section>
+
+        <section class="g s" id="buyers" aria-labelledby="buyers-h">
+          <p class="num">03</p>
+          <h2 id="buyers-h">The page buyers see</h2>
+          <div class="col">
+            <p>Every Flow page is one white card on a dot grid: a QR code, the title, the price, and one lime button that hands over to Paystack's own checkout, where cards, bank payments and USSD are Paystack's job. Wire never holds the money. The page's whole task is to get a buyer to that button sure of what they're paying for.</p>
+            <p>The QR code at the top opens the page itself rather than a payment, so one code works on a poster, a slide or a phone held up at the door. A single price can come with its own bank account for transfers. Tiers list each level with its sales against its own cap, and only make a payment when someone picks one. A subscription states its cycle next to the price and says, in one line, what happens after the first payment.</p>
+            <p>Below, Flow from both sides. Switch between the seller and the buyer, tap the screen where you'd tap the real one, or jump with the steps.</p>
+          </div>
+          <figure class="proto">
+            <ol class="proto-steps" aria-label="Screens"></ol>
+            <div class="ph" data-theme="light"></div>
+            <div class="proto-why" aria-live="polite">
+              <span class="k"></span>
+              <p class="w"></p>
+              <p class="proto-do"></p>
+              <div class="proto-bar">
+                <div class="lights" role="group" aria-label="Who's using it" data-proto-role><button type="button" data-r="seller" aria-pressed="true">Seller</button><button type="button" data-r="buyer" aria-pressed="false">Buyer</button></div>
+                <button type="button" class="link-btn" data-proto-reset>Start again</button>
+              </div>
+            </div>
+            <figcaption><b>Fig. 7</b> Flow on a phone, screen by screen. Every screen is rendered from Wire&rsquo;s own code and styles. The titles, prices and account numbers are examples, and the QR codes open Wire&rsquo;s real Flow page.</figcaption>
+            <script type="application/json">{
+              "base": "wire/m/",
+              "roles": {
+                "seller": { "start": "s-typed", "steps": [["s-typed", "Say it"], ["s-ask", "It asks"], ["s-live", "It's live"], ["s-warn", "No payout yet"], ["s-dash", "The dashboard"], ["s-login", "Log in to see it"], ["s-connect", "Connect"]] },
+                "buyer": { "start": "b-one", "steps": [["b-one", "One price"], ["b-tiers", "Pick a tier"], ["b-paying", "Pay for it"], ["b-sub", "Subscribe"], ["b-out", "Sold out"]] }
+              },
+              "screens": {
+                "s-typed": { "img": "s-typed", "title": "Say it in one sentence", "why": "The box is the page. What it is, the price and a cap are enough. The 2 links underneath are for sellers who already keep stock somewhere, and for anyone who would rather call the API.", "do": "Tap <b>Create my payment page</b>.", "alt": "Flow's page with a sentence in the box", "hot": [{ "r": [49, 571, 292, 46], "to": "s-working", "as": "fade", "tip": "Create my payment page" }, { "r": [295, 661, 72, 28], "to": "s-connect", "as": "push", "tip": "Connect it" }] },
+                "s-working": { "img": "s-working", "step": "s-typed", "title": "Working on it", "why": "The button greys out and says so, so a second press can't make a second page. The sentence stays in the box, where you can still read what you asked for.", "do": "Tap the button again to see what comes back.", "alt": "The button greyed out: Setting things up", "hot": [{ "r": [49, 571, 292, 46], "to": "s-live", "as": "fade", "tip": "See the result" }] },
+                "s-ask": { "img": "s-ask", "title": "It asks instead of guessing", "why": "No price, no page. The agent sends back one question and it shows under the box. Anything else can be filled in: a missing cap becomes 100.", "do": "Tap <b>Create my payment page</b>, as if you'd added a price.", "alt": "A sentence with no price and the question under the box", "hot": [{ "r": [49, 556, 292, 46], "to": "s-live", "as": "fade", "tip": "Create my payment page" }] },
+                "s-live": { "img": "s-live", "title": "Live, in the same card", "why": "The box becomes the result. The link comes first with Copy beside it, because sharing it is the next job. The QR code lives on the page itself, so the link is the only thing to send.", "do": "Tap <b>View dashboard</b> or <b>View payment page</b>.", "alt": "Your payment page is live, with the link and 2 buttons", "hot": [{ "r": [49, 620, 292, 47], "to": "s-dash", "as": "push", "tip": "View dashboard" }, { "r": [49, 563, 292, 45], "to": "b-one", "as": "push", "tip": "View payment page" }, { "r": [128, 680, 133, 34], "to": "s-typed", "as": "fade", "tip": "Sell something else" }] },
+                "s-warn": { "img": "s-warn", "title": "A warning before, not after", "why": "Logged in with no payout account, the page says so before you type: sales from a page made now go to the platform's account, not to you. It links straight to the fix, and it can be dismissed.", "do": "Tap <b>×</b> to dismiss it.", "alt": "A note above the box: you haven't set up a payout account yet", "hot": [{ "r": [312, 380, 26, 32], "to": "s-typed", "as": "fade", "tip": "Dismiss" }] },
+                "s-dash": { "img": "s-dash", "title": "The dashboard", "why": "Sold against the cap, revenue, and the share of the cap over a lime bar. It asks for new numbers every 3 seconds and says so at the top. The last line says what Wire did in your own stock system after the last sale.", "do": "Tap <b>View checkout page</b>, or <b>Back to Flow</b>.", "alt": "The dashboard: 12 of 100 sold, ₦60,000", "hot": [{ "r": [236, 182, 140, 34], "to": "b-one", "as": "push", "tip": "View checkout page" }, { "r": [195, 14, 94, 36], "to": "s-typed", "as": "back", "tip": "Back to Flow" }] },
+                "s-login": { "img": "s-login", "title": "An account only for the numbers", "why": "Anyone can make a page without signing up. Seeing its sales needs an account. Pages made before then are tied to the browser for a year and move to the account once you're logged in.", "do": "Tap <b>Back to Flow</b>.", "alt": "Log in to view this dashboard", "hot": [{ "r": [195, 14, 94, 36], "to": "s-typed", "as": "back", "tip": "Back to Flow" }] },
+                "s-connect": { "img": "s-connect", "title": "Connect what you already use", "why": "Paste the web address of your stock sheet or database, and a key if it needs one. For Airtable and Notion the exact clicks are written out, because they're common. It says it's optional, twice.", "do": "Tap the address box to connect one.", "alt": "Connect: paste the web address your tool gives you, with the Airtable steps open", "hot": [{ "r": [49, 188, 292, 101], "to": "s-connected", "as": "fade", "tip": "Connect" }] },
+                "s-connected": { "img": "s-connected", "step": "s-connect", "title": "Connected", "why": "One line says what's linked to this browser. From the next sale, Wire reads that system's tools and makes the update itself, and doing nothing counts as a correct outcome when nothing fits.", "do": "Tap <b>Back to Flow</b>.", "alt": "Connected: curl api.airtable.com is linked to this browser", "hot": [{ "r": [136, 14, 94, 36], "to": "s-typed", "as": "back", "tip": "Back to Flow" }, { "r": [112, 620, 167, 34], "to": "s-connect", "as": "fade", "tip": "Connect a different system" }] },
+                "b-one": { "img": "b-one", "title": "One price", "why": "The QR code opens this same page, so it can go on a poster. Below it, the price, a bank account for transfers if one was made, and one button to Paystack's checkout. The count of sales sits at the bottom, small.", "do": "Pick <b>Pick a tier</b> in the steps.", "alt": "A checkout page: QR code, ₦5,000, a Wema Bank account and Pay with Paystack" },
+                "b-tiers": { "img": "b-tiers", "title": "Pick a tier", "why": "Each tier shows its price and its own sales against its own cap. Nothing has been made for any of them yet. A payment exists only once a buyer picks one.", "do": "Tap <b>Buy</b> on VIP.", "alt": "Choose a tier: VIP ₦10,000, 3 of 20 sold; Regular ₦4,000, 41 of 100 sold", "hot": [{ "r": [261, 570, 55, 36], "to": "b-paying", "as": "push", "tip": "Buy VIP" }] },
+                "b-paying": { "img": "b-paying", "title": "A payment just for you", "why": "Picking a tier makes a fresh payment for this buyer alone, with its own QR code, because a payment link can only be used once. The page's own code stays above it, so the page can still be shared.", "do": "Tap <b>Choose a different tier</b>.", "alt": "VIP, ₦10,000, with a second QR code for this buyer's payment", "hot": [{ "r": [57, 680, 276, 32], "to": "b-tiers", "as": "back", "tip": "Choose a different tier" }] },
+                "b-sub": { "img": "b-sub", "title": "A subscription", "why": "The price carries its cycle, and one line under it says what happens: pay by card once now, billed automatically after that. There's no bank account here, because repeat billing needs a card.", "do": "Pick <b>Sold out</b> in the steps.", "alt": "Book club membership, ₦3,000 a month, pay with Paystack" },
+                "b-out": { "img": "b-out", "title": "Sold out", "why": "At the cap, the button goes and one line takes its place. The server checks again when a payment is asked for, so a buyer who loaded the page a moment earlier gets the same answer instead of a payment.", "do": "Tap <b>Start again</b>, or switch to the seller.", "alt": "This one's sold out, 100 of 100 sold" }
+              }
+            }</script>
+          </figure>
+        </section>
+
+        <div class="g s">
+          <h2>8 decisions on the way to a sale</h2>
+          <div class="col">
+            <p>Each one is what I chose, what I ruled out, and why.</p>
+          </div>
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><div class="ph" data-shot="wire/m/light-s-warn.webp" data-alt="The payout warning above the box"></div></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>Warn before the page exists</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A note above the box, shown to a logged-in seller with no payout account, before they type anything.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A warning after the page is made, or a fix later.</s></dd></div>
+                  <div><dt>Why</dt><dd>A page's payout routing is set when the page is made, and the code notes there's no way to fix it for that page afterwards. The only useful moment to say so is before.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="ph" data-shot="wire/m/light-b-one.webp" data-alt="The checkout page with its QR code at the top"></div></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>The QR code opens the page</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The code at the top of every page scans to the page itself.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A code that goes straight to a payment.</s></dd></div>
+                  <div><dt>Why</dt><dd>A payment can be used once and a page can be used by everyone. A code printed on a poster has to keep selling after the first buyer.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="ph" data-shot="wire/m/light-b-paying.webp" data-alt="A buyer's own payment for the VIP tier"></div></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>A fresh payment for each buyer</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Tiers make their payment when a buyer picks one, for that buyer alone, at the tier's price at that moment.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>One stored payment link per tier, made with the page.</s></dd></div>
+                  <div><dt>Why</dt><dd>A payment link is bound to one reference and is used up by the first payment. One shared link would sell exactly one ticket and then fail for everyone after. Making it late also means a price edit applies to the next buyer with nothing to regenerate.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="ph" data-shot="wire/m/light-b-sub.webp" data-alt="A subscription checkout with no bank account"></div></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>Subscriptions are card only</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>No bank account on a subscription page. The first payment is by card, and that card pays every cycle after.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Bank transfer for subscriptions, as on a single price.</s></dd></div>
+                  <div><dt>Why</dt><dd>Billing again needs a card that can be charged again. A transfer can't be repeated without the buyer, so offering it would quietly turn a subscription into a one-off.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="ph" data-shot="wire/m/light-b-out.webp" data-alt="A sold-out page"></div></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>The cap is checked twice</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The page hides the button at the cap, and the server refuses a new payment at the cap with &ldquo;This one&rsquo;s sold out.&rdquo; or, for a tier, &ldquo;This tier is sold out.&rdquo;</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Trusting the page to know the count.</s></dd></div>
+                  <div><dt>Why</dt><dd>2 buyers can open the page at 99 of 100. The check that counts is the one made when the payment is asked for.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="ph" data-shot="wire/m/light-s-login.webp" data-alt="Log in to view this dashboard"></div></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>Sign up only to see the numbers</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Making a page needs no account. The dashboard does, and pages made before are claimed when you log in.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Sign up first, then make a page.</s></dd></div>
+                  <div><dt>Why</dt><dd>The first thing a seller sees should be their page working. The page is public anyway; the sales are what need protecting, so that's where the account goes.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="ph" data-shot="wire/m/light-s-dash-sub.webp" data-alt="A subscription dashboard with a line saying billing couldn't be set up for one subscriber"></div></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>Say what happened, on the page</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A line under the bar for what Wire did in the seller's own system after the last sale, and one for a subscriber whose card can't be billed again.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Doing it quietly, with failures only in the server's logs.</s></dd></div>
+                  <div><dt>Why</dt><dd>A subscriber who pays once and is never billed again is money lost without a sound. The seller can only follow up on what they can see.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="ph" data-shot="wire/m/light-s-connect.webp" data-alt="The Connect page with the Airtable steps open"></div></div>
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>Optional means optional</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Connect is its own page, behind one link under the box, with the clicks written out for 2 common tools.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Connecting a stock system as a step in making a page.</s></dd></div>
+                  <div><dt>Why</dt><dd>Most sellers have nothing to connect, and a page shouldn't wait on it. The page says so in its eyebrow and again at the bottom: if your tool has no API, that's fine.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </div>
+
         <section class="g s" id="dashboard" aria-labelledby="dash-h">
           <p class="num">04</p>
           <h2 id="dash-h">A dashboard that ticks</h2>
           <div class="col">
             <p>What comes back is a checkout link, a QR code that points at it, and a dashboard. The dashboard asks the server for the record every 3 seconds and says so at the top. It shows sold against cap, revenue in naira, and the share of the cap, over a lime bar.</p>
             <p>The numbers swap in place. The bar slides: Tailwind's <code>transition-all</code> at 500 milliseconds, so each new sale moves it along instead of jumping. Wire's design guide has a line for it: "Nothing snaps instantly."</p>
+            <p>The side card changes with the shape of the sale. One price shows the price per ticket, the transfer account and the checkout link. Tiers list each tier's price and its sales against its own cap. A subscription shows the price per cycle and its active subscribers. Every page also gets an API key, 53 characters long, for a seller who'd rather read their numbers from their own code.</p>
             <p>The last line on the card closes the loop. If the seller has connected their own system, a small agent acts on it after each sale, and the dashboard says what it did, like "Reduced stock count by 1." The seller sees their stock sheet change from the same page that shows the money.</p>
           </div>
           <figure class="stage fd" id="fd" aria-label="Wire's sales dashboard, rebuilt, with simulated sales">
             <div class="fd-board w-ui" data-overlay>
               <canvas class="fd-canvas" aria-hidden="true"></canvas>
               <div class="fd-top">
-                <p class="fd-live"><i></i>Live — updates every 3s</p>
+                <p class="fd-live"><i></i>Live · updates every 3s</p>
                 <p class="fd-created" data-fd="created"></p>
               </div>
               <div class="fd-title-row">
@@ -205,7 +373,7 @@
                   <div class="fd-barwrap">
                     <div class="fd-bar"><div class="fd-fill" data-fd="fill"></div></div>
                     <div class="fd-ends"><span>0</span><span data-fd="cap">100</span></div>
-                    <p class="fd-empty" data-fd="empty">No sales yet — share the checkout link to get started.</p>
+                    <p class="fd-empty" data-fd="empty">No sales yet. Share the checkout link to get started.</p>
                     <p class="fd-action" data-fd="action" hidden><i></i><span>Last sale, in your connected system: Reduced stock count by 1.</span></p>
                   </div>
                 </div>
@@ -236,23 +404,102 @@
               </ul>
               <button type="button" class="link-btn" data-fd-play hidden>Play</button>
             </div>
-            <figcaption><b>Fig. 5</b> The seller&rsquo;s dashboard, rebuilt with its 3-second poll and 500ms bar. Sales here are simulated. A sale lands at a random moment (hollow mark) but the page only learns of it at the next poll (filled). Press Sell one to make your own.</figcaption>
+            <figcaption><b>Fig. 8</b> The seller&rsquo;s dashboard, rebuilt with its 3-second poll and 500ms bar. Sales here are simulated. A sale lands at a random moment (hollow mark) but the page only learns of it at the next poll (filled). Press Sell one to make your own.</figcaption>
           </figure>
-          <ol class="rows">
-            <li><div><b>It works in WhatsApp.</b><p>Messages arrive through Twilio. Each one is signature-checked and de-duplicated by its message ID, then the same engine runs with 3 tools: create a sale, edit one, or refund a payment. It replies in plain words, and the prompt sets the tone with one line: "Sold 12/100 so far, ₦60,000 in." A new sale's QR code follows as an image captioned "Scan to pay".</p></div></li>
-            <li><div><b>It talks to what you already use.</b><p>On Connect, paste the address of your stock sheet or database and Wire compiles it into tools. After each sale it updates your system, and it's fine if nothing applies.</p></div></li>
-          </ol>
         </section>
+
+        <section class="g s" id="edits" aria-labelledby="edits-h">
+          <p class="num">05</p>
+          <h2 id="edits-h">Change it by saying so</h2>
+          <div class="col">
+            <p>Under the numbers sits a box labelled Edit this Flow. Type "change the price to ₦7,000" or "bump the cap to 200", and the agent turns the sentence into the fields that change. That's its whole job here. Whether the change is allowed is decided by plain code that no model touches, and the same code runs when the edit arrives over WhatsApp.</p>
+            <p>The rules are short. A cap can't drop below what's already sold. A price has to be above zero. A tiered page is edited one tier at a time, and its total cap is always the tiers' caps added up. A new price on a single-price page makes a new payment link, because the old one is fixed to the old amount, while tiers need nothing new, since their payments are made when they're bought. The bank account stays as it is: it was never tied to a price.</p>
+          </div>
+          <figure class="stage fx" id="fx" aria-label="The edit rules, live: pick an edit and see which rule allows or refuses it">
+            <div class="fx-wrap" data-overlay>
+              <div class="fx-col">
+                <p class="fx-h">The page now</p>
+                <div class="fx-rec w-ui" data-fx-rec></div>
+              </div>
+              <div class="fx-col">
+                <p class="fx-h">The seller says</p>
+                <div class="fx-asks" data-fx-asks></div>
+                <div class="fx-own" data-fx-own></div>
+                <p class="fx-patch" data-fx-patch></p>
+              </div>
+              <div class="fx-col">
+                <p class="fx-h">The code checks</p>
+                <ol class="fx-rules" data-fx-rules></ol>
+                <p class="fx-out" data-fx-out aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs tabs--small" role="tablist" aria-label="Kind of page">
+                <button type="button" role="tab" aria-selected="true" data-kind="one">One price</button>
+                <button type="button" role="tab" aria-selected="false" data-kind="tiers">Tiers</button>
+              </div>
+              <button type="button" class="link-btn" data-fx-reset>Start again</button>
+            </div>
+            <figcaption><b>Fig. 9</b> The edit rules, ported line for line and running here. Pick something a seller might say, or type your own numbers. Each rule lights as it&rsquo;s checked, and a refusal shows the exact message the code sends back. In Wire, the model reads the sentence; here, each one comes with the fields it means.</figcaption>
+          </figure>
+          <p class="note"><b>Only the owner.</b> The box edits a page only for the account that owns it; anyone else is told "This Flow belongs to another account." The agent gets 4 turns, and if the message isn't an edit at all, it answers instead of changing anything.</p>
+        </section>
+
+        <section class="g s" id="whatsapp" aria-labelledby="wa-h">
+          <p class="num">06</p>
+          <h2 id="wa-h">The same Flow, over WhatsApp</h2>
+          <div class="col">
+            <p>Flow also lives behind a WhatsApp number. A seller texts the sentence they'd have typed, and the same engine answers in the same thread. It can make a page, change one, say how sales are going from numbers it already has, or refund the last payment when asked. It writes short plain lines, and the prompt sets the tone with one example: "Sold 12/100 so far, ₦60,000 in." When it makes a page, the QR code follows as an image captioned "Scan to pay".</p>
+            <p>Before any of that, each message passes 3 checks that have nothing to do with the model. Messages arrive through Twilio, and the signature has to match: an HMAC-SHA1 over the public address and the message's fields in sorted order. The address is rebuilt from the forwarded headers, because behind the host's proxy the server sees a different one. The message's ID has to be new; each is remembered for 24 hours, so a message delivered twice is answered once. And a message with the word "link" and an email address in it is handled in code: it ties the number to that Wire account and moves every page made from the phone onto the web dashboard.</p>
+          </div>
+          <figure class="stage fw" id="fw" aria-label="One WhatsApp message's path through Wire's checks to a reply">
+            <div class="fw-wrap" data-overlay>
+              <div class="fw-chat w-ui">
+                <p class="fw-h">The seller's phone</p>
+                <div class="fw-thread" data-fw-thread></div>
+                <form class="fw-type" data-fw-form>
+                  <input type="text" data-fw-input autocomplete="off" spellcheck="false" placeholder="Or type your own message" aria-label="Type a message to send" />
+                  <button type="submit">Send</button>
+                </form>
+              </div>
+              <ol class="fw-steps" data-fw-steps></ol>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs tabs--small" role="tablist" aria-label="Choose a message">
+                <button type="button" role="tab" aria-selected="true" data-m="create">A new sale</button>
+                <button type="button" role="tab" aria-selected="false" data-m="status">How's it going</button>
+                <button type="button" role="tab" aria-selected="false" data-m="edit">An edit</button>
+                <button type="button" role="tab" aria-selected="false" data-m="refund">A refund</button>
+                <button type="button" role="tab" aria-selected="false" data-m="link">Link an account</button>
+                <button type="button" role="tab" aria-selected="false" data-m="dupe">Delivered twice</button>
+                <button type="button" role="tab" aria-selected="false" data-m="forged">Forged</button>
+              </div>
+            </div>
+            <figcaption><b>Fig. 10</b> One message&rsquo;s path from the phone to the reply. The signature (with a test key), the duplicate check and the link command run for real here, on whatever you type. Which tool the agent reaches for is a walkthrough of the prompt&rsquo;s own rules, not a live model call; the messages are the prompt&rsquo;s own examples.</figcaption>
+          </figure>
+        </section>
+
+        <div class="g s">
+          <h2>The small things</h2>
+          <ul class="rows">
+            <li><div><b>Enter sends</b><p>Enter in the box sends the sentence, and Shift with Enter starts a new line, so a long description can still be typed.</p></div></li>
+            <li><div><b>Copied, briefly</b><p>Every Copy button says Copied for 1.5 seconds, then goes back.</p></div></li>
+            <li><div><b>One tap, one payment</b><p>While a tier's payment is being made, its button says Working&hellip; and every other Buy button waits.</p></div></li>
+            <li><div><b>Sold out by tier</b><p>A tier at its cap says Sold out on its own button while the others keep selling.</p></div></li>
+            <li><div><b>Payment windows</b><p>A single price's payment lasts 30 days. A subscription's first payment lasts 7.</p></div></li>
+            <li><div><b>A masked account</b><p>A seller's payout account shows as its bank and the last 4 digits, never the whole number.</p></div></li>
+          </ul>
+        </div>
         </section>
 
         <!-- ============================== ENGINE ============================== -->
         <section data-track="engine" data-name="Engine">
         <section class="g s" id="engine" aria-labelledby="engine-h">
-          <p class="num">05</p>
+          <p class="num">07</p>
           <h2 id="engine-h">Every API becomes the same shape</h2>
           <div class="col">
             <p>Wire rests on one type, 48 lines long. It says what a tool is: a name, a description, a typed input schema, and a handler that makes the real HTTP call. Everything else in Wire either makes that shape or uses it.</p>
-            <p>Paystack's 6 operations are written in that shape by hand. Relay's compiler writes it for you, from a <code>curl</code> command or an OpenAPI spec. On the other side, 2 things consume it: an MCP server that any agent can connect to, and one agent loop, which hands the tools to the model and calls whatever it asks for, for up to 6 turns.</p>
+            <p>Paystack's 6 operations are written in that shape by hand: make an invoice, reserve a bank account, verify a payment, check the balance, refund, and list transactions. Relay's compiler writes the shape for you, from a <code>curl</code> command or an OpenAPI spec. On the other side, 2 things consume it: an MCP server that any agent can connect to, and one agent loop, which hands the tools to the model and calls whatever it asks for, for up to 6 turns.</p>
             <p>Flow is that loop pointed at Paystack. Connect is the same loop pointed at a seller's own Airtable or Notion, run once after each sale with 4 turns and a prompt that says "doing nothing is a correct outcome."</p>
           </div>
           <figure class="stage fe" id="fe" aria-label="Diagram of Wire's engine: where tools come from, the shared tool shape, and what calls it">
@@ -263,13 +510,13 @@
                 <p class="fe-h">Where tools come from</p>
                 <div class="fe-node" data-n="paystack"><b>Paystack</b><span>6 tools, written by hand</span></div>
                 <div class="fe-node" data-n="wa"><b>WhatsApp</b><span>2 tools for making and editing a sale, by hand</span></div>
-                <div class="fe-node" data-n="curl"><b>curl parser</b><span>a pasted <code>curl</code> command</span></div>
-                <div class="fe-node" data-n="openapi"><b>OpenAPI parser</b><span>an OpenAPI 3 spec, as JSON</span></div>
+                <div class="fe-node" data-n="curl"><b>curl reader</b><span>a pasted <code>curl</code> command</span></div>
+                <div class="fe-node" data-n="openapi"><b>OpenAPI reader</b><span>an OpenAPI 3 spec, as JSON</span></div>
               </div>
               <div class="fe-col fe-col--mid">
-                <div class="fe-node fe-node--small" data-n="compile"><b>compileSpec</b><span>Zod schema plus a fetch handler</span></div>
+                <div class="fe-node fe-node--small" data-n="compile"><b>The compiler</b><span>Zod schema plus a fetch handler</span></div>
                 <div class="fe-node fe-shape" data-n="shape">
-                  <b>GatewayTool</b>
+                  <b>The tool shape</b>
                   <pre><code>name: string
 description: string
 schema: Record&lt;string, ZodType&gt;
@@ -279,7 +526,7 @@ handler: (args) =&gt; Promise</code></pre>
               <div class="fe-col fe-col--use">
                 <p class="fe-h">What calls them</p>
                 <div class="fe-node" data-n="agent"><b>The agent loop</b><span>up to 6 turns</span></div>
-                <div class="fe-node" data-n="mcp"><b>createMcpServer</b><span>MCP, at /api/mcp and /api/gateway/[id]/mcp</span></div>
+                <div class="fe-node" data-n="mcp"><b>MCP server</b><span>one address per API</span></div>
               </div>
               <div class="fe-col fe-col--out">
                 <p class="fe-h">Where you meet it</p>
@@ -287,7 +534,7 @@ handler: (args) =&gt; Promise</code></pre>
                 <div class="fe-node fe-out" data-n="whatsapp"><b>WhatsApp</b><span>answers in plain text</span></div>
                 <div class="fe-node fe-out" data-n="connect"><b>Connect</b><span>runs after a sale, 4 turns</span></div>
                 <div class="fe-node fe-out" data-n="playground"><b>Playground</b><span>streams every step</span></div>
-                <div class="fe-node fe-out" data-n="relay"><b>Relay</b><span>Claude Desktop, Cursor, your agent</span></div>
+                <div class="fe-node fe-out" data-n="relay"><b>Relay</b><span>Cursor, any MCP client, your agent</span></div>
               </div>
             </div>
             <div class="stage-bar">
@@ -300,17 +547,18 @@ handler: (args) =&gt; Promise</code></pre>
               </div>
             </div>
             <p class="fe-say" aria-live="polite" data-fe-say></p>
-            <figcaption><b>Fig. 6</b> The engine, drawn from the imports. Pick a surface, or point at one, to light the path its tools take from where they're written to whatever calls them.</figcaption>
+            <figcaption><b>Fig. 11</b> The engine, drawn from what imports what. Pick a surface, or point at one, to light the path its tools take from where they're written to whatever calls them.</figcaption>
           </figure>
           <p class="note"><b>One shape, 4 parts.</b> One type holds the shape, a compiler builds it, an agent loop runs it, and an MCP server serves it. None of them knows whether a tool was compiled or written by hand.</p>
         </section>
+
         <section class="g s" id="relay" aria-labelledby="relay-h">
-          <p class="num">06</p>
+          <p class="num">08</p>
           <h2 id="relay-h">Paste a curl, get a tool</h2>
           <div class="col">
             <p>Relay is the compiler with the lid off. Paste a <code>curl</code> command and it reads the flags people actually paste: the method, each header, the body, a user for basic auth, and the URL. Anything else is ignored rather than rejected. The parser's own comment states the goal: "paste what you copied from devtools".</p>
-            <p>An Authorization header becomes the auth kind: bearer, basic, or a raw API key. Other headers, apart from Content-Type, become required inputs. Each field of a JSON body becomes a typed input, numbers as numbers, true and false as booleans, anything else as a string. The tool is named from the method and the path, so a POST to <code>/v1/things</code> becomes <code>post_v1_things</code>. Paste OpenAPI JSON instead and the same box notices. There's no toggle.</p>
-            <p>The figure below runs the parser line for line. Whatever it makes is served as an MCP server, so Claude Desktop, Cursor or your own agent can call it. The playground streams the agent at work as server-sent events: <code>reasoning</code>, <code>tool_call</code>, <code>tool_result</code>, then <code>done</code> or <code>error</code>.</p>
+            <p>An Authorization header becomes the auth kind: bearer, basic, or a raw API key. Other headers, apart from Content-Type, become required inputs. Each field of a JSON body becomes a typed input, numbers as numbers, true and false as booleans, anything else as a string. With a body and no method, it's a POST; with neither, a GET. The tool is named from the method and the path, so a POST to <code>/v1/things</code> becomes <code>post_v1_things</code>. Paste OpenAPI JSON instead and the same box notices. There's no toggle.</p>
+            <p>Nested JSON was the awkward case. A schema of flat inputs can't hold an object, so a nested field becomes a string input whose description carries an example of up to 200 characters, and the handler parses it back before the request goes out. When the API answers with an error, the tool hands the agent the first 500 characters of it: enough to correct itself, not enough to flood its context. From OpenAPI it reads get, post, put, patch and delete, JSON bodies only, and the first auth scheme.</p>
           </div>
           <figure class="stage fc" id="fc" aria-label="A live port of Relay's curl compiler: edit the command and see the tool it produces">
             <div class="fc-wrap" data-overlay>
@@ -337,21 +585,212 @@ handler: (args) =&gt; Promise</code></pre>
               </div>
               <ul class="readout" aria-live="off"><li data-fc-sum></li></ul>
             </div>
-            <figcaption><b>Fig. 7</b> The curl and OpenAPI parsers, ported line for line and running in your browser. Edit the command and the tool rebuilds as you type. Point at any line on the right, or any part of the command, to see what made what.</figcaption>
+            <figcaption><b>Fig. 12</b> The curl and OpenAPI readers, ported line for line and running in your browser. Edit the command and the tool rebuilds as you type. Point at any line on the right, or any part of the command, to see what made what.</figcaption>
           </figure>
-          <p class="note"><b>Where the secret goes.</b> The token from an Authorization header never enters the schema. It's kept as <code>authValue</code> and added to each request by the handler, so the model never sees it.</p>
+          <p class="note"><b>Where the secret goes.</b> The token from an Authorization header never enters the schema. It's held apart and added to each request by the handler, so the model never sees it. Whatever Relay makes is served as an MCP server, so Cursor or your own agent can call it, and the playground streams the agent at work as server-sent events: reasoning, each tool call, each result, then done or an error.</p>
         </section>
+
+        <section class="g s" id="money" aria-labelledby="money-h">
+          <p class="num">09</p>
+          <h2 id="money-h">Following the money</h2>
+          <div class="col">
+            <p>A sentence makes a page, but a sale only counts when Paystack says the money landed. It says so by calling Wire with a signed notification. Wire checks the signature before anything else: an HMAC-SHA512 of the raw body, keyed with the secret key and compared in constant time, so the comparison itself gives nothing away. A bad signature gets a 401 and nothing else happens.</p>
+            <p>Then it acts on one event only, a successful charge. Every other event still gets a 200, because Paystack retries anything that isn't a 2xx, and there's nothing to retry. The amount arrives in kobo and is divided by 100. Then the reference says where the money goes.</p>
+            <p>The reference was the hard problem. Paystack allows only letters, numbers and 4 symbols in one, and Wire needs it to carry which page, and which tier, with no lookup. So there are 3 shapes, with delimiters that can't collide: a bare 8-character slug for a page's own payment, slug, 2 hyphens, tier, 2 hyphens and a suffix for a tier purchase, and slug, underscore and a suffix for one buyer's payment or a price edit. Slugs are hex and tier ids are a name plus 4 hex characters, so neither can contain the other's delimiter. A subscription's renewal uses a 4th shape on purpose, one that decodes to no page at all, because the renewal is counted where it's charged.</p>
+            <p>Paystack can send the same notification more than once. Each page keeps the references it has counted, and a repeat returns the record unchanged, so a retry can't sell a ticket twice. The update to the seller's own system runs last, on a best-effort basis: if it fails, the answer is still a 200, since anything else would make Paystack resend a sale that's already counted.</p>
+          </div>
+          <figure class="stage fm" id="fm" aria-label="A payment notification's path: signature, event, reference, duplicate check, record">
+            <div class="fm-wrap" data-overlay>
+              <div class="fm-in">
+                <p class="fm-h">Paystack sends</p>
+                <pre class="fm-body" data-fm-body></pre>
+                <p class="fm-sig"><span>signature</span><code data-fm-sig></code></p>
+              </div>
+              <ol class="fm-steps" data-fm-steps></ol>
+              <div class="fm-rec">
+                <p class="fm-h">The page's record</p>
+                <div class="fm-card w-ui" data-fm-rec></div>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs tabs--small" role="tablist" aria-label="Which payment">
+                <button type="button" role="tab" aria-selected="true" data-ref="bare">A page's own payment</button>
+                <button type="button" role="tab" aria-selected="false" data-ref="buyer">One buyer</button>
+                <button type="button" role="tab" aria-selected="false" data-ref="tier">A tier</button>
+                <button type="button" role="tab" aria-selected="false" data-ref="renewal">A renewal</button>
+              </div>
+              <div class="tabs tabs--small" role="group" aria-label="What goes wrong">
+                <button type="button" aria-pressed="false" data-bad="tamper">Tamper with it</button>
+                <button type="button" aria-pressed="false" data-bad="key">Wrong key</button>
+                <button type="button" aria-pressed="false" data-bad="nosig">No signature</button>
+                <button type="button" aria-pressed="false" data-bad="event">Another event</button>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <button type="button" class="button button--line" data-fm-send>Send it</button>
+              <button type="button" class="link-btn" data-fm-new>A new payment</button>
+              <button type="button" class="link-btn" data-fm-tests>Run the 11 tests</button>
+              <ul class="readout" aria-live="off"><li>answer <b data-fm-code>none yet</b></li></ul>
+            </div>
+            <ol class="fm-tests" data-fm-out hidden></ol>
+            <figcaption><b>Fig. 13</b> A payment notification&rsquo;s path, running here with the real decoding and a real HMAC-SHA512 under the tests&rsquo; own key. Pick a payment and send it; send it again to see it counted once; tamper with it, sign it with the wrong key or leave the signature off to see which check stops it. The tests are the 11 from the code, run in your browser.</figcaption>
+          </figure>
+        </section>
+
+        <section class="g s" id="billing" aria-labelledby="billing-h">
+          <p class="num">10</p>
+          <h2 id="billing-h">Billing that runs itself</h2>
+          <div class="col">
+            <p>A subscriber pays once, by hand and by card. If Paystack marks that card as reusable, Wire saves a subscription with its next charge date one cycle on: a day, 7 days, or a calendar month. If it isn't, the problem doesn't stay in a log: the dashboard shows a line saying a subscriber paid but won't be billed again without follow-up.</p>
+            <p>Once a day, at 06:00 UTC, a scheduled run asks for every subscription that's due. They sit in one sorted set, scored by their next charge time, so the question is a single range query instead of a scan of every subscriber there has ever been. A charge that works moves the date on by one cycle and is counted on the spot, under a reference built so the payment notification for it can't count it again. A charge that fails is tried 24 hours later. After 3 failures in a row the subscription is marked past due and leaves the set, so a failing card isn't tried forever, and it's kept rather than deleted.</p>
+          </div>
+          <figure class="stage fb" id="fb" aria-label="One subscriber's billing over time, simulated with Wire's rules">
+            <div class="fb-wrap" data-overlay>
+              <svg class="fb-svg" role="img" aria-label="A timeline of daily runs and charges" data-fb-svg></svg>
+              <ol class="fb-log" data-fb-log></ol>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs tabs--small" role="tablist" aria-label="How often they pay">
+                <button type="button" role="tab" aria-selected="false" data-f="daily">Daily</button>
+                <button type="button" role="tab" aria-selected="false" data-f="weekly">Weekly</button>
+                <button type="button" role="tab" aria-selected="true" data-f="monthly">Monthly</button>
+              </div>
+              <div class="tabs tabs--small" role="tablist" aria-label="Declines in a row">
+                <button type="button" role="tab" aria-selected="true" data-d="0">No declines</button>
+                <button type="button" role="tab" aria-selected="false" data-d="1">1 decline</button>
+                <button type="button" role="tab" aria-selected="false" data-d="2">2 in a row</button>
+                <button type="button" role="tab" aria-selected="false" data-d="3">3 in a row</button>
+              </div>
+              <div class="tabs tabs--small" role="group" aria-label="The card">
+                <button type="button" aria-pressed="true" data-reuse="1">Card can be charged again</button>
+                <button type="button" aria-pressed="false" data-reuse="0">It can't</button>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <ul class="readout" aria-live="off">
+                <li>status <b data-fb="status">active</b></li>
+                <li>charged <b data-fb="n">0</b></li>
+                <li>declines in a row <b data-fb="fails">0</b></li>
+                <li>collected <b data-fb="sum">₦0</b></li>
+              </ul>
+            </div>
+            <figcaption><b>Fig. 14</b> One subscriber to a ₦3,000 page, simulated with the real rules: the daily 06:00 run (drawn at 06:00 exactly), the cycle lengths, the 24-hour retry and the 3-strike stop. Declines start at the second renewal. Choose how often they pay, how many charges in a row their card declines, and whether the card can be charged again at all.</figcaption>
+          </figure>
+        </section>
+
+        <div class="g s">
+          <h2>8 decisions in the engine</h2>
+          <div class="col">
+            <p>The same form: what I chose, what I ruled out, and why.</p>
+          </div>
+          <div class="wdecs">
+            <article class="wdec"><p class="dec-n">01</p><h3>Splits are added in code</h3><dl>
+              <div><dt>Chose</dt><dd>The seller's payout account is looked up and spliced onto each payment call after the model has chosen what to make.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>A split field in the tool's schema for the model to fill.</s></dd></div>
+              <div><dt>Why</dt><dd>Who gets paid isn't a judgement call. A model that never sees the field can't get it wrong.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">02</p><h3>References are made in code</h3><dl>
+              <div><dt>Chose</dt><dd>Slugs, payment references and customer emails, all generated in code.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>Asking the model for a unique reference.</s></dd></div>
+              <div><dt>Why</dt><dd>A repeated reference would send one buyer's money to someone else's page, and a model can repeat itself.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">03</p><h3>Answer everything, act on one</h3><dl>
+              <div><dt>Chose</dt><dd>A 200 for every notification, and action only on a successful charge.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>Refusing the events Wire doesn't use.</s></dd></div>
+              <div><dt>Why</dt><dd>Paystack retries anything that isn't a 2xx. Refusing an event only brings it back.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">04</p><h3>Count by reference</h3><dl>
+              <div><dt>Chose</dt><dd>Each page keeps the references it has counted; a repeat changes nothing.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>Trusting each notification to arrive once.</s></dd></div>
+              <div><dt>Why</dt><dd>Notifications repeat. A dashboard that counts a sale twice is worse than one that's 3 seconds late.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">05</p><h3>Edits go through plain code</h3><dl>
+              <div><dt>Chose</dt><dd>The model turns a sentence into fields; code checks them and makes the change.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>A tool that lets the model write the record.</s></dd></div>
+              <div><dt>Why</dt><dd>&ldquo;A cap can't go below what's sold&rdquo; has to hold however the seller phrases it.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">06</p><h3>One shape for every tool</h3><dl>
+              <div><dt>Chose</dt><dd>Hand-written and compiled tools share one 48-line type.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>A separate integration for each surface.</s></dd></div>
+              <div><dt>Why</dt><dd>The loop and the MCP server never ask where a tool came from, so a new surface is one more consumer.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">07</p><h3>Secrets stay out of the schema</h3><dl>
+              <div><dt>Chose</dt><dd>Tokens held by the handler and added to each request.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>A token input the model fills in.</s></dd></div>
+              <div><dt>Why</dt><dd>Whatever is in the schema is something the model reads and can repeat back.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">08</p><h3>A daily run with 3 strikes</h3><dl>
+              <div><dt>Chose</dt><dd>One run a day over a sorted set, a retry 24 hours after a decline, and a stop after 3.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>Retrying a declined card straight away.</s></dd></div>
+              <div><dt>Why</dt><dd>One query finds everything due. A day between tries gives a card time to be topped up instead of hammering it.</dd></div></dl></article>
+          </div>
+        </div>
+
+        <div class="g s">
+          <h2>The small things</h2>
+          <ul class="rows">
+            <li><div><b>Kobo at the edge</b><p>Amounts are naira everywhere in Wire and become kobo only at the moment of a Paystack call.</p></div></li>
+            <li><div><b>A name for an empty path</b><p>A request to the bare host becomes a tool called <code>get_root</code> rather than a tool with no name.</p></div></li>
+            <li><div><b>Kept while used</b><p>A compiled API is kept for 30 days, or for as long as a seller has it connected.</p></div></li>
+            <li><div><b>Keys you can spot</b><p>A page's API key is <code>flow_</code> and 48 hex characters. The prefix makes a leaked key easy to recognise in a log, and it's compared in constant time.</p></div></li>
+            <li><div><b>Short after a sale</b><p>The agent that updates a seller's system keeps its summary under 15 words, because it lands on one line of the dashboard.</p></div></li>
+            <li><div><b>Same address, every time</b><p>The WhatsApp check rebuilds the public address from the forwarded headers, so the signature matches what was signed.</p></div></li>
+          </ul>
+        </div>
         </section>
 
         <!-- ============================== DESIGN ============================== -->
         <section data-track="design" data-name="Design">
         <section class="g s" id="look" aria-labelledby="look-h">
-          <p class="num">07</p>
-          <h2 id="look-h">Dots that notice the pointer</h2>
+          <p class="num">11</p>
+          <h2 id="look-h">One loud colour, on white</h2>
           <div class="col">
-            <p>The design rules fit in one short guide. One loud colour per view. Dotted grids behind anything that's product. Hairline borders, no shadows. Light mode only, on purpose. The lime only appears where it means something: the main button, a live dot, the progress bar, the highlighted words in a headline. Headings are PP Neue Montreal and body text is Saans.</p>
+            <p>Wire's design guide fits on one page, and its first lines set the tone: confident whitespace, restrained colour, a single loud accent used sparingly, dotted grids behind product surfaces, and hairline borders instead of shadows. Light mode only, and the guide says that's a choice, not an oversight.</p>
+            <p>There are 3 typefaces, each with one job. PP Neue Montreal Medium sets every heading, every stat and the wordmark, always tight: the hero runs from 2rem on a phone to 3.25rem on a wide screen, at a line height of 1.05 and −0.02em of tracking. Saans, in 6 weights from 300 to 800, does everything you read and press. Saans Mono is kept for things a person might copy: a checkout path, an account number, a count.</p>
+            <p>Sizes are set by hand rather than from a scale: 12.5px for an eyebrow, 14.5px for body, 22px for a card title, 11px for a tag. The guide's rule is to copy the nearest size that already exists rather than reach for a new one, so the rhythm stays the one that was tuned on real screens.</p>
+          </div>
+          <figure class="wide w-type">
+            <div class="w-type-row">
+              <div><img src="wire/m/spec-heading.webp" width="720" height="500" loading="lazy" alt="Turn a sentence into a payment page, and 12/100, set in PP Neue Montreal Medium" /><p class="k">PP Neue Montreal Medium</p><p class="why">Headings, stats and the wordmark. Medium only, always tight.</p></div>
+              <div><img src="wire/m/spec-body.webp" width="720" height="500" loading="lazy" alt="Wire never holds your money, set in Saans at 6 weights from 300 to 800" /><p class="k">Saans, 300 to 800</p><p class="why">Body, buttons and navigation. Weight does the emphasis; size barely moves.</p></div>
+              <div><img src="wire/m/spec-mono.webp" width="720" height="500" loading="lazy" alt="A checkout path, an account number and a sales count, set in Saans Mono" /><p class="k">Saans Mono</p><p class="why">What you'd copy or check: paths, account numbers, counts.</p></div>
+            </div>
+            <figcaption><b>Fig. 15</b> Wire&rsquo;s 3 typefaces, set in the real fonts and rendered to images. The middle one is the same line at all 6 weights.</figcaption>
+          </figure>
+          <div class="col">
+            <p>The palette is 9 tokens, and only one of them is loud. The lime, <code>#e4f222</code>, goes on the main action and on anything live: the status dot, the progress bar, the dot beside a working bank account. It never carries text, because lime on white is barely there; ink on lime is the button's label. Greys are made from ink with opacity instead of new colours, so a de-emphasised word is ink at 40% and an error is ink at 70%. There's no red anywhere in the product.</p>
+          </div>
+          <ul class="sws" aria-label="Wire's colours">
+            <li class="sw"><button type="button" style="--c:#0b0b0c" aria-label="Copy ink"></button><b>Ink</b><code>#0b0b0c</code><span>Text, dark fills, and the label on every lime button.</span></li>
+            <li class="sw"><button type="button" style="--c:#6b6b6f" aria-label="Copy muted"></button><b>Muted</b><code>#6b6b6f</code><span>Body copy, labels and eyebrows.</span></li>
+            <li class="sw"><button type="button" style="--c:#e7e7e4" aria-label="Copy line"></button><b>Line</b><code>#e7e7e4</code><span>Hairlines on white. Shadows are never used.</span></li>
+            <li class="sw"><button type="button" style="--c:#eaeaea" aria-label="Copy panel"></button><b>Panel</b><code>#eaeaea</code><span>Recessed surfaces, with #dadad8 for their borders.</span></li>
+            <li class="sw"><button type="button" style="--c:#e4f222" aria-label="Copy accent"></button><b>Accent</b><code>#e4f222</code><span>The main action and anything live. Once per view.</span></li>
+            <li class="sw"><button type="button" style="--c:#f4fbc8" aria-label="Copy soft accent"></button><b>Soft accent</b><code>#f4fbc8</code><span>Rare: confirmation halos and the tool-call chips in the playground.</span></li>
+          </ul>
+          <table class="ba w-contrast" data-contrast>
+            <thead><tr><th scope="col">Pair</th><th scope="col">Contrast</th><th scope="col">Used for</th></tr></thead>
+            <tbody>
+              <tr data-fg="#0b0b0c" data-bg="#ffffff"><th scope="row">Ink on white</th><td data-r></td><td>Headings, numbers, links</td></tr>
+              <tr data-fg="#6b6b6f" data-bg="#ffffff"><th scope="row">Muted on white</th><td data-r></td><td>Body copy and labels</td></tr>
+              <tr data-fg="#6b6b6f" data-bg="#eaeaea" data-a="0.6"><th scope="row">Muted on the dashboard panel</th><td data-r></td><td>&ldquo;sold&rdquo;, &ldquo;revenue&rdquo;, &ldquo;of cap&rdquo;</td></tr>
+              <tr data-fg="#0b0b0c" data-bg="#e4f222"><th scope="row">Ink on the accent</th><td data-r></td><td>Every primary button</td></tr>
+              <tr data-fg="#0b0b0c" data-bg="#ffffff" data-fa="0.7"><th scope="row">Ink at 70% on white</th><td data-r></td><td>Every error message</td></tr>
+              <tr data-fg="#e4f222" data-bg="#ffffff"><th scope="row">The accent on white</th><td data-r></td><td>Never text: dots and bars only</td></tr>
+            </tbody>
+          </table>
+          <p class="note"><b>Fig. 16</b> The palette, and the contrast of each pair Wire actually uses, worked out here from the hex values with the WCAG formula. The panel sits at 60% over white on the dashboard, so its row is measured that way. Press a swatch to copy it.</p>
+          <figure class="cmp frame-ed wide">
+            <div class="cmp-box">
+              <img src="wire/m/desk-dash.webp" width="2000" height="1250" loading="lazy" alt="Wire's dashboard on a laptop, as shipped" />
+              <div class="cmp-b"><img src="wire/m/desk-dash-lime.webp" width="2000" height="1250" loading="lazy" alt="The same dashboard with everything but the lime faded out: 4 small marks remain" /></div>
+              <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare the dashboard with only its lime showing" />
+              <span class="cmp-h" aria-hidden="true"><i></i></span>
+              <span class="cmp-l cmp-l--a" aria-hidden="true">As shipped</span><span class="cmp-l cmp-l--b" aria-hidden="true">Only the lime</span>
+            </div>
+            <figcaption><b>Fig. 17</b> The dashboard, rendered from Wire&rsquo;s code, and the same screen with everything but the lime faded out. Drag the handle. The lime marks 4 things, each one live: the status, the bar, the last connected action and the transfer account. In this screenshot it covers 0.07% of the pixels.</figcaption>
+          </figure>
+        </section>
+
+        <section class="g s" id="dots" aria-labelledby="dots-h">
+          <p class="num">12</p>
+          <h2 id="dots-h">Dots that notice the pointer</h2>
+          <div class="col">
             <p>The dots come in 2 behaviours. On Relay's hero they brighten. Each dot breathes on its own sine between 0.05 and 0.28 opacity, and within 160 pixels of the pointer it rises toward 0.85 and grows to 1.6 times its size. The pointer itself is eased, 12% of the way each frame, so the bright patch trails behind it. Dots behind the headline are held at 70%, fading back to full over 48 pixels.</p>
-            <p>On the home page, inside the product cards and behind the dashboard, they repel: anything within 130 pixels is pushed up to 60 pixels away and springs back. It replaced the particle and spotlight hover cards of the first version. With reduced motion on, the breathing stops and the repel switches off.</p>
+            <p>On the home page, inside the product cards and behind the dashboard, they repel: anything within 130 pixels is pushed up to 60 pixels away and springs back. With reduced motion on, the breathing stops and the repel switches off.</p>
           </div>
           <figure class="stage fg" id="fg" aria-label="The two dot grids, live, with their radii drawn">
             <div class="stage-canvas fg-canvas" role="application" aria-label="The dot field. Use the arrow keys to move a pointer through it; hold Shift for bigger steps.">
@@ -370,12 +809,96 @@ handler: (args) =&gt; Promise</code></pre>
               <ul class="readout" aria-live="off" data-fg-read></ul>
               <button type="button" class="link-btn" data-fg-play hidden>Play</button>
             </div>
-            <figcaption><b>Fig. 8</b> The landing page&rsquo;s particle field and dot grid, ported with their constants. <span class="hover-only">Move across the field, or focus it and use the arrow keys.</span><span class="touch-only">Drag sideways across the field.</span> The rings are the 160 and 130 pixel radii. The cross is your pointer; in Brighten, the ring's centre is the eased pointer the dots actually measure from. Under it: the falloff by distance, and the easing over the last 2 seconds.</figcaption>
+            <figcaption><b>Fig. 18</b> The landing page&rsquo;s particle field and dot grid, ported with their constants. <span class="hover-only">Move across the field, or focus it and use the arrow keys.</span><span class="touch-only">Drag sideways across the field.</span> The rings are the 160 and 130 pixel radii. The cross is your pointer; in Brighten, the ring's centre is the eased pointer the dots actually measure from. Under it: the falloff by distance, and the easing over the last 2 seconds.</figcaption>
+          </figure>
+          <div class="col">
+            <p>The repel grid replaced the first version's hover cards. Those drew a field of particles on hover, one for every 1,100 square pixels of card and never fewer than 14, each drifting up to 0.15 pixels a frame and wrapping at the edges, faded in over 300 milliseconds on top of the static grid. It moved whether you did or not, so a card was busy before you'd done anything. The repel grid moves only when you do, and only where you are.</p>
+          </div>
+          <figure class="stage fh" id="fh" aria-label="The first version's hover card beside the one that replaced it">
+            <div class="fh-pair" data-overlay>
+              <div class="fh-side"><p class="fh-h">First version</p><div class="w-card fh-card" data-fh="old"><canvas aria-hidden="true"></canvas><span class="w-card-tag">FOR SELLING <i aria-hidden="true">→</i></span><span class="w-card-name">Flow</span><span class="w-card-line">Turn a sentence into a payment page.</span></div></div>
+              <div class="fh-side"><p class="fh-h">Now</p><div class="w-card fh-card" data-fh="new"><canvas aria-hidden="true"></canvas><span class="w-card-tag">FOR SELLING <i aria-hidden="true">→</i></span><span class="w-card-name">Flow</span><span class="w-card-line">Turn a sentence into a payment page.</span></div></div>
+            </div>
+            <div class="stage-bar">
+              <ul class="readout" aria-live="off">
+                <li>particles <b data-fh="n">0</b></li>
+                <li>fade in <b>300ms</b></li>
+                <li>largest push <b data-fh="off">0.0px</b></li>
+              </ul>
+              <button type="button" class="link-btn" data-fh-play hidden>Play</button>
+            </div>
+            <figcaption><b>Fig. 19</b> The old hover card and the new one, both ported with their numbers. <span class="hover-only">Point at each.</span><span class="touch-only">Touch each, and drag across the right one.</span> The old card's spotlight glow is left out; only its particles are shown.</figcaption>
           </figure>
           <p class="note"><b>Where they run.</b> Brighten on Relay's hero and the developer page. Repel on the home page, inside product cards, and behind checkout, Connect and the dashboard.</p>
         </section>
+
+        <section class="g s" id="parts" aria-labelledby="parts-h">
+          <p class="num">13</p>
+          <h2 id="parts-h">Components, and how fast they move</h2>
+          <div class="col">
+            <p>Every interactive element has a transition, and the guide puts the rule in 3 words: "Nothing snaps instantly." The main button is the template: 150 milliseconds, 2% bigger and 5% darker on hover, 2% smaller when pressed. There is one per view. Secondary actions are never a second button; they're underlined links, the line at 25% ink until you point at it.</p>
+            <p>Motion carries information too. The status dot sits still beside its label, because its job is to say the page is polling, and the bar takes 500 milliseconds to reach a new sale, so a sale reads as movement rather than a redraw. The logo's tile tips 6 degrees when you point at it. A numbered step's top rule turns lime on hover over 200 milliseconds. The typewriter in the prompt is the slowest thing in the product, and it stops the moment you type.</p>
+          </div>
+          <figure class="stage fk" id="fk" aria-label="Wire's components, live, with their timings">
+            <div class="fk-sheet w-ui" data-overlay>
+              <div class="fk-item"><button type="button" class="fk-primary">Create my payment page</button><p class="fk-k">Primary</p><p class="fk-v">150ms · hover 1.02 and 95% brightness · press 0.98</p></div>
+              <div class="fk-item"><a class="fk-link" href="#parts" data-fk-link>Open the developer platform</a><p class="fk-k">Secondary</p><p class="fk-v">an underline at 25% ink, solid on hover, 4px below</p></div>
+              <div class="fk-item"><div class="fk-copy"><code>/checkout/7f3a9c2e</code><button type="button" data-fk-copy>Copy</button></div><p class="fk-k">Copy</p><p class="fk-v">&ldquo;Copied&rdquo; for 1.5s, then back</p></div>
+              <div class="fk-item"><p class="fk-live"><i></i>Live · updates every 3s</p><p class="fk-k">Status</p><p class="fk-v">a 6px accent dot that never moves</p></div>
+              <div class="fk-item"><div class="fk-bar"><div class="fk-fill" data-fk-fill></div></div><button type="button" class="fk-sale" data-fk-sale>Sell one</button><p class="fk-k">Progress</p><p class="fk-v">500ms, cubic-bezier(0.4, 0, 0.2, 1)</p></div>
+              <div class="fk-item"><span class="fk-logo"><span class="fk-w">W</span><span class="fk-word">wire</span></span><p class="fk-k">The mark</p><p class="fk-v">tips 6 degrees over 200ms</p></div>
+              <div class="fk-item"><div class="fk-step"><span>01</span><b>Paste your API</b></div><p class="fk-k">A numbered step</p><p class="fk-v">2px rule at 10% ink, lime on hover over 200ms</p></div>
+              <div class="fk-item"><span class="fk-tag">FOR SELLING</span><p class="fk-k">Tag</p><p class="fk-v">11px, semibold, 0.1em apart</p></div>
+            </div>
+            <figcaption><b>Fig. 20</b> Wire&rsquo;s parts, rebuilt with their real sizes, colours and timings, and set in this page&rsquo;s type. Point at them, press them, sell one.</figcaption>
+          </figure>
+        </section>
+
+        <section class="g s" id="phone" aria-labelledby="phone-h">
+          <p class="num">14</p>
+          <h2 id="phone-h">The dashboard on a phone</h2>
+          <div class="col">
+            <p>The dashboard is the screen a seller comes back to, so it carries the most structure: a status line, the title with the way to the page, 3 numbers, the bar, what the automation did, and a side card for the details. On a phone it stacks in that order, with the numbers first and the details last.</p>
+          </div>
+          <figure class="anno">
+            <ol class="anno-side anno-side--l">
+              <li data-pin="19,88"><b>Status</b><span>The lime dot and what it means: live, every 3 seconds. Then when it was made, by whom, and Log out.</span></li>
+              <li data-pin="17,287"><b>3 numbers</b><span>Sold against the cap, revenue, and the share of the cap, in tabular figures so a tick doesn't shift them.</span></li>
+              <li data-pin="17,465"><b>The bar</b><span>Lime on white, with 0 and the cap at its ends in mono.</span></li>
+            </ol>
+            <div class="ph" data-shot="wire/m/light-s-dash.webp" data-alt="The dashboard on a phone"></div>
+            <ol class="anno-side anno-side--r" start="4">
+              <li data-pin="360,228"><b>The way out</b><span>The page is one underlined link from the title, never a second button.</span></li>
+              <li data-pin="352,541"><b>What Wire did</b><span>The last action in the seller&rsquo;s own system, in a white strip with its own lime dot.</span></li>
+              <li data-pin="350,783"><b>The details</b><span>Price, transfer account, link and key, each under a hairline, each copyable.</span></li>
+            </ol>
+            <figcaption><b>Fig. 21</b> The dashboard&rsquo;s anatomy on a phone, rendered from Wire&rsquo;s code with example data.</figcaption>
+          </figure>
+          <div class="col">
+            <p>It was built wide first. On a 390-pixel screen the first version kept its desktop spacing: 24 pixels at the sides, 64 above, a 30-pixel title, 48-pixel numbers stacked in one column, 32 pixels inside the panel, and a header row that tried to hold the live label, the date, the email and Log out on one line. The fix kept every part and changed the room around them: 16 pixels at the sides and 40 above, a 24-pixel title, numbers in 2 columns at 30 pixels with 12.5px labels, 20 pixels inside the panel, and a header that stacks into 2 lines.</p>
+          </div>
+          <figure class="cmp cmp--phone wide">
+            <div class="cmp-box">
+              <img src="wire/m/dash-before.webp" width="390" height="844" loading="lazy" alt="Before: the dashboard on a phone with desktop spacing, the header row squeezed and the numbers stacked large" />
+              <div class="cmp-b"><img src="wire/m/light-s-dash.webp" width="390" height="844" loading="lazy" alt="After: phone spacing, a 2-line header and the numbers in 2 columns" /></div>
+              <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare the phone dashboard before and after" />
+              <span class="cmp-h" aria-hidden="true"><i></i></span>
+              <span class="cmp-l cmp-l--a" aria-hidden="true">Before</span><span class="cmp-l cmp-l--b" aria-hidden="true">After</span>
+            </div>
+            <figcaption><b>Fig. 22</b> The dashboard on a phone, before and after it was made responsive. Same parts, different room. Drag the handle.</figcaption>
+          </figure>
+          <h2 class="w-h2-sub">Accessibility</h2>
+          <ul class="rows">
+            <li><div><b>Contrast</b><p>Body copy is 5.31:1 on white and 4.74:1 on the dashboard panel; button labels are 15.95:1 on the lime (Fig. 16).</p></div></li>
+            <li><div><b>Reduced motion</b><p>Both dot grids check for reduced motion: the repel switches off and the breathing holds still.</p></div></li>
+            <li><div><b>A real label</b><p>The prompt box has a visible label, &ldquo;What are you selling?&rdquo;. The typewriter only ever writes into the placeholder, never into the field.</p></div></li>
+            <li><div><b>Hidden decoration</b><p>Every dot canvas is hidden from screen readers and ignores the pointer, so it never blocks a tap.</p></div></li>
+            <li><div><b>Errors in words</b><p>An error is a sentence under the thing that failed, in ink at 70%, so it doesn't rely on colour to be noticed.</p></div></li>
+          </ul>
+        </section>
+
         <section class="g s" id="changed" aria-labelledby="changed-h">
-          <p class="num">08</p>
+          <p class="num">15</p>
           <h2 id="changed-h">What changed on the way</h2>
           <div class="col">
             <p>Hackathons are mostly changing your mind quickly. Here is what changed between the first version and what runs now.</p>
@@ -386,26 +909,83 @@ handler: (args) =&gt; Promise</code></pre>
               <tr><th scope="row">The product</th><td>One product, FlowPay</td><td>2 products on one engine, Flow and Relay</td></tr>
               <tr><th scope="row">Storage</th><td>A flat JSON file on one server</td><td>Upstash Redis</td></tr>
               <tr><th scope="row">The cards</th><td>Particle and spotlight hover effects</td><td>A dot grid that moves out of your way</td></tr>
+              <tr><th scope="row">Ways in</th><td>The box on the web</td><td>The box, WhatsApp, and an API key per page</td></tr>
+              <tr><th scope="row">Kinds of sale</th><td>One price</td><td>One price, named tiers, and subscriptions</td></tr>
+              <tr><th scope="row">Changing a page</th><td>Make a new one</td><td>Say so, on the dashboard or over WhatsApp</td></tr>
+              <tr><th scope="row">On a phone</th><td>Desktop spacing, numbers in one column</td><td>Phone spacing, numbers in 2 columns</td></tr>
             </tbody>
           </table>
           <p class="note"><b>The storage note.</b> The first version's store was "deliberately a flat JSON file, not a database: this only needs to survive a single demo session on one running server." Upstash Redis is what lets Wire run on serverless, where each request can land on a different machine.</p>
         </section>
+
+        <div class="g s">
+          <h2>8 decisions in the design</h2>
+          <div class="col">
+            <p>What I chose, what I ruled out, and why.</p>
+          </div>
+          <div class="wdecs">
+            <article class="wdec"><p class="dec-n">01</p><h3>Lime means live</h3><dl>
+              <div><dt>Chose</dt><dd>The accent only on the main action and on things that are working right now.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>A second accent, or colour-coded states.</s></dd></div>
+              <div><dt>Why</dt><dd>When only live things are lime, the colour itself says live, and the eye finds the one button first.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">02</p><h3>Errors in ink, not red</h3><dl>
+              <div><dt>Chose</dt><dd>Error messages in ink at 70%, as a plain sentence.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>Red error text.</s></dd></div>
+              <div><dt>Why</dt><dd>Red would be a second loud colour. The sentence is what helps, and at 70% it still reads easily.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">03</p><h3>Borders, not shadows</h3><dl>
+              <div><dt>Chose</dt><dd>Hairlines everywhere, and a hover that darkens the border to 20% ink.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>Shadows for elevation.</s></dd></div>
+              <div><dt>Why</dt><dd>Flat surfaces keep the dot grid reading as the ground everything sits on.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">04</p><h3>Light only, written down</h3><dl>
+              <div><dt>Chose</dt><dd>One white theme, stated in the guide.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>Dark variants of every screen.</s></dd></div>
+              <div><dt>Why</dt><dd>The dots, hairlines and lime are all tuned against white. Writing it down stops it being undone by accident.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">05</p><h3>Links for the second choice</h3><dl>
+              <div><dt>Chose</dt><dd>Secondary actions as underlined text.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>A bordered second button beside the first.</s></dd></div>
+              <div><dt>Why</dt><dd>With one button per view, the next step is never a choice between 2 boxes.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">06</p><h3>Dots that answer, not drift</h3><dl>
+              <div><dt>Chose</dt><dd>A grid that moves only under the pointer.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>Particles that drift as soon as you hover.</s></dd></div>
+              <div><dt>Why</dt><dd>A card should be still until you act, and then show you that it noticed.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">07</p><h3>Mono for what you'd copy</h3><dl>
+              <div><dt>Chose</dt><dd>Saans Mono for paths, account numbers, keys and counts.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>Mono as a style for headings or labels.</s></dd></div>
+              <div><dt>Why</dt><dd>It marks what's data, and its digits are easy to check against a bank app.</dd></div></dl></article>
+            <article class="wdec"><p class="dec-n">08</p><h3>Same parts on a phone</h3><dl>
+              <div><dt>Chose</dt><dd>Every part of the dashboard kept, with phone spacing.</dd></div>
+              <div><dt>Ruled out</dt><dd class="cut"><s>A cut-down mobile dashboard.</s></dd></div>
+              <div><dt>Why</dt><dd>A seller on a phone needs the same 3 numbers. Only the room around them was wrong.</dd></div></dl></article>
+          </div>
+        </div>
+
+        <div class="g s">
+          <h2>The small things</h2>
+          <ul class="rows">
+            <li><div><b>Lime selection</b><p>Selected text is highlighted in the accent, so even a selection looks like Wire.</p></div></li>
+            <li><div><b>Numbers that hold still</b><p>Every stat uses tabular figures, so a count going from 9 to 10 doesn't nudge its neighbours.</p></div></li>
+            <li><div><b>Balanced headings</b><p>Headings are balanced across their lines and long paragraphs avoid a lone last word.</p></div></li>
+            <li><div><b>Quieter, not lighter</b><p>Part of a heading is pushed back with ink at 40%, not a thinner weight, as in Relay's &ldquo;One gateway.&rdquo;</p></div></li>
+            <li><div><b>Dots at 2x at most</b><p>Every dot canvas draws at no more than twice the screen's pixels, however sharp the screen.</p></div></li>
+            <li><div><b>A soft confirmation</b><p>&ldquo;Your payment page is live.&rdquo; and &ldquo;Connected.&rdquo; sit under a lime dot in a soft lime halo, and the same soft lime marks each tool call in the playground.</p></div></li>
+          </ul>
+        </div>
         </section>
 
         </div>
 
         <section class="g s end" id="end" aria-labelledby="end-h">
-          <p class="num">09</p>
+          <p class="num">16</p>
           <h2 id="end-h">Conclusion</h2>
           <div class="col">
-            <p>Wire was built in a day and a half, but the idea underneath it is simple enough to outlast the sprint: describe an API once, and both a seller and an agent can use it. Flow is that idea for people who'll never read an API doc. Relay is the same idea for people who write them.</p>
+            <p>Wire was built in a day and a half, but the idea underneath it is simple enough to outlast the sprint: describe an API once, and both a seller and an agent can use it. Flow is that idea for people who'll never read an API doc. Relay is the same idea for people who write them. What holds it together is a line drawn around the model: it reads sentences and picks tools, and code does the counting, the routing of money and the rules.</p>
           </div>
           <figure class="live" data-src="https://usewire.vercel.app/relay" data-title="Wire's Relay page, live">
             <div class="frame live-frame">
               <img src="media/wire/f24.webp" width="2000" height="1112" alt="Relay's page: Any API. Every AI agent. One gateway." loading="lazy" />
               <button type="button" class="live-go">Load the live site</button>
             </div>
-            <figcaption><b>Fig. 9</b> The hackathon build, live. This is Relay's page, with the brightening dots from Fig. 8 running for real. Load it in place.</figcaption>
+            <figcaption><b>Fig. 23</b> The hackathon build, live. This is Relay's page, with the brightening dots from Fig. 18 running for real. Load it in place.</figcaption>
           </figure>
           <div class="actions"><a class="button" href="https://usewire.vercel.app/" target="_blank" rel="noopener">Open Wire</a></div>
         </section>
@@ -430,6 +1010,7 @@ handler: (args) =&gt; Promise</code></pre>
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
-  <script type="module" src="wire/page.js?v=20261209"></script>
+  <script src="/case-studies/kit.js?v=4" defer></script>
+  <script type="module" src="wire/page.js?v=20261210"></script>
 </body>
 </html>

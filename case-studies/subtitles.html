@@ -4,16 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Building Subtitles · Seyi Ogundipe</title>
-  <meta name="description" content="How Subtitles was built: 42 photos, each with a line burned in like a film subtitle, 5 ways to look through them, and one of them with your hand." />
+  <meta name="description" content="How Subtitles was built: 42 photos, each with a line burned in like a film subtitle, 5 ways to look through them, and one of them with your hand. 1,000 visitors in its first 2 days." />
   <meta name="author" content="Seyi Ogundipe" />
   <meta name="theme-color" content="#f3f1ea" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Building Subtitles: a year of photos, captioned like film" />
   <link rel="icon" href="../images/subtitles-icon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="study.css?v=20261209" />
+  <link rel="stylesheet" href="/case-studies/kit.css?v=3" />
   <link rel="stylesheet" href="/assets/island.css?v=4" />
-  <link rel="stylesheet" href="subtitles/page.css" />
+  <link rel="stylesheet" href="subtitles/page.css?v=4" />
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
   </script>
@@ -41,10 +43,13 @@
         <!-- ============================== TL;DR ============================== -->
         <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
-          <div><dt>The problem</dt><dd>A birthday project: 1 photo and 1 line, overheard or spoken, every week for a year. The line could never come apart from the photo, and the site needed enough ways in that people would actually browse.</dd></div>
-          <div><dt>How I framed it</dt><dd>A year of photos, captioned like film: the words are burned into the picture. And one hard rule: no backend, no database, no build step.</dd></div>
-          <div><dt>The call</dt><dd>I built a visitor card, a guestbook you signed with a drawn signature, with a live count of who else was there. I redesigned it twice, then threw away <span class="cut">the guestbook and its live count</span>. It was the site&rsquo;s only backend, and the site is about the year, not the visitors.</dd></div>
-          <div><dt>The numbers</dt><dd><span class="n">1,000</span> visitors in the first <span class="n">2</span> days. <span class="n">42</span> photos and 5 ways to browse them, including a 3D globe and hand tracking in the browser.</dd></div>
+          <div><dt>What it is</dt><dd>A website for a year of my life, a week at a time. Each week is 1 photo with 1 line burned into it in yellow, the way a film burns in a subtitle: a thing I said, a thing someone said to me, or a thing I overheard. 42 weeks made it in.</dd></div>
+          <div><dt>Who it&rsquo;s for</dt><dd>The people who were in those weeks, and anyone they passed it on to. It&rsquo;s a link, so it had to work wherever a link gets opened, on a laptop or a phone, with nothing to install and no account.</dd></div>
+          <div><dt>The problem</dt><dd>A year of photos is easy to post and easy to scroll past. I wanted people to stay and look around, and each line had to stay with its photo wherever the photo ended up.</dd></div>
+          <div><dt>The idea</dt><dd>Caption the year like a film, with the words inside the picture, so a saved photo keeps its sentence. Then give the same photos 5 different ways to be explored, each with its own feel, so looking around is the point.</dd></div>
+          <div><dt>What I made</dt><dd>All of it, design and code: the subtitle style and the visual system, a film strip, a vertical strip, a canvas with no edges, a 3D globe, a 110 metre gallery you walk down, a card for opening a photo, light and dark themes, a phone version of every view, hand control through the camera, and the image pipeline behind it.</dd></div>
+          <div><dt>The call</dt><dd>I built a visitor card, a guestbook you signed with a drawn signature, with a live count of who else was there. I redesigned it twice, then threw away <span class="cut">the guestbook and its live count</span>. It was the site&rsquo;s only backend, and it pointed the site at its visitors. Subtitles is about the year.</dd></div>
+          <div><dt>The result</dt><dd><span class="n">1,000</span> visitors in the first <span class="n">2</span> days.</dd></div>
         </dl>
         <figure class="stage hero" id="globe-fig" data-hand>
           <div class="stage-canvas" tabindex="0" role="application" aria-label="The globe: 80 photos on a sphere. Drag or use the arrow keys to spin it, plus and minus to zoom, Enter to open the photo in front."></div>
@@ -55,26 +60,29 @@
             </div>
             <ul class="readout" data-globe-readout aria-label="Live numbers"></ul>
           </div>
-          <figcaption><b>Fig. 1</b> The globe view, running here on the site's own numbers: 80 planes on a sphere of radius 6, flying in from z&nbsp;=&nbsp;55. <span class="hover-only">Drag to spin it, ctrl-scroll to zoom, and click a photo to open it.</span><span class="touch-only">Swipe sideways to spin it, pinch to zoom, and tap a photo to open it.</span> The spiral shows where the planes sit.</figcaption>
+          <figcaption><b>Fig. 1</b> The globe view, running here on the site's own numbers: 80 planes on a sphere of radius 6, flying in from z&nbsp;=&nbsp;55 once it's on your screen. <span class="hover-only">Drag to spin it, ctrl-scroll to zoom, and click a photo to open it.</span><span class="touch-only">Swipe sideways to spin it, pinch to zoom, and tap a photo to open it.</span> The spiral shows where the planes sit.</figcaption>
         </figure>
         <div class="hand-cta">
           <button type="button" class="button button--line" data-hand-toggle aria-pressed="false">Control this page with your hand</button>
-          <p>Uses your camera. The picture stays in this browser and nothing is uploaded. An open hand near the top or bottom of the frame scrolls; a pinch held for a second presses.</p>
+          <p>Uses your camera. The picture stays in this browser and nothing is uploaded. An open hand near the top or bottom of the frame scrolls, and a pinch held for a second presses.</p>
           <p class="hand-msg" data-hand-msg hidden></p>
         </div>
         <section class="g s" id="intro" aria-labelledby="intro-h">
           <p class="num">01</p>
           <h2 id="intro-h">Intro</h2>
           <div class="col">
-            <p>For a year I kept a habit: 1 photo a week and 1 line that belonged to that week. A thing I said, a thing someone said to me, a thing I overheard. For my birthday I put them all in one place and called it Subtitles.</p>
-            <p>1,000 people came by in the first 2 days. They could flip through the year as a film strip, scroll it as a feed, drag it around as a table, spin it as a globe, walk it as a gallery, or do all of that with a hand in front of the camera.</p>
+            <p>For a year I kept a habit: 1 photo a week, and 1 line that belonged to that week. For my birthday I put the whole year together and called it Subtitles, because that&rsquo;s what the lines are. Each one sits in yellow near the bottom of its photo, like a subtitle on a film still.</p>
+            <p>The photos are the same everywhere on the site. What changes is how you move through them. Flip through the year as a film strip, scroll it top to bottom, drag it around like prints on a table, spin it as a globe, or walk past it in a gallery. Turn on the camera and you can move through every view with your hand.</p>
+            <p>Then I sent the link out.</p>
           </div>
-          <dl class="facts">
-            <div><dt>Visitors in the first 2 days</dt><dd>1,000</dd></div>
-            <div><dt>Photos</dt><dd>42</dd></div>
-            <div><dt>Ways to look</dt><dd>5</dd></div>
-            <div><dt>Metres of gallery to walk</dt><dd>110</dd></div>
-          </dl>
+          <div class="bign">
+            <p class="bign-v">1,000</p>
+            <p class="bign-t">visitors in the first 2 days: more than 20 an hour for 48 hours, each with 42 weeks of my year to look through.</p>
+          </div>
+          <figure class="stage ticks-fig" id="ticks-fig">
+            <svg class="ticks-svg" data-ticks role="img" aria-label="42 tick marks for the weeks of the year, above 1,000 tick marks for the visitors in the first 2 days"></svg>
+            <figcaption><b>Fig. 2</b> The site&rsquo;s ticker marks each week with a line 1.72 pixels wide, 6.88 apart. The year needs 42 of them. Drawn the same way, the first 2 days need 1,000, 1 for each visitor.</figcaption>
+          </figure>
         </section>
         <section class="reel" aria-label="A screen recording of Subtitles" data-chapters='[{"title":"Horizontal","at":0},{"title":"Vertical","at":4},{"title":"Canvas","at":8},{"title":"A photo opened","at":10},{"title":"Gallery","at":20},{"title":"Globe","at":34}]'>
           <video data-src="../videos/subtitles.mp4" muted loop playsinline preload="none" poster="media/subtitles/horizontal.webp" aria-label="A screen recording of Subtitles moving through its views"></video>
@@ -88,72 +96,270 @@
           <p class="kick">Where to next</p>
           <h2>Pick the part you came for</h2>
           <ul class="doors">
-            <li><a class="door" href="#idea"><span class="k">For designers</span><span class="t">The idea<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Why each line is burned into its photo, and what I cut to keep the site about the year.</span></a></li>
-            <li><a class="door" href="#views"><span class="k">For motion</span><span class="t">The views<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">How each of the 5 views moves: a strip on a spring, a table with no edges, a globe and a corridor.</span></a></li>
-            <li><a class="door" href="#underneath"><span class="k">For engineers</span><span class="t">Underneath<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Hand tracking in the browser, and the one data file and Cloudinary pipeline behind every view.</span></a></li>
+            <li><a class="door" href="#idea"><span class="k">For designers</span><span class="t">The idea<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Why every line is burned into its photo, the visual system around it, and what I cut to keep the site about the year.</span></a></li>
+            <li><a class="door" href="#views"><span class="k">For motion</span><span class="t">The views<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The calls behind each of the 5 views: a strip on a spring, a table with no edges, a globe, a corridor, and all of them on a phone.</span></a></li>
+            <li><a class="door" href="#underneath"><span class="k">For engineers</span><span class="t">Underneath<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">How the parts fit, the maths that turns a hand into a pointer, and the pipeline that sends each screen the right size of photo.</span></a></li>
           </ul>
         </div>
         </section>
 
         <!-- ============================== THE IDEA ============================== -->
         <section data-track="idea" data-name="The idea">
-        <section class="g s" id="idea" aria-labelledby="idea-h">
+        <section class="g s" id="words" aria-labelledby="words-h">
           <p class="num">02</p>
-          <h2 id="idea-h">The words are in the picture</h2>
+          <h2 id="words-h">The words are in the picture</h2>
+          <p class="lede">Film worked out how to put words on a picture a long time ago. The subtitle sits low and centred, in a colour that holds up on any shot, and you read it without looking away. I gave every week that treatment.</p>
           <div class="col">
-            <p>Most photo sites put the caption under the photo. Here the line sits inside the frame, where a film puts its subtitle, burned into the image file in pure #ffff00 yellow. Save a photo and its sentence comes with it.</p>
-            <p>The data file keeps every line as text as well, and the site has a small function for setting it. If a line starts with a dash, it's a conversation: it splits at each line break and every speaker gets a row of their own in Courier New. Anything else stays one paragraph in Satoshi, the site's typeface.</p>
-            <p>The stylesheet carries the yellow too, as a subtitle colour for each theme: #ffff00 on the dark page and #d4a800 on the light one.</p>
+            <p>Each line is burned into its photo in pure yellow, #ffff00, which I checked against the pixels in the files. It&rsquo;s centred, and its last line ends between 90% and 92% of the way down the frame in all 42. A longer line grows upward, the way a film subtitle does: 12 weeks fit on 1 line, 29 take 2, and 1 takes 3.</p>
+            <p>Conversations follow film too. On the picture, each speaker&rsquo;s words start with a hyphen and run on, so week 1&rsquo;s 4-line exchange fits on 2 lines. The data file keeps the script version of the same words: a dash and quotes for each speaker, 1 per row.</p>
           </div>
           <figure class="stage type-fig" id="type-fig">
             <div class="type-grid">
               <div class="type-photo">
                 <p class="type-k">the photo, line burned in</p>
-                <img data-type-img alt="" width="560" height="315" />
+                <div class="type-frame">
+                  <img data-type-img alt="" width="1280" height="720" />
+                  <svg class="type-guides" data-type-guides viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+                </div>
+                <ul class="readout" data-type-readout aria-live="polite"></ul>
               </div>
               <div class="type-data">
                 <p class="type-k">the data file</p>
                 <p class="type-raw" data-type-raw></p>
                 <p class="type-rule" data-type-rule></p>
               </div>
-              <div class="type-set" data-theme="dark">
-                <p class="type-k">set by the site&rsquo;s formatter</p>
-                <div class="type-screen" data-type-out></div>
-                <p class="type-spec" data-type-spec></p>
-              </div>
             </div>
             <div class="stage-bar">
               <div class="tabs" role="group" aria-label="Week">
-                <button type="button" data-week="3" aria-pressed="true">Week 3</button>
+                <button type="button" data-week="5" aria-pressed="true">Week 5</button>
                 <button type="button" data-week="16" aria-pressed="false">Week 16</button>
                 <button type="button" data-week="1" aria-pressed="false">Week 1</button>
-                <button type="button" data-week="35" aria-pressed="false">Week 35</button>
-              </div>
-              <div class="tabs tabs--small" role="group" aria-label="Theme">
-                <button type="button" data-theme-set="dark" aria-pressed="true">Dark</button>
-                <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+                <button type="button" data-week="8" aria-pressed="false">Week 8</button>
               </div>
             </div>
-            <figcaption><b>Fig. 2</b> A week as the data file stores it, and as the site sets it. Pick a week and switch the theme. Weeks 1 and 35 are conversations.</figcaption>
+            <figcaption><b>Fig. 3</b> A week as it&rsquo;s burned into the photo, with the edges of the line measured from the file, and as the data file stores it. Pick a week. Week 1 is a 4-line conversation set as 2 lines of film dialogue, and week 8 is the only line that needs 3.</figcaption>
           </figure>
+
+          <div class="decs">
+            <article class="dec dec--land">
+              <div class="dec-shot"><img class="shot" src="media/subtitles/about-base.webp" width="1600" height="1000" loading="lazy" alt="Week 1 on the film strip, its conversation burned into the photo in yellow" /></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>Burned in, not captioned</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The line inside the image file, in the yellow film uses.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A caption under the photo, or a pop-up that sets the line as text with a note under it, which is what the plan had.</s></dd></div>
+                  <div><dt>Why</dt><dd>Photos get saved, screenshotted and sent on. Burned in, the sentence goes wherever the photo goes. The download button on an open photo saves it named by its week, line and all.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--land">
+              <div class="dec-shot"><img class="shot" src="media/subtitles/week-08.webp" width="1120" height="630" loading="lazy" alt="Week 8, a conversation burned in as 3 lines of yellow film dialogue" /></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Film&rsquo;s rules for a conversation</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A hyphen before each speaker, the lines running on, centred and low.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The script layout from the plan: 1 speaker per row, in quotes, in a typewriter face.</s></dd></div>
+                  <div><dt>Why</dt><dd>On a still, the picture is the subject. Week 1 is a 4-line exchange, and set like film it fits in the bottom tenth of the frame. Week 8 is the longest, and it still stops at 3 lines.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--land">
+              <div class="dec-shot">
+                <figure class="cmp frame-ed">
+                  <div class="cmp-box">
+                    <img src="media/subtitles/view-horizontal.webp" width="1600" height="1000" loading="lazy" alt="The film strip on the dark theme, week 16 in focus" />
+                    <div class="cmp-b"><img src="media/subtitles/view-horizontal-light.webp" width="1600" height="1000" loading="lazy" alt="The same screen on the light theme, the yellow line unchanged" /></div>
+                    <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare the dark and light themes" />
+                    <span class="cmp-h" aria-hidden="true"><i></i></span>
+                    <span class="cmp-l cmp-l--a" aria-hidden="true">Dark</span><span class="cmp-l cmp-l--b" aria-hidden="true">Light</span>
+                  </div>
+                </figure>
+              </div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>The yellow ignores the theme</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A dark page, #0a0a0a, by default, and a warm light one, #f3efea. The photos never change.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A softer gold for the subtitles on the light page, and the plain #f5f5f5 the plan asked for.</s></dd></div>
+                  <div><dt>Why</dt><dd>The yellow is in the pixels, so it can&rsquo;t drift between themes. The theme changes the room round the photos, never the photos. Dark comes first because that&rsquo;s where film puts its subtitles. Drag the handle.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--land">
+              <div class="dec-shot">
+                <pre class="data-entry" aria-label="The data file's entry for week 16"><code><span>{</span>
+<b>  "id": "Subtiles16",</b>
+<b>  "week": 16,</b>
+<b>  "cloudinary_url": "https://res.cloudinary.com/…/Subtiles16.png",</b>
+<b>  "subtitle": "Make stuff because you want it, not because the algorithm wants it.",</b>
+<i>  "context": "",</i>
+<i>  "category": "",</i>
+<i>  "is_anchor": false,</i>
+<i>  "allow_download": true,</i>
+<i>  "location": { "lat": 0, "lng": 0 }</i>
+<span>}</span></code></pre>
+                <p class="shot-cap">Week 16 in the data file. The 4 fields in ink are the ones the site reads.</p>
+              </div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>A week is 3 things</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A number, a photo and a line.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A place, a category, a context note and an anchor flag for every week, with a filter to sort by them.</s></dd></div>
+                  <div><dt>Why</dt><dd>Categories ask you to sort a year into boxes, and the weeks read better in order. Every entry still carries the planned fields. In all 42 they&rsquo;re empty.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--land">
+              <div class="dec-shot">
+                <figure class="cmp frame-ed">
+                  <div class="cmp-box">
+                    <img src="media/subtitles/about-first.webp" width="1600" height="1000" loading="lazy" alt="An earlier build: an All filter at the start of the controls, and a help popup listing only hand gestures" />
+                    <div class="cmp-b"><img src="media/subtitles/about-shipped.webp" width="1600" height="1000" loading="lazy" alt="What shipped: a Me link at the start of the controls, and a help popup with a row for each view" /></div>
+                    <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare the earlier build and what shipped" />
+                    <span class="cmp-h" aria-hidden="true"><i></i></span>
+                    <span class="cmp-l cmp-l--a" aria-hidden="true">Earlier</span><span class="cmp-l cmp-l--b" aria-hidden="true">Shipped</span>
+                  </div>
+                </figure>
+              </div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>Me, where the filter was</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>&ldquo;Me&nbsp;↗&rdquo; at the start of the controls, a link to my profile.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>An &ldquo;All&rdquo; filter in the same place.</s></dd></div>
+                  <div><dt>Why</dt><dd>With no categories there was nothing to filter. The year is 1 set, and the question a stranger has after a few photos is whose year it is. Drag the handle to see both control bars.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="ph" data-theme="dark" data-shot="media/subtitles/phone-about.webp" data-alt="The help popup on a phone, with the gallery's touch controls open"></div></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>Help for each view, worded for the device</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A help popup with a row for each view and 1 open at a time, each listing that view&rsquo;s controls. A finger gets &ldquo;Swipe&rdquo; and &ldquo;Tap&rdquo;, a mouse gets keys and &ldquo;Click&rdquo;.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The earlier popup, which only listed the hand gestures.</s></dd></div>
+                  <div><dt>Why</dt><dd>5 views means 5 sets of controls, and nobody needs all 5 at once. The site checks for a coarse pointer, a finger, and writes the help for it.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
         </section>
-        <section class="g s" id="cut" aria-labelledby="cut-h">
+
+        <section class="g s" id="system" aria-labelledby="system-h">
           <p class="num">03</p>
+          <h2 id="system-h">The frame round the photos</h2>
+          <div class="col">
+            <p>Everything that isn&rsquo;t a photo is there to stay out of the way. The site has 1 typeface, a few colours with a job each, 1 bar of controls and 2 corner buttons.</p>
+            <p>Satoshi sets everything you read, at 15 pixels for text and 13.5 bold for control labels. Courier New does 2 small jobs: the S in the logo, bold at 20 pixels, and the key caps in the help popup, at 10, where it makes &ldquo;W A S D&rdquo; look like keys. The controls float at the bottom centre, 24 pixels up, in 2 groups: the 3 flat views on the left, then the gallery, the globe, the theme and the hand. The gap between the groups is 42.35 pixels on a laptop, 16 on a tablet and 8 on a phone.</p>
+          </div>
+          <ul class="sws" aria-label="Subtitles' colours">
+            <li class="sw"><button type="button" style="--c:#0a0a0a" aria-label="Copy the dark page colour"></button><b>Dark page</b><code>#0a0a0a</code><span>The default. Film is watched in the dark.</span></li>
+            <li class="sw"><button type="button" style="--c:#f0f0f0" aria-label="Copy the dark theme's text colour"></button><b>Text on dark</b><code>#f0f0f0</code><span>Not quite white, so the photos stay brightest.</span></li>
+            <li class="sw"><button type="button" style="--c:#f3efea" aria-label="Copy the light page colour"></button><b>Light page</b><code>#f3efea</code><span>Warm, like the border of a print.</span></li>
+            <li class="sw"><button type="button" style="--c:#ffff00" aria-label="Copy the subtitle yellow"></button><b>Subtitle</b><code>#ffff00</code><span>In the pixels, on every photo, in both themes.</span></li>
+            <li class="sw"><button type="button" style="--c:#1e9a64" aria-label="Copy the logo green"></button><b>Logo</b><code>#1e9a64</code><span>The S in the corner, the site&rsquo;s only mark.</span></li>
+            <li class="sw"><button type="button" style="--c:#666666" aria-label="Copy the muted colour"></button><b>Muted</b><code>#666666</code><span>Ticks you&rsquo;re not on, and quiet labels.</span></li>
+          </ul>
+          <ul class="vdots" aria-label="The help popup's colour for each view">
+            <li><i style="--c:#4f8ef7"></i>Horizontal <code>#4f8ef7</code></li>
+            <li><i style="--c:#a78bf7"></i>Vertical <code>#a78bf7</code></li>
+            <li><i style="--c:#5bb8a4"></i>Canvas <code>#5bb8a4</code></li>
+            <li><i style="--c:#f79c4f"></i>Globe <code>#f79c4f</code></li>
+            <li><i style="--c:#f76b8e"></i>Gallery <code>#f76b8e</code></li>
+            <li><i style="--c:#5bc777"></i>Hand tracking <code>#5bc777</code></li>
+          </ul>
+          <p class="note"><b>Small dots, 1 per view.</b> The help popup gives each view a colour, as a 6 pixel dot beside its name, so you can find your view in the list at a glance. Press a swatch above to copy it.</p>
+
+          <h3 class="sub">How things move</h3>
+          <div class="col">
+            <p>The motion has 3 rules. Things open fast and settle slowly. Things that come back have weight. Closing is quicker than opening. The help popup shows all 3: it grows out of the info button as a circle, from nothing to 150% of its size in 0.7 seconds on an expo.out curve, while the page behind dims. Close it and the circle shrinks back into the button in 0.5.</p>
+          </div>
+          <figure class="stage about-fig" id="about-fig">
+            <div class="ab-screen" data-ab>
+              <img class="ab-base" src="media/subtitles/about-base.webp" width="1600" height="1000" loading="lazy" alt="The film strip at week 1, with the info button in the top right corner" />
+              <i class="ab-dim" aria-hidden="true"></i>
+              <div class="ab-pop" aria-hidden="true">
+                <img class="ab-empty" src="media/subtitles/about-pop-empty.webp" width="680" height="919" loading="lazy" alt="" />
+                <img class="ab-full" src="media/subtitles/about-pop-full.webp" width="680" height="919" loading="lazy" alt="" />
+              </div>
+              <svg class="ab-ring" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><circle data-ab-ring cx="1401" cy="80" r="0" /></svg>
+            </div>
+            <div class="stage-bar">
+              <button type="button" class="link-btn" data-ab-toggle aria-pressed="false">Open the help</button>
+              <div class="tabs tabs--small" role="group" aria-label="Speed">
+                <button type="button" data-ab-speed="1" aria-pressed="true">Real speed</button>
+                <button type="button" data-ab-speed="4" aria-pressed="false">4× slower</button>
+              </div>
+              <ul class="readout" data-ab-readout aria-live="off"></ul>
+            </div>
+            <figcaption><b>Fig. 4</b> The help popup, opened the way the site opens it, over real screens of the site. The circle grows from the info button on expo.out over 0.7 s, the page dims to 30% black over 0.5 s, and the text inside fades up 0.28 s in. Closing runs the circle back in 0.5 s on expo.in.</figcaption>
+          </figure>
+          <ul class="rows">
+            <li><div><b>Colour arrives, it doesn&rsquo;t switch</b><p>A photo arriving in the middle of the strip goes from grey to colour over 600 milliseconds, on a curve that starts fast and lands softly.</p></div></li>
+            <li><div><b>Views cross in a third of a second</b><p>The old view fades out in 0.1 seconds and the new one fades in over 0.2, so switching feels like a cut, not a slide.</p></div></li>
+            <li><div><b>Opening has a destination</b><p>The help grows from the button you pressed. A photo opens from the exact rectangle it had on screen.</p></div></li>
+            <li><div><b>Coming back has weight</b><p>The strip lands on a spring, and an open photo swings back to level on an elastic ease over 0.8 seconds.</p></div></li>
+          </ul>
+        </section>
+
+        <section class="g s" id="cut" aria-labelledby="cut-h">
+          <p class="num">04</p>
           <h2 id="cut-h">What I cut</h2>
           <div class="col">
-            <p>The plan was 4 views and 54 photos. What shipped was 5 views, hand tracking and 42 photos.</p>
-            <p>The biggest thing I cut was a visitor card: you could sign the site with a drawn signature, on a card in metal or glass, and see how many people were looking at the same time. I redesigned it twice and then took it out, along with a background image toggle and a gradient accent bar. What's left is only about the year.</p>
+            <p>Before I built anything I wrote a plan: 54 weeks and 4 views, a pop-up for opening photos, a hand-arranged canvas and a filter for categories. What shipped is 42 weeks, 5 views, hand control and no pop-up at all. Most of the distance between the 2 is things I took out.</p>
           </div>
+          <figure class="stage ledger-fig" id="ledger-fig">
+            <table class="ledger">
+              <thead><tr><th scope="col"></th><th scope="col">The plan</th><th scope="col">What shipped</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Weeks</th><td data-l="The plan">54</td><td data-l="What shipped">42</td></tr>
+                <tr><th scope="row">Views</th><td data-l="The plan">4: horizontal, vertical, canvas, globe</td><td data-l="What shipped">5: the same 4 and a gallery, plus hand control in all of them</td></tr>
+                <tr><th scope="row">Opening a photo</th><td data-l="The plan">A pop-up with the line as text and a note under it</td><td data-l="What shipped">A card on the canvas and the globe, a walk up to it in the gallery. On the strips a click moves you there.</td></tr>
+                <tr><th scope="row">Vertical view</th><td data-l="The plan">A feed with the line and a note under every photo</td><td data-l="What shipped">The film strip stood on end, the line in the picture</td></tr>
+                <tr><th scope="row">Canvas</th><td data-l="The plan">Photos placed by hand on a 4000 by 4000 pixel canvas, with zoom and larger anchor photos</td><td data-l="What shipped">A grid 7 wide that wraps forever, shuffled every time it opens</td></tr>
+                <tr><th scope="row">Globe</th><td data-l="The plan">1 plane per photo</td><td data-l="What shipped">80 planes, the photos repeated to fill them</td></tr>
+                <tr><th scope="row">An open photo</th><td data-l="The plan">A glow and a frame</td><td data-l="What shipped">Shaded edges, a 1 pixel highlight and a blur behind</td></tr>
+                <tr><th scope="row">Light theme</th><td data-l="The plan">#f5f5f5</td><td data-l="What shipped">#f3efea</td></tr>
+                <tr><th scope="row">Each week</th><td data-l="The plan">A place, a category, a note and an anchor flag</td><td data-l="What shipped">A number, a photo and a line</td></tr>
+              </tbody>
+            </table>
+            <figcaption><b>Fig. 5</b> The plan I wrote before building, next to what shipped.</figcaption>
+          </figure>
+
+          <h3 class="sub">The visitor card</h3>
+          <div class="col">
+            <p>The biggest thing I cut took the longest to build. Open the visitor view and you got a card: a random name like QUIET CLOUD that you could change, a note, a signature you drew, a finish in solid, metal or glass, and a colour. Sign it and you got a visitor number, a live count of who else was on the site, and a wall of everyone else&rsquo;s cards.</p>
+            <p>The first version put a form under the card. The second put the card first, with every option in 1 floating toolbar under it. Both worked, and both pointed the site at the people visiting it. The card was also the only part with a backend, so cutting it left a site of static files with nothing to keep running.</p>
+          </div>
+          <figure class="pair-fig" id="visitor-fig">
+            <div class="pair2">
+              <figure><img class="shot" src="media/subtitles/cut-visitor-1.webp" width="1400" height="875" loading="lazy" alt="The first visitor card: I Was Here, a green card reading QUIET CLOUD, with a form for name, note, material and colour under it" /><figcaption><b>First</b>The card above a form.</figcaption></figure>
+              <figure><img class="shot" src="media/subtitles/cut-visitor-2.webp" width="1400" height="875" loading="lazy" alt="The second visitor card: the card first, with name, finish, colours and Enter in 1 toolbar under it" /><figcaption><b>Second</b>The card first, 1 toolbar under it.</figcaption></figure>
+            </div>
+            <figcaption><b>Fig. 6</b> The 2 versions of the visitor card, rendered from their code. The clock in the corner and the count of people here were live. Neither shipped.</figcaption>
+          </figure>
+          <ul class="rows">
+            <li><div><b>A loading screen</b><p>A counter that ran to 100 while a set of bars thinned. Built, and never switched on.</p></div></li>
+            <li><div><b>A trail behind the cursor</b><p>7 star characters that followed the pointer and faded over 800 milliseconds. Built and never switched on.</p></div></li>
+            <li><div><b>A background image</b><p>A toggle that put a 6 MB picture behind every view. The photos are the background.</p></div></li>
+            <li><div><b>An accent bar</b><p>A gradient bar across the top of the help popup, added and then taken out. The popup&rsquo;s only colour now is the dot beside each view.</p></div></li>
+            <li><div><b>A doorway</b><p>The gallery used to end in an opening 4 metres wide and 2.8 high. It now ends in a wall, because there&rsquo;s no second room.</p></div></li>
+          </ul>
         </section>
         </section>
 
         <!-- ============================== THE VIEWS ============================== -->
         <section data-track="views" data-name="The views">
-        <section class="g s" id="views" aria-labelledby="views-h">
-          <p class="num">04</p>
-          <h2 id="views-h">5 ways to look</h2>
+        <section class="g s" id="five" aria-labelledby="five-h">
+          <p class="num">05</p>
+          <h2 id="five-h">5 ways to look</h2>
           <div class="col">
-            <p>The same photos, 5 ways. A view builds itself the first time you open it and stays built after that. Switching fades the old view out over 0.1 seconds, waits 2 frames so the new one has its layout, then fades it in over 0.2.</p>
+            <p>The same photos, 5 ways, each with its own job. The 2 strips are about 1 photo at a time. The canvas and the globe are about seeing many at once. The gallery is about distance: you walk, and the photos come and go.</p>
+            <p>Only 1 view is alive at a time. Switching fades the old view out over 0.1 seconds and takes it down completely, with its listeners and, for the globe and the gallery, its 3D renderer. The new view is built from scratch, given 2 frames to lay itself out, then faded in over 0.2. Come back to a view and it&rsquo;s built again, which is why the canvas and the globe reshuffle every time you open them.</p>
           </div>
           <div class="scrolly" data-wide>
             <figure class="scrolly-fig" id="views-fig">
@@ -178,17 +384,17 @@
                 <line class="tm-tick" x1="333" x2="333" y1="44" y2="48" /><text class="tm-t" x="333" y="57" text-anchor="middle">333 ms</text>
                 <g class="tm-head" style="opacity:0.35"><line x1="0" x2="0" y1="0" y2="44" /></g>
               </svg>
-              <ul class="vw-built" aria-label="Which views have been built">
+              <ul class="vw-built" aria-label="Which view is running">
                 <li data-built="horizontal">Horizontal<span>not yet</span></li>
                 <li data-built="vertical">Vertical<span>not yet</span></li>
                 <li data-built="canvas">Canvas<span>not yet</span></li>
                 <li data-built="globe">Globe<span>not yet</span></li>
                 <li data-built="gallery">Gallery<span>not yet</span></li>
               </ul>
-              <figcaption><b>Fig. 3</b> Each view, laid out by its own code and scaled down. Scroll to switch: out in 0.1 s, 2 frames, in over 0.2 s.</figcaption>
+              <figcaption><b>Fig. 7</b> Each view, laid out by its own numbers and scaled down. Scroll to switch: out in 0.1 s, 2 frames, in over 0.2 s. Underneath, which view is running and which have been taken down.</figcaption>
             </figure>
             <ol class="scrolly-steps">
-              <li class="step"><h3>Horizontal</h3><p>A film strip, and where the site opens. The photo in focus is in colour at 70% of the screen's width, up to 960 pixels; its neighbours wait in grey at half that. A ticker underneath marks your place in the year.</p></li>
+              <li class="step"><h3>Horizontal</h3><p>A film strip, and where the site opens. The photo in focus is in colour at 70% of the screen&rsquo;s width, up to 960 pixels. Its neighbours wait in grey at half that. A ticker underneath marks your place in the year.</p></li>
               <li class="step"><h3>Vertical</h3><p>The same strip stood on end, with the ticker down the left. It runs on the same spring.</p></li>
               <li class="step"><h3>Canvas</h3><p>Every photo on a surface with no edges: 7 to a row, 280 pixel cards with 200 pixel gaps. Drag it in any direction for as long as you like.</p></li>
               <li class="step"><h3>Globe</h3><p>80 planes on a sphere. It flies in when you open it, keeps turning when you let go, and zooms from outside the sphere to inside it.</p></li>
@@ -196,13 +402,37 @@
             </ol>
           </div>
         </section>
+
         <section class="g s" id="strip" aria-labelledby="strip-h">
-          <p class="num">05</p>
+          <p class="num">06</p>
           <h2 id="strip-h">A strip that settles</h2>
+          <p class="lede">The site opens on the film strip, so it had to explain the whole idea on a single screen: 1 photo, its line, and where you are in the year.</p>
+          <figure class="shot-anno" id="strip-anno">
+            <div class="sa-img">
+              <img class="shot" src="media/subtitles/view-horizontal.webp" width="1600" height="1000" loading="lazy" alt="The horizontal view at week 16: the photo in focus in colour, grey neighbours either side, the ticker under it and the controls at the bottom" />
+              <span class="sa-pin" style="left:31%;top:24%">1</span>
+              <span class="sa-pin" style="left:8%;top:40%">2</span>
+              <span class="sa-pin" style="left:31.5%;top:68%">3</span>
+              <span class="sa-pin" style="left:63%;top:85.5%">4</span>
+              <span class="sa-pin" style="left:37.5%;top:95%">5</span>
+              <span class="sa-pin" style="left:94.7%;top:8.8%">6</span>
+              <span class="sa-pin" style="left:6.5%;top:8.8%">7</span>
+            </div>
+            <ol class="sa-list">
+              <li><b>In focus</b>960 pixels wide on this screen, the smaller of 960 and 70% of the width, and in colour.</li>
+              <li><b>Neighbours</b>Half that, in grey, fading to half strength beyond 2.5 places and gone beyond 3.5.</li>
+              <li><b>The line</b>Burned into the photo, centred and low.</li>
+              <li><b>The ticker</b>A tick for each week. The ones within 4.5 places of you grow on a bell curve.</li>
+              <li><b>The controls</b>Me, the 3 flat views, then the gallery, globe, theme and hand.</li>
+              <li><b>Help</b>Opens the popup in Fig. 4.</li>
+              <li><b>The S</b>Courier New, bold, on green.</li>
+            </ol>
+            <figcaption><b>Fig. 8</b> The horizontal view on a 1440 pixel wide laptop screen, at week 16. The dark theme also fades both edges of the strip, over 22% of the width or 240 pixels, whichever is smaller.</figcaption>
+          </figure>
           <div class="col">
-            <p>The horizontal view never comes to rest between photos. While the wheel is turning, the strip chases where the wheel says it should be, closing 15% of the gap every frame. 150 milliseconds after the wheel stops, a spring takes over and pulls it onto the nearest photo.</p>
+            <p>The strip never comes to rest between photos. While the wheel is turning, it chases where the wheel says it should be, closing 15% of the gap every frame. 150 milliseconds after the wheel stops, a spring takes over and pulls it onto the nearest photo.</p>
             <p>The whole spring is a line of code: <code>vel += (dx * 240 - vel * 30) / 60</code>. 240 is how hard it pulls, 30 is how much it holds back, and 60 is the steps a second it runs at. Those 2 numbers put it just under critical damping, at a ratio of 0.97, so it lands without a bounce you can see.</p>
-            <p>The ticker under it is a bell curve. Ticks within 4.5 places of where you are grow, from 21.5 pixels to 68.8.</p>
+            <p>The ticker under it is a bell curve. Ticks within 4.5 places of where you are grow, from 21.5 pixels to 68.8, and get stronger as they grow.</p>
           </div>
           <figure class="stage" id="strip-fig" data-hand>
             <div class="stage-canvas strip-stage" tabindex="0" role="application" aria-label="The horizontal view. Left and right arrow keys move one photo.">
@@ -216,15 +446,85 @@
               <button type="button" class="link-btn" data-strip-next>Next</button>
               <ul class="readout" data-strip-readout aria-label="Live numbers"></ul>
             </div>
-            <figcaption><b>Fig. 4</b> The horizontal view with its motion plotted: position in ink, velocity in purple, shaded while the lerp is in charge. Drag the strip, scroll it sideways or use the arrow keys, then watch the spring settle. Drag is added here, alongside the wheel, the keys and the swipe.</figcaption>
+            <figcaption><b>Fig. 9</b> The horizontal view with its motion plotted: position in ink, velocity in purple, shaded while the lerp is in charge. Drag the strip, scroll it sideways or use the arrow keys, then watch the spring settle. Drag is added here, alongside the wheel, the keys and the swipe.</figcaption>
           </figure>
+          <div class="decs">
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>1 photo in focus</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A fixed size for the photo in focus, and half that for its neighbours.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The plan&rsquo;s strip of photos at equal heights and natural widths, scrolling freely.</s></dd></div>
+                  <div><dt>Why</dt><dd>Every photo is 16:9, so natural widths would all have matched anyway. The real question was focus. A row of equal photos has no &ldquo;now&rdquo;, and the line you&rsquo;re meant to read is in the big one.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Always land on a photo</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Free movement while you scroll, then a spring onto the nearest photo once you stop.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Momentum scrolling that stops wherever it runs out.</s></dd></div>
+                  <div><dt>Why</dt><dd>A strip that stops anywhere leaves you between 2 photos with half of each line. The spring keeps the feel of momentum and still finishes on a whole photo (Fig. 9).</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Colour means you&rsquo;re here</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Neighbours in greyscale, turning to colour over 600 milliseconds as they arrive. Hover one and it takes its colour and grows 4%.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Every photo in colour all the time.</s></dd></div>
+                  <div><dt>Why</dt><dd>With several photos on screen, colour says which one you&rsquo;re on without a number or an outline. The hover says the grey ones can be pressed.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>A ticker instead of a counter</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A tick for each week under the strip, with the ones near you growing on a bell curve.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A &ldquo;16 / 42&rdquo; counter.</s></dd></div>
+                  <div><dt>Why</dt><dd>A counter gives you a number. The ticker shows where you are in the year and how much is left at a glance, and it moves with the strip, so it feels like part of it.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>Click to move, not to open</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>On both strips, clicking a neighbour moves the strip to it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The plan&rsquo;s pop-up, opening the photo bigger with its line as text.</s></dd></div>
+                  <div><dt>Why</dt><dd>The photo in focus is already 960 pixels wide with its line in it. A pop-up would show the same picture a little bigger and the same words twice.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--land">
+              <div class="dec-shot"><img class="shot" src="media/subtitles/view-vertical.webp" width="1600" height="1000" loading="lazy" alt="The vertical view: photos stacked down the right of the screen, the one in focus in colour, the ticker down the left" /></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>The same strip, stood on end</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The vertical view as the film strip turned 90 degrees: photos to the right of a 410 pixel margin on a laptop, the focus at 56% of the screen&rsquo;s height, the ticker down the left, the same spring.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A feed with the line and a note under every photo.</s></dd></div>
+                  <div><dt>Why</dt><dd>The lines are in the photos, so text under them would say everything twice. Sharing the strip&rsquo;s mechanics means you only learn 1 strip.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
         </section>
+
         <section class="g s" id="canvas" aria-labelledby="canvas-h">
-          <p class="num">06</p>
+          <p class="num">07</p>
           <h2 id="canvas-h">A table with no edges</h2>
           <div class="col">
             <p>The canvas lays the photos out 7 to a row, 280 pixel cards with 200 pixel gaps, or 220 and 70 on a phone. Then it draws the whole grid 9 times over, 3 by 3.</p>
-            <p>You only ever look at the middle copy. Drift far enough into an outer one and the canvas jumps back by exactly 1 grid. Every copy is the same, so the jump can't be seen. Let go mid-drag and it coasts, keeping 93% of its speed each frame.</p>
+            <p>You only ever look at the middle copy. Drift far enough into an outer one and the canvas jumps back by exactly 1 grid. Every copy is the same, so the jump can&rsquo;t be seen. Let go mid-drag and it coasts, keeping 93% of its speed each frame.</p>
           </div>
           <figure class="stage" id="canvas-fig" data-hand>
             <div class="stage-canvas cv-stage" tabindex="0" role="application" aria-label="The canvas view. Arrow keys pan, Enter opens the photo nearest the middle."></div>
@@ -233,12 +533,48 @@
               <ul class="readout" data-cv-readout aria-label="Live numbers"></ul>
               <button type="button" class="link-btn" data-cv-glide>Glide past the edge</button>
             </div>
-            <figcaption><b>Fig. 5</b> The canvas view, live, and a map of its 9 copies. Drag in any direction, or glide past the edge, and watch your frame on the map jump back into the middle copy. <span class="hover-only">Click</span><span class="touch-only">Tap</span> a photo to open it.</figcaption>
+            <figcaption><b>Fig. 10</b> The canvas view, live, and a map of its 9 copies. Drag in any direction, or glide past the edge, and watch your frame on the map jump back into the middle copy. <span class="hover-only">Click</span><span class="touch-only">Tap</span> a photo to open it.</figcaption>
           </figure>
+          <div class="decs">
+            <article class="dec dec--land">
+              <div class="dec-shot"><img class="shot" src="media/subtitles/view-canvas.webp" width="1600" height="1000" loading="lazy" alt="The canvas view: photos in an even grid on the dark page, running off every edge" /></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>A grid that wraps</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>An even grid, 7 wide, drawn 9 times so it never ends.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The plan&rsquo;s scatter, each photo placed by hand on a 4000 by 4000 pixel canvas, with larger anchor photos.</s></dd></div>
+                  <div><dt>Why</dt><dd>A scatter has edges, and a scatter that wraps needs its edges to line up. A grid repeats cleanly, so 42 photos can fill a table you never reach the end of.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Shuffled every time</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A new order each time the canvas opens.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The weeks in order, in the same place every visit.</s></dd></div>
+                  <div><dt>Why</dt><dd>The strips already give you the year in order. The canvas is for stumbling on things, so a week shouldn&rsquo;t always sit in the same spot.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Scroll pans, a click enlarges</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The wheel and the trackpad move the table, and it coasts when you stop. A click opens the photo at 90% of the screen.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Pinch and scroll to zoom, as planned.</s></dd></div>
+                  <div><dt>Why</dt><dd>Zoom would only make the cards bigger, and opening one already does that. Panning is the thing the table has to do well, so every gesture pans.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
 
           <h3 class="sub">Opening a photo</h3>
           <div class="col">
-            <p>Click a photo, on the canvas or the globe, and it lifts out of its place. The card starts at the exact rectangle the photo had on screen, measured from the page on the canvas and projected from the plane's 4 corners on the globe. It grows to 90% of the width over 0.7 seconds, its corners rounding from 3 pixels to 22, and tips back 5 degrees as it arrives.</p>
+            <p>Click a photo, on the canvas or the globe, and it lifts out of its place. The card starts at the exact rectangle the photo had on screen, measured from the page on the canvas and projected from the plane&rsquo;s 4 corners on the globe. It grows to 90% of the width over 0.7 seconds, its corners rounding from 3 pixels to 22, and tips back 5 degrees as it arrives. On the way it asks Cloudinary for a bigger copy, 1600 pixels wide before the screen&rsquo;s density.</p>
             <p>Once open, it leans toward your pointer, up to 10 degrees one way and 9 the other. Move off it and it swings back on an elastic ease.</p>
           </div>
           <figure class="stage" id="card-fig">
@@ -262,15 +598,41 @@
               <button type="button" class="link-btn" data-cf-shake>Tilt it and let go</button>
               <ul class="readout" data-cf-readout aria-label="Live numbers"></ul>
             </div>
-            <figcaption><b>Fig. 6</b> The card and its 2 curves, with the live value on each. <span class="hover-only">Point at the card to tilt it and move off to let it swing back,</span><span class="touch-only">Drag on the card to tilt it and lift off to let it swing back,</span> or replay the open.</figcaption>
+            <figcaption><b>Fig. 11</b> The card and its 2 curves, with the live value on each. <span class="hover-only">Point at the card to tilt it and move off to let it swing back,</span><span class="touch-only">Drag on the card to tilt it and lift off to let it swing back,</span> or replay the open.</figcaption>
           </figure>
+          <div class="decs">
+            <article class="dec dec--land">
+              <div class="dec-shot"><img class="shot" src="media/subtitles/view-card.webp" width="1600" height="1000" loading="lazy" alt="A photo opened from the canvas: a large card tilted slightly, the page blurred behind it, a download button in its corner" /></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>Shaded edges instead of a glow</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A card darkened at its left and right edges, 28% black fading out over 18% of its width, with a 1 pixel highlight along the top and the page blurred 30 pixels behind it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The plan&rsquo;s glow and frame, in the style of a Vision Pro window.</s></dd></div>
+                  <div><dt>Why</dt><dd>The plan wanted a floating screen. Shading reads as a curved surface you could hold. A glow reads as light, and it would have competed with the yellow line.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>It grows from where it was</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The card starts at the photo&rsquo;s own rectangle and goes back to it when you close, in 0.55 seconds.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The plan&rsquo;s pop-up, fading and scaling in from the middle of the screen.</s></dd></div>
+                  <div><dt>Why</dt><dd>You see which photo you opened, and closing puts it back where your eye left it. On the globe that matters most, because the planes all look alike from a distance.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
         </section>
+
         <section class="g s" id="globe" aria-labelledby="globe-h">
-          <p class="num">07</p>
+          <p class="num">08</p>
           <h2 id="globe-h">A sphere from a spiral</h2>
           <div class="col">
             <p>There are 42 photos and 80 planes, so the globe shuffles the photos, uses them all, shuffles again, and stops at 80.</p>
-            <p>Each plane's place comes from 2 lines. <code>phi = acos(-1 + 2i/80)</code> moves up the sphere in even steps of height, from one pole to the other. <code>theta = sqrt(80 * PI) * phi</code> winds round it on the way. Even steps in height give every point the same share of the surface, and the winding keeps neighbours apart, like seeds in a sunflower. Switch Fig. 1 to the spiral to see the path.</p>
+            <p>Each plane&rsquo;s place comes from 2 lines. <code>phi = acos(-1 + 2i/80)</code> moves up the sphere in even steps of height, from pole to pole. <code>theta = sqrt(80 * PI) * phi</code> winds round it on the way. Even steps in height give every point the same share of the surface, and the winding keeps neighbours apart, like seeds in a sunflower. Switch Fig. 1 to the spiral to see the path.</p>
             <p>On the way in, the camera travels from z&nbsp;=&nbsp;55 to just outside the sphere in 125 frames, at a steady speed, while the globe grows from 30% to full size. After a drag it keeps 92% of its spin each frame. Zoom runs from z&nbsp;=&nbsp;30 all the way to 0.5, which is inside the sphere, looking at the photos from behind.</p>
           </div>
           <figure class="stage" id="side-fig">
@@ -280,15 +642,53 @@
               <button type="button" class="link-btn" data-side-fly>Fly in</button>
             </div>
             <div class="stage-bar"><ul class="readout" data-side-readout aria-label="Live numbers"></ul></div>
-            <figcaption><b>Fig. 7</b> The globe from the side, with its 80 planes edge on and the camera on its axis. Slide the camera along it, or fly in at the site's speed: 0.008 of the way each frame.</figcaption>
+            <figcaption><b>Fig. 12</b> The globe from the side, with its 80 planes edge on and the camera on its axis. Slide the camera along it, or fly in at the site&rsquo;s speed: 0.008 of the way each frame.</figcaption>
           </figure>
+          <div class="decs">
+            <article class="dec dec--land">
+              <div class="dec-shot"><img class="shot" src="media/subtitles/view-globe.webp" width="1600" height="1000" loading="lazy" alt="The globe view: a sphere of photos on the dark page, the nearest ones large, the far side faint" /></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>80 planes for 42 photos</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>80 planes, each 1.6 by 0.9, with the photos shuffled and repeated to fill them.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>1 plane per photo, as planned.</s></dd></div>
+                  <div><dt>Why</dt><dd>On a sphere of radius 6, 42 planes cover about 13% of the surface and read as scattered cards. 80 cover about 25%, enough to read as a globe made of photos.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--land">
+              <div class="dec-shot"><img class="shot" src="media/subtitles/view-globe-inside.webp" width="1600" height="1000" loading="lazy" alt="Inside the globe: photos all around the camera, seen from behind" /></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>You can go inside</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Zoom from 30 down to 0.5, through the surface, with every photo drawn on both sides.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Stopping the camera at the surface.</s></dd></div>
+                  <div><dt>Why</dt><dd>From the middle the year surrounds you, which no other view can do. Without both sides drawn, every photo would vanish the moment you passed through it.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>A steady approach</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A fly-in at a constant 0.008 of the way each frame, the globe growing as it comes.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A long ease that slows to a stop just outside.</s></dd></div>
+                  <div><dt>Why</dt><dd>The plan asked for slow and weightless. A long ease spends its last second barely moving, which reads as loading. A steady speed with the growing globe gets there in about 2 seconds at 60 frames a second and still feels like flying.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
         </section>
+
         <section class="g s" id="gallery" aria-labelledby="gallery-h">
-          <p class="num">08</p>
+          <p class="num">09</p>
           <h2 id="gallery-h">A corridor 110 metres long</h2>
           <div class="col">
-            <p>The gallery is a room 14 metres wide, 5.5 high and 110 long, with concrete on the walls and wood on the floor, both textures from Poly Haven. The ceiling is the same wood, flipped, a mirror of the floor. 24 lights hang down the middle.</p>
-            <p>The photos alternate walls. Their sizes come from a sine of each photo's place in the list, 5 heights from 0.68 to 1.95 metres, so the hang is uneven but the same on every visit. A photo's texture loads only once you're within 22 metres of it.</p>
+            <p>The gallery is a room 14 metres wide, 5.5 high and 110 long, with concrete on the walls and wood on the floor, both textures from Poly Haven. The ceiling is the same wood, flipped, a mirror of the floor. 24 lights hang down the middle, warm white, each reaching 11 metres, and the frame is tone-mapped the way film is.</p>
+            <p>The photos alternate walls. Their sizes come from a sine of each photo&rsquo;s place in the list, 5 heights from 0.68 to 1.95 metres, so the hang is uneven but the same on every visit. They hang at 1.55 metres, give or take 12 centimetres, and you see them from 1.70. A photo&rsquo;s texture loads only once you&rsquo;re within 22 metres of it.</p>
             <p>Click a photo and you walk over and turn to face it from 2.2 metres back, with its line underneath.</p>
           </div>
           <figure class="stage" id="museum-fig" data-hand>
@@ -305,21 +705,173 @@
             </div>
             <svg class="mu-plan" data-plan role="img" aria-label="Plan of the corridor, with where you are and which way you face. Click it to walk there."></svg>
             <div class="stage-bar"><ul class="readout" data-mu-readout aria-label="Live numbers"></ul></div>
-            <figcaption><b>Fig. 8</b> The gallery view, live, over its plan. <span class="hover-only">Click it, then walk with W A S D or the arrow keys and drag to look. Click a photo to walk to it, or click the plan to go anywhere.</span><span class="touch-only">Swipe sideways to turn, pinch to walk, tap a photo to walk to it, or tap the plan to go anywhere.</span> The textures here are 512 pixel copies.</figcaption>
+            <figcaption><b>Fig. 13</b> The gallery view, live, over its plan. <span class="hover-only">Click it, then walk with W A S D or the arrow keys and drag to look. Click a photo to walk to it, or click the plan to go anywhere.</span><span class="touch-only">Swipe sideways to turn, pinch to walk, tap a photo to walk to it, or tap the plan to go anywhere.</span> The textures here are 512 pixel copies.</figcaption>
           </figure>
-          <p class="note"><b>Why 110.</b> Each wall is spaced on its own, and the corridor runs to 110 metres so every photo has room on its wall.</p>
+
+          <h3 class="sub">The first corridor was too short</h3>
+          <div class="col">
+            <p>The first corridor was 62 metres long with 14 lights, and it spaced the photos as 1 list down both walls. With all 42 hung, that put neighbours on the same wall into each other: 9 overlaps, the worst by 35 centimetres, because the widest photos are 3.47 metres across.</p>
+            <p>Now each wall is spaced on its own and the room is 110 metres long. Every overlap is gone, and the closest 2 photos on a wall have 2.36 metres between them. The lights grew to 24 so their spacing barely moved: 4.54 metres apart then, 4.65 now.</p>
+          </div>
+          <figure class="stage walls-fig" id="walls-fig">
+            <svg class="walls-svg" data-walls role="img" aria-label="Plan of the corridor with every photo on its wall; overlapping photos are marked"></svg>
+            <div class="stage-bar">
+              <div class="tabs" role="group" aria-label="Corridor">
+                <button type="button" data-walls="first" aria-pressed="false">First: 62 m, 1 list</button>
+                <button type="button" data-walls="shipped" aria-pressed="true">Shipped: 110 m, each wall</button>
+              </div>
+              <ul class="readout" data-walls-readout aria-live="polite"></ul>
+            </div>
+            <figcaption><b>Fig. 14</b> Both corridors drawn to the same scale from the site&rsquo;s own layout: the 5 photo sizes, the hang and the small shift each photo gets from a sine of its place. Overlaps are marked in purple. Hover or tap a photo for its size.</figcaption>
+          </figure>
+          <div class="decs">
+            <article class="dec dec--land">
+              <div class="dec-shot"><img class="shot" src="media/subtitles/view-gallery.webp" width="1600" height="1000" loading="lazy" alt="The gallery corridor: wooden floor and ceiling, concrete walls, photos on both sides and a line of lights down the middle" /></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>Each wall spaced on its own</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>21 photos to a wall, spread evenly along 104 metres of it, then shifted by up to 30 centimetres so the hang doesn&rsquo;t look ruled.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>1 list spread down both walls, shifted by up to 55 centimetres.</s></dd></div>
+                  <div><dt>Why</dt><dd>Spaced as 1 list, photos on the same wall were 2.73 metres apart, centre to centre, and the widest is 3.47 metres across. Spaced by wall, every photo gets a 5.2 metre slot of its own, and the smaller shift keeps it inside (Fig. 14).</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--land">
+              <div class="dec-shot"><img class="shot" src="media/subtitles/view-gallery-photo.webp" width="1600" height="1000" loading="lazy" alt="Standing in front of a photo in the gallery, its line set as white text in a panel at the bottom of the screen" /></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Walk to it, read it underneath</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Click a photo and you walk to 2.2 metres in front of it over 1.3 seconds and turn to face it. A panel rises 60 pixels from the bottom a second later, with the line set in white.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The card that opens photos on the canvas and the globe.</s></dd></div>
+                  <div><dt>Why</dt><dd>Pulling a photo off the wall would break the room. Walking up to it is what you do in a gallery. It&rsquo;s the only view that sets the line as text, because a photo seen down a corridor is hard to read.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Light the way a gallery does</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>24 warm point lights on the centre line and film-style tone mapping at an exposure of 1.30, with each photo in a thin metal frame, 2.6 centimetres wide.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Even, flat light over the whole room.</s></dd></div>
+                  <div><dt>Why</dt><dd>Pools of light give the corridor depth and a rhythm to walk to. The tone mapping stops the bright patches under each light from clipping to white.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="g s" id="phone" aria-labelledby="phone-h">
+          <p class="num">10</p>
+          <h2 id="phone-h">On a phone</h2>
+          <div class="col">
+            <p>Every view works on a phone, with numbers of its own. The site checks whether the pointer is coarse, a finger, and changes the gestures and the help to match. The controls stay in 1 bar at the bottom, with the gap between the groups closing from 42.35 pixels to 8.</p>
+          </div>
+          <div class="film">
+            <figure><div class="ph" data-theme="dark" data-shot="media/subtitles/phone-horizontal.webp" data-alt="The film strip on a phone"></div><figcaption><b>Horizontal</b>A 30 pixel swipe moves 1 photo.</figcaption></figure>
+            <figure><div class="ph" data-theme="dark" data-shot="media/subtitles/phone-vertical.webp" data-alt="The vertical strip on a phone"></div><figcaption><b>Vertical</b>Sized by width: neighbours at 65% of it.</figcaption></figure>
+            <figure><div class="ph" data-theme="dark" data-shot="media/subtitles/phone-canvas.webp" data-alt="The canvas on a phone"></div><figcaption><b>Canvas</b>220 pixel cards, 70 pixel gaps.</figcaption></figure>
+            <figure><div class="ph" data-theme="dark" data-shot="media/subtitles/phone-globe.webp" data-alt="The globe on a phone"></div><figcaption><b>Globe</b>Swipe to spin, pinch to zoom, tap to open.</figcaption></figure>
+          </div>
+          <p class="note"><b>Fig. 15</b> 4 of the views on a 390 by 844 phone screen. Swipe the row on a phone.</p>
+          <ul class="rows">
+            <li><div><b>The vertical strip sizes by width</b><p>A laptop sizes the vertical strip by height, 56% of it for the photo in focus. A phone is narrow and tall, so the photos size by width instead, and the ticker on the left goes at 768 pixels and under.</p></div></li>
+            <li><div><b>The canvas gets tighter</b><p>Under 768 pixels the cards shrink from 280 to 220 and the gaps from 200 to 70, so a phone shows more than 1 photo at a time.</p></div></li>
+            <li><div><b>The gallery by touch</b><p>Swipe up or down to walk, sideways to turn, or pinch to walk. A tap that moves less than 8 pixels and lasts under 280 milliseconds opens a photo, so turning never opens one by accident.</p></div></li>
+            <li><div><b>The globe by touch</b><p>1 finger spins it and 2 pinch the zoom, with the same limits as a laptop: from outside at 30 to inside at 0.5.</p></div></li>
+          </ul>
         </section>
         </section>
 
         <!-- ============================== UNDERNEATH ============================== -->
         <section data-track="underneath" data-name="Underneath">
+        <section class="g s" id="parts" aria-labelledby="parts-h">
+          <p class="num">11</p>
+          <h2 id="parts-h">How it fits together</h2>
+          <div class="col">
+            <p>There&rsquo;s no framework and no build step. The site is a page, a stylesheet, a main script and a module for each view, loaded by the browser as they are. three.js, GSAP and MediaPipe come from a CDN, and the photos from Cloudinary. Vercel serves the rest.</p>
+            <p>A week has to make it from a photo on my laptop to 5 different views on any screen. Follow each path below.</p>
+          </div>
+          <figure class="stage arch-fig" id="arch-fig">
+            <div class="arch" data-arch>
+              <div class="arch-col">
+                <p class="arch-h">Before the site</p>
+                <div class="arch-n" data-n="disk"><b>42 photos</b><span>16:9 PNGs, 136 MB in all</span></div>
+                <div class="arch-n" data-n="upload"><b>Upload script</b><span>sends each photo without an address</span></div>
+                <div class="arch-n" data-n="data"><b>The data file</b><span>42 weeks: number, photo address, line</span></div>
+              </div>
+              <div class="arch-col">
+                <p class="arch-h">In your browser</p>
+                <div class="arch-n" data-n="main"><b>Main script</b><span>theme, controls, help, switching</span></div>
+                <div class="arch-n" data-n="views"><b>5 views</b><span>1 alive at a time</span></div>
+                <div class="arch-n" data-n="card"><b>Focus card</b><span>for the canvas and the globe</span></div>
+                <div class="arch-n" data-n="hand"><b>Hand tracker</b><span>camera, 4 points, an event a frame</span></div>
+              </div>
+              <div class="arch-col">
+                <p class="arch-h">From the network</p>
+                <div class="arch-n" data-n="host"><b>Vercel</b><span>the page, scripts and data file</span></div>
+                <div class="arch-n" data-n="cdn"><b>CDN</b><span>three.js, GSAP, MediaPipe</span></div>
+                <div class="arch-n" data-n="cloud"><b>Cloudinary</b><span>each photo at the width asked for</span></div>
+              </div>
+              <svg class="arch-wires" data-arch-wires aria-hidden="true"></svg>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs" role="group" aria-label="Path to follow">
+                <button type="button" data-flow="build" aria-pressed="false">Adding a week</button>
+                <button type="button" data-flow="boot" aria-pressed="true">Opening the site</button>
+                <button type="button" data-flow="photo" aria-pressed="false">Opening a photo</button>
+                <button type="button" data-flow="hand" aria-pressed="false">Turning on the camera</button>
+              </div>
+            </div>
+            <ol class="arch-steps" data-arch-steps aria-live="polite"></ol>
+            <figcaption><b>Fig. 16</b> The parts of Subtitles and the path each job takes through them. Pick a path to follow it.</figcaption>
+          </figure>
+          <div class="decs">
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>1 file of weeks</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A single data file that every view reads, deployed with the site.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A database and an API in front of it.</s></dd></div>
+                  <div><dt>Why</dt><dd>42 weeks don&rsquo;t change once the year is over. A file needs no server, can&rsquo;t go down on its own, and is checked with the server on every visit, so a fixed typo reaches everyone at once.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>1 view alive at a time</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Take a view down when you leave it, stopping its frame loop and freeing its renderer, and build it again when you come back.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Building each view once and keeping it hidden.</s></dd></div>
+                  <div><dt>Why</dt><dd>The globe and the gallery each hold a WebGL context, their textures and a loop that runs every frame. Kept alive behind a hidden view, they&rsquo;d cost a phone memory and battery for a view you might never open again.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>The right size of photo</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Ask Cloudinary for each photo at the width it&rsquo;s drawn, times the screen&rsquo;s pixel density up to 3. The strip asks twice: small for a neighbour, full size once it&rsquo;s in the middle.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Serving the originals, 136 MB for all 42.</s></dd></div>
+                  <div><dt>Why</dt><dd>A 280 pixel card on the canvas needs a fraction of a 2560 pixel original. Fig. 19 shows the address the page asks for.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section class="g s" id="hands" aria-labelledby="hands-h">
-          <p class="num">09</p>
+          <p class="num">12</p>
           <h2 id="hands-h">With your hand</h2>
           <div class="col">
-            <p>Turn on the camera and MediaPipe's hand landmarker finds 21 points on a hand, every frame, in the browser. The site reads 4 of them. The index fingertip is the pointer. The thumb tip against the index tip is the pinch. The wrist and the base of the little finger give a rough sense of how close the hand is.</p>
-            <p>A pinch is those 2 tips closer than 0.06, in the camera's own units, where the frame is 1 wide and 1 tall. Hold a pinch for a second without moving more than 60 pixels and it counts as a click. The fingertip is smoothed first, 35% new position to 65% old, to take the shake out.</p>
-            <p>Your hand's place in the frame also works like a joystick, with a dead zone of 0.07 either side of the middle. On the globe, pushing your hand toward the screen widens the span from wrist to little finger, and that moves you in.</p>
+            <p>Turn on the camera and MediaPipe&rsquo;s hand landmarker finds 21 points on a hand, every frame, in the browser. The site reads 4 of them. The index fingertip is the pointer. The thumb tip against the index tip is the pinch. The wrist and the base of the little finger give a rough sense of how close the hand is.</p>
+            <p>A pinch is those 2 tips closer than 0.06, in the camera&rsquo;s own units, where the frame is 1 wide and 1 tall. Hold a pinch for a second without moving more than 60 pixels and it counts as a click. The fingertip is smoothed first, 35% new position to 65% old, to take the shake out.</p>
+            <p>Your hand&rsquo;s place in the frame also works like a joystick, with a dead zone of 0.07 either side of the middle. On the globe, pushing your hand toward the screen widens the span from wrist to little finger, and that moves you in.</p>
           </div>
           <figure class="stage hf-fig" id="hand-fig">
             <div class="hf-canvas"><canvas tabindex="0" aria-label="A drawn hand with MediaPipe's 21 points. Arrow keys move it, P pinches."></canvas></div>
@@ -343,28 +895,99 @@
               <button type="button" class="link-btn" data-hand-toggle aria-pressed="false">Control this page with your hand</button>
             </div>
             <p class="hand-msg center" data-hand-msg hidden></p>
-            <figcaption><b>Fig. 9</b> What the tracker reads off a hand. Drag the hand to move the pointer, drag the thumb or index tip to pinch, and change the distance to change the depth. With hand control on, this is your hand.</figcaption>
+            <figcaption><b>Fig. 17</b> What the tracker reads off a hand. Drag the hand to move the pointer, drag the thumb or index tip to pinch, and change the distance to change the depth. With hand control on, this is your hand.</figcaption>
           </figure>
-          <p class="note"><b>On this page.</b> Scrolling uses a dead zone of 0.22 instead of the site's 0.07, so you can point at something without the page moving. A held pinch presses whatever is under the cursor.</p>
-        </section>
-        <section class="g s" id="under" aria-labelledby="under-h">
-          <p class="num">10</p>
-          <h2 id="under-h">Underneath</h2>
+
+          <h3 class="sub">From a jittery point to a steady control</h3>
           <div class="col">
-            <p>There's no framework and no build step. Every view reads from a single data file that lists the weeks. The originals are 16:9 PNGs, 1280 or 2560 pixels wide and 136 MB together, so they live on Cloudinary.</p>
-            <p>A small upload script finds every entry in the data file without a cloudinary_url, uploads its image under its own id with overwrite turned off, and writes the address it gets back into the file. The page then asks Cloudinary for each photo at the width it's drawn, times the screen's pixel density, up to 3.</p>
-            <p>Images are cached for 7 days. The scripts, the styles and the data file are never cached.</p>
+            <p>Raw landmarks shake. Each signal gets its own smoothing, an average that keeps part of the last value every frame: 0.35 new for the pointer, 0.45 for the joystick and 0.2 for depth. That works out at 6 frames for the pointer to cover 90% of a sudden move, 4 for the joystick and 11 for depth.</p>
+            <p>The joystick maps your hand&rsquo;s place across the frame to a push from &minus;1 to 1. Inside the dead zone it&rsquo;s 0. Past it, the push grows in a straight line to the edge of the frame. On the strips that push moves you 0.2 photos a frame at most, and anything under 0.04 is ignored. When the hand leaves the frame, the push keeps 70% of itself each frame instead of stopping dead.</p>
+          </div>
+          <figure class="stage joy-fig" id="joy-fig">
+            <div class="joy-grid">
+              <div class="joy-panel">
+                <p class="type-k">hand across the frame, to joystick</p>
+                <svg class="joy-svg" data-joy viewBox="0 0 320 200" role="img" aria-label="The joystick curve: flat at 0 inside the dead zone, rising in a straight line to 1 at the edge"></svg>
+                <label class="scrub">Hand at <input type="range" min="0" max="1" step="0.005" value="0.7" data-joy-x aria-label="Where the hand is across the frame, from 0 to 1" /><output data-joy-out>0.70</output></label>
+                <div class="tabs tabs--small" role="group" aria-label="Dead zone">
+                  <button type="button" data-dead="0.07" aria-pressed="true">The site, 0.07</button>
+                  <button type="button" data-dead="0.22" aria-pressed="false">This page, 0.22</button>
+                </div>
+              </div>
+              <div class="joy-panel">
+                <p class="type-k">a sudden move, smoothed frame by frame</p>
+                <svg class="joy-svg" data-ema viewBox="0 0 320 200" role="img" aria-label="3 smoothing curves rising toward 1, for the pointer, the joystick and depth, with the frame each passes 90% marked"></svg>
+                <p class="joy-key"><i class="k1"></i>pointer 0.35 <i class="k2"></i>joystick 0.45 <i class="k3"></i>depth 0.2</p>
+                <button type="button" class="link-btn" data-ema-play>Move the hand</button>
+              </div>
+            </div>
+            <ul class="readout" data-joy-readout aria-live="polite"></ul>
+            <figcaption><b>Fig. 18</b> The 2 pieces of maths between the camera and the views, with the site&rsquo;s numbers. Slide the hand across the frame, switch to this page&rsquo;s wider dead zone, or move the hand and watch each signal catch up.</figcaption>
+          </figure>
+          <p class="note"><b>On this page.</b> Scrolling uses a dead zone of 0.22 instead of the site&rsquo;s 0.07, so you can point at something without the page moving. A held pinch presses whatever is under the cursor.</p>
+
+          <div class="decs">
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>Pinch and hold to press</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A click is a pinch held for 1 second without moving more than 60 pixels. On the globe, 0.8 seconds closes a photo.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A pinch on its own as a click.</s></dd></div>
+                  <div><dt>Why</dt><dd>A pinch also drags the canvas and spins the globe. Holding still is the difference between grabbing something and pressing it.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Smoothing set by the job</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>0.35 on the pointer, 0.45 on the joystick, 0.2 on depth.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>1 amount of smoothing for every signal.</s></dd></div>
+                  <div><dt>Why</dt><dd>The pointer has to feel attached to your finger. The joystick has to answer a push quickly. Depth comes from the noisiest measure, a short span between 2 points, so it gets the most (Fig. 18).</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--flat">
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Load early, ask late</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>MediaPipe&rsquo;s library and its WebAssembly start loading when the site opens. The camera and the hand model wait for a press.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Loading everything on the first press.</s></dd></div>
+                  <div><dt>Why</dt><dd>The press is the moment someone is curious, so the wait after it should be short. And nobody is asked for their camera until they choose to be. The camera is limited to the site&rsquo;s own pages, and its picture never leaves the browser.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <h3 class="sub">What the hand does in each view</h3>
+          <dl class="keys">
+            <div><dt>Horizontal</dt><dd>Move your hand left or right of the middle to move the strip.</dd></div>
+            <div><dt>Vertical</dt><dd>Move it up or down.</dd></div>
+            <div><dt>Canvas</dt><dd>Pinch and drag to pan. Pinch and hold for 1 second to open a photo, tilt it with your hand, hold again to close.</dd></div>
+            <div><dt>Globe</dt><dd>Pinch and drag to spin. Push toward the camera to move in, pull back to move out.</dd></div>
+            <div><dt>Gallery</dt><dd>Your hand&rsquo;s place walks and turns you. A pinch walks you to the photo in front, and holding for 0.9 seconds steps back.</dd></div>
+          </dl>
+        </section>
+
+        <section class="g s" id="under" aria-labelledby="under-h">
+          <p class="num">13</p>
+          <h2 id="under-h">Photos at the right size</h2>
+          <div class="col">
+            <p>The originals are 16:9 PNGs, 22 of them 1280 pixels wide and 20 of them 2560, 136 MB together, so they live on Cloudinary.</p>
+            <p>A small upload script finds every entry in the data file without an address, uploads its image under its own id with overwriting turned off, and writes the address it gets back into the file. The page then asks Cloudinary for each photo at the width it&rsquo;s drawn, times the screen&rsquo;s pixel density, up to 3.</p>
+            <p>The scripts, the styles and the data file are checked with the server on every visit, so a change shows up the next time anyone loads the page.</p>
           </div>
           <figure class="stage" id="pipe-fig">
             <ol class="pipe-flow">
               <li><b>The data file</b><p>A week with no address yet.</p><code>{ "id": "Subtiles30",
   "cloudinary_url": "" }</code></li>
-              <li><b>The upload script</b><p>Finds it, then finds its image on disk.</p><code>content/images/Subtiles30.png
+              <li><b>The upload script</b><p>Finds it, then finds its image on disk.</p><code>Subtiles30.png
 public_id: "Subtiles30"
 overwrite: false</code></li>
               <li><b>Cloudinary</b><p>Stores the original and answers with an address, written back into the data file.</p><code>secure_url → cloudinary_url</code></li>
-              <li><b>The page</b><p>Asks for the width it needs, never the original.</p><code>cloudinaryUrl(url, width)
-w = width × min(dpr, 3)</code></li>
+              <li><b>The page</b><p>Asks for the width it needs, never the original.</p><code>w = width × min(dpr, 3)</code></li>
             </ol>
             <div class="pipe-try">
               <div class="pipe-img"><img alt="" width="480" height="270" /></div>
@@ -380,18 +1003,33 @@ w = width × min(dpr, 3)</code></li>
                 <ul class="readout" data-pipe-readout aria-live="polite"></ul>
               </div>
             </div>
-            <figcaption><b>Fig. 10</b> From a photo on disk to the pixels on your screen. Change how wide week 16 is drawn and how dense the screen is, and the page asks Cloudinary for a different file. Its original is 1280 pixels wide.</figcaption>
+            <figcaption><b>Fig. 19</b> From a photo on disk to the pixels on your screen. Change how wide week 16 is drawn and how dense the screen is, and the page asks Cloudinary for a different file. Its original is 1280 pixels wide.</figcaption>
           </figure>
+        </section>
+
+        <section class="g s" id="small" aria-labelledby="small-h">
+          <p class="num">14</p>
+          <h2 id="small-h">Small things</h2>
+          <ul class="rows">
+            <li><div><b>Textures sized to the job</b><p>Globe planes use 280 pixel copies of each photo. Gallery photos load only within 22 metres of you, at a width set by how big they hang. The 3D views draw at a pixel density of 2 at most.</p></div></li>
+            <li><div><b>A drag is never a click</b><p>A canvas card only opens if the pointer moved 4 pixels or less between press and release. On the globe the limit is 8.</p></div></li>
+            <li><div><b>Keys everywhere it matters</b><p>Arrows move both strips. W A S D or the arrows walk the gallery. Escape closes an open photo, the gallery panel and the help popup.</p></div></li>
+            <li><div><b>Every control is named</b><p>Every button in the control bar, and the info button, has a label for screen readers: 9 in all, 8 of them icons.</p></div></li>
+            <li><div><b>The theme is remembered</b><p>Dark by default, and whichever you pick is saved in the browser for next time.</p></div></li>
+            <li><div><b>Downloads named by week</b><p>An open photo saves as week-04.jpg, padded to 2 digits so a folder of them sorts in order.</p></div></li>
+            <li><div><b>The page can&rsquo;t be framed</b><p>The site sends headers that stop other sites putting it in a frame, stop browsers guessing file types, and keep the camera to its own pages.</p></div></li>
+            <li><div><b>This page with reduced motion</b><p>If your system asks for less motion, the globe in Fig. 1 skips its fly-in, the figures jump to their end states instead of easing, and nothing moves unless you move it.</p></div></li>
+          </ul>
         </section>
         </section>
 
         </div>
 
         <section class="g s end" id="end" aria-labelledby="end-h">
-          <p class="num">11</p>
+          <p class="num">15</p>
           <h2 id="end-h">Conclusion</h2>
           <div class="col">
-            <p>Subtitles is a small thing with a lot of ways in. Under the 5 views and the hand tracking it's still a year, a photo and a sentence at a time. The work was in making every way of looking fit those photos, and in deleting the parts that were about something else.</p>
+            <p>Subtitles is a small thing with a lot of ways in. Under the 5 views and the hand tracking it&rsquo;s still a year, a photo and a sentence at a time, and 1,000 people looked through it in its first 2 days. The work was in making every way of looking fit those photos, and in deleting the parts that were about something else.</p>
           </div>
         </section>
 
@@ -414,7 +1052,8 @@ w = width × min(dpr, 3)</code></li>
   </main>
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
+  <script src="/case-studies/kit.js?v=4" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
-  <script type="module" src="subtitles/page.js?v=2"></script>
+  <script type="module" src="subtitles/page.js?v=5"></script>
 </body>
 </html>

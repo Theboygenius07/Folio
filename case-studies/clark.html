@@ -4,15 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Designing Clark · Seyi Ogundipe</title>
-  <meta name="description" content="How Clark was designed: an AI study workspace where context comes from your materials, a composer that answers with objects, onboarding that teaches one command per step, and a streak worth keeping." />
+  <meta name="description" content="How I designed Clark, an AI study workspace for students: the brand, the design system, the app, and the landing page whose waitlist drew 4,000+ student sign-ups." />
   <meta name="author" content="Seyi Ogundipe" />
   <meta name="theme-color" content="#f3f1ea" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Designing Clark: a study workspace that knows what you're studying" />
   <link rel="icon" href="../clark-logo.png" type="image/png" />
+  <link rel="stylesheet" href="/case-studies/kit.css?v=3" />
   <link rel="stylesheet" href="study.css?v=20261209" />
   <link rel="stylesheet" href="/assets/island.css?v=4" />
-  <link rel="stylesheet" href="clark/page.css?v=20261124" />
+  <link rel="stylesheet" href="clark/page.css?v=20261210" />
 </head>
 <body class="ck" style="--tint:#ff5b1f; --tint-ink:#c23c0a">
   <!-- one icon set for the rebuilt Clark UI, drawn to match the designs' line icons -->
@@ -45,6 +46,7 @@
     <symbol id="i-canvas" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M9 15.5l.8-2.8 5.4-5.4 2 2-5.4 5.4-2.8.8z"/></symbol>
     <symbol id="i-blob" viewBox="0 0 24 24"><circle cx="9.5" cy="10" r="5"/><circle cx="14.5" cy="10" r="5"/><circle cx="12" cy="14.5" r="5"/></symbol>
     <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4.5 8.5v-2a2 2 0 0 1 2-2h2M15.5 4.5h2a2 2 0 0 1 2 2v2M19.5 15.5v2a2 2 0 0 1-2 2h-2M8.5 19.5h-2a2 2 0 0 1-2-2v-2M4.5 12h15"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
   </svg>
 
@@ -70,13 +72,13 @@
               <li>damping <b data-r="damp">0.9975</b>/step</li>
             </ul>
             <button type="button" class="link-btn ck-play" data-rig-play="hero" hidden>Play</button>
-            <figcaption><b>Fig. 1</b> <span>The Clark badge, rebuilt here from my designs as a tag on two cords. <span class="hover-only">Drag it, or flick it and let go.</span><span class="touch-only">Drag it sideways and let go.</span></span></figcaption>
+            <figcaption><b>Fig. 1</b> <span>The Clark badge, rebuilt here from my designs as a tag on 2 cords. <span class="hover-only">Drag it, or flick it and let go.</span><span class="touch-only">Drag it sideways and let go.</span></span></figcaption>
           </figure>
 
           <p class="eyebrow"><i></i> Case study / 007</p>
           <h1>Designing Clark: a study workspace that knows what you're studying</h1>
           <p class="stand">An AI-native study workspace, built by students for students. A student brings their materials in once, and chat, flashcards, quizzes, a shared board and a daily streak all work from them.</p>
-          <p class="meta"><b>Dec 2024 to May 2025</b><span></span>Lead product designer</p>
+          <p class="meta"><b>Sep 2024 to Jan 2026</b><span></span>Lead Product Design Engineer<span></span>Remote</p>
         </header>
 
         <div class="tracks-host">
@@ -84,45 +86,47 @@
         <!-- ============================== TL;DR ============================== -->
         <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
-          <div><dt>The problem</dt><dd>Students study across several apps, lose their context every time they switch, and the AI they use doesn&rsquo;t know what they&rsquo;re studying. Most study tools are passive, and built for one person at a time.</dd></div>
-          <div><dt>How I framed it</dt><dd>The workspace is the context. Not a chatbot, not a note-taking app, not a flashcard tool: all three, connected.</dd></div>
-          <div><dt>The call</dt><dd>One workspace became the thing everything hangs off. I threw away <span class="cut">&ldquo;the all-in-one AI study platform&rdquo; and its list of 10 features</span>, the earlier pitch. A feature list reads like every other app; a workspace explains why the AI already knows what you&rsquo;re studying. Context over prompts, a system over features.</dd></div>
-          <div><dt>The numbers</dt><dd>2nd place at the Hult Prize on-campus round. The product runs on <span class="n">3</span> composer modes, <span class="n">7</span> @commands and a <span class="n">5</span>-step onboarding that teaches one command per step, reworked after rounds of usability tests.</dd></div>
+          <div><dt>What it is</dt><dd>Clark is an AI study workspace. A student brings their notes, slides and PDFs in once, and the chat, flashcards, quizzes, a shared whiteboard and a daily streak all work from them.</dd></div>
+          <div><dt>Who it&rsquo;s for</dt><dd>Students with a pile of their own material and too many apps to study it in. Clark was built by students, for students, and it reached them first through a landing page and a waitlist.</dd></div>
+          <div><dt>The problem</dt><dd>Students switch between 5 to 7 apps to study. Every switch loses the context, and the AI they ask doesn&rsquo;t know what they&rsquo;re studying. Most study tools hand out content and never check it went in. And they&rsquo;re built for one person, though students learn better together.</dd></div>
+          <div><dt>The idea</dt><dd>The workspace is the context. Everything a student makes in Clark is made from their own materials and saved back into the same workspace, so when they ask a question, the AI already knows the course.</dd></div>
+          <div><dt>The call</dt><dd>I threw away the first pitch: <span class="cut">&ldquo;the all-in-one AI study platform&rdquo; and its list of 10 features</span>. A feature list reads like every other app. A workspace explains why the answers fit your course. Fig. 5 shows where each of the 10 features ended up.</dd></div>
+          <div><dt>What I did</dt><dd>I was the Lead Product Design Engineer, working remotely from September 2024 to January 2026. I designed and shipped the MVP, from wireframes to a live landing page and waitlist: the brand, the design system, the product design of the app and the landing page. I ran rounds of usability tests and reworked onboarding around them, cutting the flows that didn&rsquo;t hold up.</dd></div>
+          <div><dt>The results</dt><dd><span class="n">4,000+</span> students signed up to the waitlist, and Clark placed <span class="n">2nd</span> at the Hult Prize on-campus round.</dd></div>
         </dl>
         <!-- 01 -->
-        <section class="g s" id="intro" aria-labelledby="intro-h">
+        <section class="g s" id="numbers" aria-labelledby="numbers-h">
           <p class="num">01</p>
-          <h2 id="intro-h">Intro</h2>
+          <h2 id="numbers-h">4,000 students before launch</h2>
+          <p class="quote">4,000+ students signed up for Clark before they could use it.</p>
           <div class="col">
-            <p>Clark puts a student's notes, slides and PDFs in one workspace and lets the AI work from them. From that one place they can ask questions about their own material, turn it into flashcards and quizzes, study on a shared board, and keep a streak going.</p>
-            <p>The problem it answers fits in two sentences:</p>
+            <p>They came through the landing page in Fig. 3 and its waitlist. A waitlist gives nothing back on the day, so every sign-up is a student who read the page and wanted what it described.</p>
+            <p>Fig. 2 draws them in Clark's own unit. The streak card on the home screen is 31 squares, one for each day of a month. At 1 square per student, the waitlist fills 129 of those cards, with 1 student over.</p>
           </div>
-          <p class="quote">Students now use 7 different apps to study. None of them talk to each other.</p>
-          <div class="col">
-            <p>Three things go wrong with the way students study now:</p>
+          <figure class="stage ck-wl" id="waitlist-fig">
+            <div class="ck-wl-box" role="img" aria-label="4,000 orange squares in 129 blocks of 31, laid out like the streak card, and 1 more square on its own."><canvas aria-hidden="true" data-wl></canvas></div>
+            <figcaption><b>Fig. 2</b> The waitlist as streak cards: 1 orange square for each of the first 4,000 sign-ups, 31 to a card and 10 to a row, as on the home screen. The last card holds 1.</figcaption>
+          </figure>
+          <div class="col col--gap">
+            <p>Clark also placed 2nd at the Hult Prize on-campus round, a start-up competition for students.</p>
           </div>
-          <ol class="rows rows--n">
-            <li><div><b>Fragmentation</b><p>Students switch between 5 to 7 apps. Context is lost, and the AI isn't aware of what they're studying. Years of notes sit in Drive, Notion and the downloads folder, and no study tool connects to any of it.</p></div></li>
-            <li><div><b>Passive learning</b><p>Most study tools deliver content. Almost none test whether students actually understood it, or adapt when they didn't.</p></div></li>
-            <li><div><b>Isolation</b><p>Students learn better together, yet every study tool is built for one person.</p></div></li>
-          </ol>
-          <p class="note"><b>The badge.</b> The tag hanging at the top of this page is Clark's logo, built as a small physics model. Section 08, under Badge, takes it apart.</p>
         </section>
         <section class="reel reel--band" style="--ar: 1280 / 712" aria-label="The Clark landing page" data-chapters='[{"title":"Learning made easy","at":0},{"title":"The story","at":3},{"title":"Everything in one place","at":14},{"title":"Imagine one day","at":24},{"title":"Share the vibe","at":28.5},{"title":"Sign it","at":30.5}]'>
-          <video data-src="../videos/clark.mp4" width="1280" height="712" muted loop playsinline preload="none" poster="media/clark/poster.webp" aria-label="A 40 second scroll through the Clark landing page"></video>
+          <video data-src="media/clark/landing.mp4" width="1280" height="712" muted loop playsinline preload="none" poster="media/clark/poster.webp" aria-label="A 40 second scroll through the Clark landing page"></video>
           <div class="reel-cap">
             <b>The landing page</b>
-            <span>Fig. 2 · 40 seconds of the landing page: the story first, then the features, then the sign-up.</span>
+            <span>Fig. 3 · 40 seconds of the live landing page: the story first, then the features, then the sign-up.</span>
             <ol class="reel-chapters"></ol>
           </div>
         </section>
         <div class="g s s--doors">
           <p class="kick">Where to next</p>
           <h2>Pick the part you came for</h2>
-          <ul class="doors">
-            <li><a class="door" href="#workspace"><span class="k">For product</span><span class="t">Workspace<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Why the workspace is the context, a composer that answers with objects, and onboarding that teaches one command per step.</span></a></li>
-            <li><a class="door" href="#cards"><span class="k">For designers</span><span class="t">Cards<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Everything Clark makes becomes a card: a flashcard that turns over, screens empty and full, and the streak.</span></a></li>
-            <li><a class="door" href="#badge"><span class="k">For brand</span><span class="t">Badge<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The student ID on a lanyard behind the brand, and the small physics model that swings the one on this page.</span></a></li>
+          <ul class="doors doors--2">
+            <li><a class="door" href="#workspace"><span class="k">For product</span><span class="t">Workspace<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Why the workspace is the context, where the 10 features went, the composer, and onboarding before and after testing.</span></a></li>
+            <li><a class="door" href="#cards"><span class="k">For designers</span><span class="t">Cards<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Everything Clark makes becomes a card: a quiz from request to score, a flashcard that turns over, empty screens and the streak.</span></a></li>
+            <li><a class="door" href="#system"><span class="k">For design systems</span><span class="t">System<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">2 oranges with 4 jobs, greys that do the work of shadows, the command chip and the copy voice.</span></a></li>
+            <li><a class="door" href="#badge"><span class="k">For brand</span><span class="t">Badge<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">A student ID on a lanyard, from the deck to the waitlist posts, and the small physics model that swings it.</span></a></li>
           </ul>
         </div>
         </section>
@@ -134,8 +138,20 @@
           <p class="num">02</p>
           <h2 id="idea-h">Context comes from your workspace</h2>
           <div class="col">
+            <p>The problem fits in 2 sentences:</p>
+          </div>
+          <p class="quote">Students now use 7 different apps to study. None of them talk to each other.</p>
+          <div class="col">
+            <p>3 things go wrong with the way students study now:</p>
+          </div>
+          <ol class="rows rows--n">
+            <li><div><b>Fragmentation</b><p>Students switch between 5 to 7 apps. Context is lost, and the AI isn't aware of what they're studying. Years of notes sit in Drive, Notion and the downloads folder, and no study tool connects to any of it.</p></div></li>
+            <li><div><b>Passive learning</b><p>Most study tools deliver content. Almost none test whether students actually understood it, or adapt when they didn't.</p></div></li>
+            <li><div><b>Isolation</b><p>Students learn better together, yet every study tool is built for one person.</p></div></li>
+          </ol>
+          <div class="col col--gap">
             <p>Clark's line was "Not a chatbot. Not a note-taking app. Not a flashcard tool. All three, connected." The connection is the product. You bring your materials into a workspace once, and the AI works from them, not from whatever you managed to paste into a prompt.</p>
-            <p>It works in three steps: connect and upload your materials, Clark understands your context, then you study actively. When you ask a question, you choose which materials it answers from.</p>
+            <p>It works in 3 steps: connect and upload your materials, Clark understands your context, then you study actively. When you ask a question, you choose which materials it answers from.</p>
             <p>So the home screen is one input with your work around it: the workspaces you were in last, the streak, the calendar, and a sidebar of chats and workspaces that folds away.</p>
           </div>
           <figure class="fig ck-map-fig" id="home-fig">
@@ -154,15 +170,35 @@
             </div>
             <ol class="ck-legend">
               <li data-pin="1"><b>The badge</b>, hanging from the top edge of the screen.</li>
-              <li data-pin="2"><b>The composer.</b> “Ask anything… or type @ to see Clark's magic commands…” (<a href="#composer">Fig. 4</a>)</li>
-              <li data-pin="3"><b>Recently visited</b> workspaces, as two-tone tiles, with New Workspace first.</li>
-              <li data-pin="4"><b>The streak card.</b> “5-day streak!!” (<a href="#streak">Fig. 8</a>)</li>
+              <li data-pin="2"><b>The composer.</b> “Ask anything… or type @ to see Clark's magic commands…” (<a href="#composer">Fig. 6</a>)</li>
+              <li data-pin="3"><b>Recently visited</b> workspaces, as 2-tone tiles, with New Workspace first.</li>
+              <li data-pin="4"><b>The streak card.</b> “5-day streak!!” (<a href="#streak">Fig. 11</a>)</li>
               <li data-pin="5"><b>Clarlender</b>, the calendar: “Keep track of your studies and stay Organized with Clarlender.”</li>
               <li data-pin="6"><b>The sidebar</b>: search, inbox, recent chats, workspaces and the Workspace Hub. It collapses.</li>
               <li data-pin="7"><b>Create</b>: Workspace, Chat, Flashcard, Canvas or Material.</li>
               <li data-pin="8"><b>Light and dark</b>, one tap.</li>
             </ol>
-            <figcaption><b>Fig. 3</b> The home screen. <span class="hover-only">Point at a number, or at a line of the key, to match them up.</span><span class="touch-only">Tap a number to find it in the key.</span></figcaption>
+            <figcaption><b>Fig. 4</b> The home screen. <span class="hover-only">Point at a number, or at a line of the key, to match them up.</span><span class="touch-only">Tap a number to find it in the key.</span></figcaption>
+          </figure>
+          <div class="col">
+            <p>The first pitch listed 10 features. Designing the MVP meant deciding what each one would become. Most turned into a command, a word you type in the composer, so they all share one input and one context. “All-in-One Platform” stopped being a claim and became the workspace itself.</p>
+            <p>One feature has no line out. Teacher and school integration isn't in the MVP: every screen in it is for the student. Fig. 5 joins each feature to what it became, and quotes the line in the designs that teaches it.</p>
+          </div>
+          <figure class="stage ck-map" id="map-fig" aria-label="Where the first pitch's 10 features went">
+            <div class="ck-map-grid" data-map>
+              <div class="ck-map-col">
+                <p class="ck-map-h">The first pitch: 10 features</p>
+                <ul class="ck-map-l" data-map-l></ul>
+              </div>
+              <div class="ck-map-gap" aria-hidden="true"></div>
+              <div class="ck-map-col">
+                <p class="ck-map-h">The MVP: 7 commands and a workspace</p>
+                <ul class="ck-map-r" data-map-r></ul>
+              </div>
+              <svg class="ck-map-wires" aria-hidden="true" data-map-wires></svg>
+            </div>
+            <p class="ck-map-say" aria-live="polite" data-map-say></p>
+            <figcaption><b>Fig. 5</b> The 10 features from the first pitch, joined to what they became in the MVP. <span class="hover-only">Point at either side to follow its lines.</span><span class="touch-only">Tap either side to follow its lines.</span> The line under the map is the designs' own copy for it.</figcaption>
           </figure>
         </section>
         <!-- 03 -->
@@ -171,7 +207,7 @@
           <h2 id="composer-h">The composer answers with objects</h2>
           <div class="col">
             <p>The input box does more than take questions. A switch under it sets the mode: Ask, Research or Create. Type @ and Clark offers its magic commands, and the one you pick lands in your sentence as an orange chip: <b>@ask</b>, <b>@update</b>, <b>@materials</b>, <b>@board</b>, <b>@track</b>, <b>@quiz</b>, <b>@flashcard</b>.</p>
-            <p>Results come back as objects, not paragraphs. Ask for flashcards and the chat hands you a card that says the pack is ready, with a button to open it. Ask for a quiz and a panel beside the chat builds one, then gives you its card: the topic, the source file, the date, “Score - Not taken yet.” and Start Quiz. Every reply carries the same row of actions: read aloud, copy, thumbs up, thumbs down, edit, regenerate.</p>
+            <p>Results come back as objects you can open. Ask for flashcards and the chat hands you a card that says the pack is ready, with a button to open it. Ask for a quiz and a panel beside the chat builds one, then gives you its card: the topic, the source file, the date, “Score - Not taken yet.” and Start Quiz. Every reply carries the same row of actions: read aloud, copy, thumbs up, thumbs down, edit, regenerate.</p>
             <p>Switch the mode to Create and a menu opens over the input with the 5 things you can start from scratch: a workspace, a chat, a flashcard set, a canvas or a material.</p>
           </div>
           <figure class="stage ck-comp" id="composer-fig" aria-label="A working rebuild of Clark's composer">
@@ -211,9 +247,8 @@
               <li>command <b data-cr="cmd">@flashcard</b></li>
               <li>returns <b data-cr="ret">Flashcard Pack Generated</b></li>
             </ul>
-            <figcaption><b>Fig. 4</b> The composer, rebuilt here from my designs. Type @ to open the commands, pick one with the arrow keys and Enter, then press Enter to send. Each command answers with the object it makes, and its button opens that object in its section of this page. The replies are built from the designs' own cards.</figcaption>
+            <figcaption><b>Fig. 6</b> The composer, rebuilt here from my designs. Type @ to open the commands, pick one with the arrow keys and Enter, then press Enter to send. Each command answers with the object it makes, and its button opens that object in its section of this page. The replies are built from the designs' own cards.</figcaption>
           </figure>
-          <p class="note"><b>The placeholder teaches.</b> Every empty composer in Clark says the same thing: “Ask anything… or type @ to see Clark's magic commands…”, with the @ in orange.</p>
         </section>
         <!-- 04 -->
         <section class="g s" id="onboarding" aria-labelledby="onboarding-h">
@@ -244,20 +279,153 @@
               </div>
             </div>
             <ol class="ck-steps" aria-label="The 5 steps and their commands" data-o-map></ol>
-            <figcaption><b>Fig. 5</b> The onboarding, rebuilt here from my designs with their copy; the preview shows each step's command. Press Continue or Next, or pick a step from the map under the card. The map pairs each step with its command and its two colours.</figcaption>
+            <figcaption><b>Fig. 7</b> The onboarding, rebuilt here from my designs with their copy; the preview shows each step's command. Press Continue or Next, or pick a step from the map under the card. The map pairs each step with its command and its 2 colours.</figcaption>
           </figure>
+          <div class="col">
+            <p>I ran rounds of usability tests on the first version and reworked the onboarding around them, cutting the flows that didn't hold up. The card itself stayed: the same split, the same benefits, the same orange Continue. What changed is everything around it. Fig. 8 puts the 2 versions on top of each other.</p>
+          </div>
+          <ol class="rows rows--n">
+            <li><div><b>It moved onto the home screen</b><p>The first version was a page of its own, on a plain light background. The reworked card opens over the student's real home, dimmed behind it, so the first thing a new student sees is the place they'll work in.</p></div></li>
+            <li><div><b>The home behind it is empty, and says so</b><p>Every part of the home behind the card is in its new-user state: “Your latest chats will show up once you start talking to Clark.”, “Your workspaces will appear here once you create one.”, “No streak yet. Study today to ignite your first flame!” A student meets the empty states while they read the steps.</p></div></li>
+            <li><div><b>A pager says how long it is</b><p>The first version had Prev and Next and no count. The reworked card numbers its 5 steps under the preview, the current one in orange, so a student can see it's short before they start.</p></div></li>
+            <li><div><b>Nothing to set up first</b><p>The first version opened with a language picker and a light and dark switch above the card. The reworked one drops both from the onboarding and goes straight to the first command.</p></div></li>
+          </ol>
+          <figure class="cmp frame-ed wide" id="onb-cmp">
+            <div class="cmp-box">
+              <img src="media/clark/onb-before.webp" width="1800" height="1280" loading="lazy" alt="Before: an onboarding step on its own light page, with the logo, a language picker, a theme switch, and Prev and Next over the preview" />
+              <div class="cmp-b"><img src="media/clark/onb-after.webp" width="1800" height="1280" loading="lazy" alt="After: step 1 as a card over the dimmed home screen in its empty state, with Next, Read Full and a pager from 1 to 5" /></div>
+              <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare the onboarding before and after" />
+              <span class="cmp-h" aria-hidden="true"><i></i></span>
+              <span class="cmp-l cmp-l--a" aria-hidden="true">Before</span><span class="cmp-l cmp-l--b" aria-hidden="true">After</span>
+            </div>
+            <figcaption><b>Fig. 8</b> The onboarding before and after the usability tests: step 2 of the first version, step 1 of the reworked one. The card sits in the same place in both. Drag the handle.</figcaption>
+          </figure>
+        </section>
+        <!-- 05 -->
+        <section class="g s" id="ws-calls" aria-labelledby="ws-calls-h">
+          <p class="num">05</p>
+          <h2 id="ws-calls-h">The calls behind the workspace</h2>
+          <div class="col">
+            <p>Every call here follows one rule: the student shouldn't have to carry context from one place to another. Clark carries it. So the work stays in one input, the results stay beside the conversation, and every workspace is laid out the same way.</p>
+          </div>
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/ws-home.webp" width="1000" height="1060" loading="lazy" alt="The middle of the home screen: the greeting, the composer, Recently Visited tiles, the streak card and the calendar card" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>One box, with your work around it</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>One composer in the middle of the home screen, with the workspaces you were in last, your streak and your calendar around it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A dashboard with a tile for each of the 10 features from the first pitch.</s></dd></div>
+                  <div><dt>Why</dt><dd>A tile per feature asks a student to pick a tool before they've said what they need. One box lets them say it, and the commands send it to the right place.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/ws-chip.webp" width="900" height="168" loading="lazy" alt="The composer holding the sentence: Can you help me generate a @Flashcard on Keynesian economics?" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Commands are words in the sentence</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Type @ and the command drops into your sentence as an orange chip: “Can you help me generate a @Flashcard on Keynesian economics?”</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A toolbar of buttons above the input, one per feature.</s></dd></div>
+                  <div><dt>Why</dt><dd>The command and the topic arrive together, so Clark never has to ask “flashcards about what?”. And the message still reads as a sentence when you scroll back to it.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/ws-object.webp" width="900" height="516" loading="lazy" alt="A reply in the chat that ends in a Flashcard Pack Generated card with an Open Flashcards button, and a row of 6 small actions under it" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Answers come back as things</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A reply that makes something hands it over as an object: Flashcard Pack Generated, with Open Flashcards under it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The cards printed into the chat as a long list of questions and answers.</s></dd></div>
+                  <div><dt>Why</dt><dd>A list in the chat scrolls away with the conversation. An object can be opened, saved to the workspace and found again tomorrow.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/ws-panel.webp" width="1100" height="986" loading="lazy" alt="The chat on the left and a flashcard set open in a panel on the right, showing the back of a card, the set's list and a tip" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>Open things beside the chat</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Flashcards, quizzes and materials open in a panel on the right, with the conversation still on the left and Back at the top of the panel.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A new page for each, with a back button to return to the chat.</s></dd></div>
+                  <div><dt>Why</dt><dd>Studying goes back and forth: read a card, ask about it, read the next. The questions live in the chat, so the chat stays on screen.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/ws-file.webp" width="900" height="486" loading="lazy" alt="A PDF card, Intro to Quantum Mechanics, above the question Explain Quantum Mechanics like I'm five, with Open in Canvas over it" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>The file sits above the question</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>An attached PDF shows as a card above the student's message, “Intro to Quantum Mechanics, PDF”, with Open in Canvas over it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A paperclip on the message, with the file name in a tooltip.</s></dd></div>
+                  <div><dt>Why</dt><dd>An answer is only as good as what it read. With the file in view, the student can see what Clark is answering from.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame ck-shot--n"><img src="media/clark/ws-tree.webp" width="456" height="750" loading="lazy" alt="The workspace sidebar: Folders and Tags, then Bio Revision opened into Materials, Quizzes, Notes, Sessions and Canvas" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>Every workspace has the same 5 drawers</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Each workspace opens into the same 5 folders in the sidebar: Materials, Quizzes, Notes, Sessions and Canvas. Folders and Tags at the top are 2 ways of looking at the same things.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>One long list of everything in a workspace, newest first.</s></dd></div>
+                  <div><dt>Why</dt><dd>A student learns the shape once. In Bio Revision or in Calculus 101 Prep, the quizzes are in the same place.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/ws-create.webp" width="900" height="260" loading="lazy" alt="The composer in Create mode with a menu over it: Workspace, Chat, Flashcard, Canvas, Material" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>5 ways to start, in 2 places</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Switch the composer to Create and a short menu opens over it: Workspace, Chat, Flashcard, Canvas, Material. The same 5 sit behind the orange Create button at the top of every screen.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A separate New button on each page.</s></dd></div>
+                  <div><dt>Why</dt><dd>Making something new is the same act everywhere, so it lives in the same 2 places, and the list never changes.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/ws-ph.webp" width="900" height="162" loading="lazy" alt="The empty composer: Ask anything… or type @ to see Clark's magic commands…, with the @ in orange" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>The placeholder teaches the @</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Every empty composer says “Ask anything… or type @ to see Clark's magic commands…”, with the @ in orange, the same orange as the @ button beside it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>“Message Clark”, and a help page that lists the commands.</s></dd></div>
+                  <div><dt>Why</dt><dd>The commands are the most useful thing in Clark, and invisible until you type @. The placeholder is the one line every student reads, so that's where the @ is introduced.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <h3 class="sub">The small things</h3>
+          <ul class="rows">
+            <li><div><b>The greeting</b><p>The home screen opens on “Good Evening,” and the student's name, above the composer.</p></div></li>
+            <li><div><b>3 recent chats</b><p>The sidebar lists the 3 latest chats, then a button, “View all chat”, so the list stays short however many chats a student has.</p></div></li>
+            <li><div><b>Attach, speak, send</b><p>The composer's right edge holds attach, voice and send, with the @ button between them in orange.</p></div></li>
+            <li><div><b>Step 1 has no Prev</b><p>On step 1 the onboarding preview shows Next and Read Full. Prev joins them from step 2.</p></div></li>
+            <li><div><b>Help in the corner</b><p>A small question mark sits in the bottom right corner of the home and workspace screens.</p></div></li>
+          </ul>
         </section>
         </section>
 
         <!-- ============================== CARDS ============================== -->
         <section data-track="cards" data-name="Cards">
-        <!-- 05 -->
+        <!-- 06 -->
         <section class="g s" id="flashcards" aria-labelledby="flashcards-h">
-          <p class="num">05</p>
+          <p class="num">06</p>
           <h2 id="flashcards-h">A card that turns over</h2>
           <div class="col">
             <p>@flashcard turns your material into a set, and the chat hands you a card: Flashcard Pack Generated, Open Flashcards. The set opens in a panel beside the conversation.</p>
-            <p>One card at a time. The word Click sits in the corner, and clicking turns the card over. Under it, a counter and a label, “1/6 Show Back”, between two arrows. Below that, Preview Set (6 Cards) opens the whole list, and Delete Set clears it. A tip at the bottom points at the next move: just type @quiz.</p>
+            <p>One card at a time. The word Click sits in the corner, and clicking turns the card over. Under it, a counter and a label, “1/6 Show Back”, between 2 arrows. Below that, Preview Set (6 Cards) opens the whole list, and Delete Set clears it. A tip at the bottom points at the next move: just type @quiz.</p>
             <p>The designs are still frames, so the motion here is mine. A flip is a half turn, and the card shows its other face at 90°, the moment it's edge-on. The curve decides when that moment comes. On the ease-out used here the new face arrives 73 ms into a 560 ms turn, and the rest is the card settling while you read it. On a linear turn you wait 280 ms for it.</p>
           </div>
           <figure class="stage ck-fc" id="flashcards-fig" aria-label="A working rebuild of Clark's flashcard viewer">
@@ -296,22 +464,23 @@
                 <p class="ck-fc-bez" data-fr="bez">cubic-bezier(0.22, 1, 0.36, 1)</p>
               </div>
             </div>
-            <figcaption><b>Fig. 6</b> A flashcard set, rebuilt here from my designs: 6 cards I wrote from this page. Click the card or Show Back to turn it. The plot is the turn over time; switch curves and flip again to see where the face swaps.</figcaption>
+            <figcaption><b>Fig. 9</b> A flashcard set, rebuilt here from my designs: 6 cards I wrote from this page. Click the card or Show Back to turn it. The plot is the turn over time; switch curves and flip again to see where the face swaps.</figcaption>
           </figure>
         </section>
-        <!-- 06 -->
+        <!-- 07 -->
         <section class="g s" id="quiet" aria-labelledby="quiet-h">
-          <p class="num">06</p>
+          <p class="num">07</p>
           <h2 id="quiet-h">What empty looks like</h2>
           <div class="col">
-            <p>Everything you make in Clark becomes a card, and the cards answer the same questions: where it came from, when, and how you did. Workspaces are tab-shaped folders with a star to pin them and a count of the files inside. Quizzes list their source, their date and your score, with open, edit, share and delete down the right.</p>
-            <p>Empty screens got as much attention as full ones, because a new user sees them first. They talk like a person: “Looks a little quiet in here…”, “Nothing to answer here… yet”. Each one explains the feature, shows a ghost of the card that will fill it, and ends with the one button that does.</p>
+            <p>Everything you make in Clark becomes a card, and the cards answer the same questions: where it came from, when, and how you did. Workspaces are tab-shaped folders with a star to pin them and a count of the files inside. Materials are file tiles, each with a star, under a count by kind: 20 Mat. Uploaded, 4 links, 10 Docs, 6 Scans. Quizzes list their source, their date and your score, with open, edit, share and delete down the right.</p>
+            <p>Empty screens got as much attention as full ones, because a new user sees them first. They talk like a person: “Looks a little quiet in here…”, “Upload your First Material”, “Nothing to answer here… yet”. Each one explains the feature, shows a ghost of the card that will fill it, and ends with the one button that does. The materials one also names the 2 commands that use what you upload, @materials and @update.</p>
           </div>
-          <figure class="stage ck-ef" id="ef-fig" aria-label="Workspaces and quizzes, empty and full, rebuilt">
+          <figure class="stage ck-ef" id="ef-fig" aria-label="Workspaces, materials and quizzes, empty and full, rebuilt">
             <div class="ck-ef-stage" data-ef-stage></div>
             <div class="stage-bar">
               <ul class="tabs" role="tablist" aria-label="Screen" data-ef-screen>
                 <li><button type="button" role="tab" aria-selected="true" data-screen="workspaces">Workspaces</button></li>
+                <li><button type="button" role="tab" aria-selected="false" data-screen="materials" tabindex="-1">Materials</button></li>
                 <li><button type="button" role="tab" aria-selected="false" data-screen="quizzes" tabindex="-1">Quizzes</button></li>
               </ul>
               <ul class="tabs tabs--small" aria-label="State" data-ef-state>
@@ -319,12 +488,12 @@
                 <li><button type="button" aria-pressed="false" data-state="full">Full</button></li>
               </ul>
             </div>
-            <figcaption><b>Fig. 7</b> Workspaces and quizzes, empty and full, rebuilt here from my designs. Press the orange button to fill a screen, or switch with the tabs. Star a workspace to pin it.</figcaption>
+            <figcaption><b>Fig. 10</b> Workspaces, materials and quizzes, empty and full, rebuilt here from my designs with their copy. Press the orange button to fill a screen, or switch with the tabs. Star a workspace or a file to pin it.</figcaption>
           </figure>
         </section>
-        <!-- 07 -->
+        <!-- 08 -->
         <section class="g s" id="streak" aria-labelledby="streak-h">
-          <p class="num">07</p>
+          <p class="num">08</p>
           <h2 id="streak-h">The streak</h2>
           <div class="col">
             <p>The streak card sits on the home screen. It's a grid of 31 rounded squares, about a month. Days you studied fill orange; the rest stay charcoal. The label is excited on purpose, “5-day streak!!”, with View Full Stats in orange under it.</p>
@@ -361,25 +530,381 @@
               </ul>
               <span class="ck-links"><button type="button" class="link-btn" data-st-clear>Clear</button> <button type="button" class="link-btn" data-st-reset>As designed</button></span>
             </div>
-            <figcaption><b>Fig. 8</b> The streak card, rebuilt here from my designs with its real states, beside the landing page's version of the same days. Tap days to mark them studied. The count walks back from your latest day; the numbers in the squares are the order it counted them.</figcaption>
+            <figcaption><b>Fig. 11</b> The streak card, rebuilt here from my designs with its real states, beside the landing page's version of the same days. Tap days to mark them studied. The count walks back from your latest day; the numbers in the squares are the order it counted them.</figcaption>
           </figure>
-          <p class="note"><b>Two voices, one number.</b> The app says “5-day streak!!”. The landing page pads the same 5 to 05 and holds it up against 10. Here the “Halfway” line shows only when you are exactly halfway to the next 10.</p>
+          <p class="note"><b>2 voices, 1 number.</b> The app says “5-day streak!!”. The landing page pads the same 5 to 05 and holds it up against 10. Here the “Halfway” line shows only when you are exactly halfway to the next 10.</p>
+        </section>
+        <!-- 09 -->
+        <section class="g s" id="cd-calls" aria-labelledby="cd-calls-h">
+          <p class="num">09</p>
+          <h2 id="cd-calls-h">A quiz, from request to score</h2>
+          <div class="col">
+            <p>A quiz in Clark takes 4 screens to go from a line in the chat to a score on a card: the builder, Quiz Generated, the quiz itself, and the card it leaves in the Quizzes panel. Flashcards take the same path with a viewer in place of the quiz. Every one of those screens is a card or sits on one, so the calls below are mostly about what a card says and in what order.</p>
+          </div>
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/cd-builder.webp" width="900" height="918" loading="lazy" alt="Let's Build a Quiz!: Enter a Topic, Where should we pull the questions from?, How do you want your quiz to be structured?, Timed Quiz, and an orange Continue, with a thin progress line on the right" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>A quiz is 4 questions</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>“Let's Build a Quiz!” asks 4 things in one column: the topic, where the questions come from (a PDF, a file, a link or none), the format, and whether it's timed. Then one orange Continue. A thin line down the right shows how far you are.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A wizard with a screen for each question.</s></dd></div>
+                  <div><dt>Why</dt><dd>4 short answers fit on one screen, and seeing all 4 at once tells you it's quick before you start. The format and the timer come filled in, Multiple Choice (MCQ) and No, so only the topic and the source need an answer.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/cd-generated.webp" width="900" height="1024" loading="lazy" alt="Quiz Generated!: a line offering to start now, review the questions or share it, the quiz's card with Score - Not taken yet., an orange Start Quiz button and Share Quiz under it" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>3 ways out of a new quiz</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>“Quiz Generated!” shows the new quiz's card and offers 3 moves in one sentence: start now, review the questions, or share it with friends or a study group. Start Quiz is the orange button, and Share Quiz sits under it as text.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Dropping the student straight into question 1.</s></dd></div>
+                  <div><dt>Why</dt><dd>Some students make a quiz for later, or for a friend. The card confirms what was made and from which file, and the orange button still says what most will do next.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/cd-taking.webp" width="1400" height="1050" loading="lazy" alt="A quiz in progress: 3 questions on the page, a Next button, Time Left 10 mins, a grid of question numbers from 01 to 30, and a line at the bottom warning that leaving or refreshing submits your answers" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Say the rule before it matters</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A timed quiz states the rule on the page, under the questions: “Leaving this page or refreshing will automatically submit your answers.” The time left and a grid of all 30 questions sit on the right, and Submit is orange at the top.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A warning that pops up when you try to leave.</s></dd></div>
+                  <div><dt>Why</dt><dd>A pop-up arrives after the student has already decided to leave. Said up front, the rule can't come as a surprise, and nobody needs to read it twice.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/cd-quizcard.webp" width="862" height="276" loading="lazy" alt="A quiz card: Intro to Photosynthesis, Source - biology_notes.pdf, Created Date - June 29, 2025, Score - 8/10 (80%) in orange, with open, edit, share and delete icons on the right" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>4 lines on every card</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Every quiz and flashcard set is a card with 4 lines in the same order: what it is, where it came from, when it was made, and how it's going. The last line is the only orange one: “Score - 8/10 (80%)”, “Total Cards - 12”.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A different layout for each kind of thing.</s></dd></div>
+                  <div><dt>Why</dt><dd>Students scan these lists to find one thing fast. Same order and same icons, so the eye goes straight to the line it wants, and the result is the line that stands out.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/cd-setcard.webp" width="862" height="388" loading="lazy" alt="A flashcard set card: Cell Division, Source - none in grey, Created Date - June 29, 2025, Total Cards - 12, with an Open Flashcards button and 3 icons" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>“Source - none” is still a line</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A set made from the chat, with no file behind it, keeps its Source line and says none, in grey.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Dropping the line when there's no file.</s></dd></div>
+                  <div><dt>Why</dt><dd>The card keeps its shape in the list, and “none” is an honest answer: this set came from a conversation. A student can tell at a glance which sets are tied to their notes.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/cd-back.webp" width="900" height="738" loading="lazy" alt="The back of a flashcard: the question What is Keynesian Economics? small and grey at the top, the answer large below it, and Click in the corner" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>The answer keeps its question</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The back of a flashcard shows the question again, small and grey, above the answer, and the label under the card changes to Show Front.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The answer alone on the back.</s></dd></div>
+                  <div><dt>Why</dt><dd>When you check an answer you want to see what it answers. Turning back to the front to compare breaks the rhythm of the set.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/cd-set.webp" width="900" height="578" loading="lazy" alt="Preview Set (6 Cards) open as a numbered list of questions and answers, Delete Set beside it, and an orange tip bar at the bottom" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>See the whole set, then the next step</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Preview Set (6 Cards) opens the whole set under the card as a numbered list, answers included. At the bottom, a tip points to the next command: “You can also generate a quiz based on this set, just type @quiz”.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Paging through the cards as the only way to see a set.</s></dd></div>
+                  <div><dt>Why</dt><dd>Before a test you want to skim everything at once. And the tip turns the end of one way of studying into the start of the next.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/cd-files.webp" width="900" height="688" loading="lazy" alt="The Materials panel: 20 Mat. Uploaded, 4 links, 10 Docs, 6 Scans, over a grid of file tiles named Bio45.....pdf, the first one starred in orange" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>Cut long names in the middle</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A long file name is cut in the middle, keeping its start and its type: “Bio45.....pdf”. Above the tiles, one count for everything and one for each kind.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Cutting at the end, which loses the type.</s></dd></div>
+                  <div><dt>Why</dt><dd>The start says which course a file is from and the end says what it is. Those are the 2 things a student looks for in a grid of tiles that are otherwise the same.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <h3 class="sub">The small things</h3>
+          <ul class="rows">
+            <li><div><b>The face lands early</b><p>In the rebuild, a flip takes 560 ms on an ease-out, and the new face appears 73 ms in (Fig. 9).</p></div></li>
+            <li><div><b>The count walks back</b><p>The rebuilt streak counts back one day every 70 ms, so you can watch where it stops (Fig. 11).</p></div></li>
+            <li><div><b>2 exclamation marks</b><p>“5-day streak!!” is excited on purpose. The landing page pads the same number to 05.</p></div></li>
+            <li><div><b>The label follows the card</b><p>“1/6 Show Back” becomes “1/6 Show Front” once the card has turned.</p></div></li>
+            <li><div><b>A quiz is a file</b><p>A quiz opens with its own name at the top, like a document: “Intro to Photosynthesis.cqz”.</p></div></li>
+            <li><div><b>Not taken yet</b><p>A new quiz's last line reads “Score - Not taken yet.” until there's a score to show.</p></div></li>
+            <li><div><b>Stars pin</b><p>The star on a workspace or a file turns orange when it's on, and the workspaces page has a Starred tab to match.</p></div></li>
+          </ul>
+        </section>
+        </section>
+
+        <!-- ============================== SYSTEM ============================== -->
+        <section data-track="system" data-name="System">
+        <!-- 10 -->
+        <section class="g s" id="system-s" aria-labelledby="system-h">
+          <p class="num">10</p>
+          <h2 id="system-h">One small system</h2>
+          <div class="col">
+            <p>Clark had to look like one product in 4 places: the app, the landing page, the pitch deck and the social posts. So I kept the system small: 2 oranges, 4 greys, a peach for commands, 1 sans in the app, and a few parts that repeat everywhere: the card, the chip, the panel and the tag.</p>
+            <p>The app is dark. Charcoal #262626 is the page, and everything on it is a step lighter, so depth comes from grey instead of shadow. The onboarding card goes the other way, one step darker at #191919, so it stands apart from the dimmed home behind it. Orange is rare on purpose. Fig. 12 measures it on 4 real screens, and on every one it covers less than 2% of the pixels. Apart from the badge, the avatar and the colour-coded workspace globes, every patch of it is something to press, the place you're on, a command, or progress you've made.</p>
+          </div>
+          <ul class="sws" aria-label="Clark's colours">
+            <li class="sw"><button type="button" style="--c:#FF3D00" aria-label="Copy orange"></button><b>Orange</b><code>#FF3D00</code><span>Fills: the main button, where you are, the @, streak days.</span></li>
+            <li class="sw"><button type="button" style="--c:#FE8228" aria-label="Copy light orange"></button><b>Light orange</b><code>#FE8228</code><span>Orange words: links, scores, card totals.</span></li>
+            <li class="sw"><button type="button" style="--c:#FCC095" aria-label="Copy peach"></button><b>Peach</b><code>#FCC095</code><span>Behind a command, under orange text.</span></li>
+            <li class="sw"><button type="button" style="--c:#262626" aria-label="Copy charcoal"></button><b>Charcoal</b><code>#262626</code><span>The page behind everything.</span></li>
+            <li class="sw"><button type="button" style="--c:#2C2C2C" aria-label="Copy surface"></button><b>Surface</b><code>#2C2C2C</code><span>Sidebar, composer, panels, the foot of a tile.</span></li>
+            <li class="sw"><button type="button" style="--c:#404040" aria-label="Copy raised"></button><b>Raised</b><code>#404040</code><span>Cards, the row you're on, the top of a tile.</span></li>
+          </ul>
+          <p class="note"><b>2 oranges.</b> Fills use #FF3D00. Orange words, like View Full Stats and a quiz score, use the lighter #FE8228: on the #262626 page it measures 6.1:1, where #FF3D00 would be 4.3:1. Press a swatch to copy it.</p>
+          <figure class="stage ck-or" id="orange-fig" aria-label="Real Clark screens with everything but the orange turned grey">
+            <div class="frame ck-or-view"><canvas data-or-canvas role="img" aria-label="The home screen with everything but the orange turned grey"></canvas></div>
+            <div class="stage-bar">
+              <ul class="tabs" role="tablist" aria-label="Screen" data-or-tabs>
+                <li><button type="button" role="tab" aria-selected="true" data-or="home">Home</button></li>
+                <li><button type="button" role="tab" aria-selected="false" data-or="builder" tabindex="-1">Quiz builder</button></li>
+                <li><button type="button" role="tab" aria-selected="false" data-or="quizzes" tabindex="-1">Quizzes</button></li>
+                <li><button type="button" role="tab" aria-selected="false" data-or="onb" tabindex="-1">Onboarding</button></li>
+              </ul>
+              <button type="button" class="link-btn" data-or-only>Show the whole screen</button>
+            </div>
+            <ul class="readout ck-or-read" aria-live="polite">
+              <li>orange <b data-or-pct>counting</b> of the screen</li>
+              <li>marks <b data-or-marks>Create, Home, the @, 5 streak days, 2 links, the badge, the avatar</b></li>
+            </ul>
+            <figcaption><b>Fig. 12</b> 4 screens from my designs with everything but the orange turned grey. The share is counted here, pixel by pixel, on the screen you're looking at. Switch screens, or show the whole screen to compare.</figcaption>
+          </figure>
+          <div class="col">
+            <p>Type does the rest. The app uses one geometric sans for everything and sorts it by size and by grey: near-white for what you read, mid-grey for what supports it, dark grey for hints and placeholders. The marketing has its own voice. The posts and the first landing page set headlines in a typewriter slab with a thick hand-drawn underline, and the live landing page uses Bebas Neue, tall and condensed.</p>
+            <p>Icons are line icons at one weight with round ends. The only filled shapes in the interface report a state: a star that's on, the square beside a score, a day you studied.</p>
+          </div>
+        </section>
+        <!-- 11 -->
+        <section class="g s" id="sy-calls" aria-labelledby="sy-calls-h">
+          <p class="num">11</p>
+          <h2 id="sy-calls-h">The calls behind the system</h2>
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/sy-depth.webp" width="900" height="382" loading="lazy" alt="The streak and calendar cards on the home screen: lighter grey cards inside a slightly lighter container on the charcoal page" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>Depth from lightness</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Each layer is one step lighter than the one under it: #262626 for the page, #2C2C2C for panels, #404040 for cards and the row you're on.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Drop shadows to lift cards off the page.</s></dd></div>
+                  <div><dt>Why</dt><dd>On charcoal a shadow barely shows, and it smears at small sizes. A lighter grey reads as nearer, stays crisp, and is easy to keep the same on every screen.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame ck-shot--n"><img src="media/clark/sy-nav.webp" width="456" height="300" loading="lazy" alt="The top of the sidebar: Search, then Home in orange on a lighter row, then Inbox and New Chat" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Orange has 4 jobs</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Orange marks the main action (Create, Continue, Start Quiz), where you are (Home in the sidebar, the step in the pager), commands (the @ and the chip), and progress (streak days, scores).</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Orange as decoration, or a second accent colour for links.</s></dd></div>
+                  <div><dt>Why</dt><dd>If orange only ever means “this matters now”, a student can find the next move on any screen by looking for it. Fig. 12 shows how little of each screen that takes.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/sy-chip.webp" width="768" height="76" loading="lazy" alt="An onboarding tip: Type @ask in chat after uploading a PDF, with @ask in a peach chip" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Commands wear a chip</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A command is always a peach chip with orange text, #FF3D00 on #FCC095: in the composer, in a sent message, in the onboarding tips and in the empty states.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Commands styled as links, or as code in a monospace font.</s></dd></div>
+                  <div><dt>Why</dt><dd>The chip is how a student learns that @quiz is something you type. Seeing the same chip in a tip, and then in their own sentence, joins the 2 up.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame ck-shot--n"><img src="media/clark/sy-folder.webp" width="432" height="488" loading="lazy" alt="A workspace folder: a 2-tone folder with a tab, a purple globe, an orange star, and the name Bio Revision over 15 Files" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>A workspace has a shape</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A workspace is a 2-tone folder with a tab: #2C2C2C behind, #404040 in front, a coloured globe, a star, its name and its file count. Recently Visited on the home screen turns the same 2 tones into a tile.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A stock folder icon from the icon set.</s></dd></div>
+                  <div><dt>Why</dt><dd>The workspace is the idea the whole product hangs on, so it gets a shape of its own, big enough to carry a name, a count and a pin.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/sy-frame.webp" width="1000" height="710" loading="lazy" alt="The workspaces page: an icon rail, the workspace sidebar, and a grid of 10 workspace folders, with Create top right" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>One frame for every screen</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Every screen sits in the same frame: an icon rail, a sidebar that folds away, the main column, and a panel that opens on the right when something needs room. Create and the light and dark switch stay top right.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A layout for each feature.</s></dd></div>
+                  <div><dt>Why</dt><dd>Students move between chat, quizzes and materials all the time. In one frame nothing jumps, and the only thing that changes is the thing they asked for.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/sy-voice.webp" width="844" height="664" loading="lazy" alt="The empty materials panel: Upload your First Material, 3 short paragraphs naming the @materials and @update commands, and an orange Upload a Material button" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>Copy that sounds like a classmate</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Empty states and labels talk like a person: “Looks a little quiet in here…”, “Nothing to answer here… yet”, “Upload your First Material”. Each one says what the feature is for and ends on one orange button.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>System messages like “No items found”.</s></dd></div>
+                  <div><dt>Why</dt><dd>An empty state is the first thing a new student sees in that part of the app. Clark was built by students for students, so it should sound like one.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <h3 class="sub">The small things</h3>
+          <ul class="rows">
+            <li><div><b>An outline marks the choice</b><p>Folders and Tags at the top of the sidebar are a 2-part switch. The selected half gets an outline instead of a fill, so orange stays free for actions.</p></div></li>
+            <li><div><b>Globes carry the colour</b><p>Workspaces are the one place with colours besides orange and grey: each gets its own globe, in colours like purple, blue and orange.</p></div></li>
+            <li><div><b>Placeholders give an example</b><p>Under “Enter a Topic”, the quiz builder's field reads “e.g. Photosynthesis, Linear Equations.”</p></div></li>
+            <li><div><b>Counts in a pill</b><p>On the materials and quizzes screens, the main count sits in a dark pill, “20 Mat. Uploaded”, and the breakdown follows in grey, each with its own icon.</p></div></li>
+            <li><div><b>One button shape</b><p>Continue, Create Workspace, Upload a Material and Create a Quiz are the same full orange rectangle.</p></div></li>
+          </ul>
         </section>
         </section>
 
         <!-- ============================== BADGE ============================== -->
         <section data-track="badge" data-name="Badge">
-        <!-- 08 -->
+        <!-- 12 -->
         <section class="g s" id="brand" aria-labelledby="brand-h">
-          <p class="num">08</p>
+          <p class="num">12</p>
           <h2 id="brand-h">The badge</h2>
           <div class="col">
-            <p>The brand is a student ID on a lanyard: the Clark wordmark in orange on a black tag, tilted, hanging from an orange cord. The idea carries into every surface: section titles become small tags with a punch hole. Orange #ff3d00 on charcoal #262626, with a fine dot grid behind.</p>
-            <p>On this page the badge is a small physics model. The tag is 5 points held rigid: 4 corners and the punch hole. Each cord is a line from a fixed point above to the hole that can go slack but can't stretch, so the hole can only be where both cords reach. Gravity pulls, a little damping takes energy out every step, and the hole sits just off centre so the tag rests tilted, as drawn.</p>
+            <p>The brand is a student ID on a lanyard: the Clark wordmark in orange on a black tag, tilted, hanging from an orange cord. Every student carries one, so the logo says who Clark is for before any copy does.</p>
+            <p>It also gave the brand an object to work with instead of a flat mark. A tag can hang from the top of a screen, sit in a sentence, be held up as a title, or swing. Across the deck, the posts and the landing pages it does the first 3, and the orange and the charcoal come with it. On this page it does the 4th.</p>
+            <p>And the name earns a joke. The Twitter header makes it:</p>
+          </div>
+          <figure class="fig fig--w">
+            <div class="frame ck-bare"><img src="media/clark/br-header.webp" width="1800" height="600" alt="Superman saves the day, Clark saves your Grades, with the Clark badge hanging from an orange cord" loading="lazy" /></div>
+            <figcaption><b>Fig. 13</b> Superman saves the day, Clark saves your Grades. A Twitter header, with the badge doing the joke.</figcaption>
+          </figure>
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/br-cover.webp" width="1600" height="900" loading="lazy" alt="The pitch deck's cover: the Clark tag hanging from an orange lanyard over a charcoal slide, with Learning made Easier. under it" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>The logo is something students wear</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A student ID on a lanyard: the wordmark in orange on a black tag, tilted 2.4°, on 2 cords.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A wordmark on its own, or a symbol like a book or a graduation cap.</s></dd></div>
+                  <div><dt>Why</dt><dd>Every student carries an ID, so the tag says who Clark is for. And it gives the brand an object, one that can hang, swing and be held up, which a flat symbol can't.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/br-slide.webp" width="1600" height="900" loading="lazy" alt="A deck slide titled with a small tag reading Problem, with a punch hole, over a statement and 3 columns: Fragmentation, Passive learning, Isolation, in an orange frame" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Titles are tags</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>In the pitch deck every slide's title is a small tag with a punch hole: Insight, Problem, Solution, How it works. Each slide sits in an orange frame over a fine dot grid.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A plain heading in the corner of each slide.</s></dd></div>
+                  <div><dt>Why</dt><dd>A deck is read fast. The tag says which part of the story you're in, and it carries the badge onto every slide without repeating the logo.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/br-coming.webp" width="1600" height="1040" loading="lazy" alt="A post on paper: Heroes arrive when you need them, then the Clark tag hanging in place of the name, then is next, and an orange Waitlist drops soon button" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>The tag stands in for the name</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>In headlines, the tag takes the place of the word Clark, cords and all: “Heroes arrive when you need them, [Clark] is next”.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Writing the name, with the logo in a corner.</s></dd></div>
+                  <div><dt>Why</dt><dd>The reader sees the name and the mark as one thing, so every sentence teaches the logo. The landing page does it too: “And [Clark] makes it effortless.”</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/br-landing.webp" width="1600" height="1026" loading="lazy" alt="The top of the paper landing page: the badge, Education, ReInvented. in a typewriter slab with a thick underline under Education, a short paragraph, a dark materials card and a black navigation bar with an orange Join the Waitlist" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>Marketing on paper</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>For the posts and the first landing page: a paper texture, headlines in a typewriter slab with a thick hand-drawn underline, and orange marks drawn in by hand around the words.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Stock photos of students at desks.</s></dd></div>
+                  <div><dt>Why</dt><dd>Paper, type and a pen are what students study with. It makes the brand look like it came from a student's desk, which it did. The live landing page (Fig. 3) is dark instead, closer to the app.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/br-stunning.webp" width="960" height="144" loading="lazy" alt="Generate Boring Study Materials, with Boring struck through in orange and Stunning handwritten above it" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>Strike it out, write it in</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Copy that corrects itself: “Generate Boring Study Materials”, with Boring struck through in orange and “Stunning” written above it by hand.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>“Generate Study Materials”, the feature's name in the first pitch.</s></dd></div>
+                  <div><dt>Why</dt><dd>The strike makes the promise and names the old way in one line, the way a student corrects their own notes.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/clark/br-launch.webp" width="1400" height="820" loading="lazy" alt="The waitlist launch post: the badge, Join the Waitlist! in a typewriter slab with Waitlist in orange and underlined, and a short paragraph ending Join the waitlist." /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>The button that changed its words</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Before launch, the posts ended on an orange button that said “Waitlist drops soon”. When it opened, the same button said “Join the Waitlist”, and the headline said it again: “Join the Waitlist!”</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A new look for the launch.</s></dd></div>
+                  <div><dt>Why</dt><dd>People had already seen the button. Keeping it and changing its words told them the thing they were waiting for had arrived. The landing page and waitlist behind that button drew the 4,000+ sign-ups.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame ck-shot--n"><img src="media/clark/br-avatar.webp" width="480" height="480" loading="lazy" alt="The profile picture: the black Clark tag on an orange circle, its cords running out of the frame" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>A round badge for small places</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>For profile pictures, the tag sits on an orange circle with its cords running out of the frame.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The wide tag shrunk to fit inside a circle.</s></dd></div>
+                  <div><dt>Why</dt><dd>A wide logo turns into a thin strip at avatar size. On a circle of the brand's orange the tag stays big and still reads as the same badge.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <h3 class="sub">The small things</h3>
+          <ul class="rows">
+            <li><div><b>A white ring for a hole</b><p>The punch hole is a white ring with a dark centre, the only white on the tag.</p></div></li>
+            <li><div><b>The cords leave the frame</b><p>On the deck cover, the first landing page and the avatar, the cords run out of the top edge, so the tag hangs from something out of sight.</p></div></li>
+            <li><div><b>Material in the margins</b><p>The header scatters tilted PDF, JPG and LINK chips in its corners: the kinds of material a student brings to Clark.</p></div></li>
+            <li><div><b>Get Early Access all the way down</b><p>The live landing page keeps an orange Get Early Access button in its top bar, beside Story, Features and Pricing, from the first screen to the last.</p></div></li>
+            <li><div><b>A card to share</b><p>“Share the vibe” offers a Clark support card: “Send study vibes, create your Clark support card, and share it with the world.”</p></div></li>
+            <li><div><b>A wall to sign</b><p>Near the end, under “Sign it!”, visitors draw on a wall above the newsletter sign-up.</p></div></li>
+            <li><div><b>The footer is the name</b><p>The page closes on CLARK in huge white capitals on orange, running off both edges.</p></div></li>
+          </ul>
+        </section>
+        <!-- 13 -->
+        <section class="g s" id="swing" aria-labelledby="swing-h">
+          <p class="num">13</p>
+          <h2 id="swing-h">A badge that swings</h2>
+          <div class="col">
+            <p>The app's home screen hangs the badge from the top edge (pin 1 in Fig. 4), so this page does too. On this page it's a small physics model. The tag is 5 points held rigid: 4 corners and the punch hole. Each cord is a line from a fixed point above to the hole that can go slack but can't stretch, so the hole can only be where both cords reach.</p>
+            <p>Gravity pulls, a little damping takes energy out every step, and the hole sits just off centre so the tag rests tilted, as drawn. The cords leave at the angles the cover slide and the home screen draw them: 62° from the horizontal on the left, 40° on the right.</p>
           </div>
           <figure class="stage ck-xray" id="xray-fig" aria-label="The badge's physics model, drawn with its workings">
             <div class="ck-xray-wrap">
-              <div class="stage-canvas ck-xray-canvas" data-rig="xray" tabindex="0" role="img" aria-label="The badge drawn as its model: two fixed points, the two cords, the circles the hole can reach, the tag's corners, its centre of mass and its angle. Drag or flick it; the arrow keys push it.">
+              <div class="stage-canvas ck-xray-canvas" data-rig="xray" tabindex="0" role="img" aria-label="The badge drawn as its model: 2 fixed points, the 2 cords, the circles the hole can reach, the tag's corners, its centre of mass and its angle. Drag or flick it; the arrow keys push it.">
                 <canvas aria-hidden="true"></canvas>
               </div>
               <div class="ck-trace">
@@ -398,26 +923,20 @@
               <li>each swing keeps <b data-r="keep">not yet</b></li>
             </ul>
             <button type="button" class="link-btn ck-play" data-rig-play="xray" hidden>Play</button>
-            <figcaption><b>Fig. 9</b> The badge from Fig. 1 with its workings drawn: the 2 fixed points, the circles the hole can reach on each cord, the 5 points of the tag, its centre of mass and its angle. The plot is that angle over the last 8 seconds, each turning point marked. Flick it, then lower the damping and flick it again.</figcaption>
-          </figure>
-          <div class="col col--gap">
-            <p>And the name earns a joke, which we used:</p>
-          </div>
-          <figure class="fig fig--w">
-            <div class="frame ck-bare"><img src="media/clark/header.webp" width="1800" height="600" alt="Superman saves the day, Clark saves your Grades, with the Clark badge hanging from an orange cord" loading="lazy" /></div>
-            <figcaption><b>Fig. 10</b> Superman saves the day, Clark saves your Grades. A Twitter header, with the badge doing the joke.</figcaption>
+            <figcaption><b>Fig. 14</b> The badge from Fig. 1 with its workings drawn: the 2 fixed points, the circles the hole can reach on each cord, the 5 points of the tag, its centre of mass and its angle. The plot is that angle over the last 8 seconds, each turning point marked. Flick it, then lower the damping and flick it again.</figcaption>
           </figure>
         </section>
         </section>
 
         </div>
 
-        <!-- 09 -->
+        <!-- 14 -->
         <section class="g s end" id="end" aria-labelledby="end-h">
-          <p class="num">09</p>
+          <p class="num">14</p>
           <h2 id="end-h">Conclusion</h2>
           <div class="col">
-            <p>Clark's design comes down to one decision: the workspace is the context. Because of it, a student types one line and gets an answer from their own files, a flashcard set or a quiz they can start right away. A new student learns the commands in 5 steps, an empty screen always shows the one button that fills it, and the streak gives them a reason to come back tomorrow. Something that powerful ends up with almost nothing to learn.</p>
+            <p>Clark's design comes down to one decision: the workspace is the context. Because of it, a student types one line and gets an answer from their own files, a flashcard set or a quiz they can start right away. A new student learns the commands in 5 steps, an empty screen always shows the one button that fills it, and the streak gives them a reason to come back tomorrow.</p>
+            <p>Around it sits a small system, 2 oranges and 4 greys, and one badge that carried the idea from the app to the deck, the posts and the landing page. That landing page and its waitlist signed up 4,000+ students before any of them could use the product, and Clark placed 2nd at the Hult Prize on-campus round.</p>
           </div>
           <div class="actions"><a class="button" href="https://clarkai-fe.vercel.app/" target="_blank" rel="noopener">Open Clark</a></div>
         </section>
@@ -441,7 +960,8 @@
   </main>
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
+  <script src="/case-studies/kit.js?v=4" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
-  <script type="module" src="clark/page.js?v=20261209"></script>
+  <script type="module" src="clark/page.js?v=20261210"></script>
 </body>
 </html>

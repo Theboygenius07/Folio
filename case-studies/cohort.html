@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Building Cohort · Seyi Ogundipe</title>
-  <meta name="description" content="How the Cohort waitlist page was built: a short letter whose words open up, four times of day, a lamp you can pull, and a phone that burns in." />
+  <meta name="description" content="How the Cohort waitlist page was designed and built: a short letter whose words open up, 4 lights that follow your clock, a lamp you can pull, and sounds made in the browser. 2,083 students joined before launch." />
   <meta name="author" content="Seyi Ogundipe" />
   <meta name="theme-color" content="#EDE8DC" />
   <meta property="og:type" content="article" />
@@ -12,7 +12,7 @@
   <link rel="icon" href="../images/cohort-work-icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="study.css?v=20261124" />
   <link rel="stylesheet" href="/assets/island.css?v=4" />
-  <link rel="stylesheet" href="cohort/page.css?v=2" />
+  <link rel="stylesheet" href="cohort/page.css?v=4" />
 </head>
 <body style="--tint:#1c34f5; --tint-ink:#1c34f5">
   <div class="page">
@@ -29,8 +29,8 @@
         <header class="a-head">
           <p class="eyebrow"><i></i> Case study / 002</p>
           <h1>Building Cohort: a waitlist page that reads like a letter</h1>
-          <p class="stand">Cohort is an AI assistant for university students that lives in iMessage. Before it existed, this page had to make students feel the overload and leave their email. It does it in 4 paragraphs.</p>
-          <p class="meta"><b>2026</b><span></span>Co-founder, design and front end</p>
+          <p class="stand">Cohort is the social layer for student life: an assistant that lives in your messages. Before there was a product to show, this page had to make students feel the overload of university and leave their email. It does it in 4 paragraphs, and 2,083 students joined before launch.</p>
+          <p class="meta"><b>2026</b><span></span>Co-founder. Brand, design, front end, motion and sound</p>
         </header>
 
         <div class="tracks-host">
@@ -38,10 +38,13 @@
         <!-- ============================== TL;DR ============================== -->
         <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
-          <div><dt>The problem</dt><dd>In June 2026, Cohort, an AI assistant for students that lives in iMessage, wasn&rsquo;t ready to demo. The page still had to make students feel how overwhelming university is, and get them to leave their university email.</dd></div>
-          <div><dt>How I framed it</dt><dd>A waitlist page that reads like a letter. It sells a feeling, asks for one thing, and lets you open any word for more, so you only get the depth you reach for.</dd></div>
-          <div><dt>The call</dt><dd>I kept 4 paragraphs whose words open up. I threw away <span class="cut">the brief&rsquo;s 10-chapter scroll story</span>, including the pinned &ldquo;Tuesday timeline&rdquo; it called the most important part. With no product to show, a long story had nothing to land on, and a short letter let every reader choose how deep to go.</dd></div>
-          <div><dt>The numbers</dt><dd><span class="n">2,000+</span> students joined the waitlist before launch. Every sign-up is checked twice, in the app and in the database, so pressing the button again never counts anyone twice.</dd></div>
+          <div><dt>What Cohort is</dt><dd>The social layer for student life: a proactive AI assistant that coordinates student life across a shared network and lives in your messages. It keeps you ahead of deadlines, books office hours before they fill up and coordinates meetings. It brings the internships, events and communities that fit you to your DMs instead of burying them in email, and it finds you the right people, from a hackathon team to friends and roommates, just by asking.</dd></div>
+          <div><dt>Who it’s for</dt><dd>University students. Before the page was written, <span class="n">500+</span> students in the US, the UK and Canada were interviewed and surveyed, and <span class="n">87%</span> of them said they’d use it daily.</dd></div>
+          <div><dt>The problem</dt><dd>Student life is scattered across systems that were never designed to work together: deadlines in one portal, events in email, plans in a dozen group chats, classes in a calendar. In June 2026 the product wasn’t ready to demo, so the waitlist page couldn’t show any of that being fixed. It had to make a student feel the problem, trust the fix, and leave one thing: a university email.</dd></div>
+          <div><dt>The idea</dt><dd>Write it as a letter. 4 short paragraphs in a book face, ending in the form, where every word with more behind it opens in place. A skim gets the whole pitch. Anyone curious opens the words and gets the detail without leaving the sentence they’re in. The page also knows the time: it’s written in the light of the hour you read it.</dd></div>
+          <div><dt>The call</dt><dd>I threw away <span class="cut">the brief’s 10-chapter scroll story</span>, including the pinned “Tuesday timeline” it called the most important part. With no product to show, a long story had nothing to land on. The overload it wanted to show is acted out by the words instead: Deadlines throws sticky notes at you, Calendars rains dates.</dd></div>
+          <div><dt>What I made</dt><dd>The brand on the web and the whole page: its design, its type and colour, the front end and the sign-up behind it. The motion: 4 lights that follow your clock, a lamp you can pull, particles, and a phone that burns in through a shader. The sound: 9 sounds, all made in the browser with no audio files.</dd></div>
+          <div><dt>The results</dt><dd><span class="n">2,083</span> students joined the waitlist before launch, from a page with no product to try. Every sign-up is checked twice, in the page and in the database, so pressing the button again never counts anyone twice.</dd></div>
         </dl>
         <figure class="stage burn" id="burn">
           <div class="stage-canvas burn-stage">
@@ -63,18 +66,25 @@
             </ul>
             <span class="ctl"><button type="button" class="link-btn" aria-pressed="false" data-burn-noise>Show the noise</button><button type="button" class="link-btn" data-burn-replay>Replay</button></span>
           </div>
-          <figcaption><b>Fig. 1</b> The phone from the top of trycohort.xyz, burning in through the site's own shader. Drag Reveal to scrub it, widen the edge, or point at the phone to tilt it.</figcaption>
+          <figcaption><b>Fig. 1</b> The phone from the top of trycohort.xyz, burning in through the site’s own shader. On it, Cohort moves a class, offers help with an assignment and finds someone in your class who can help. Drag Reveal to scrub it, widen the edge, or point at the phone to tilt it.</figcaption>
         </figure>
-        <section class="g s" id="intro" aria-labelledby="intro-h">
-          <p class="num">01</p>
-          <h2 id="intro-h">Intro</h2>
-          <div class="col">
-            <p>Cohort is, in the page's own words, "the friend who knows you and everyone, remembers everything, and handles the parts of university you shouldn't have to think about." It lives in your messages. It stays ahead of deadlines, books office hours before they fill up, and makes the right introductions.</p>
-            <p>When this page went up in June 2026, the product wasn't ready to show. So the page couldn't demo features. It had to sell a feeling, and then ask for one thing: your university email.</p>
-            <p>Every email that comes in is checked and saved once, however many times someone presses the button.</p>
+
+        <figure class="fig nums-fig" id="nums-fig">
+          <div class="nums">
+            <div class="nums-p">
+              <p class="nums-big">87%</p>
+              <p class="nums-say">of the <b>500+</b> students interviewed and surveyed in the US, the UK and Canada said they’d use Cohort daily.</p>
+              <svg class="nums-svg" data-nums="87" role="img" aria-label="100 dots, 87 of them filled: 87 in every 100 students asked said they would use it daily"></svg>
+            </div>
+            <div class="nums-p">
+              <p class="nums-big">2,083</p>
+              <p class="nums-say">students joined the waitlist before launch, from a page with nothing to try. One dot each.</p>
+              <svg class="nums-svg" data-nums="2083" role="img" aria-label="2,083 dots, one for each student on the waitlist, with the 83 past 2,000 drawn in ink"></svg>
+            </div>
           </div>
-          <p class="note"><b>The waitlist.</b> Cohort's waitlist reached <span class="n">2,083</span> students.</p>
-        </section>
+          <figcaption><b>Fig. 2</b> The research and the result, drawn to scale. Left, 87 dots in every 100. Right, one dot for every student on the list. The 83 past 2,000 are in ink, because the page itself only ever says “2000+”.</figcaption>
+        </figure>
+
         <section class="reel" aria-label="trycohort.xyz in 18 seconds" data-chapters='[{"title":"The phone burns in","at":0},{"title":"The letter at night","at":4},{"title":"A pull to morning","at":8},{"title":"Evening, from the menu","at":12.5},{"title":"Back to the phone","at":16.5}]'>
           <video data-src="../videos/cohort.mp4" muted loop playsinline preload="none" poster="media/cohort/poster.webp" aria-label="A screen recording of trycohort.xyz: the phone burns in, the letter at night, the lamp pulled to morning, the menu switched to evening, and back to the phone"></video>
           <div class="reel-cap">
@@ -87,9 +97,9 @@
           <p class="kick">Where to next</p>
           <h2>Pick the part you came for</h2>
           <ul class="doors">
-            <li><a class="door" href="#letter"><span class="k">For designers</span><span class="t">The letter<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">How a 10-chapter scroll story became 4 paragraphs, and the words that open inside them.</span></a></li>
-            <li><a class="door" href="#motion"><span class="k">For motion</span><span class="t">Motion<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">A lamp that changes the time of day, a phone that burns in, and the sky behind the letter.</span></a></li>
-            <li><a class="door" href="#sound"><span class="k">For your ears</span><span class="t">Sound<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Every sound on the page, made in the browser with no audio files.</span></a></li>
+            <li><a class="door" href="#letter"><span class="k">For designers</span><span class="t">The letter<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Why a letter, read line by line: the words that open, the type and colour, the sign-up and the phone.</span></a></li>
+            <li><a class="door" href="#motion"><span class="k">For motion</span><span class="t">Motion<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Every animation on one clock, 4 lights and a lamp, a phone that burns in, the sky, and reduced motion.</span></a></li>
+            <li><a class="door" href="#sound"><span class="k">For your ears</span><span class="t">Sound<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">9 sounds made in the browser with no audio files, what plays when, and a hint that shows once.</span></a></li>
           </ul>
         </div>
         </section>
@@ -97,11 +107,12 @@
         <!-- ============================== THE LETTER ============================== -->
         <section data-track="letter" data-name="The letter">
         <section class="g s" id="chapters" aria-labelledby="chapters-h">
-          <p class="num">02</p>
-          <h2 id="chapters-h">10 chapters, 4 paragraphs</h2>
+          <p class="num">01</p>
+          <h2 id="chapters-h">A letter, not a landing page</h2>
           <div class="col">
-            <p>The original brief planned a 10 chapter scroll story. Each chapter got its own screen. The colour moved from near black to Cohort blue and back, like the lights changing in a theatre. The centrepiece was a pinned "Tuesday timeline": one second year's morning, told as 5 notification cards piling up over a scroll track 5 to 6 screens long.</p>
-            <p>What shipped is 4 paragraphs. Almost every chapter survived, but as a phrase, and the detail moved inside the words, so you only get the depth you reach for. Scroll through the chapters and watch where each one ended up.</p>
+            <p>The brief I started from planned a 10-chapter scroll story. Each chapter got its own screen. The colour moved from near black to Cohort blue and back, like the lights changing in a theatre. The centrepiece was a pinned “Tuesday timeline”: one second year’s morning, told as 5 notification cards piling up over a scroll track 5 to 6 screens long.</p>
+            <p>A story like that needs a product to land on, and in June there wasn’t one to show. A landing page had the same problem: a hero, a row of feature cards and a screenshot, for features nobody could try yet. A letter didn’t. It reads in one go, it sounds like a person, and it can hold as much detail as anyone wants, folded into its words.</p>
+            <p>What shipped is 4 paragraphs. Almost every chapter survived as a phrase, with its detail moved inside the words. Scroll through the chapters and watch where each one ended up.</p>
           </div>
 
           <div class="scrolly chapters-scrolly">
@@ -112,34 +123,130 @@
               <div class="ch-letter letter">
                 <p><span data-ch="1">They said University would be some of the <span class="chip-s">best years</span> of your life</span><span class="ch-x" data-ch="1"> - the people you'd meet, the memories you'd create, and the opportunities you'd find</span>. <span data-ch="2">But nobody spoke about how</span> <span class="chip-s" data-ch="2 3">overwhelming</span> <span data-ch="2">it is</span><span class="ch-dot">.</span><span class="ch-x" data-ch="3 4"> - <span data-ch="3">Deadlines, Apps, Emails, Events, Group chats, Calendars, Classes</span> - all scattered across systems that were never designed to work together. <span data-ch="4">Not anymore.</span></span></p>
                 <p><span data-ch="5">Meet <span class="chip-s">Cohort</span>, the friend who knows you and everyone, remembers everything, and handles the parts of university you shouldn't have to think about.</span> <span data-ch="7">It lives in your <span class="imsg-s">messages</span>,</span> <span data-ch="6">helping you stay ahead of deadlines, book office hours before they fill up, coordinate meetings,</span> <span data-ch="7">discover <span class="chip-s">opportunities</span>, and connect with the right <span class="chip-s">people</span> at the right time.</span></p>
-                <p><span data-ch="9"><span class="chip-s">Built by students</span></span><span class="ch-x" data-ch="9"> - two students, Seyi and Saleena, who wanted a better way to manage university and find the right people along the way -</span> <span data-ch="9">for students.</span></p>
-                <p><span data-ch="10">Join <span class="chip-s">2000+</span> students already on the list. Launching at <span class="blank-s">your campus</span> this Fall.</span></p>
+                <p><span data-ch="9"><span class="chip-s">Built by students</span> for students.</span></p>
+                <p><span data-ch="10">Join <span class="chip-s">2000+</span> students already on the list. Launching at <span class="blank-s">your campus</span></span> …</p>
               </div>
               <p class="ch-state" aria-live="polite"><b data-ch-name>Ch 1 · The Promise</b> <span data-ch-fate>kept</span></p>
-              <figcaption><b>Fig. 2</b> The 4 paragraphs as shipped, with their chips. Scroll the chapters and the words each one became light up. Chapter 8 lights nothing.</figcaption>
+              <figcaption><b>Fig. 3</b> The 4 paragraphs as shipped, with their chips. Scroll the chapters and the words each one became light up. Chapter 8 lights nothing.</figcaption>
             </figure>
             <ol class="scrolly-steps" data-wide>
-              <li class="step"><h3>Ch 1 · The Promise</h3><p>Brief: "they said this would be the best years of your life." Now the first sentence, and "best years" is a chip that opens into the people, the memories and the opportunities.</p></li>
-              <li class="step"><h3>Ch 2 · The Truth</h3><p>Brief: "nobody tells you that you can be surrounded by people and still feel alone." Its first word stayed. The rest became "nobody spoke about how overwhelming it is."</p></li>
-              <li class="step"><h3>Ch 3 · The Tuesday Morning</h3><p>Brief: a pinned track where 5 notification cards pile up, from Canvas at 8am to a watch party you'd miss. Now one chip. Open "overwhelming" and 7 words appear, each with its own effect.</p></li>
-              <li class="step"><h3>Ch 4 · The Turn</h3><p>Brief: "not anymore." on a blue panel wiping up over the dark. Now the last 2 words of that reveal. No wipe.</p></li>
-              <li class="step"><h3>Ch 5 · Introducing Cohort</h3><p>Brief: "meet cohort. the friend who knows everyone, remembers everything, and actually has your back." Kept nearly word for word, with a chip on the name.</p></li>
+              <li class="step"><h3>Ch 1 · The Promise</h3><p>Brief: “they said this would be the best years of your life.” Now the first sentence, and “best years” is a chip that opens into the people, the memories and the opportunities.</p></li>
+              <li class="step"><h3>Ch 2 · The Truth</h3><p>Brief: “nobody tells you that you can be surrounded by people and still feel alone.” Its first word stayed. The rest became “nobody spoke about how overwhelming it is.”</p></li>
+              <li class="step"><h3>Ch 3 · The Tuesday Morning</h3><p>Brief: a pinned track where 5 notification cards pile up, from Canvas at 8am to a watch party you’d miss. Now one chip. Open “overwhelming” and 7 words appear, each with its own effect.</p></li>
+              <li class="step"><h3>Ch 4 · The Turn</h3><p>Brief: “not anymore.” on a blue panel wiping up over the dark. Now the last 2 words of that reveal. No wipe.</p></li>
+              <li class="step"><h3>Ch 5 · Introducing Cohort</h3><p>Brief: “meet cohort. the friend who knows everyone, remembers everything, and actually has your back.” Kept nearly word for word, with a chip on the name.</p></li>
               <li class="step"><h3>Ch 6 · It Handles the Boring Stuff</h3><p>Brief: a phone streaming office hours and an overdue assignment. Now one clause about deadlines, office hours and meetings. The phone moved to the top of the page.</p></li>
-              <li class="step"><h3>Ch 7 · It Connects You</h3><p>Brief: friends who are into gaming, a hackathon team, an internship. The gaming request now scrolls inside "messages", and opportunities and people are chips.</p></li>
-              <li class="step"><h3>Ch 8 · The Feeling</h3><p>Brief: "nobody should have to do this alone." Cut.</p></li>
-              <li class="step"><h3>Ch 9 · The Founders</h3><p>Brief: 2 founder cards. Now a chip, "Built by students", that opens into 2 names with photos.</p></li>
-              <li class="step"><h3>Ch 10 · CTA</h3><p>Brief: "join 2,083 students already on the list. launching at 5 campuses this autumn." Now 2000+, and the 5 campuses became a blank you fill in.</p></li>
+              <li class="step"><h3>Ch 7 · It Connects You</h3><p>Brief: friends who are into gaming, a hackathon team, an internship. The gaming request now scrolls inside “messages”, and opportunities and people are chips.</p></li>
+              <li class="step"><h3>Ch 8 · The Feeling</h3><p>Brief: “nobody should have to do this alone.” Cut.</p></li>
+              <li class="step"><h3>Ch 9 · The Founders</h3><p>Brief: 2 founder cards. Now a chip, “Built by students”, that opens into a line about the 2 students who made it.</p></li>
+              <li class="step"><h3>Ch 10 · CTA</h3><p>Brief: “join 2,083 students already on the list”, and 5 launch campuses. Now the counter says 2000+, and the 5 campuses became a blank you fill in.</p></li>
             </ol>
           </div>
 
-          <p class="note"><b>Also cut.</b> The dark to blue act changes, the deck's yellow, and the DM Serif and Syne pairing the brief suggested. The letter is set in Century Old Style instead, with PP Neue Montreal for the small UI and Caveat on the sticky notes.</p>
+          <p class="note"><b>Also cut.</b> The dark to blue act changes, the deck’s yellow, and the DM Serif and Syne pairing the brief suggested. The letter is set in Century Old Style instead, with PP Neue Montreal for the small UI and Caveat on the sticky notes.</p>
+
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><img class="shot" src="media/cohort/poster.webp" width="1800" height="998" loading="lazy" alt="The top of trycohort.xyz at night: one line, the social layer for student life, a phone in a hand, and only a clock and a lamp in the corner" /></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>No nav, no logo bar, no footer</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The page opens on one line, “the social layer for student life.”, and a phone. Then the letter. The only controls are a clock and a lamp in the corner.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A header with a logo, links and a Join button.</s></dd></div>
+                  <div><dt>Why</dt><dd>There was one thing to do on this page. Every link is a way to leave before the form.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><img class="shot shot--bare" src="media/cohort/phone.webp" width="1400" height="1687" loading="lazy" alt="A hand holding a phone open on a Cohort conversation" /></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>The product goes first</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The phone in a hand, with a real Cohort conversation on it, at the very top of the page.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The phone as the closing section, after the form, which is where it started.</s></dd></div>
+                  <div><dt>Why</dt><dd>It was the only picture of the product. At the end, only people who had already signed up would have seen it.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><img class="shot" src="media/cohort/fx-storm.webp" width="840" height="560" loading="lazy" alt="Dozens of coloured sticky notes thrown over the letter: Essay due 11:59, Midterm Monday, Office hours full" /></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Act out the overload</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>7 words inside “overwhelming”, most of which do what they name.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The Tuesday timeline: 5 notification cards on a pinned track 5 to 6 screens long.</s></dd></div>
+                  <div><dt>Why</dt><dd>Everyone has had that Tuesday. A storm of sticky notes says it faster than a timeline, and only to the people who reach for it.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><img class="shot" src="media/cohort/fx-ticker.webp" width="840" height="560" loading="lazy" alt="The word messages set as a blue message bubble, with a request scrolling through it" /></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>“messages” is a bubble</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The one word set as a message bubble, with real requests scrolling through it when you point at it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A chat mockup under the letter.</s></dd></div>
+                  <div><dt>Why</dt><dd>The bubble says where Cohort lives in 1 word. The ticker shows what you’d ask it without leaving the line.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="sub">The first draft</h3>
+          <div class="col">
+            <p>Paragraph 2 first kept the brief’s line almost whole: “the friend who knows everyone, remembers everything, and actually has your back.” “has your back” nudged sideways when you pointed at it, 3 pixels one way and 2 the other over 0.42 seconds, and another phrase, “the noise”, glitched in red, blue, cyan and pink for 0.45 seconds before settling.</p>
+            <p>I cut both. Every app says it has your back, and a glitch was the one effect on the page that didn’t act out a word. “handles the parts of university you shouldn’t have to think about” says what Cohort actually does, so it replaced them.</p>
+          </div>
         </section>
+
+        <section class="g s" id="lines" aria-labelledby="lines-h">
+          <p class="num">02</p>
+          <h2 id="lines-h">Line by line</h2>
+          <div class="col">
+            <p>Every phrase in the letter has a job. Some sell the feeling, some explain the product, and the chips hold the detail for whoever wants it. Point at a note to find its words, or at a numbered word to find its note.</p>
+          </div>
+
+          <figure class="ln-fig" id="ln-fig">
+            <div class="ln-letter letter">
+              <p><mark data-n="1">They said</mark><sup>1</sup> University would be some of the <mark data-n="2" class="chip-s">best years</mark><sup>2</sup> of your life. <mark data-n="3">But nobody spoke about how</mark><sup>3</sup> <mark data-n="4" class="chip-s">overwhelming</mark><sup>4</sup> it is. <mark data-n="5" class="ln-ghost">Not anymore.</mark><sup>5</sup></p>
+              <p>Meet <mark data-n="6" class="chip-s">Cohort</mark><sup>6</sup>, <mark data-n="7">the friend who knows you and everyone, remembers everything,</mark><sup>7</sup> and handles the parts of university you shouldn't have to think about. It lives in your <mark data-n="8" class="imsg-s">messages</mark><sup>8</sup>, <mark data-n="9">helping you stay ahead of deadlines, book office hours before they fill up, coordinate meetings,</mark><sup>9</sup> discover <mark data-n="10" class="chip-s">opportunities</mark><sup>10</sup>, and connect with the right <mark data-n="11" class="chip-s">people</mark><sup>11</sup> at the right time.</p>
+              <p><mark data-n="12" class="chip-s">Built by students</mark><sup>12</sup> <mark data-n="13">for students.</mark><sup>13</sup></p>
+              <p>Join <mark data-n="14" class="chip-s">2000+</mark><sup>14</sup> students already on the list. Launching at <mark data-n="15" class="blank-s">your campus</mark><sup>15</sup> …</p>
+              <p class="ln-form"><mark data-n="16" class="ln-field">your@university.edu</mark><sup>16</sup></p>
+            </div>
+            <ol class="ln-notes">
+              <li data-n="1" tabindex="0"><b>They said</b> Opens on something every student has been told, so the reader agrees before anything is sold.</li>
+              <li data-n="2" tabindex="0"><b>best years</b> Opens into “the people you’d meet, the memories you’d create, and the opportunities you’d find”: the 3 things Cohort later says it helps with. Point at it and the words turn rainbow and 70 pieces of confetti go up.</li>
+              <li data-n="3" tabindex="0"><b>But nobody spoke about how</b> The turn. It names the feeling before it names a product.</li>
+              <li data-n="4" tabindex="0"><b>overwhelming</b> Opens into 7 words: Deadlines, Apps, Emails, Events, Group chats, Calendars, Classes, each a place student life is scattered across. The full stop after “it is” hides while it’s open, so the sentence runs on.</li>
+              <li data-n="5" tabindex="0"><b>Not anymore.</b> The end of that reveal, and the brief’s whole Chapter 4 in 2 words. No blue wipe, no new screen.</li>
+              <li data-n="6" tabindex="0"><b>Cohort</b> The logo sits inside the name at 0.82em, so you learn the mark and the word together. Opens into the one-line definition: “a proactive AI assistant that coordinates student life across a shared network”.</li>
+              <li data-n="7" tabindex="0"><b>the friend who knows you and everyone</b> What Cohort is like, before what it does. From the brief’s Chapter 5, nearly word for word.</li>
+              <li data-n="8" tabindex="0"><b>messages</b> Where it lives, in 1 word, set as a bubble. Requests you might send scroll inside it.</li>
+              <li data-n="9" tabindex="0"><b>stay ahead, book, coordinate</b> The boring jobs as 3 verbs, so they read like a to-do list someone else is doing.</li>
+              <li data-n="10" tabindex="0"><b>opportunities</b> Opens into internships, events and communities “in your DMs, not buried in emails”, which answers Emails in paragraph 1.</li>
+              <li data-n="11" tabindex="0"><b>people</b> Fans out 3 faces. When opportunities is open, “and connect with the right people at the right time” hides, so people never comes twice in a row.</li>
+              <li data-n="12" tabindex="0"><b>Built by students</b> The only line about who made it. Opens into the 2 students behind it.</li>
+              <li data-n="13" tabindex="0"><b>for students.</b> The reason to trust it, in 2 words.</li>
+              <li data-n="14" tabindex="0"><b>2000+</b> A counter that rolls into place like a station board when it comes into view.</li>
+              <li data-n="15" tabindex="0"><b>your campus</b> A blank in the sentence. It grows as you type, and winks if you type a founder’s university.</li>
+              <li data-n="16" tabindex="0"><b>your@university.edu</b> The one thing the page asks for, and the placeholder says which address it wants.</li>
+            </ol>
+            <figcaption><b>Fig. 4</b> The letter as shipped, with its chips closed, and a note on each phrase. The 5th note is inside the “overwhelming” reveal, shown here in grey.</figcaption>
+          </figure>
+        </section>
+
         <section class="g s" id="open" aria-labelledby="open-h">
           <p class="num">03</p>
           <h2 id="open-h">Words that open</h2>
           <div class="col">
-            <p>The grey pills in the letter are chips. Click one and it opens into more of the sentence. Opening text in the middle of a paragraph makes everything under it jump, so the page measures the paragraph's height before and after, pins it at the first number, and animates it to the second while the new words fade in. The text reflows once, in one movement.</p>
-            <p>How long that takes depends on how far it has to go: 0.32 seconds, plus a second for every 1,500 pixels, capped at 0.6. Opening eases out. Closing eases in and out, and keeps the words on screen until the height has finished shrinking.</p>
+            <p>The grey pills in the letter are chips. Click one and it opens into more of the sentence. Opening text in the middle of a paragraph makes everything under it jump, so the page measures the paragraph’s height before and after, pins it at the first number, and animates it to the second while the new words fade in. The text reflows once, in one movement.</p>
+            <p>How long that takes depends on how far it has to go: 0.32 seconds, plus a second for every 1,500 pixels, capped at 0.6. Opening eases out. Closing eases in and out, and keeps the words on screen until the height has finished shrinking. The new words fade in over 85% of that time, and out over 70%.</p>
+            <p>Each chip is a real button that says whether it’s open, so a screen reader announces it. With reduced motion every reveal is simply there, inline, with nothing to press.</p>
           </div>
 
           <figure class="stage chips-fig" id="chips-fig">
@@ -169,16 +276,31 @@
               </ul>
             </div>
             <div class="stage-bar"><button type="button" class="link-btn" data-sound aria-pressed="true">Sound on</button></div>
-            <figcaption><b>Fig. 3</b> The first 2 paragraphs of the letter, live, with the site's chips. Click "overwhelming" or "Cohort" and watch the 2 heights and the curve. The words inside the reveals do things too.</figcaption>
+            <figcaption><b>Fig. 5</b> The first 2 paragraphs of the letter, live, with the site’s chips. Click “overwhelming” or “Cohort” and watch the 2 heights and the curve. The words inside the reveals do things too.</figcaption>
           </figure>
         </section>
+
         <section class="g s" id="words" aria-labelledby="words-h">
           <p class="num">04</p>
           <h2 id="words-h">Each word does what it says</h2>
           <div class="col">
-            <p>Inside "overwhelming" are 7 words, and most of them act out what they name. Deadlines throws sticky notes at you. Emails and Group chats burst into emoji. Calendars rains dates. Apps fans out 6 app icons. Further down, "messages" turns into a ticker of things you might ask it, and "Cohort" lifts its logo out of the sentence with a chord.</p>
-            <p>Each one is a small piece of motion with its own numbers. Pick one below to take it apart.</p>
+            <p>Inside “overwhelming” are 7 words, and most of them act out what they name. Deadlines throws sticky notes at you. Emails and Group chats burst into emoji. Calendars rains dates. Apps fans out 6 app icons. Further down, “messages” turns into a ticker of things you might ask it, and “Cohort” lifts its logo out of the sentence with a chord.</p>
+            <p>Each one is a short piece of motion with its own numbers, drawn on a layer over the letter that never catches a click. While one is running the others wait, so 2 storms never land on top of each other. Here are 8 of them on the live site, then 4 taken apart.</p>
           </div>
+
+          <figure class="fig shots-fig">
+            <ul class="shots">
+              <li><img src="media/cohort/fx-storm.webp" width="840" height="560" loading="lazy" alt="Sticky notes thrown over the letter in daylight" /><p><b>Deadlines</b> 44 sticky notes from 24 lines, in 6 colours. They pop in, hang, then fall after 1.9 seconds.</p></li>
+              <li><img src="media/cohort/fx-apps.webp" width="840" height="560" loading="lazy" alt="Six app icons fanned out on an arc above the word Apps at night" /><p><b>Apps</b> 6 icons on an arc 120px out, from −75 to 75 degrees. They turn as you move.</p></li>
+              <li><img src="media/cohort/fx-mail.webp" width="840" height="560" loading="lazy" alt="Envelopes flying up from the word Emails in the evening" /><p><b>Emails</b> 11 envelopes, the number unread in the brief’s Tuesday.</p></li>
+              <li><img src="media/cohort/fx-dates.webp" width="840" height="560" loading="lazy" alt="White date chips with a blue stripe scattered over the letter in the morning" /><p><b>Calendars</b> 22 date chips with a Cohort-blue stripe, falling after 1.7 seconds.</p></li>
+              <li><img src="media/cohort/fx-ticker.webp" width="840" height="560" loading="lazy" alt="The messages bubble at night with a request scrolling through it" /><p><b>messages</b> The bubble keeps its width while requests scroll through at 70px a second.</p></li>
+              <li><img src="media/cohort/fx-cohort.webp" width="840" height="560" loading="lazy" alt="The Cohort logo lifted out of the sentence, large, above the letter" /><p><b>Cohort</b> The logo lifts out of the name at 160px and follows the pointer.</p></li>
+              <li><img src="media/cohort/fx-people.webp" width="840" height="560" loading="lazy" alt="Three faces fanned out above the word people in the evening" /><p><b>people</b> 3 faces on an arc 122px out, at −50, 0 and 50 degrees.</p></li>
+              <li><img src="media/cohort/fx-best.webp" width="840" height="560" loading="lazy" alt="Confetti over the greeting and the words best years in rainbow colours at night" /><p><b>best years</b> Rainbow words and 70 pieces of confetti in 7 colours.</p></li>
+            </ul>
+            <figcaption><b>Fig. 6</b> 8 of the effects, screenshotted on trycohort.xyz in each of its 4 lights.</figcaption>
+          </figure>
 
           <figure class="stage fx-fig" id="fx-fig">
             <div class="stage-bar fx-tabs-bar">
@@ -255,24 +377,147 @@
             </div>
 
             <div class="stage-bar"><button type="button" class="link-btn" data-sound aria-pressed="true">Sound on</button></div>
-            <figcaption><b>Fig. 4</b> 4 of the effects, rebuilt here with the original's numbers. Pick a word, then point at it, or tap it on a phone.</figcaption>
+            <figcaption><b>Fig. 7</b> 4 of the effects, rebuilt here with the original’s numbers. Pick a word, then point at it, or tap it on a phone.</figcaption>
           </figure>
-          <p class="note"><b>On a phone.</b> There's no hover, so Apps opens on a <span class="n">500</span> millisecond press and buzzes for <span class="n">14</span> milliseconds when it does. Slide your finger to turn the fan.</p>
+          <p class="note"><b>On a phone.</b> There’s no hover, so Apps opens on a <span class="n">500</span> millisecond press and buzzes for <span class="n">14</span> milliseconds when it does. Slide your finger to turn the fan.</p>
         </section>
-        <section class="g s" id="hidden" aria-labelledby="hidden-h">
+
+        <section class="g s" id="type" aria-labelledby="type-h">
           <p class="num">05</p>
-          <h2 id="hidden-h">Things hidden on the page</h2>
+          <h2 id="type-h">Type, colour and the hand</h2>
           <div class="col">
-            <p>Some of the page only shows itself if you go looking. The greeting at the top is a button. It changes language every 5 seconds, through 16 of them, or whenever you click it.</p>
-            <p>The last paragraph is the form, written as a sentence. The counter rolls to 2000+ like a station board when it comes into view, each digit on its own timing, and rolls again if you click it. The campus field grows as you type. Type Georgia Tech or Liverpool and it winks: a small card with Saleena's or Seyi's photo, and where they built it.</p>
-            <p>The button leans toward your cursor. When you join, confetti goes off twice from the button, in the colours of whatever time of day you're in.</p>
+            <p>The letter is set in 1 face at 1 size: Century Old Style, a book face, at 20px on the smallest phone, rising to 30px from about 987px wide, with a line height of 1.55. The column is never wider than 820px, so a full line holds about 40 to 50 characters. Everything that isn’t the letter, the form, the clock, the menu, is set small in a sans or a mono, so it never competes with the words.</p>
+            <p>The true italic appears in only 2 places, the greeting and the campus blank, because those are where the page speaks to you directly. It’s never used for emphasis inside the letter; that’s the chips’ job. The only handwriting is Caveat, at 21px in black on 6 paper colours, and only on the sticky notes. I ruled out a hand for the greeting or the sign-off: the notes are the mess the letter is about, and keeping the hand for them keeps the letter calm.</p>
+            <p>Colour works the same way. Each light has a paper, an ink and 1 accent, and almost everything else is the ink at a lower strength: the chips are a 6 to 8% wash with a ring at 12 to 16%. The one colour that never changes is Cohort’s blue, #1C34F5. It’s the logo, the Cohort chip when you point at it, the stripe on the date chips, and at night the accent itself.</p>
+          </div>
+
+          <figure class="fig type-fig" id="type-fig">
+            <div class="ty">
+              <div class="ty-row">
+                <p class="ty-k">Century Old Style<span>The letter</span></p>
+                <p class="ty-eg ty-eg--serif">They said University would be some of the best years of your life.</p>
+                <p class="ty-spec">20 to 30px · line height 1.55 · regular</p>
+              </div>
+              <div class="ty-row">
+                <p class="ty-k">Century Old Style italic<span>Where it talks to you</span></p>
+                <p class="ty-eg ty-eg--serif"><i>Hello,</i> <span class="ty-dim">and</span> <i class="ty-blank">your campus</i></p>
+                <p class="ty-spec">the greeting · the campus blank</p>
+              </div>
+              <div class="ty-row">
+                <p class="ty-k">Caveat<span>The sticky notes</span></p>
+                <p class="ty-eg"><span class="ty-note" style="background:#F4D34E">Essay due 11:59</span><span class="ty-note" style="background:#7FA8E6">Midterm Monday</span><span class="ty-note" style="background:#F2A0C2">Office hours full</span></p>
+                <p class="ty-spec">600 · 21px · line height 1.12 · 6 paper colours</p>
+              </div>
+              <div class="ty-row">
+                <p class="ty-k">PP Neue Montreal<span>The form</span></p>
+                <p class="ty-eg ty-eg--ui"><span class="ty-field">your@university.edu</span><span class="ty-btn">Get early access</span></p>
+                <p class="ty-spec">500 · 0.92rem · never under 16px in the field</p>
+              </div>
+              <div class="ty-row">
+                <p class="ty-k">Menlo<span>The clock and the menu</span></p>
+                <p class="ty-eg ty-eg--mono">01:40 PM GOOD DAY <span aria-hidden="true">⌄</span></p>
+                <p class="ty-spec">0.72rem · capitals · tracking 0.09em · 50% opacity</p>
+              </div>
+            </div>
+            <figcaption><b>Fig. 8</b> The 5 faces on the page and the job each one does, set here in the faces themselves with the site’s sizes.</figcaption>
+          </figure>
+
+          <figure class="stage fl-fig" id="fl-fig">
+            <div class="fl-plot"><svg class="fl-svg" role="img" aria-label="The letter's font size against the screen's width: 20px up to 320px wide, then rising to 30px at about 987px"></svg></div>
+            <div class="stage-bar">
+              <label class="scrub"><span>Screen</span><input type="range" min="320" max="1600" step="1" value="1440" data-fl-w aria-label="Screen width in pixels" /><output data-fl-w-out>1440px</output></label>
+            </div>
+            <div class="stage-bar">
+              <ul class="readout">
+                <li>font <b data-fl-r="f">30.0px</b></li>
+                <li>column <b data-fl-r="c">660px</b></li>
+                <li>side padding <b data-fl-r="p">80px</b></li>
+                <li>about <b data-fl-r="n">48</b> characters a line</li>
+              </ul>
+            </div>
+            <div class="fl-box"><div class="fl-col letter" data-fl-col><p>They said University would be some of the <span class="chip-s">best years</span> of your life. But nobody spoke about how <span class="chip-s">overwhelming</span> it is.</p></div></div>
+            <p class="fl-scale" data-fl-scale></p>
+            <figcaption><b>Fig. 9</b> The letter’s size and measure, worked out with the site’s own rules: font-size clamp(1.25rem, 0.95rem + 1.5vw, 1.875rem), a column of 820px at most, and side padding that changes at 640 and 380px. Drag the screen width; the paragraph below is set at the real size in the real column.</figcaption>
+          </figure>
+
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><img class="shot" src="media/cohort/light-day.webp" width="1120" height="700" loading="lazy" alt="The letter in daylight: one face, one size, chips as grey pills" /></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>1 face, 1 size</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Century Old Style for every word of the letter, at one fluid size.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The brief’s DM Serif headlines over Syne, with display type up to clamp(3rem, 8vw, 9rem).</s></dd></div>
+                  <div><dt>Why</dt><dd>A letter has no headlines. One size keeps every sentence equal, so the chips are the only thing that stands out.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><img class="shot" src="media/cohort/fx-cohort.webp" width="840" height="560" loading="lazy" alt="The Cohort chip turned blue, with the logo lifted out above the letter" /></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>Blue means Cohort</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>#1C34F5 kept for Cohort: the logo, the chip when you point at it, and the accent at night.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The deck’s yellow, #F3CF47, as a second brand colour.</s></dd></div>
+                  <div><dt>Why</dt><dd>On a page in 4 lights, one colour has to stay put. When something turns that blue, it’s Cohort.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="g s" id="signup" aria-labelledby="signup-h">
+          <p class="num">06</p>
+          <h2 id="signup-h">The sign-up</h2>
+          <div class="col">
+            <p>The last paragraph is the form, written as a sentence: “Join 2000+ students already on the list. Launching at your campus”, then 1 field and 1 button. The field asks for a university address and checks its shape in the page before anything is sent. If it’s wrong, the field shakes 7 pixels each way and says so.</p>
+            <p>On the server the address is lowercased, checked again, and looked up. If it’s already there you’re told so, and nothing is written. The database also refuses duplicates on its own, so 2 presses at the same moment still make 1 row. When you’re in, the button turns green, a 5-note chord climbs, and confetti goes off twice from the button in the colours of the light you’re in.</p>
+            <p>Some of it only shows itself if you go looking. The greeting at the top is a button: it changes language every 5 seconds, through 16 of them, or whenever you click it. The counter rolls to 2000+ like a station board when half of it is on screen, each digit on its own timing, and rolls again if you click it. The campus field grows as you type and winks at a founder’s university. The button leans toward your cursor.</p>
+          </div>
+
+          <figure class="fig states-fig">
+            <ul class="states">
+              <li><img src="media/cohort/form-invalid.webp" width="1120" height="300" loading="lazy" alt="The form in the morning light with not-an-email typed in, and the message Use a valid university email address" /><p><b>Not an email</b> Caught in the page: the field shakes and the line under it says what to fix.</p></li>
+              <li><img src="media/cohort/form-dup.webp" width="1120" height="300" loading="lazy" alt="The form in the evening light with the message You're already on the list" /><p><b>Already on the list</b> Caught on the server: “You’re already on the list.”, and nothing is written twice.</p></li>
+              <li class="states-phone"><img src="media/cohort/m-joined.webp" width="600" height="375" loading="lazy" alt="On a phone in the evening: confetti, a green button saying You're on the list, and a thank-you line" /><p><b>Joined</b> On a phone: the green button, the thank-you line, and confetti in the evening’s oranges.</p></li>
+            </ul>
+            <figcaption><b>Fig. 10</b> The 3 answers the form can give, screenshotted on trycohort.xyz with a test address that never reached the list.</figcaption>
+          </figure>
+
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><img class="shot shot--nat" src="media/cohort/ui-campus.webp" width="212" height="52" loading="lazy" alt="The campus blank in the last sentence, waiting to be filled in" /></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>The form is a sentence</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The last paragraph as the form: a sentence with a blank for your campus, then an email field and a button.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A sign-up box with its own heading and labels.</s></dd></div>
+                  <div><dt>Why</dt><dd>The letter asks you itself, in its own voice, and the blank gets you finishing its sentence before you’ve typed an email.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><img class="shot" src="media/cohort/ui-counter.webp" width="1064" height="128" loading="lazy" alt="Join 2000+ students already on the list, with 2000+ on a station-board counter" /></div>
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>2000+, rounded down</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>“2000+” on a counter that rolls into place.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The exact count, which the brief wrote as 2,083.</s></dd></div>
+                  <div><dt>Why</dt><dd>A static page can’t keep an exact count true. “2000+” stays true as the list grows, and the roll makes it feel counted.</dd></div>
+                </dl>
+              </div>
+            </article>
           </div>
 
           <figure class="stage eggs-fig" id="eggs-fig">
             <div class="stage-canvas eggs-stage">
               <div class="letter eggs-letter">
                 <p class="eggs-hello"><button type="button" class="greeting" data-greet aria-label="Greeting. Click to change the language">Hello</button>,</p>
-                <p class="join-line">Join <button type="button" class="flip-counter" data-flip aria-label="2000+. Click to recount"><span class="flip-digit"></span><span class="flip-digit"></span><span class="flip-digit"></span><span class="flip-digit"></span><span class="flip-digit"></span></button> students already on the list. Launching at <span class="campus-wrap"><input type="text" class="campus-in" placeholder="your campus" autocomplete="off" spellcheck="false" maxlength="28" aria-label="Your campus" /><span class="campus-wink" aria-hidden="true"></span></span> this Fall.</p>
+                <p class="join-line">Join <button type="button" class="flip-counter" data-flip aria-label="2000+. Click to recount"><span class="flip-digit"></span><span class="flip-digit"></span><span class="flip-digit"></span><span class="flip-digit"></span><span class="flip-digit"></span></button> students already on the list. Launching at <span class="campus-wrap"><input type="text" class="campus-in" placeholder="your campus" autocomplete="off" spellcheck="false" maxlength="28" aria-label="Your campus" /><span class="campus-wink" aria-hidden="true"></span></span></p>
               </div>
               <form class="egg-form" novalidate>
                 <input type="email" class="email-in" placeholder="your@university.edu" autocomplete="off" aria-label="University email address" />
@@ -292,21 +537,187 @@
                 <li>greeting <b data-egg-r="g">1 of 16</b></li>
               </ul>
             </div>
-            <figcaption><b>Fig. 5</b> The end of the letter, rebuilt with the original's numbers. Click the counter or the greeting, type a campus, and press the button. Nothing is sent from here.</figcaption>
+            <figcaption><b>Fig. 11</b> The end of the letter, rebuilt with the original’s numbers. Click the counter or the greeting, type Liverpool as your campus, and press the button. Nothing is sent from here.</figcaption>
           </figure>
           <p class="note"><b>Behind the form.</b> On the real page the email goes to a serverless function that checks the address, turns away duplicates, and saves it to Postgres.</p>
         </section>
+
+        <section class="g s" id="phone" aria-labelledby="phone-h">
+          <p class="num">07</p>
+          <h2 id="phone-h">On a phone</h2>
+          <div class="col">
+            <p>The phone version is the same letter. The type drops to about 21px on a 390px screen, the side padding drops to 5% of the width, and the lamp shrinks from 68 by 165 to 50 by 122. The phone at the top is nudged right, by 13% on a desktop and 5 to 8% on a phone, because the hand sits at the bottom left of the picture and the screen’s centre is at 43% of its width. Below 560px the field and the button stack at full width, so the button is easy to hit with a thumb, and the field’s text never drops under 16px, which stops iOS zooming the page when you tap it.</p>
+            <p>What had to change is everything that relied on hovering. Chips open on a tap. Apps opens on a 500 millisecond press with a 14 millisecond buzz. “messages” runs its ticker on a tap, and the first time you see it on a phone it pulses twice, 2.8 seconds in, so you know it does something. The magnetic button and the phone’s tilt are off, because there’s no cursor to follow.</p>
+          </div>
+
+          <figure class="fig phones-fig">
+            <ul class="phones">
+              <li><img src="media/cohort/m-morning.webp" width="600" height="1077" loading="lazy" alt="The letter on a phone in the morning light: warm sand paper, brown ink" /><p><b>Morning</b> 5am to 10am</p></li>
+              <li><img src="media/cohort/m-day.webp" width="600" height="1077" loading="lazy" alt="The letter on a phone in daylight: cream paper, near-black ink, a blue messages bubble" /><p><b>Day</b> 10am to 5pm</p></li>
+              <li><img src="media/cohort/m-evening.webp" width="600" height="1077" loading="lazy" alt="The letter on a phone in the evening: dark brown paper, gold ink, embers" /><p><b>Evening</b> 5pm to 9pm</p></li>
+              <li><img src="media/cohort/m-night.webp" width="600" height="1077" loading="lazy" alt="The letter on a phone at night: black paper, white ink, stars, a blue messages bubble" /><p><b>Night</b> 9pm to 5am</p></li>
+            </ul>
+            <figcaption><b>Fig. 12</b> The letter on a 390px phone in each of its 4 lights, screenshotted on trycohort.xyz.</figcaption>
+          </figure>
+
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><img class="shot shot--phone" src="media/cohort/m-apps.webp" width="600" height="923" loading="lazy" alt="On a phone at night, the 6 app icons swung into a column beside the word Apps" /></div>
+              <div class="dec-text">
+                <p class="dec-n">09</p>
+                <h3>The fan turns away from the edge</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Below 768px the arc of icons swings 90 degrees away from the nearer edge of the screen, into a column beside the word.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The desktop fan, opening upwards over a narrow column.</s></dd></div>
+                  <div><dt>Why</dt><dd>“Apps” sits close to the edge on a phone. Turning the arc keeps all 6 icons on screen and clear of your thumb.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><img class="shot shot--phone" src="media/cohort/m-storm.webp" width="600" height="923" loading="lazy" alt="On a phone in daylight, sticky notes thrown over the letter" /></div>
+              <div class="dec-text">
+                <p class="dec-n">10</p>
+                <h3>Fewer notes, same storm</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>20 sticky notes under 640px wide instead of 44, and 12 date chips instead of 22.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The desktop counts on a 390px screen.</s></dd></div>
+                  <div><dt>Why</dt><dd>On a small screen 20 notes already bury the letter. 44 would only take longer to clear.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <div class="g s s--small">
+          <h2>The small things</h2>
+          <ul class="rows">
+            <li><div><b>Lines that break well</b><p>The letter uses text-wrap: pretty, so lines don’t end on a lone word, and hanging punctuation, so in browsers that support it the marks at the edges sit outside the column.</p></div></li>
+            <li><div><b>A steady chip</b><p>The Cohort chip has an invisible hit area 0.25em taller and 1.7em wider than it looks, so the pill doesn’t flicker as the logo lifts out of it.</p></div></li>
+            <li><div><b>A bubble that holds still</b><p>“messages” fixes its width before the ticker starts, so the line never reflows while words scroll through it.</p></div></li>
+            <li><div><b>Typing that sounds typed</b><p>The ticker’s keys land at random gaps of 55 to 145 milliseconds, with a pause of 240 more about 1 time in 8.</p></div></li>
+            <li><div><b>A blank that keeps up</b><p>The campus field is never narrower than 14 characters, and stays 1 character ahead of what you type.</p></div></li>
+            <li><div><b>The same 11</b><p>Emails throws 11 envelopes: the number of unread emails in the brief’s Tuesday morning.</p></div></li>
+            <li><div><b>No repeats</b><p>When “opportunities” is open, the end of the sentence that would mention people again hides itself.</p></div></li>
+            <li><div><b>Only once</b><p>The messages pulse on a phone and the “has sound” hint are each shown once, then remembered.</p></div></li>
+          </ul>
+        </div>
         </section>
 
         <!-- ============================== MOTION ============================== -->
         <section data-track="motion" data-name="Motion">
+        <section class="g s" id="clock" aria-labelledby="clock-h">
+          <p class="num">08</p>
+          <h2 id="clock-h">Every animation, on one clock</h2>
+          <div class="col">
+            <p>For a letter, the page moves a lot: 7 blocks rising in, a light changing, icons fanning out, notes falling, a counter rolling, a lamp swinging. It stays calm because all of it follows a few rules. Things that settle use one curve. Only things that fly out of the letter overshoot. Leaving is always quicker than arriving. And anything that follows the pointer trails it rather than jumping to it.</p>
+            <p>The chart has every animation on the page drawn to the same scale, with its real duration and its real curve. Press Play to run them together, or point at a row for its numbers.</p>
+          </div>
+
+          <figure class="stage ms-fig" id="ms-fig">
+            <div class="ms-wrap"><svg class="ms-svg" role="img" aria-label="Every animation on the page on one time axis, from 0 to 4 seconds, each bar drawn with its own easing curve"></svg></div>
+            <div class="stage-bar">
+              <p class="ms-say" aria-live="polite" data-ms-say>Point at a row for its numbers.</p>
+              <button type="button" class="link-btn" data-ms-play>Play</button>
+            </div>
+            <figcaption><b>Fig. 13</b> The page’s motion sheet. Each bar starts at its delay and lasts its duration; the line inside is its easing curve, and a curve that pokes out of its bar overshoots. Grey bars are the other members of a stagger or a pair; shaded bands are the window a random timing can land in.</figcaption>
+          </figure>
+
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><svg class="mini" data-mini="house" role="img" aria-label="The house curve, cubic-bezier 0.16, 1, 0.3, 1, against the browser's default ease"></svg></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>1 curve for everything that settles</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>cubic-bezier(0.16, 1, 0.3, 1) for the light (1.1s), the letter rising in (0.9s), the overload words (0.7s) and the menu (0.22s).</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The browser’s default ease.</s></dd></div>
+                  <div><dt>Why</dt><dd>It covers 90% of the distance in the first third of the time, then settles slowly, like paper landing. One curve makes 4 different speeds feel like one page.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><img class="shot" src="media/cohort/fx-apps.webp" width="840" height="560" loading="lazy" alt="App icons overshooting into place on an arc above the word Apps" /></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Overshoot is for toys</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>back.out, a curve that overshoots and settles, only on things that fly out of the letter: icons and dates at 1.8, faces and notes at 1.7.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Springy text.</s></dd></div>
+                  <div><dt>Why</dt><dd>The bounce says “this is a toy”. The letter itself never wobbles.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><svg class="mini" data-mini="leave" role="img" aria-label="Arriving and leaving drawn to scale: the fan opens in 0.5 seconds and closes in 0.28; the greeting leaves in 0.14 and arrives in 0.2"></svg></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Leaving is quicker than arriving</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The fan opens in 0.5s and closes in 0.28s. The greeting leaves in 0.14s and arrives in 0.2s. A reveal fades in over 85% of its height tween and out over 70%.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The same time in and out.</s></dd></div>
+                  <div><dt>Why</dt><dd>Once you’ve moved on, the page shouldn’t make you wait for it.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><svg class="mini" data-mini="follow" role="img" aria-label="A jumpy pointer drawn as steps, and the logo following it smoothly with a 0.5 second power3.out tween restarted on every move"></svg></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>Trail the pointer, don’t snap to it</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Things that follow the pointer restart a short tween on every move: the Cohort logo in 0.5s, the button in 0.45s, the phone’s tilt in 1.1s, all on power3.out.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Setting the position directly on every mouse move.</s></dd></div>
+                  <div><dt>Why</dt><dd>A short tween smooths out a shaky hand, so things trail you instead of jittering after you.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><img class="shot shot--small" src="media/cohort/ui-menu.webp" width="640" height="680" loading="lazy" alt="The Change the light menu at night: Auto, Morning, Day, Evening, Night with a tick, and Particles" /></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>The clock decides, you can overrule it</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Auto by default, from your clock. A menu with Auto, the 4 lights and a particles switch, plus the lamp. Your choice is remembered, and Auto checks the time again every 60 seconds.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A light and dark toggle.</s></dd></div>
+                  <div><dt>Why</dt><dd>The light is part of the letter: it’s written for the hour you’re reading it. A toggle would turn it into a setting.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><img class="shot" src="media/cohort/light-night.webp" width="1120" height="700" loading="lazy" alt="The letter at night on black paper with stars" /></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>No flash on load</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The first paint happens in the right light with every transition off. The 1.1 second change only switches on after.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Loading in one light and fading to yours.</s></dd></div>
+                  <div><dt>Why</dt><dd>Someone opening the page at midnight should never see a flash of daylight.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><img class="shot" src="media/cohort/light-morning.webp" width="1120" height="700" loading="lazy" alt="The letter in the morning light, on warm sand paper with visible grain" /></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>Grain to suit the light</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A fractal-noise grain over the page at 6% in the morning, 4% by day, 5.5% in the evening and 3.5% at night, shifting twice a second.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>One grain for every light.</s></dd></div>
+                  <div><dt>Why</dt><dd>Warm light shows the texture of paper. At night the same grain would read as dirt on the screen.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section class="g s" id="light" aria-labelledby="light-h">
-          <p class="num">06</p>
+          <p class="num">09</p>
           <h2 id="light-h">The light follows your clock</h2>
           <div class="col">
+            <p>The brief asked for colour driven by scroll: near black, a blue panel wiping up at “not anymore”, then dark again. With 4 paragraphs there was almost nothing to scroll through, so I tied the light to the time instead. That was the first version that worked: the same letter, lit for when you’re reading it.</p>
             <p>The page reads your clock and picks one of 4 times of day: morning from 5am, day from 10am, evening from 5pm and night from 9pm. Each one is a set of colour variables on the html element, so changing one attribute re-themes the paper, the ink, the chips and the particles together, over 1.1 seconds.</p>
-            <p>The lamp in the top corner changes it by hand. It's an SVG pendulum: a shade, a cord drawn as one curve, and a ball on the end. Click the ball and the bulb switches on, with a click made from noise. Drag it down more than 26 units and let go, and the page moves to the next time of day and throws 28 sparks.</p>
-            <p>The lamp below runs the site's code with its numbers. Pull it and this page changes with it.</p>
+            <p>The lamp in the top corner changes it by hand. It’s an SVG pendulum: a shade, a cord drawn as one curve, and a ball on the end. Click the ball and the bulb switches on, with a click made from noise. Drag it down more than 26 units and let go, and the page moves to the next time of day and throws 28 sparks.</p>
+            <p>The lamp below runs the site’s code with its numbers. Pull it and this page changes with it.</p>
           </div>
 
           <figure class="stage lamp-fig" id="lamp-fig">
@@ -362,16 +773,42 @@
               <div class="clock-bar"></div>
               <ol class="clock-labels"></ol>
             </div>
-            <figcaption id="lamp-cap"><b>Fig. 6</b> The lamp, ported with its own constants. Click the ball to switch the bulb, swing it to draw the curve, or pull it below the line and let go to change this page's time of day. The strip is your 24 hours, split the way the site splits them.</figcaption>
+            <figcaption id="lamp-cap"><b>Fig. 14</b> The lamp, ported with its own constants. Click the ball to switch the bulb, swing it to draw the curve, or pull it below the line and let go to change this page’s time of day. The strip is your 24 hours, split the way the site splits them.</figcaption>
           </figure>
           <p class="note"><b>The swing.</b> With gravity at 220 and a cord 45 units long, a full swing takes about <span class="n">2.9</span> seconds. Damping of <span class="n">0.984</span> a frame makes each swing about half as wide as the one before.</p>
+
+          <figure class="fig lights-fig">
+            <ul class="lights-grid">
+              <li><img src="media/cohort/light-morning.webp" width="1120" height="700" loading="lazy" alt="The letter in the morning light" /><p><b>Morning</b> Good morning</p></li>
+              <li><img src="media/cohort/light-day.webp" width="1120" height="700" loading="lazy" alt="The letter in daylight" /><p><b>Day</b> Good day</p></li>
+              <li><img src="media/cohort/light-evening.webp" width="1120" height="700" loading="lazy" alt="The letter in the evening light" /><p><b>Evening</b> Good evening</p></li>
+              <li><img src="media/cohort/light-night.webp" width="1120" height="700" loading="lazy" alt="The letter at night" /><p><b>Night</b> Good night</p></li>
+            </ul>
+            <div class="lt-wrap">
+              <table class="lt">
+                <thead><tr><th scope="col"></th><th scope="col">Morning</th><th scope="col">Day</th><th scope="col">Evening</th><th scope="col">Night</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Hours</th><td>5 to 10</td><td>10 to 17</td><td>17 to 21</td><td>21 to 5</td></tr>
+                  <tr><th scope="row">Paper</th><td><i class="sq" style="background:#E0C0A0"></i>#E0C0A0</td><td><i class="sq" style="background:#EDE8DC"></i>#EDE8DC</td><td><i class="sq" style="background:#1C0A02"></i>#1C0A02</td><td><i class="sq" style="background:#090909"></i>#090909</td></tr>
+                  <tr><th scope="row">Ink</th><td><i class="sq" style="background:#2A1508"></i>#2A1508</td><td><i class="sq" style="background:#1A1A14"></i>#1A1A14</td><td><i class="sq" style="background:#F0C87A"></i>#F0C87A</td><td><i class="sq" style="background:#F0EDE8"></i>#F0EDE8</td></tr>
+                  <tr><th scope="row">Accent</th><td><i class="sq" style="background:#C2410C"></i>#C2410C</td><td><i class="sq" style="background:#2D5BE3"></i>#2D5BE3</td><td><i class="sq" style="background:#D2560A"></i>#D2560A</td><td><i class="sq" style="background:#1C34F5"></i>#1C34F5</td></tr>
+                  <tr><th scope="row">Lamp</th><td><i class="sq" style="background:#FFE8A0"></i>#FFE8A0</td><td><i class="sq" style="background:#FFFAE8"></i>#FFFAE8</td><td><i class="sq" style="background:#FF9A3C"></i>#FF9A3C</td><td><i class="sq" style="background:#FFE0A0"></i>#FFE0A0</td></tr>
+                  <tr><th scope="row">Light cone</th><td>0.7</td><td>0.5</td><td>0.9</td><td>0.35</td></tr>
+                  <tr><th scope="row">Grain</th><td>6%</td><td>4%</td><td>5.5%</td><td>3.5%</td></tr>
+                  <tr><th scope="row">Particles</th><td>11 dust motes</td><td>11 dust motes</td><td>8 embers</td><td>72 stars</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption><b>Fig. 15</b> The 4 lights on trycohort.xyz at 1440px, and the values each one sets. The messages bubble takes the accent by day and at night, and the chip colours in the morning and evening, where blue would fight the warm paper.</figcaption>
+          </figure>
         </section>
+
         <section class="g s" id="burn-s" aria-labelledby="burn-h">
-          <p class="num">07</p>
+          <p class="num">10</p>
           <h2 id="burn-h">The phone burns in</h2>
           <div class="col">
-            <p>The site opens on the line "the social layer for student life." and the phone in Fig. 1. It doesn't fade in. A WebGL shader compares every pixel with a field of noise. As a threshold climbs, pixels whose noise is under it are drawn and the rest are thrown away. The pixels just under the threshold, a band 0.055 wide, are tinted from pale gold to deep copper, so the edge looks like paper catching.</p>
-            <p>The noise is tilted by 0.3 from top to bottom, so the bottom of the phone comes through first. The threshold closes 1.6% of the remaining distance every frame, so it moves fast at the start and slows as it arrives. Once the phone is there, it tilts toward your mouse: up to 9 degrees sideways and 5 up or down.</p>
+            <p>The site opens on the line “the social layer for student life.” and the phone in Fig. 1. It doesn’t fade in. A WebGL shader compares every pixel with a field of noise. As a threshold climbs, pixels whose noise is under it are drawn and the rest are thrown away. The pixels just under the threshold, a band 0.055 wide, are tinted from pale gold to deep copper, so the edge looks like paper catching.</p>
+            <p>The noise is tilted by 0.3 from top to bottom, so the bottom of the phone comes through first. The threshold closes 1.6% of the remaining distance every frame, so it moves fast at the start and slows as it arrives. It starts when 12% of the phone is on screen, and if the browser has no WebGL, the picture is simply drawn. Once the phone is there, it tilts toward your mouse: up to 9 degrees sideways and 5 up or down, over 1.1 seconds.</p>
           </div>
 
           <figure class="stage noise-fig" id="noise-fig">
@@ -394,16 +831,17 @@
               <label class="scrub"><span>Threshold</span><input type="range" min="-350" max="1150" step="1" value="400" data-nz-prog aria-label="Threshold, uProg" /><output data-nz-prog-out>0.40</output></label>
               <button type="button" class="link-btn" data-nz-play>Play the lerp</button>
             </div>
-            <figcaption><b>Fig. 7</b> The shader's noise function, worked out on the CPU so you can see inside it. Drag on the field to pick a row, then move the threshold. Graphics cards round differently, so the pattern isn't Fig. 1's, but the rule is the same.</figcaption>
+            <figcaption><b>Fig. 16</b> The shader’s noise function, worked out on the CPU so you can see inside it. Drag on the field to pick a row, then move the threshold. Graphics cards round differently, so the pattern isn’t Fig. 1’s, but the rule is the same.</figcaption>
           </figure>
           <p class="note"><b>The rule, in one line.</b> <code>if (n &gt; prog) discard;</code> Everything else in the shader is the colour of the edge.</p>
         </section>
+
         <section class="g s" id="sky" aria-labelledby="sky-h">
-          <p class="num">08</p>
+          <p class="num">11</p>
           <h2 id="sky-h">Stars, embers and dust</h2>
           <div class="col">
-            <p>Behind the letter is a single canvas. At night it draws 72 stars that twinkle at their own speeds, leaves sparks behind your cursor, and now and then sends a shooting star across the top of the screen. In the evening it switches to 8 embers drifting up. In the morning and the day, 11 specks of dust. In daylight hours it also lays faint bands of light across the page, tilted by the real time.</p>
-            <p>The shooting star isn't on a fixed beat. Each time one launches, the next is set for 15 seconds plus a random share of 20 more, so you can't predict it, but you never wait more than 35 seconds.</p>
+            <p>Behind the letter is a single canvas. At night it draws 72 stars that twinkle at their own speeds, leaves sparks behind your cursor, and now and then sends a shooting star across the top of the screen. In the evening it switches to 8 embers drifting up. In the morning and the day, 11 specks of dust.</p>
+            <p>The shooting star isn’t on a fixed beat. Each time one launches, the next is set for 15 seconds plus a random share of 20 more, so you can’t predict it, but you never wait more than 35 seconds.</p>
           </div>
 
           <figure class="stage sky-fig" id="sky-fig">
@@ -427,19 +865,85 @@
               </ul>
               <span class="ctl"><button type="button" class="link-btn" data-sky-shoot>Launch one now</button><button type="button" class="link-btn" data-sky-night>Turn this page to night</button></span>
             </div>
-            <figcaption><b>Fig. 8</b> The site's ambient layer, rebuilt with its numbers. Pick a layer, and point at the sky to leave a trail. The stars are drawn in this page's ink, so they're dark by day. The line under them is the shooting star schedule: each tick is a star, each bracket the window the next one falls in. Embers and dust also trace their last 4 seconds of path, which the site doesn't.</figcaption>
+            <figcaption><b>Fig. 17</b> The site’s ambient layer, rebuilt with its numbers. Pick a layer, and point at the sky to leave a trail. The stars are drawn in this page’s ink, so they’re dark by day. The line under them is the shooting star schedule: each tick is a star, each bracket the window the next one falls in. Embers and dust also trace their last 4 seconds of path, which the site doesn’t.</figcaption>
+          </figure>
+
+          <figure class="fig fig--c star-fig">
+            <img class="shot" src="media/cohort/sky-star.webp" width="880" height="400" loading="lazy" alt="A shooting star crossing the black sky at the top of trycohort.xyz, under the line the social layer for student life" />
+            <figcaption><b>Fig. 18</b> A shooting star on the live site, caught under the title at 11:10pm.</figcaption>
+          </figure>
+
+          <h3 class="sub">Sunlight, by the hour</h3>
+          <div class="col">
+            <p>In daylight the page also lays 5 faint bands of light across itself, tilted by the real time. The sun’s height is worked out as 90 degrees minus 11 for every hour from noon. The bands lean 45 degrees for every 6 hours from noon, to the right in the morning and to the left in the afternoon, and their strength is 4.2% (5.5% in the evening light) times 1 minus the sun’s height over 90 to the power 0.6.</p>
+            <p>So the bands are strongest when the sun is low and fade to nothing around noon, from about 10:45 to 13:15. They start at 5:30 and stop once the sun is lower than 8 degrees, at about 7:27pm. They’re always drawn, even with particles switched off, because they’re part of the light.</p>
+          </div>
+
+          <figure class="stage sun-fig" id="sun-fig">
+            <div class="sun-row">
+              <div class="sun-page"><svg class="sun-svg" role="img" aria-label="A page with the 5 sun bands drawn on it at the chosen hour, with their strength multiplied so they can be seen"></svg></div>
+              <div class="sun-plot"><svg class="sun-chart" role="img" aria-label="The sun's height and the bands' strength across the day, from 5am to 9pm"></svg></div>
+            </div>
+            <div class="stage-bar">
+              <label class="scrub"><span>Time</span><input type="range" min="300" max="1260" step="5" value="510" data-sun-t aria-label="Time of day" /><output data-sun-t-out>08:30</output></label>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs tabs--small" role="group" aria-label="Colour of the light">
+                <button type="button" data-sun-v="morning" aria-pressed="true">Morning</button>
+                <button type="button" data-sun-v="day" aria-pressed="false">Day</button>
+                <button type="button" data-sun-v="evening" aria-pressed="false">Evening</button>
+              </div>
+              <ul class="readout">
+                <li>elevation <b data-sun-r="e">51.5°</b></li>
+                <li>tilt <b data-sun-r="t">26.3°</b></li>
+                <li>opacity <b data-sun-r="o">0.0120</b></li>
+                <li>shown <b>× 20</b></li>
+              </ul>
+            </div>
+            <figcaption><b>Fig. 19</b> The sun bands, with the site’s maths. Drag the time; the colour follows the light that hour falls in, or pick one. On the site they’re faint enough to read as texture, so here they’re drawn 20 times stronger, as flat bands: the dashed lines mark each band’s full width.</figcaption>
           </figure>
         </section>
+
+        <section class="g s" id="reduced" aria-labelledby="reduced-h">
+          <p class="num">12</p>
+          <h2 id="reduced-h">Reduced motion</h2>
+          <div class="col">
+            <p>If your system asks for less motion, the page shows everything at once. The letter is there on arrival, with no rise, and the form doesn’t fade up. Every reveal is open, inline, so there’s nothing to press to read it.</p>
+            <p>The things that fly out of the letter are switched off: the app icons, the lifting logo, the faces, the sticky notes and the emoji. So are the scatter words, the magnetic button, the phone’s tilt, the messages pulse and the grain. The greeting still changes language, but swaps instead of sliding. The light still follows your clock.</p>
+          </div>
+
+          <figure class="fig rm-fig">
+            <div class="pair rm-pair">
+              <div><p class="rm-l">Normal</p><img class="shot" src="media/cohort/rm-normal.webp" width="1000" height="1162" loading="lazy" alt="The letter with its chips closed, in daylight" /></div>
+              <div><p class="rm-l">Reduced motion</p><img class="shot" src="media/cohort/rm-reduced.webp" width="1000" height="1162" loading="lazy" alt="The same letter with every reveal open inline" /></div>
+            </div>
+            <figcaption><b>Fig. 20</b> The top of trycohort.xyz in daylight, with and without reduced motion. On the right, “best years”, “overwhelming” and “Cohort” are already open, and the page is longer for it.</figcaption>
+          </figure>
+        </section>
+
+        <div class="g s s--small">
+          <h2>The small things</h2>
+          <ul class="rows">
+            <li><div><b>Always ends visible</b><p>The entrance is pure CSS, so the letter always ends up on screen even if a script never loads.</p></div></li>
+            <li><div><b>A lamp that asks to be touched</b><p>It sways a little on its own, and gives one bigger swing 1.2 seconds after the page loads, so you notice it.</p></div></li>
+            <li><div><b>A cord with weight</b><p>The cord bows against the swing, by 16 times the shade’s speed, so it reads as a cord and not a stick.</p></div></li>
+            <li><div><b>Drag or click</b><p>A press on the ball only counts as a click if it moved less than 7 units, so a pull never flips the bulb by accident.</p></div></li>
+            <li><div><b>Sparks behind you</b><p>At night, moving the pointer leaves sparks: 28% of moves drop one.</p></div></li>
+            <li><div><b>The browser bar too</b><p>The theme colour follows the light, so on a phone the browser’s own bar changes with the page.</p></div></li>
+            <li><div><b>A quick menu</b><p>The light menu opens in 0.22 seconds on the house curve and puts a tick by your choice.</p></div></li>
+          </ul>
+        </div>
         </section>
 
         <!-- ============================== SOUND ============================== -->
         <section data-track="sound" data-name="Sound">
         <section class="g s" id="sound" aria-labelledby="sound-h">
-          <p class="num">09</p>
+          <p class="num">13</p>
           <h2 id="sound-h">Sounds with no files</h2>
           <div class="col">
             <p>Every sound on the page is made in the browser with Web Audio. There are no audio files. The everyday ones, hover, tick and pop, are 1 or 2 short sine tones. The Cohort chord is 5 notes, C E G C E, each with a quiet octave above it, and a high G at the end.</p>
-            <p>The keyboard clicks behind "messages" are bursts of filtered noise with a low thump under them, fired at random gaps of 55 to 145 milliseconds, with a longer pause about 1 time in 8. The lamp's switch is the same trick: a 28 millisecond crack of noise around 1,900 hertz, a low thud, and when it turns on, a 120 hertz hum that dies away in 0.2 seconds.</p>
+            <p>The keyboard clicks behind “messages” are bursts of filtered noise with a low thump under them, fired at random gaps of 55 to 145 milliseconds, with a longer pause about 1 time in 8. The lamp’s switch is the same trick: a 28 millisecond crack of noise around 1,900 hertz, a low thud, and when it turns on, a 120 hertz hum that dies away in 0.2 seconds.</p>
+            <p>The brief didn’t ask for sound. I added it because the page is full of small objects, chips, a lamp, a keyboard inside a bubble, and objects make a noise when you touch them. All of it is quiet, and none of it plays until you’ve clicked or pressed a key.</p>
           </div>
 
           <figure class="stage sound-fig" id="sound-fig">
@@ -460,18 +964,156 @@
               <svg class="sound-svg" role="img" aria-label="The last sound played, drawn as notes and noise bursts against time and pitch"></svg>
             </div>
             <div class="stage-bar"><p class="sound-say" aria-live="polite">Press a sound. Nothing plays until you do.</p></div>
-            <figcaption><b>Fig. 9</b> The page's whole sound kit, each note drawn where it falls in time and pitch. Press a sound to play it and draw it. Turn your volume down first.</figcaption>
+            <figcaption><b>Fig. 21</b> The page’s whole sound kit, each note drawn where it falls in time and pitch. Press a sound to play it and draw it. Turn your volume down first.</figcaption>
+          </figure>
+
+          <h3 class="sub">What plays when</h3>
+          <table class="ba snd-table">
+            <thead><tr><th scope="col">Sound</th><th scope="col">When</th><th scope="col">Made from</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">hover</th><td>Pointing at a chip, opening the app fan</td><td>900Hz sine, 40ms, gain 0.028</td></tr>
+              <tr><th scope="row">tick</th><td>Closing a chip, clicking the greeting, Deadlines, Emails, Calendars, a mistyped email</td><td>680Hz, then 500Hz 50ms later</td></tr>
+              <tr><th scope="row">pop</th><td>Opening a chip, Group chats, the campus wink, a pull on the lamp</td><td>780Hz, then 1,020Hz 60ms later</td></tr>
+              <tr><th scope="row">party</th><td>“best years”, friends, roommates</td><td>C5 E5 G5 C6, 80ms apart</td></tr>
+              <tr><th scope="row">Cohort</th><td>Pointing at the Cohort chip</td><td>C E G C E with octaves, then a high G</td></tr>
+              <tr><th scope="row">key</th><td>Each step of the messages ticker</td><td>Bandpassed noise and a low sine thock</td></tr>
+              <tr><th scope="row">light on / off</th><td>Clicking the lamp’s ball</td><td>A noise crack, a thud, and a hum for on</td></tr>
+              <tr><th scope="row">joined</th><td>A sign-up that worked</td><td>C E G C E rising over 0.46s, 0.55s each</td></tr>
+            </tbody>
+          </table>
+
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><svg class="mini mini--roll" data-roll="pop" role="img" aria-label="The pop sound drawn as 2 notes: 780 hertz, then 1,020 hertz 60 milliseconds later"></svg></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>Made, not recorded</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Oscillators and noise, built in the page, with every pitch, length and volume written as a number.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Recorded sound effects.</s></dd></div>
+                  <div><dt>Why</dt><dd>Nothing to download and nothing to fail to load, and every sound can be tuned against the others by changing one number.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><svg class="mini mini--roll" data-roll="on" role="img" aria-label="The light switch drawn as a burst of noise, a low thud and a fading hum"></svg></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Tones for words, noise for things</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Sine tones for the letter’s words, filtered noise for the objects: the keyboard and the light switch.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Beeps for everything.</s></dd></div>
+                  <div><dt>Why</dt><dd>A word opening can sound musical. A key or a switch should sound like a key or a switch.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot dec-shot--stack"><svg class="mini mini--roll" data-roll="heaven" role="img" aria-label="The Cohort chord: C E G C E with octaves and a high G"></svg><svg class="mini mini--roll" data-roll="joined" role="img" aria-label="The joined chord: the same 5 notes, C E G C E, rising"></svg></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Joining sounds like the name</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>One chord for Cohort, C E G C E. The sign-up climbs the same 5 notes, louder and slower.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A generic success chime.</s></dd></div>
+                  <div><dt>Why</dt><dd>By the time you join you’ve heard Cohort’s chord. Hearing it again tells you who you just signed up for.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><svg class="mini" data-mini="vol" role="img" aria-label="The loudest note of each tone-based sound: hover 0.028, Cohort 0.045, joined 0.06, tick 0.07, pop and party 0.09"></svg></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>The commonest sound is the quietest</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Hover at a gain of 0.028 for 40 milliseconds. The chords that only play now and then sit at 0.045 to 0.09.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Every sound at one volume.</s></dd></div>
+                  <div><dt>Why</dt><dd>You hear hover every time you move across the letter. It has to be the sound you stop noticing.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><svg class="mini" data-mini="keys" role="img" aria-label="8 key clicks, each with a different filter pitch, length and gap"></svg></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>No 2 keys alike</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Every key picks its own filter between 2,400 and 3,800 hertz, its own speed, a length of 22 to 34 milliseconds and a thock between 95 and 140 hertz.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>One click, repeated.</s></dd></div>
+                  <div><dt>Why</dt><dd>A repeated sample sounds like a machine. Small differences sound like someone typing.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot dec-shot--stack"><svg class="mini mini--roll" data-roll="on" role="img" aria-label="Light on: a crack, a 95 hertz thud and a 120 hertz hum"></svg><svg class="mini mini--roll" data-roll="off" role="img" aria-label="Light off: a quieter crack and a 75 hertz thud, with no hum"></svg></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>On and off sound different</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>On is a crack at 0.85, a 95 hertz thud and a 120 hertz hum. Off is a crack at 0.7 and a 75 hertz thud, with no hum.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The same click both ways.</s></dd></div>
+                  <div><dt>Why</dt><dd>A real switch does. You can tell which way it went with your eyes shut.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><img class="shot shot--small" src="media/cohort/ui-hint.webp" width="580" height="160" loading="lazy" alt="A faint has sound hint with a speaker icon above the clock" /></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>A hint, once</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>“has sound” in tiny capitals above the clock, at 35% strength, once, 4 seconds into your first visit.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A speaker button in the corner, or sound that starts on its own.</s></dd></div>
+                  <div><dt>Why</dt><dd>Browsers keep audio locked until your first click, so nothing ever plays uninvited. The hint only tells you there’s something to find.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="sub">The first draft</h3>
+          <div class="col">
+            <p>2 more phrases made sounds in the first draft: “has your back” gave the hover note as it nudged sideways, and “the noise” ticked as it glitched. They left the letter with their copy, and the rule stuck. A sound belongs to a word or an object you touched, and nothing on the page makes a sound on its own: the greeting changes every 5 seconds in silence, and only ticks when you click it.</p>
+          </div>
+
+          <figure class="stage hint-fig" id="hint-fig">
+            <div class="stage-canvas hint-stage">
+              <div class="hint-mock" aria-hidden="true">
+                <span class="hint-el" data-hint-el><svg viewBox="0 0 14 14" width="10" height="10" fill="currentColor"><path d="M7 1L3.5 4H1v6h2.5L7 13V1zm3.3 2.2a5 5 0 010 7.6M9 4.6a3 3 0 010 4.8"/></svg>has sound</span>
+                <span class="hint-clock">01:40 PM <span>Good day</span> ⌄</span>
+              </div>
+            </div>
+            <svg class="hint-svg" role="img" aria-label="The hint's opacity over time: nothing for 4 seconds, up to 0.35 over 0.6 seconds, held until 7.2 seconds, back to 0 by 7.8, then stored so it never shows again at 7.9"></svg>
+            <div class="stage-bar">
+              <ul class="readout">
+                <li>t <b data-hint-r="t">5.0s</b></li>
+                <li>opacity <b data-hint-r="o">0.35</b></li>
+                <li>stored <b data-hint-r="s">no</b></li>
+              </ul>
+              <button type="button" class="link-btn" data-hint-play>Play the first visit</button>
+            </div>
+            <figcaption><b>Fig. 22</b> The “has sound” hint, rebuilt at 2 times its size with its real timing: 4 seconds of nothing, a 0.6 second fade to 35%, 3.2 seconds on screen, a fade out, and then it’s remembered so it never shows again.</figcaption>
           </figure>
         </section>
+
+        <div class="g s s--small">
+          <h2>The small things</h2>
+          <ul class="rows">
+            <li><div><b>No click at the start</b><p>Every tone rises over 8 milliseconds instead of starting at full volume, then falls away exponentially to silence.</p></div></li>
+            <li><div><b>Silent by default</b><p>The odometer rolls without a sound, and the greeting’s own changes are silent. Only what you touch makes a noise.</p></div></li>
+            <li><div><b>A hum that doesn’t linger</b><p>The lamp’s hum reaches its peak in 50 milliseconds and is gone by 220.</p></div></li>
+            <li><div><b>A thud with a body</b><p>The switch’s thud is 50 milliseconds of a 95 or 75 hertz sine that dies away fast, under the crack.</p></div></li>
+            <li><div><b>Waits for you</b><p>Browsers keep audio locked until the first click or key press. The page waits for it rather than asking.</p></div></li>
+          </ul>
+        </div>
         </section>
 
         </div>
 
         <section class="g s end" id="end" aria-labelledby="end-h">
-          <p class="num">10</p>
+          <p class="num">14</p>
           <h2 id="end-h">Conclusion</h2>
           <div class="col">
-            <p>Most waitlist pages try to explain the product. This one couldn't, so it did the more useful thing: it described a feeling every student already has, in 4 paragraphs, and let anyone who wanted more open the words for it. Everything else on the page, the times of day, the lamp, the sounds, is there so it feels like it was written by a person.</p>
+            <p>Most waitlist pages try to explain the product. This one couldn’t, so it described a feeling every student already has, in 4 paragraphs, and let anyone who wanted more open the words for it. 2,083 students left their email before launch.</p>
+            <p>Everything else on the page, the times of day, the lamp, the sounds, is there so it reads like it was written by a person, at the hour you’re reading it.</p>
           </div>
           <div class="actions"><a class="button" href="https://www.trycohort.xyz/" target="_blank" rel="noopener">Open Cohort</a></div>
         </section>
@@ -496,6 +1138,6 @@
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
-  <script type="module" src="cohort/page.js"></script>
+  <script type="module" src="cohort/page.js?v=4"></script>
 </body>
 </html>

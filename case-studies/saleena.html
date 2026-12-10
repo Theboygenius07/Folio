@@ -11,8 +11,9 @@
   <meta property="og:title" content="Making Saleena: a page in 3 languages" />
   <link rel="icon" href="../images/saleena-logo.png" type="image/png" />
   <link rel="stylesheet" href="study.css?v=20261209" />
+  <link rel="stylesheet" href="/case-studies/kit.css?v=3" />
   <link rel="stylesheet" href="/assets/island.css?v=4" />
-  <link rel="stylesheet" href="saleena/page.css" />
+  <link rel="stylesheet" href="saleena/page.css?v=3" />
 </head>
 <body style="--tint:#ff5279; --tint-ink:#c42a55">
   <div class="page">
@@ -37,10 +38,12 @@
         <!-- ============================== TL;DR ============================== -->
         <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
-          <div><dt>The problem</dt><dd>A page for a single reader, about distance.</dd></div>
-          <div><dt>How I framed it</dt><dd>A gift doesn&rsquo;t need to explain itself to anyone but the person it&rsquo;s for.</dd></div>
-          <div><dt>The call</dt><dd>Laptop only. I ruled out <span class="cut">a squeezed phone layout</span>. Under 1,024 px, a phone gets a short note in 3 languages instead, and the page itself is made for one screen.</dd></div>
-          <div><dt>The numbers</dt><dd><span class="n">9</span> drawings and photos that each open a card in 220 ms. The note&rsquo;s <span class="n">24</span> words land in 1.275 seconds, 0.025 s apart. On a laptop, the page is 13,213 px tall.</dd></div>
+          <div><dt>What it is</dt><dd>A one-page website I designed and built in Framer as a gift for one person, Saleena. It&rsquo;s a single long scroll on white: headlines in a pixel face, drawings scattered around the words, and a run of photographs in the middle. Some of the drawings open a short card when you point at them.</dd></div>
+          <div><dt>The problem</dt><dd>A page for a single reader, about distance: how far apart you can be from someone, and how little that changes. It had to feel made by hand, and it had to speak her languages. The headline is German, the line under it is Nepali, and the long middle is English.</dd></div>
+          <div><dt>How I framed it</dt><dd>A gift doesn&rsquo;t need to explain itself to anyone but the person it&rsquo;s for. So nothing on the page says &ldquo;click here&rdquo;, and nothing labels which drawings open. You find them by pointing.</dd></div>
+          <div><dt>The call</dt><dd>Laptop only. I ruled out <span class="cut">a squeezed phone layout</span>. The drawings are placed by hand around the words at 5 laptop widths, and none of that arrangement survives a 390 pixel screen. Under 1,024 px, a phone gets a short note in 3 languages instead.</dd></div>
+          <div><dt>What I made</dt><dd>The design: the layout at 5 widths, the type, the colours and the card. The build in Framer, with 5 custom React components on top of it: the card that rises out of a drawing (in 2 versions, one of which spins), the photo effect, the language switch and a scrolling image. And the motion: drawings that land when the page opens, 20 things that move with the scroll and 6 loops.</dd></div>
+          <div><dt>The numbers</dt><dd><span class="n">9</span> drawings and photos that each open a card in 220 ms. <span class="n">3</span> languages on <span class="n">1</span> page, <span class="n">13,213</span> px tall on a laptop. The phone note&rsquo;s <span class="n">24</span> English words land in 1.275 seconds, 0.025 s apart.</dd></div>
         </dl>
         <!-- Fig. 1: the drawings that open, rebuilt from the reveal component -->
         <figure class="stage sl-hero" data-mode="published">
@@ -92,14 +95,18 @@
             <li>card <b>220 ms</b> ease, 8 px → 0, opacity 0 → 1</li>
             <li>open <b data-r="open">none</b></li>
           </ul>
-          <figcaption><b>Fig. 1</b> <span>The 8 drawings from the page that open a card, rebuilt here with the original's numbers. <span class="hover-only">Point at one and its card rises; leave and it drops.</span><span class="touch-only">Tap one and its card rises; tap it again to put it away.</span> On the page, the record is the one that turns. The captions here are placeholders; the real ones stay on her page.</span></figcaption>
+          <figcaption><b>Fig. 1</b> <span>The 8 drawings from the page that open a card, rebuilt here with the original&rsquo;s numbers. <span class="hover-only">Point at one and its card rises; leave and it drops.</span><span class="touch-only">Tap one and its card rises; tap it again to put it away.</span> On the page, the record is the one that turns. The captions here are placeholders; the real ones stay on her page.</span></figcaption>
         </figure>
         <section class="g s" id="intro" aria-labelledby="intro-h">
           <p class="num">01</p>
           <h2 id="intro-h">Intro</h2>
           <div class="col">
             <p>This one was made for a single reader. It was a gift, made in Framer, about distance: how far apart you can be from someone, and how little that changes.</p>
-            <p>It's a single page, on white, with a lot of room. Small drawings float around the text: a popcorn box, a flower, headphones, a record. 9 of the things on it open a card when you point at them, and a phone gets a different page altogether.</p>
+            <p>It&rsquo;s a single page, on white, with a lot of room. Small drawings float around the text: a popcorn box, an envelope, a daisy, headphones, a record. Some of them open a card when you point at them, the photographs tilt under your pointer, and a phone gets a different page altogether.</p>
+          </div>
+          <p class="sl-big" aria-label="9 things to find"><span>9</span> things on the page open a card: 8 drawings and 1 photograph. None of them is marked. You find them by pointing.</p>
+          <div class="col">
+            <p>Underneath, it&rsquo;s more engineered than it looks. The layout is set by hand at 5 laptop widths. The type never changes size; the drawings move instead. 3 languages share the page, and the phone note switches between them with its words rising one by one. And almost everything that moves runs on a spring with a number I chose.</p>
             <p>The outcome: <a href="https://saleena.framer.website/" target="_blank" rel="noopener">saleena.framer.website</a></p>
           </div>
           <div class="live" data-src="https://saleena.framer.website/" data-title="Saleena, live">
@@ -107,9 +114,9 @@
               <img src="saleena/live-poster.webp" width="1440" height="900" alt="The top of the page: the German headline in the pixel face, a pink Meet Saleena button, and drawings of popcorn, an envelope, a flower and headphones around it" loading="lazy" />
               <button class="live-go" type="button">Open the page here</button>
             </div>
-            <figcaption><b>Fig. 2</b> The live page, in place. Load it, scroll it, and point at the drawings. On a window narrower than 1,024 pixels it shows the note in section 03 instead.</figcaption>
+            <figcaption><b>Fig. 2</b> The live page, in place. Load it, scroll it, and point at the drawings. On a window narrower than 1,024 pixels it shows the note from section 06 instead.</figcaption>
           </div>
-          <p class="note"><b>Built with.</b> Framer for the page. On top of it, custom React code components: the reveal in plain CSS, the image effect and the language switch in GSAP.</p>
+          <p class="note"><b>Built with.</b> Framer for the page. On top of it, 5 custom React components: the reveal in plain CSS, the photo effect and the language switch in GSAP, and an image that moves with the scroll.</p>
         </section>
         <section class="reel sl-reel" aria-label="A 23 second recording of the page" data-chapters='[{"title":"German, then Nepali","at":0},{"title":"The record opens","at":6.2},{"title":"Drawings, opened","at":7.7},{"title":"The long read","at":10.5},{"title":"Photographs","at":13},{"title":"German again","at":19.5}]'>
           <video data-src="../videos/saleena.mp4" muted loop playsinline preload="none" poster="saleena/reel-poster.webp" aria-label="A screen recording of the Saleena page, from the German headline down through the drawings and photographs to the end"></video>
@@ -122,24 +129,263 @@
         <div class="g s s--doors">
           <p class="kick">Where to next</p>
           <h2>Pick the part you came for</h2>
-          <ul class="doors doors--2">
-            <li><a class="door" href="#languages"><span class="k">For designers</span><span class="t">Languages<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">German, Nepali and English on one page, the type that holds them, and the note a phone gets instead.</span></a></li>
-            <li><a class="door" href="#motion"><span class="k">For motion</span><span class="t">Motion<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The cards that rise out of the drawings, the record that stops for them, and the image effect's 6 modes.</span></a></li>
+          <ul class="doors">
+            <li><a class="door" href="#design"><span class="k">For designers</span><span class="t">Design<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">3 faces at 11 sizes, 2 pinks that mean &ldquo;press&rdquo;, drawings in 8 colours, and 8 decisions about a page with almost no buttons.</span></a></li>
+            <li><a class="door" href="#languages"><span class="k">For type and copy</span><span class="t">Languages<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">German, Nepali and English on one page, a pixel face with no Devanagari, and the note a phone gets instead.</span></a></li>
+            <li><a class="door" href="#motion"><span class="k">For motion</span><span class="t">Motion<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The cards, every spring and loop on the page with its real numbers, and the photo effect&rsquo;s 7 modes.</span></a></li>
           </ul>
         </div>
+        </section>
+
+        <!-- ============================== DESIGN ============================== -->
+        <section data-track="design" data-name="Design">
+        <section class="g s" id="design" aria-labelledby="design-h">
+          <p class="num">02</p>
+          <h2 id="design-h">White paper, black type, and the drawings bring the colour</h2>
+          <p class="lede">The page had to feel made by hand without looking homemade. Most of that is restraint: 3 faces, 11 sizes, 2 pinks, and everything else left to the drawings.</p>
+          <div class="col">
+            <p>It&rsquo;s one long scroll on white, 13,213 pixels on a laptop, and almost nothing on it is a box. There are no panels, no navigation and no cards until you ask for one. The words sit in the middle in black. Drawings and photographs sit around them, at their own angles, and bring every bit of colour on the page.</p>
+            <p>The constraint that shaped it was the reader. There was exactly one, on a laptop, reading once from top to bottom. That ruled out anything that helps a stranger find their way, like a menu, section links or a cookie banner, and left room for things a stranger would miss.</p>
+          </div>
+
+          <h3 class="sub">Type</h3>
+          <div class="col">
+            <p>PP NeueBit Bold does almost all the talking: every headline, the name at the top, the pill on each card and the one button. It&rsquo;s a pixel face, so it reads as something made on a screen, for a screen, and it&rsquo;s set the same way everywhere: a line height of 1.2 and, on everything but the 35 pixel lines and the pill, tracking of &minus;0.02em.</p>
+            <p>PP Neue Montreal takes over where there&rsquo;s real reading. The 193-word passage in the middle is Medium at 25 on 30. The card text is Book at 19 pixels and weight 600, tracked in like the headlines.</p>
+            <p>The sizes don&rsquo;t move. I measured all 5 laptop layouts and every block of text is the same size in each, from 1,024 pixels to 1,710 and up. The layout changes around the words instead.</p>
+          </div>
+          <figure class="stage sl-ts">
+            <div class="stage-canvas sl-ts-canvas">
+              <svg class="sl-plot sl-ts-map" role="img" aria-label="The 13,213 pixel page as a strip, with every block of the chosen size marked where it sits."></svg>
+              <div class="sl-ts-rows" role="listbox" aria-label="Type sizes">
+                <button class="sl-ts-row" type="button" role="option" aria-selected="false" data-size="143.57" data-face="bit" data-ys="10957:172" data-meta="1 line, near the end" data-lh="172.28" data-ls="−2.87"><span class="sl-ts-eg sl-f-bit" style="--fs:143.57">Biggest</span><span class="sl-ts-m"><b>143.57</b> NeueBit Bold · the German line near the end</span></button>
+                <button class="sl-ts-row" type="button" role="option" aria-selected="false" data-size="100" data-face="bit" data-ys="6139:120,7110:120,9462:120,10609:120,10774:120,11497:360,12420:120" data-meta="7 blocks" data-lh="120" data-ls="−2"><span class="sl-ts-eg sl-f-bit" style="--fs:100">Section</span><span class="sl-ts-m"><b>100</b> NeueBit Bold · section headlines and her name</span></button>
+                <button class="sl-ts-row" type="button" role="option" aria-selected="true" data-size="71" data-face="bit" data-ys="317:85" data-meta="1 line, the top" data-lh="85.2" data-ls="−1.42"><span class="sl-ts-eg sl-f-bit" style="--fs:71" lang="de">Für die süßeste</span><span class="sl-ts-m"><b>71</b> NeueBit Bold · the German headline</span></button>
+                <button class="sl-ts-row" type="button" role="option" aria-selected="false" data-size="64" data-face="bit" data-ys="1094:77" data-meta="1 line" data-lh="76.8" data-ls="−1.28"><span class="sl-ts-eg sl-f-bit" style="--fs:64">First heading</span><span class="sl-ts-m"><b>64</b> NeueBit Bold · the first English heading</span></button>
+                <button class="sl-ts-row" type="button" role="option" aria-selected="false" data-size="50" data-face="bit" data-ys="51:60" data-meta="1 line, plus the phone note" data-lh="60" data-ls="−1"><span class="sl-ts-eg sl-f-bit" style="--fs:50">Her name</span><span class="sl-ts-m"><b>50</b> NeueBit Bold · the name at the top, and the phone note</span></button>
+                <button class="sl-ts-row" type="button" role="option" aria-selected="false" data-size="35" data-face="bit" data-ys="442:168,1191:126,7248:42" data-meta="3 blocks" data-lh="42" data-ls="0"><span class="sl-ts-eg sl-f-bit" style="--fs:35">Lines under headlines</span><span class="sl-ts-m"><b>35</b> NeueBit Bold · lines under headlines, and the Nepali</span></button>
+                <button class="sl-ts-row" type="button" role="option" aria-selected="false" data-size="26" data-face="bit" data-ys="2560:31,3256:31,3583:31,3657:31,3889:31,4242:31,4678:31,5084:31,2890:31" data-hidden="1" data-meta="9 pills, hidden until opened" data-lh="normal" data-ls="0"><span class="sl-ts-eg sl-f-bit" style="--fs:26">Click to Close</span><span class="sl-ts-m"><b>26</b> NeueBit Bold · the pill on each card</span></button>
+                <button class="sl-ts-row" type="button" role="option" aria-selected="false" data-size="25" data-face="med" data-ys="5708:30,6360:540" data-meta="2 blocks, 193 words in the long one" data-lh="30" data-ls="0"><span class="sl-ts-eg sl-f-med" style="--fs:25">The long read, in a plain face</span><span class="sl-ts-m"><b>25</b> Neue Montreal Medium · the long read</span></button>
+                <button class="sl-ts-row" type="button" role="option" aria-selected="false" data-size="22" data-face="bit" data-ys="665:26" data-meta="1 button" data-lh="26.4" data-ls="−0.44"><span class="sl-ts-eg sl-f-bit" style="--fs:22">Meet Saleena</span><span class="sl-ts-m"><b>22</b> NeueBit Bold · the one button</span></button>
+                <button class="sl-ts-row" type="button" role="option" aria-selected="false" data-size="20" data-face="bit" data-ys="7080:24,9431:24" data-meta="2 kickers" data-lh="24" data-ls="−0.4"><span class="sl-ts-eg sl-f-bit" style="--fs:20">A kicker over a headline</span><span class="sl-ts-m"><b>20</b> NeueBit Bold · kickers</span></button>
+                <button class="sl-ts-row" type="button" role="option" aria-selected="false" data-size="19" data-face="book" data-ys="2612:69,2942:46,3308:46,3635:46,3709:46,3941:46,4294:23,4730:46,5136:46" data-hidden="1" data-meta="9 cards, hidden until opened" data-lh="normal" data-ls="−0.38"><span class="sl-ts-eg sl-f-book" style="--fs:19">A line about her goes here.</span><span class="sl-ts-m"><b>19</b> Neue Montreal Book, 600 · card text</span></button>
+              </div>
+            </div>
+            <ul class="readout" aria-live="off">
+              <li>size <b data-t="size">71 px</b></li>
+              <li>line <b data-t="lh">85.2 px</b></li>
+              <li>tracking <b data-t="ls">−1.42 px</b></li>
+              <li>on the page <b data-t="meta">1 line, the top</b></li>
+              <li>shown at <b data-t="k">100%</b></li>
+            </ul>
+            <figcaption><b>Fig. 3</b> <span>The page&rsquo;s 11 type sizes in its own 3 faces, each labelled with its job, and measured off the live page at 1,440 pixels. Pick one to mark every place it&rsquo;s used on the 13,213 pixel strip above; hollow marks are cards you have to open. Shown at real size where the screen allows, and scaled together where it doesn&rsquo;t, so the sizes stay true to each other.</span></figcaption>
+          </figure>
+
+          <h3 class="sub">Colour</h3>
+          <div class="col">
+            <p>The interface has 5 colours and the drawings have 8, and the 2 sets don&rsquo;t share a single one. Text is pure black on pure white, 21 to 1. The pale pink, #FFD1DC, is the pill on every card and the language switch on a phone, with #111111 on it. The stronger pink, #FF5279, is used exactly once, for Meet Saleena, with white on it at 3.1 to 1. That clears the bar for large bold text, and the label is 22 pixel bold.</p>
+            <p>The drawings are flat, hand-cut shapes with a thin dark outline. I sampled 14 of them: they come down to an orange, a yellow, a blue, an apricot, a green, a pink and a cream, and the pink in the drawings isn&rsquo;t either of the interface&rsquo;s pinks.</p>
+          </div>
+          <figure class="stage sl-col">
+            <div class="stage-canvas sl-col-canvas">
+              <div class="sl-col-ui">
+                <p class="sl-col-k">The page</p>
+                <ul class="sl-sws" aria-label="The page's colours">
+                  <li><i style="--c:#ffffff"></i><b>#FFFFFF</b><span>The page</span></li>
+                  <li><i style="--c:#000000"></i><b>#000000</b><span>All the text</span></li>
+                  <li><i style="--c:#111111"></i><b>#111111</b><span>Text on cards and pills</span></li>
+                  <li><i style="--c:#ffd1dc"></i><b>#FFD1DC</b><span>Pills, and a phone&rsquo;s page</span></li>
+                  <li><i style="--c:#ff5279"></i><b>#FF5279</b><span>Meet Saleena, once</span></li>
+                </ul>
+                <ul class="sl-pairs" aria-label="Contrast of each pairing, worked out with the WCAG formula">
+                  <li data-fg="#000000" data-bg="#ffffff"><span class="sl-pair-eg sl-f-bit">Aa</span><span>black on white</span><b></b></li>
+                  <li data-fg="#111111" data-bg="#ffd1dc"><span class="sl-pair-eg sl-f-bit">Aa</span><span>#111111 on the pill</span><b></b></li>
+                  <li data-fg="#ffffff" data-bg="#ff5279"><span class="sl-pair-eg sl-f-bit">Aa</span><span>white on the button</span><b></b></li>
+                  <li data-fg="#ff5279" data-bg="#ffffff"><span class="sl-pair-eg sl-f-bit">Aa</span><span>the button, pointed at</span><b></b></li>
+                </ul>
+              </div>
+              <div class="sl-col-ui">
+                <p class="sl-col-k">The drawings, sampled</p>
+                <div class="tabs tabs--small sl-ink-tabs" role="group" aria-label="Pick a colour from the drawings">
+                  <button type="button" aria-pressed="false" data-ink="d55816"><i style="--c:#d55816"></i>#D55816</button>
+                  <button type="button" aria-pressed="false" data-ink="fbc604"><i style="--c:#fbc604"></i>#FBC604</button>
+                  <button type="button" aria-pressed="false" data-ink="2953a7"><i style="--c:#2953a7"></i>#2953A7</button>
+                  <button type="button" aria-pressed="false" data-ink="f5ac5f"><i style="--c:#f5ac5f"></i>#F5AC5F</button>
+                  <button type="button" aria-pressed="false" data-ink="1e9a64"><i style="--c:#1e9a64"></i>#1E9A64</button>
+                  <button type="button" aria-pressed="false" data-ink="fa8cad"><i style="--c:#fa8cad"></i>#FA8CAD</button>
+                  <button type="button" aria-pressed="false" data-ink="f8f2ed"><i style="--c:#f8f2ed"></i>#F8F2ED</button>
+                  <button type="button" aria-pressed="false" data-ink="292524"><i style="--c:#292524"></i>#292524</button>
+                </div>
+                <ul class="sl-inks" aria-label="14 drawings from the page">
+                  <li data-inks="d55816"><img src="saleena/heart.webp" width="300" height="300" alt="A heart" loading="lazy" /></li>
+                  <li data-inks="1e9a64 f5ac5f 292524"><img src="saleena/plane.webp" width="300" height="300" alt="A plane" loading="lazy" /></li>
+                  <li data-inks="d55816 292524"><img src="saleena/car.webp" width="300" height="300" alt="A car" loading="lazy" /></li>
+                  <li data-inks="d55816 fa8cad f8f2ed"><img src="saleena/popcorn.webp" width="300" height="300" alt="Popcorn" loading="lazy" /></li>
+                  <li data-inks="fa8cad 2953a7"><img src="saleena/sign.webp" width="300" height="300" alt="A signpost" loading="lazy" /></li>
+                  <li data-inks="1e9a64 fa8cad 2953a7"><img src="saleena/house.webp" width="300" height="300" alt="A house" loading="lazy" /></li>
+                  <li data-inks="1e9a64 f5ac5f"><img src="saleena/envelope.webp" width="300" height="300" alt="An envelope" loading="lazy" /></li>
+                  <li data-inks="f5ac5f"><img src="saleena/croissant.png" width="404" height="404" alt="A croissant" loading="lazy" /></li>
+                  <li data-inks="fbc604 2953a7"><img src="saleena/cutlery.png" width="539" height="539" alt="A spoon and a fork" loading="lazy" /></li>
+                  <li data-inks="fbc604 1e9a64 2953a7"><img src="saleena/racket.png" width="468" height="468" alt="A racket" loading="lazy" /></li>
+                  <li data-inks="d55816 292524"><img src="saleena/flag.png" width="600" height="600" alt="A flag" loading="lazy" /></li>
+                  <li data-inks="fbc604 2953a7"><img src="saleena/calendar.png" width="600" height="600" alt="A calendar" loading="lazy" /></li>
+                  <li data-inks="d55816 1e9a64 f5ac5f"><img src="saleena/drink.png" width="381" height="404" alt="A drink" loading="lazy" /></li>
+                  <li data-inks="fbc604 1e9a64 292524"><img src="saleena/daisy.png" width="600" height="600" alt="A daisy" loading="lazy" /></li>
+                </ul>
+              </div>
+            </div>
+            <ul class="readout" aria-live="polite">
+              <li>picked <b data-c="ink">none</b></li>
+              <li>used in <b data-c="n">14 of 14</b> drawings</li>
+            </ul>
+            <figcaption><b>Fig. 4</b> <span>The page&rsquo;s own 5 colours, with the contrast of each pairing worked out here with the WCAG formula, and the 8 colours that cover most of 14 drawings, sampled from the drawings themselves. Pick one of those to see which drawings use it.</span></figcaption>
+          </figure>
+        </section>
+
+        <section class="g s" id="design-decisions" aria-labelledby="design-dec-h">
+          <p class="num">03</p>
+          <h2 id="design-dec-h">8 design decisions</h2>
+          <div class="col">
+            <p>Each one is what I chose, what I ruled out, and why. The screens are the live page.</p>
+          </div>
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><figure class="frame sl-shot"><img src="media/saleena/design-german.webp" width="1000" height="486" alt="Her name split across the page in the pixel face at 100 pixels, a green leaf between the 2 halves, and a German line under it at 143.57 pixels" loading="lazy" /></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>A pixel face for every headline</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>PP NeueBit Bold for every headline, the name, the button and the pills: 9 sizes, from 20 pixels to 143.57.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A handwritten script for the &ldquo;made by hand&rdquo; feeling.</s></dd></div>
+                  <div><dt>Why</dt><dd>A gift made on a screen can look like one. The pixel letters feel typed rather than printed, and at 100 pixels they&rsquo;re heavy enough to hold a page that&rsquo;s mostly white.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="sl-faces" aria-label="The same sentence in the 2 faces at 25 pixels">
+                <p class="sl-f-bit">Pixel letters are lovely at 100 pixels and tiring over 193 words.</p>
+                <p class="sl-f-med">Pixel letters are lovely at 100 pixels and tiring over 193 words.</p>
+                <span>PP NeueBit Bold, 25 px<br />x-height 8.9 px</span><span>PP Neue Montreal Medium, 25 on 30<br />x-height 12.8 px</span>
+              </div></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>A plain face where there&rsquo;s reading</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>PP Neue Montreal for the long passage, in Medium at 25 on 30, and for the cards, in Book at 19.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The pixel face all the way down.</s></dd></div>
+                  <div><dt>Why</dt><dd>At the same 25 pixels the pixel face is far smaller on the line: its lowercase is 8.9 pixels tall against 12.8, and the sample sentence sets 435 pixels wide against 658. That&rsquo;s right for a headline at 100, and hard going over 193 words, the part of the page meant to read like a letter.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="frame sl-shot"><img src="media/saleena/design-hero.webp" width="1200" height="567" alt="The top of the live page: black headline and Nepali line in the middle of a white page, with an orange sun, a green envelope, a popcorn box and a yellow daisy around them" loading="lazy" /></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>The drawings bring the colour</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A white page with black type, so every other colour on screen comes from a drawing or a photograph.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A tinted background, or headlines in colour.</s></dd></div>
+                  <div><dt>Why</dt><dd>The drawings already carry 7 colours and a dark outline, and the photographs carry their own. A coloured page would compete with both; white makes each drawing read as something pinned on.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="sl-btns" aria-label="The Meet Saleena button at rest and pointed at">
+                <div><img src="media/saleena/design-btn-rest.webp" width="418" height="177" alt="Meet Saleena and a pixel arrow, in white on a pink pill" loading="lazy" /><span>At rest</span></div>
+                <div><img src="media/saleena/design-btn-hover.webp" width="418" height="177" alt="Meet Saleena and its arrow in pink, with no pill" loading="lazy" /><span>Pointed at</span></div>
+              </figure></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>Pink means you can press it</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The pale pink only on things you press: the pill that closes a card, and the language switch. The strong pink only on Meet Saleena.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Pink as decoration, in rules or headings.</s></dd></div>
+                  <div><dt>Why</dt><dd>With no menu and no other buttons, colour is the only signal left. Pointed at, the button drops its fill and turns its letters and arrow pink, a swap of the 2 colours that you can&rsquo;t miss, on a spring of 0.4 s.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="sl-card-demo" aria-label="A card, open under the croissant, rebuilt">
+                <div class="sl-item sl-item--still is-open"><span class="sl-thing"><img src="saleena/croissant.png" width="404" height="404" alt="" draggable="false" /></span><div class="sl-card"><span class="sl-pill">Click to Close</span><div class="sl-note"><p>A line about her goes here.</p></div></div></div>
+                <svg class="sl-card-red" aria-hidden="true"></svg>
+              </div></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>The card hangs from its drawing</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Each card centred on its drawing and laid over it, its bottom edge 8 pixels below the drawing&rsquo;s: a pill on top, then the note, at least 307 and at most 600 pixels wide, with corners of 18.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A tooltip that follows the pointer, or a box in the middle of the screen.</s></dd></div>
+                  <div><dt>Why</dt><dd>Laid over the drawing it came from, the card reads as part of it. A box in the middle of the screen would stop the scroll, and a tooltip would jitter with every move of the hand.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="sl-bps" aria-label="The page's 6 layouts on a ruler of window widths">
+                <svg class="sl-plot sl-bp-svg" role="img" aria-label="A ruler from 0 to 1,900 pixels. Below 1,024 the phone note; then Laptop small, Laptop, Desktop, Large-Mid and Large."></svg>
+              </figure></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>5 layouts for laptops, a note for phones</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>5 layouts placed by hand, starting at 1,024, 1,280, 1,440, 1,660 and 1,710 pixels, and a note for anything narrower.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>One fluid layout that squeezes down to a phone.</s></dd></div>
+                  <div><dt>Why</dt><dd>The words keep their size, so the drawings have to give: the record is 392 pixels wide at 1,024 and 834 at 1,440. Below 1,024 there&rsquo;s no arrangement left that works, so the page says so.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="frame sl-shot"><img src="media/saleena/design-gallery.webp" width="1000" height="694" alt="Part of the gallery on the live page: tall phone photographs scattered on white under the line Take a look yourself" loading="lazy" /></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>Photographs keep the phone&rsquo;s shape</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Gallery photos 320 pixels wide and, most of them, 568 tall: the 9 by 16 shape they were taken in. Scattered rather than gridded, and most scaled to 0.8 on the smallest laptop layout.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Square crops in a tidy grid.</s></dd></div>
+                  <div><dt>Why</dt><dd>They&rsquo;re photos of a person, taken on a phone. Squares would cut her at the forehead or the knees, and a grid would turn a scrapbook into a stock page.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="sl-btns sl-btns--one" aria-label="The button again, the only way to jump down the page">
+                <div><img src="media/saleena/design-btn-rest.webp" width="418" height="177" alt="Meet Saleena and a pixel arrow, in white on a pink pill" loading="lazy" /><span>Scrolls to the drawings, 2,205 px down</span></div>
+              </figure></div>
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>One button, and all it does is scroll</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A single button under the opening lines that scrolls smoothly down to the stretch of drawings you can open.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A menu, or links to each section.</s></dd></div>
+                  <div><dt>Why</dt><dd>It&rsquo;s one page, read once. The only shortcut worth offering is to the part you play with, and a smooth scroll keeps you on the page instead of jumping you somewhere new.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="g s" aria-labelledby="design-small-h">
+          <h2 id="design-small-h">The small things</h2>
+          <ul class="rows">
+            <li><div><b>A phone&rsquo;s page is the pill&rsquo;s pink</b><p>Under 1,024 pixels the background turns #FFD1DC, with a white sheet laid on it, inset 8 pixels at the sides and rounded to 14.</p></div></li>
+            <li><div><b>Glass on the original</b><p>On her page a card is 35% white with an 18 pixel blur behind it, so a drawing underneath shows through faintly. Here they&rsquo;re drawn as the white they read as.</p></div></li>
+            <li><div><b>Shadows you barely see</b><p>The pill sits on a shadow of 2 pixels down and 8 across at 8% black; the note on 8 down and 30 across, also at 8%.</p></div></li>
+            <li><div><b>Tracking that matches</b><p>The card text is tracked in by 0.02em, the same as the headlines, so the 2 faces sit together on one card.</p></div></li>
+            <li><div><b>The pill stays on one line</b><p>&ldquo;Click to Close&rdquo; never wraps, however narrow the card, and the note under it never gets narrower than 307 pixels.</p></div></li>
+            <li><div><b>Height follows the layout</b><p>The 2 smaller layouts run to 13,302 pixels, the 3 larger to 13,213. The words are the same at both; the arrangement around them isn&rsquo;t.</p></div></li>
+          </ul>
+        </section>
         </section>
 
         <!-- ============================== LANGUAGES ============================== -->
         <section data-track="languages" data-name="Languages">
         <section class="g s" id="languages" aria-labelledby="languages-h">
-          <p class="num">02</p>
+          <p class="num">04</p>
           <h2 id="languages-h">3 languages, 1 page</h2>
           <div class="col">
-            <p>The headline is German. Under it is a line in Nepali, in Devanagari. Then the page moves into English for the long middle, and German comes back near the end, twice: once in a large line, and once in the last paragraph.</p>
+            <p>The headline is German. Under it is a line in Nepali, in Devanagari. Then the page moves into English for the long middle, and German comes back near the end, twice: once in the largest type on the page, and once in the last paragraph.</p>
           </div>
           <p class="quote sl-quote" lang="de">Für die süßeste Frau, die ich kenne.</p>
           <div class="col">
-            <p>For the sweetest woman I know. Headlines are set in PP NeueBit Bold, a pixel face, and the body in PP Neue Montreal. The pixel face gives the page its handmade, screen-native feel, and the generous white around it keeps 3 scripts from crowding each other.</p>
+            <p>For the sweetest woman I know. There&rsquo;s no language switch on the big page. All 3 sit where they are, and you meet them in the order they come, so the page opens and closes in German with English held in the middle.</p>
             <p>Below is the whole page as a map, 13,213 pixels tall on a laptop, with every block of text sorted by its language and drawn at its real place.</p>
           </div>
           <figure class="stage sl-map">
@@ -157,17 +403,131 @@
                 <li>recording <b data-m="t">0:10.0</b> of 0:23.2</li>
               </ul>
             </div>
-            <figcaption><b>Fig. 3</b> <span>The page's languages, top to bottom. Drag along the map to move through a recording of the page, shown here at 4 frames a second, or press Play and watch the frame follow it. Each mark is a block of text where it sits on the page; the hollow ones are the hidden cards.</span></figcaption>
+            <figcaption><b>Fig. 5</b> <span>The page&rsquo;s languages, top to bottom. Drag along the map to move through a recording of the page, shown here at 4 frames a second, or press Play and watch the frame follow it. Each mark is a block of text where it sits on the page; the hollow ones are the hidden cards.</span></figcaption>
           </figure>
-          <p class="note"><b>Colours.</b> Text in #111111 on white. #FFD1DC for the pale pink pills, and #FF5279 for its only button, Meet Saleena.</p>
+
+          <h3 class="sub">A pixel face with no Devanagari</h3>
+          <div class="col">
+            <p>The pixel face covers German without trouble: ß, ü, ö and the rest are all in it. Devanagari isn&rsquo;t. PP NeueBit Bold has 592 characters, including a full set of Japanese katakana, and not one of them is in the Devanagari block.</p>
+            <p>So the Nepali line, set in PP NeueBit Bold like the headline above it, is drawn by the reader&rsquo;s own system face for Devanagari, at the same 35 pixels and the same weight. Only the opening quotation mark and a comma in that line come from the pixel face. On the phone note it&rsquo;s starker: all 102 characters of the Nepali note fall through.</p>
+          </div>
+          <figure class="stage sl-glyph">
+            <div class="stage-canvas sl-glyph-canvas">
+              <p class="sl-glyph-l sl-f-bit" lang="de" data-k="The headline">Für die süßeste Frau, die ich kenne.</p>
+              <p class="sl-glyph-l sl-f-bit" lang="en" data-k="Phone note, EN">This little corner of the internet was made for a bigger screen. Please open it on a laptop or desktop for the full experience.</p>
+              <p class="sl-glyph-l sl-f-bit" lang="de" data-k="Phone note, DE">Diese kleine Ecke des Internets wurde für einen größeren Bildschirm gemacht. Bitte öffne sie auf einem Laptop oder Desktop, um das volle Erlebnis zu genießen.</p>
+              <p class="sl-glyph-l sl-f-bit" lang="ne" data-k="Phone note, NP">इन्टरनेटको यो सानो कुनो ठूलो स्क्रिनको लागि बनाइएको हो। पूर्ण अनुभवका लागि कृपया यसलाई ल्यापटप वा डेस्कटपमा खोल्नुहोस्।</p>
+            </div>
+            <div class="stage-bar">
+              <button class="link-btn sl-glyph-t" type="button" aria-pressed="true">Hide the marks</button>
+            </div>
+            <ul class="readout sl-glyph-read" aria-live="off"></ul>
+            <figcaption><b>Fig. 6</b> <span>The German headline and the phone note in its 3 languages, all set in PP NeueBit Bold, checked character by character against the face&rsquo;s own character map. Underlined in pink: the characters the pixel face doesn&rsquo;t have, which the reader&rsquo;s system draws instead.</span></figcaption>
+          </figure>
         </section>
+
+        <section class="g s" id="lang-decisions" aria-labelledby="lang-dec-h">
+          <p class="num">05</p>
+          <h2 id="lang-dec-h">7 language decisions</h2>
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><figure class="frame sl-shot"><img src="media/saleena/lang-headline.webp" width="900" height="354" alt="The German headline in the pixel face, the Nepali line under it in a heavy Devanagari face, and the pink Meet Saleena button" loading="lazy" /></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>All 3 in place, no switch</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>German, Nepali and English each at a fixed place on the big page, so all 3 are always there.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A language switch at the top of the page.</s></dd></div>
+                  <div><dt>Why</dt><dd>A switch would hide 2 of the 3 at any moment, and the point is that they share the page. Read top to bottom, the order does the work a switch would.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="frame sl-shot"><img src="media/saleena/lang-german-line.webp" width="1200" height="183" alt="A German line in the pixel face at 143.57 pixels, the largest type on the page" loading="lazy" /></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>German first, and biggest at the end</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Open on a German headline at 71 pixels, and save the largest type on the page, 143.57 pixels, for a German line near the end.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>English headlines throughout, with the other 2 languages as small asides.</s></dd></div>
+                  <div><dt>Why</dt><dd>Size is how a page ranks things. Giving the biggest line to the language the page opens with makes the end answer the start, and keeps German from reading as decoration.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Nepali as live text</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The Nepali line as real text, drawn by the reader&rsquo;s system face for Devanagari at 35 pixels and the same weight as the pixel lines around it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A picture of the line, lettered to look pixelled.</s></dd></div>
+                  <div><dt>Why</dt><dd>A picture blurs when you zoom, can&rsquo;t be selected or read aloud, and has to be redrawn for every edit. Fig. 6 shows exactly where the 2 faces take turns.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="ph ph--m" data-shot="media/saleena/lang-phone-en.webp" data-alt="The live page on a phone: pink edges, a white sheet, the English note in the pixel face, and an EN pill under it"></div></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>A phone gets a note, in all 3</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Under 1,024 pixels, a short note in the pixel face at 50 pixels, with a switch for its language, a daisy in one corner and the bobbing headphones in the other.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A phone layout of the page.</s></dd></div>
+                  <div><dt>Why</dt><dd>The note is the one part of the page anyone might see, so it&rsquo;s the one part with a switch. Even saying &ldquo;not here&rdquo;, it keeps the gift&rsquo;s type, colours and drawings.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="ph ph--m" data-shot="media/saleena/lang-phone-de.webp" data-alt="The same phone note in German, with a DE pill"></div></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>The switch says where you are</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>One pill showing the current flag and code, 🇬🇧 EN to start, that steps to DE, then NP, then back to EN.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>3 buttons, or a dropdown of language names.</s></dd></div>
+                  <div><dt>Why</dt><dd>A flag and 2 letters need no translation, so the pill reads the same in all 3 scripts. One tap, one target, and you can&rsquo;t land on a language you didn&rsquo;t mean to.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="sl-clip" aria-label="One word at 3 moments of its rise: 28 pixels low and clear, 0.1 seconds in, and in place">
+                <div><span class="sl-clip-box"><span class="sl-f-bit" lang="de" style="--y:28px;--o:0">Bitte</span></span><b>0 s · 28 px · clear</b></div>
+                <div><span class="sl-clip-box"><span class="sl-f-bit" lang="de" style="--y:15.1px;--o:0.46">Bitte</span></span><b>0.1 s · 15.1 px · 46%</b></div>
+                <div><span class="sl-clip-box"><span class="sl-f-bit" lang="de" style="--y:0px;--o:1">Bitte</span></span><b>0.7 s · in place</b></div>
+              </figure></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>Words rise from behind a clip</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Each word in its own box with its overflow hidden, starting 28 pixels low and rising into place, so it&rsquo;s cut off until it arrives.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Crossfading the old note into the new one.</s></dd></div>
+                  <div><dt>Why</dt><dd>A crossfade overlaps 2 languages for a moment and reads as a smudge. Rising words read as a new sentence arriving, one word at a time.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="sl-lens"><svg class="sl-plot sl-lens-svg" role="img" aria-label="3 bars: the Nepali note's 18 words land in 1.125 seconds, the English 24 in 1.275, the German 25 in 1.3."></svg></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>The same rhythm in every language</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>0.025 s between words whatever the language, so the length sets the time: 18 Nepali words land in 1.125 s, 24 English in 1.275 s, 25 German in 1.3 s.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>One fixed total time for every note.</s></dd></div>
+                  <div><dt>Why</dt><dd>A fixed total would rush the German and drag the Nepali. The same gap between words makes every switch feel like the same gesture.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section class="g s" id="gate" aria-labelledby="gate-h">
-          <p class="num">03</p>
+          <p class="num">06</p>
           <h2 id="gate-h">The small screen</h2>
           <div class="col">
-            <p>The page was made for a laptop, and on anything narrower it says so. Under 1,024 pixels wide, it shows a short note instead: this corner of the internet was made for a bigger screen. It's set in the same pixel face as the headlines, at 50 pixels, so even the note feels like part of the gift.</p>
+            <p>The page was made for a laptop, and on anything narrower it says so. Under 1,024 pixels wide, it shows a short note instead: this corner of the internet was made for a bigger screen. It&rsquo;s set in the same pixel face as the headlines, at 50 pixels, so even the note feels like part of the gift.</p>
             <p>Even that note speaks 3 languages. A pill shows a flag and a code, EN to start. Tap it and the note changes to German, then Nepali, then back to English.</p>
-            <p>The change is animated with GSAP. The note is split into words, and each word sits in a span with its overflow hidden, so a word rising from 28 pixels below is cut off until it arrives. Each word takes 0.7 seconds on power3.out and starts 0.025 seconds after the one before, so the English note's 24 words take 1.275 seconds to land.</p>
+            <p>The change is animated with GSAP. The note is split into words, and each word sits in a span with its overflow hidden, so a word rising from 28 pixels below is cut off until it arrives. Each word takes 0.7 seconds on power3.out and starts 0.025 seconds after the one before, so the English note&rsquo;s 24 words take 1.275 seconds to land.</p>
+            <p>Power3.out is steep at the start and long at the end: a word covers 59% of its 28 pixels in the first fifth of its time, and spends the rest settling. With 24 words starting 0.025 s apart, the first few are almost home while the last is still hidden, which is what makes the note read as a wave rather than a block.</p>
           </div>
           <figure class="stage sl-gate">
             <div class="stage-canvas sl-gate-canvas">
@@ -199,21 +559,34 @@
               <li>last word lands at <b data-g="total">1.275 s</b></li>
               <li>t <b data-g="t">0.000 s</b></li>
             </ul>
-            <figcaption><b>Fig. 4</b> <span>The phone note, rebuilt at phone size with the original's 3 messages and timing. Tap the pill to change language, and watch each word's bar on the right fill in as it rises. Slow motion runs it 10 times slower.</span></figcaption>
+            <figcaption><b>Fig. 7</b> <span>The phone note, rebuilt at phone size with the original&rsquo;s 3 messages and timing. Tap the pill to change language, and watch each word&rsquo;s bar on the right fill in as it rises. Slow motion runs it 10 times slower.</span></figcaption>
           </figure>
-          <p class="note"><b>Type.</b> PP NeueBit Bold at 50 pixels, in a column 468 pixels wide at most. On a 390 pixel phone it gets 333. The headphones in the corner bob just as they do on the big page.</p>
+          <p class="note"><b>Type.</b> PP NeueBit Bold at 50 pixels, in a column 468 pixels wide at most. On a 390 pixel phone it gets 333, and the English note wraps to 7 lines. The headphones in the corner bob just as they do on the big page.</p>
+        </section>
+
+        <section class="g s" aria-labelledby="lang-small-h">
+          <h2 id="lang-small-h">The small things</h2>
+          <ul class="rows">
+            <li><div><b>Starts in English</b><p>The note always opens in English, whatever language the browser is set to, so the first thing anyone reads is the same.</p></div></li>
+            <li><div><b>Punctuation stays with its word</b><p>The note splits on spaces, so a full stop, a comma or the Devanagari danda (।) travels with the word it belongs to.</p></div></li>
+            <li><div><b>Spacing survives the split</b><p>Each word keeps its own spacing and punctuation as it rises, exactly as it was typed.</p></div></li>
+            <li><div><b>Fast taps don&rsquo;t pile up</b><p>Every tap stops the last animation before the next one starts, so tapping through all 3 languages quickly never leaves 2 notes half-risen.</p></div></li>
+            <li><div><b>It ends as plain text</b><p>When the last word lands, the animation&rsquo;s styles are cleared, and the note is ordinary text again.</p></div></li>
+            <li><div><b>A pill sized for the type</b><p>The flag is 20 pixels and the code 21 in weight 500, on the same pale pink as the cards, with a hairline border at 8% black.</p></div></li>
+          </ul>
         </section>
         </section>
 
         <!-- ============================== MOTION ============================== -->
         <section data-track="motion" data-name="Motion">
-        <section class="g s" id="objects" aria-labelledby="objects-h">
-          <p class="num">04</p>
+        <section class="g s" id="motion" aria-labelledby="objects-h">
+          <p class="num">07</p>
           <h2 id="objects-h">Things to find</h2>
           <div class="col">
-            <p>9 things on the page open a card when you point at them. 8 are the drawings in Fig. 1, and the 9th is a photograph. The card is the same each time: a pale pink pill that says "Click to Close", and under it a short line about her.</p>
-            <p>It rises 8 pixels and fades in, both over 220 milliseconds on the browser's standard ease, and hangs just below the drawing so the two read as one object. Move away and it drops back.</p>
+            <p>9 things on the page open a card when you point at them. 8 are the drawings in Fig. 1, and the 9th is a photograph. The card is the same each time: a pale pink pill that says &ldquo;Click to Close&rdquo;, and under it a short line about her.</p>
+            <p>It rises 8 pixels and fades in, both over 220 milliseconds on the browser&rsquo;s standard ease. It&rsquo;s laid over the lower part of the drawing and ends 8 pixels below it, so the 2 read as one object. Move away and it drops back.</p>
             <p>The record also turns, once every 8 seconds, at a steady speed. The moment you point at it, the spin stops where it is, so the card always opens on a still drawing, and it carries on from the same angle when you leave.</p>
+            <p>The card runs on 2 flags: whether you&rsquo;re pointing at it, and whether you&rsquo;ve closed it. It shows when the first is on and the second is off. Pressing the pill sets &ldquo;closed&rdquo;, so the card drops even though your pointer is still there, and coming back to the drawing clears it again.</p>
           </div>
           <figure class="stage sl-anat">
             <div class="stage-canvas sl-anat-canvas">
@@ -244,25 +617,202 @@
               <li>pill <b>#FFD1DC</b> PP NeueBit Bold 26 px</li>
               <li>card min <b>307 px</b>, radius 18, padding 10</li>
             </ul>
-            <figcaption><b>Fig. 5</b> <span>A single reveal, taken apart. <span class="hover-only">Point at the record</span><span class="touch-only">Tap the record</span> and watch the top line go flat while the spin waits, and the dots run along the card's curve as it rises. Slow it down to see the ease. Rebuilt here with the original's numbers.</span></figcaption>
+            <figcaption><b>Fig. 8</b> <span>A single reveal, taken apart. <span class="hover-only">Point at the record</span><span class="touch-only">Tap the record</span> and watch the top line go flat while the spin waits, and the dots run along the card&rsquo;s curve as it rises. Slow it down to see the ease. Rebuilt here with the original&rsquo;s numbers.</span></figcaption>
           </figure>
-          <p class="note"><b>Everything else that moves</b> is a Framer loop: the headphones bob 32 pixels once a second, and a plane crosses the bottom of the page every 10 seconds.</p>
         </section>
+
+        <section class="g s" id="moves" aria-labelledby="moves-h">
+          <p class="num">08</p>
+          <h2 id="moves-h">Everything else that moves</h2>
+          <div class="col">
+            <p>The cards are the only motion you start. The rest runs on Framer&rsquo;s own animation, and there&rsquo;s more of it than you&rsquo;d notice on a first read.</p>
+          </div>
+          <p class="sl-big"><span>20</span> things move with the scroll, 6 more loop on their own, 9 drawings land when the page opens, and 1 car parks when you reach the bottom.</p>
+          <div class="col">
+            <p>Almost all of it runs on springs, and most of those are set by feel rather than by physics: a duration and a bounce. Framer turns those 2 numbers into a stiffness and a damping. The drawings&rsquo; 2 seconds with a bounce of 0.2 works out to a stiffness of 20.2 and a damping of 7.2: soft and slow, overshooting by 1.5% before it settles. On a 150 pixel rise that&rsquo;s about 2 pixels past the mark and back.</p>
+            <p>The scroll effects run on physics values instead of a duration: a stiffness of 300 and a damping of 40 for 17 of the 20. That&rsquo;s overdamped, a damping ratio of 1.15, so a drawing turning with the scroll catches up without ever swinging past where it should be. The other 3, 2 large pictures and a leaf, are damped harder still, at ratios of 1.73 and 1.34.</p>
+          </div>
+          <figure class="stage sl-spr">
+            <div class="stage-canvas sl-spr-canvas">
+              <div class="sl-spr-obj" aria-hidden="true">
+                <div class="sl-spr-scene" data-s="land"><img class="sl-spr-env" src="saleena/envelope.webp" width="300" height="300" alt="" /><img class="sl-spr-daisy" src="saleena/daisy.png" width="600" height="600" alt="" /></div>
+                <div class="sl-spr-scene" data-s="words"><p class="sl-spr-words sl-f-bit"><span><span>Words</span></span> <span><span>rise</span></span> <span><span>10</span></span> <span><span>pixels</span></span></p></div>
+                <div class="sl-spr-scene" data-s="heart"><img class="sl-spr-heart" src="saleena/heart.webp" width="300" height="300" alt="" /></div>
+                <div class="sl-spr-scene" data-s="button"><span class="sl-spr-btn sl-f-bit">Meet Saleena<svg viewBox="0 0 10 13" aria-hidden="true" focusable="false"><path d="M8.5 6.375V7.083H7.083V8.5H5.667V0H4.25V8.5H2.833V7.083H1.417V6.375H0V8.5H1.417V9.917C1.417 9.917 2.479 9.563 2.833 9.917C3.187 10.271 2.833 11.333 2.833 11.333H3.542V12.042H4.25V12.75H5.667V12.042H6.375V11.333H7.083V9.917H8.5V8.5H9.917V6.375Z" transform="rotate(180 5 6.5)"/></svg></span></div>
+                <div class="sl-spr-scene" data-s="car"><img class="sl-spr-house" src="saleena/house.webp" width="300" height="300" alt="" /><img class="sl-spr-car" src="saleena/car.webp" width="300" height="300" alt="" /></div>
+                <div class="sl-spr-scene" data-s="scroll"><img class="sl-spr-sign" src="saleena/sign.webp" width="300" height="300" alt="" /></div>
+              </div>
+              <svg class="sl-plot sl-spr-svg" role="img" aria-label="The chosen spring's curve: its value from start to target over time."></svg>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="Which spring">
+                <button type="button" role="tab" aria-selected="true" data-s="land">Drawings land</button>
+                <button type="button" role="tab" aria-selected="false" data-s="words">Words</button>
+                <button type="button" role="tab" aria-selected="false" data-s="heart">Heart</button>
+                <button type="button" role="tab" aria-selected="false" data-s="button">Button</button>
+                <button type="button" role="tab" aria-selected="false" data-s="car">Car</button>
+                <button type="button" role="tab" aria-selected="false" data-s="scroll">Scroll</button>
+              </div>
+            </div>
+            <div class="stage-bar sl-spr-bar2">
+              <button class="link-btn sl-spr-play" type="button">Play</button>
+              <label class="scrub sl-spr-scrub" hidden><span>Scroll</span><input type="range" min="0" max="720" step="1" value="0" aria-label="Scroll through the stretch, as rotation" /><output>0°</output></label>
+            </div>
+            <ul class="readout sl-spr-read" aria-live="off"></ul>
+            <figcaption><b>Fig. 9</b> <span>Every kind of spring on the page, run by a port of the spring solver the page itself ships, with the page&rsquo;s own settings and its own drawings. Pick one to see its curve, then play it. In Scroll, drag the slider as if you were scrolling and watch the sign follow it.</span></figcaption>
+          </figure>
+          <div class="col">
+            <p>The loops are simpler: tweens on a straight-line ease, run back and forth. The headphones bob 32 pixels each second. 3 drawings in the photo stretch float 59 pixels over 2 seconds. The heart near the end beats between full size and 40% on a spring. And a plane crosses the bottom of the page, 1,654 pixels left and 800 up, every 10 seconds, then starts again.</p>
+          </div>
+          <figure class="stage sl-loops">
+            <div class="stage-canvas sl-loops-canvas">
+              <div class="sl-loop" data-l="phones"><div class="sl-loop-box"><img src="saleena/headphones.webp" width="420" height="356" alt="" /></div><svg class="sl-plot sl-loop-svg"></svg><p><b>Headphones</b> y 0 ↔ −32 px · 1 s · linear · back and forth</p></div>
+              <div class="sl-loop" data-l="float"><div class="sl-loop-box"><img src="saleena/popcorn.webp" width="300" height="300" alt="" /><img src="saleena/glass-flower.webp" width="260" height="300" alt="" /></div><svg class="sl-plot sl-loop-svg"></svg><p><b>3 drawings</b>2 of them shown · y 0 ↔ −59 px · 2 s · linear · back and forth</p></div>
+              <div class="sl-loop" data-l="heart"><div class="sl-loop-box"><img src="saleena/heart.webp" width="300" height="300" alt="" /></div><svg class="sl-plot sl-loop-svg"></svg><p><b>Heart</b> scale 1 ↔ 0.4 · spring 1 s, bounce 0.25 · back and forth</p></div>
+              <div class="sl-loop" data-l="plane"><div class="sl-loop-box sl-loop-sky"><img src="saleena/plane.webp" width="300" height="300" alt="" /></div><svg class="sl-plot sl-loop-svg"></svg><p><b>Plane</b> x −1,654, y −800 px · 10 s · linear · restarts · never pauses</p></div>
+              <div class="sl-loop" data-l="record"><div class="sl-loop-box"><img src="saleena/record.webp" width="560" height="560" alt="" /></div><svg class="sl-plot sl-loop-svg"></svg><p><b>Record</b> rotate 0 → 360° · 8 s · linear · stops while you point</p></div>
+            </div>
+            <div class="stage-bar">
+              <button class="link-btn sl-loops-play" type="button">Pause</button>
+            </div>
+            <ul class="readout" aria-live="off">
+              <li>t <b data-l="t">0.0 s</b></li>
+              <li>pause off screen <b>all but the plane</b></li>
+            </ul>
+            <figcaption><b>Fig. 10</b> <span>The page&rsquo;s loops on their real drawings, with their real timings, and the record from Fig. 1 to compare. The line under each one traces its value over the last 10 seconds. The plane&rsquo;s path is drawn at a tenth of its size.</span></figcaption>
+          </figure>
+        </section>
+
+        <section class="g s" id="motion-decisions" aria-labelledby="motion-dec-h">
+          <p class="num">09</p>
+          <h2 id="motion-dec-h">9 motion decisions</h2>
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><figure class="sl-mini" data-mini="card"><svg class="sl-plot sl-mini-svg" role="img" aria-label="The card's 220 millisecond ease against the drawings' 2 second spring, on one time axis. The card is done before the spring is a tenth of the way through."></svg></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>The card on a plain transition, not a spring</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>220 ms on the browser&rsquo;s standard ease for the card&rsquo;s fade and its 8 pixel lift, written in plain CSS.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>One of the page&rsquo;s 2 second springs.</s></dd></div>
+                  <div><dt>Why</dt><dd>The card is something you&rsquo;re waiting to read. 220 ms is done before your eye has moved down to it; a 2 second spring would still be settling while you read. Fig. 8 shows the curve.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="sl-rec-shot"><img src="saleena/record.webp" width="560" height="560" alt="The record drawing" loading="lazy" /></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Only the record turns, and it waits for you</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>One drawing that spins, once every 8 seconds at a steady speed, and pauses at its exact angle while you point at it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Every drawing that opens a card turning, which is Fig. 1&rsquo;s second tab.</s></dd></div>
+                  <div><dt>Why</dt><dd>A record is the one object that turns in real life. 8 turning together looks like a loading screen. Pausing rather than resetting means nothing jumps when you leave.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="sl-land-shot" aria-label="The envelope and daisy at their landing angles"><img src="saleena/envelope.webp" width="300" height="300" alt="The envelope, tilted 10 degrees" loading="lazy" style="--r:-10deg" /><img src="saleena/daisy.png" width="600" height="600" alt="The daisy, tilted 10 degrees" loading="lazy" style="--r:-10deg" /><span>−10°</span><span>−10°, from −60°</span></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Drawings land, a little crooked</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>6 drawings at the top rise 150 pixels from nothing on a 2 second spring with a bounce of 0.2, each to its own angle: the envelope to −10°, the stand to 3°, the rest straight. The daisy swings in from −60° instead. A second daisy and a glass flower further down land the same way, before you reach them.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A plain fade, everything square to the page.</s></dd></div>
+                  <div><dt>Why</dt><dd>Pinned-on things are never quite straight. The bounce overshoots by about 2 pixels: enough to feel dropped into place, not enough to wobble.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="sl-mini" data-mini="wheel"><svg class="sl-plot sl-mini-svg" role="img" aria-label="5 steps of a mouse wheel, each a sudden jump in the target angle, and the spring's angle following them as a smooth curve that never passes the target."></svg></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>The page turns as you scroll</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>3 drawings that turn 720° as you scroll through their stretch of the page, and 5 more things that rise 300 pixels, all smoothed by the overdamped spring.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Turning on a timer, like the record.</s></dd></div>
+                  <div><dt>Why</dt><dd>Tied to the scroll, they answer your hand. The spring takes the steps out of a mouse wheel, and because it&rsquo;s overdamped it never overshoots. Try it in Fig. 9&rsquo;s Scroll tab.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="sl-mini" data-mini="drift"><svg class="sl-plot sl-mini-svg" role="img" aria-label="A photo's offset as it comes up into view: from 13 pixels below its place to 100 above over 568 pixels of scroll, then still. The text beside it stays at 0."></svg></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>Photos drift, words stay</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The gallery&rsquo;s pictures rise 113 pixels as they come up from the bottom of the screen, from 13 below their place to 100 above, while every line of text stays put.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Parallax on everything, words included.</s></dd></div>
+                  <div><dt>Why</dt><dd>Pictures moving against still words gives the scroll depth without making anything harder to read.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>Loops sleep when you can&rsquo;t see them</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>6 of the 7 loops, counting the one on the phone note, pause when they&rsquo;re off screen. The plane is the one that doesn&rsquo;t.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Everything running all the time.</s></dd></div>
+                  <div><dt>Why</dt><dd>On a 13,213 pixel page nearly all of the motion is off screen at any moment. Pausing it keeps the scroll smooth and the laptop cool. The plane keeps flying, so it&rsquo;s somewhere mid-crossing whenever you arrive.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="frame sl-shot"><img src="media/saleena/motion-ending.webp" width="1200" height="217" alt="The bottom of the live page: a pink signpost, a pink house with a green roof, an orange car parked beside it, and an orange flag" loading="lazy" /></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>The car parks when you arrive</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>When the bottom of the page is fully on screen, the car drives 413 pixels in to park by the house, on a spring with a stiffness of 300 and a damping of 30, and backs out when you scroll away. Every time.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Playing it once and leaving it parked.</s></dd></div>
+                  <div><dt>Why</dt><dd>The end is where you turn back, and the car arriving each time is a small reward for reading that far. Its damping ratio of 0.866 overshoots by under 2 pixels: a rock as it stops, not a bounce.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--solo">
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>Tilt, with the glare off</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The photos tilt up to 14° under the pointer at a perspective of 1,200 pixels and zoom to 1.04, with the effect&rsquo;s glare switched off.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The glare, which the effect has on unless you turn it off.</s></dd></div>
+                  <div><dt>Why</dt><dd>A white sheen sliding across a face reads as a flaw in the photo, not as light. The tilt alone is enough to say &ldquo;you can touch this&rdquo;. Turn the glare on in Fig. 11 to compare.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="sl-mini" data-mini="follow"><svg class="sl-plot sl-mini-svg" role="img" aria-label="2 curves on one time axis: following the pointer in 0.25 seconds on power2.out, and going back to flat in 0.55 seconds on power3.out."></svg></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">09</p>
+                <h3>Follow fast, settle slow</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The tilt follows the pointer in 0.25 s on power2.out, and goes back to flat over 0.55 s on power3.out when you leave.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The same speed both ways.</s></dd></div>
+                  <div><dt>Why</dt><dd>Following has to keep up with the hand, or it feels like lag. Letting go can take its time, so the photo settles rather than snaps.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section class="g s" id="effects" aria-labelledby="effects-h">
-          <p class="num">05</p>
+          <p class="num">10</p>
           <h2 id="effects-h">The image effect</h2>
           <div class="col">
-            <p>The photographs sit in a second component: an image that answers the pointer. It has 6 modes, tilt, depth, skew, flip, distort and float, and each one is a GSAP tween on the image or on an SVG filter.</p>
-            <p>The page uses tilt for all 8 photographs: up to 14 degrees each way at a perspective of 1,200 pixels, a zoom to 1.04, and back to flat over 0.3 seconds when you leave. The glare is switched off.</p>
+            <p>The photographs sit in a second component: an image that answers the pointer. It has 7 modes, tilt, depth, skew, flip, distort, float and gooey, and each one is a GSAP tween on the image, on an SVG filter, or on 3 soft blobs that chase the pointer.</p>
+            <p>The page uses tilt for all 8 photographs: up to 14 degrees each way at a perspective of 1,200 pixels, a zoom to 1.04, and back to flat over 0.55 seconds when you leave. The glare is switched off.</p>
+            <p>Tilt reads the pointer as a fraction of the image, from 0 to 1 each way, and turns it into 2 angles. Halfway across is flat; the edges are 14°. The vertical angle is flipped, so on both axes the edge nearest the pointer dips away from you, as if you were pressing it.</p>
           </div>
           <figure class="stage sl-fx" data-fx="Tilt">
             <div class="stage-canvas sl-fx-canvas">
               <div class="sl-fx-obj" tabindex="0" role="application" aria-label="The postcard drawing in the image effect. Move the pointer over it, drag on it, or use the arrow keys.">
                 <img class="sl-fx-img" src="saleena/postcard.webp" width="640" height="442" alt="" draggable="false" />
-                <div class="sl-fx-mask" aria-hidden="true"><div class="sl-fx-glare"></div></div>
+                <div class="sl-fx-mask" aria-hidden="true"><div class="sl-fx-goo"><i></i><i></i><i></i></div><div class="sl-fx-glare"></div></div>
               </div>
               <svg class="sl-fx-defs" width="0" height="0" aria-hidden="true" focusable="false">
                 <filter id="sl-fx-distort"><feTurbulence type="fractalNoise" baseFrequency="0.003" numOctaves="2" seed="2" result="noise" /><feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" /></filter>
+                <filter id="sl-fx-gooey"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur" /><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -10" result="gooey" /><feBlend in="SourceGraphic" in2="gooey" /></filter>
               </svg>
             </div>
             <div class="stage-bar">
@@ -273,6 +823,7 @@
                 <button type="button" role="tab" aria-selected="false" data-fx="Flip">Flip</button>
                 <button type="button" role="tab" aria-selected="false" data-fx="Float">Float</button>
                 <button type="button" role="tab" aria-selected="false" data-fx="Distort">Distort</button>
+                <button type="button" role="tab" aria-selected="false" data-fx="Gooey">Gooey</button>
               </div>
             </div>
             <div class="stage-bar sl-fx-bar2">
@@ -280,18 +831,31 @@
               <button class="link-btn sl-fx-sweep" type="button">Sweep across it</button>
             </div>
             <ul class="readout sl-fx-read" aria-live="off"></ul>
-            <figcaption><b>Fig. 6</b> <span>The image effect, ported with its own code and numbers. <span class="hover-only">Point at the postcard</span><span class="touch-only">Drag across the postcard</span> and switch modes. Tilt with the glare off is what the page uses for all 8 photographs; the postcard is one of the page's drawings, standing in for them.</span></figcaption>
+            <figcaption><b>Fig. 11</b> <span>The image effect, ported with its own code and numbers. <span class="hover-only">Point at the postcard</span><span class="touch-only">Drag across the postcard</span> and switch modes. Tilt with the glare off is what the page uses for all 8 photographs; the postcard is one of the page&rsquo;s drawings, standing in for them.</span></figcaption>
           </figure>
+        </section>
+
+        <section class="g s" aria-labelledby="motion-small-h">
+          <h2 id="motion-small-h">The small things</h2>
+          <ul class="rows">
+            <li><div><b>A closed card opens again</b><p>Closing a card only lasts until you leave. Come back to the drawing and it opens as if you&rsquo;d never closed it.</p></div></li>
+            <li><div><b>The pill keeps its click to itself</b><p>Pressing &ldquo;Click to Close&rdquo; doesn&rsquo;t pass the press on to the drawing underneath, so closing never reopens.</p></div></li>
+            <li><div><b>Loops never jump</b><p>Every loop but the plane runs back and forth, so none of them snaps back to where it started.</p></div></li>
+            <li><div><b>2 headlines arrive in words</b><p>The title laid over a photo splits into words that rise 9 pixels together when you reach it, on a 2 second spring with no bounce, or a 1 second one on the largest layout. The biggest German line rises 10 pixels a word, 0.075 s apart.</p></div></li>
+            <li><div><b>A filter each</b><p>Every photo effect makes its own filter with its own random name, so 8 on one page never share or fight over one.</p></div></li>
+            <li><div><b>The phone keeps the bob</b><p>The headphones on the phone note run the same 1 second, 32 pixel loop as the big page, so even the note moves the same way.</p></div></li>
+          </ul>
         </section>
         </section>
 
         </div>
 
         <section class="g s end" id="end" aria-labelledby="end-h">
-          <p class="num">06</p>
+          <p class="num">11</p>
           <h2 id="end-h">Conclusion</h2>
           <div class="col">
-            <p>A gift doesn't need to explain itself to anyone but the person it's for. That freed the page to do things a portfolio piece usually can't: speak 3 languages at once, hide most of what it has to say behind drawings, and meet a phone with a note of its own, in all 3.</p>
+            <p>A gift doesn&rsquo;t need to explain itself to anyone but the person it&rsquo;s for. That freed the page to do things a portfolio piece usually can&rsquo;t: speak 3 languages at once, hide most of what it has to say behind drawings, and meet a phone with a note of its own, in all 3.</p>
+            <p>The craft is in what holds it together: one pixel face at fixed sizes, 2 pinks that only mean &ldquo;press&rdquo;, and a page full of motion where every spring has a number behind it.</p>
           </div>
           <div class="actions"><a class="button" href="https://saleena.framer.website/" target="_blank" rel="noopener">Open the page</a></div>
         </section>
@@ -315,7 +879,8 @@
   </main>
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
+  <script src="/case-studies/kit.js?v=3" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
-  <script type="module" src="saleena/page.js"></script>
+  <script type="module" src="saleena/page.js?v=3"></script>
 </body>
 </html>
