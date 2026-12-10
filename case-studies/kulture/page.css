@@ -312,12 +312,13 @@
 .k-seats-canvas { display: grid; justify-items: center; gap: 20px; min-height: 0; padding-top: 6px; }
 .k-seats-svg { display: block; max-width: 100%; height: auto; }
 .k-seats-svg .s-on { fill: var(--ink); }
-.k-seats-svg .s-off { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+.k-seats-svg .s-inp { fill: var(--tint); }
 .k-seats-svg .s-perf { stroke: var(--paper); stroke-width: 1; stroke-dasharray: 1.5 1.5; }
 .k-seats-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font: 500 13.5px/1.3 var(--font); }
 .k-seats-key li { display: flex; align-items: center; gap: 8px; }
 .k-seats-key i { width: 24px; height: 10px; border-radius: 1.5px; border: 1px solid var(--ink-3); }
 .k-seats-key i.on { background: var(--ink); border-color: var(--ink); }
+.k-seats-key i.inp { background: var(--tint); border-color: var(--tint); }
 .k-seats-key b { color: var(--ink); font: 600 13.5px/1 var(--mono); font-variant-numeric: tabular-nums; }
 
 /* ---------- the real screens: the phone's frame takes the screen's own colour ---------- */

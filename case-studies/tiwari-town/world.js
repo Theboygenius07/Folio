@@ -3,16 +3,16 @@
    Everything here is lifted from the game's source so the figures on this page
    draw the same world the game builds. Nothing is restated by eye.
 
-     core/Noise.ts          clamp, lerp, smoothstep, makeRng, Noise (value noise, fbm, ridged)
-     world/geo.ts           TERRAIN, VISTAS, SEA_LEVEL
-     world/Places.ts        PICNIC_SPOT, CONNECT4, GARDEN, GARDEN_AXIS
-     world/height.ts        heightAt, MUSEUM_WELL, GARDEN_LEVEL, GARDEN_WATER
-     world/Terrain.ts       surfaceColor (the palette the mesh and the map share)
-     world/vistas/Kiel.ts   the harbour frame (kielToWorld), KIEL_PIER, KIEL_ARRIVAL
-     world/Landmarks.ts     LANDMARKS, yawToward, DISCOVER_RADIUS
-     config.ts              WORLD_SEED */
+     clamp, lerp, smoothstep, makeRng, Noise (value noise, fbm, ridged)
+     TERRAIN, VISTAS, SEA_LEVEL
+     PICNIC_SPOT, CONNECT4, GARDEN, GARDEN_AXIS
+     heightAt, MUSEUM_WELL, GARDEN_LEVEL, GARDEN_WATER
+     surfaceColor (the palette the mesh and the map share)
+     the harbour frame (kielToWorld), KIEL_PIER, KIEL_ARRIVAL
+     LANDMARKS, yawToward, DISCOVER_RADIUS
+     WORLD_SEED */
 
-/* ---------- core/Noise.ts:11-151 ---------- */
+/* ---------- Noise ---------- */
 export const clamp = (x, lo, hi) => (x < lo ? lo : x > hi ? hi : x);
 export const lerp = (a, b, t) => a + (b - a) * t;
 export function smoothstep(e0, e1, x) {
@@ -81,10 +81,10 @@ export class Noise {
   }
 }
 
-/* ---------- config.ts:19 ---------- */
+/* ---------- config ---------- */
 export const WORLD_SEED = 20260803;
 
-/* ---------- world/geo.ts:20-50 ---------- */
+/* ---------- geo ---------- */
 export const TERRAIN = { width: 220, depth: 220, townRadius: 26, townFalloff: 22 };
 export const VISTAS = {
   tech: { x: 0, z: -74, pad: 20 },
@@ -94,14 +94,14 @@ export const VISTAS = {
 };
 export const SEA_LEVEL = -1.6;
 
-/* ---------- world/Places.ts:16-87 ---------- */
+/* ---------- Places ---------- */
 export const PICNIC_SPOT = { x: -20, z: -34 };
 export const CONNECT4 = { x: 50, z: 25 };
 export const GARDEN = { pad: 26, falloff: 16, island: 10.5, bank: 19, depth: 1.35, waterDrop: 0.38, deckRadius: 8.4, walkHalf: 1.5 };
 const AXIS_LEN = Math.hypot(CONNECT4.x, CONNECT4.z);
 export const GARDEN_AXIS = { x: -CONNECT4.x / AXIS_LEN, z: -CONNECT4.z / AXIS_LEN };
 
-/* ---------- world/height.ts:24-172 ---------- */
+/* ---------- height ---------- */
 const noise = new Noise(WORLD_SEED);
 export const MUSEUM_WELL = { x0: -21.6, x1: -18.2, z0: 76.0, z1: 85.2, floor: -5.5 };
 export const GARDEN_LEVEL = 1.7;
@@ -135,7 +135,7 @@ export function heightAt(x, z) {
   }
   return shapeGarden(x, z, h);
 }
-function shapeGarden(x, z, h) {
+export function shapeGarden(x, z, h) {
   const d = Math.hypot(x - CONNECT4.x, z - CONNECT4.z);
   const flat = 1 - smoothstep(GARDEN.pad, GARDEN.pad + GARDEN.falloff, d);
   if (flat <= 0) return h;
@@ -164,7 +164,7 @@ function baseHeightAt(x, z) {
   return h;
 }
 
-/* ---------- world/Terrain.ts:62-109, surfaceColor ---------- */
+/* ---------- Terrain, surfaceColor ---------- */
 const hex = (n) => [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 const GROUND = { grass: hex(0x7fa653), dryGrass: hex(0x9cb063), rock: hex(0xa9a294), snow: hex(0xf2f4f6), sand: hex(0xd8c9a3) };
 const mix3 = (o, c, t) => { o[0] += (c[0] - o[0]) * t; o[1] += (c[1] - o[1]) * t; o[2] += (c[2] - o[2]) * t; return o; };
@@ -181,21 +181,21 @@ export function surfaceColor(x, z, h, steep, out = [0, 0, 0]) {
 export const WATER = hex(0x3f6f92);
 export const DEEP = hex(0x24455e);
 
-/* ---------- world/vistas/Kiel.ts:42-108, the harbour frame ---------- */
+/* ---------- Kiel, the harbour frame ---------- */
 const KA = (() => { const l = Math.hypot(VISTAS.kiel.x, VISTAS.kiel.z); return { x: VISTAS.kiel.x / l, y: VISTAS.kiel.z / l }; })();
 /** Harbour r (town out to sea) and s (across) into world x, z. */
 export const kielToWorld = (r, s) => ({ x: KA.x * r - KA.y * s, z: KA.y * r + KA.x * s });
 export const KIEL_PIER = { rootR: 36.0, headR: 69.0, halfWidth: 1.85, headHalfWidth: 3.3, headFrom: 63.5 };
 export const KIEL_ARRIVAL = kielToWorld(KIEL_PIER.rootR - 3, 0);
 
-/* ---------- world/Town.ts:334 ---------- */
+/* ---------- Town ---------- */
 export const MOMO = { x: 0, z: 15.6 };
 
-/* ---------- world/Landmarks.ts:68-285 ---------- */
+/* ---------- Landmarks ---------- */
 export const yawToward = (from, to) => Math.atan2(-(to.x - from.x), -(to.z - from.z));
 export const DISCOVER_RADIUS = 34;
 const GARDEN_APPROACH = GARDEN.bank + 3.5;
-const RACE_LINE_R = 80; // KielCourse.ts:90, LINE.r
+const RACE_LINE_R = 80; // LINE.r
 export const LANDMARKS = [
   { key: "town", label: "Town Square", note: "Where it starts.", at: { x: 0, z: 0 }, stand: { x: 0, z: 8 }, faces: MOMO },
   { key: "momo", label: "Momo Shop", note: "Steamed, not fried. Obviously.", at: MOMO, stand: { x: MOMO.x, z: MOMO.z - 6.4 }, faces: MOMO },
@@ -213,10 +213,10 @@ export const LANDMARKS = [
   },
 ];
 
-/* ---------- world/vistas/Atlanta.ts:53-56 + TechTower.ts:45-65, the gate ---------- */
-export const GATE = { x: 0, z: -69, range: 9 }; // ATLANTA.door; GATE_RANGE in TechTower.ts:551
+/* ---------- the gate ---------- */
+export const GATE = { x: 0, z: -69, range: 9 }; // the door, and the gate's range
 
-/* ---------- world/creatures/Strays.ts:43-53, the eight dogs ---------- */
+/* ---------- Strays, the eight dogs ---------- */
 export const STRAYS = [
   { x: 3.4, z: 4.2, coat: "ginger" }, { x: -2.6, z: 11.8, coat: "charcoal" }, { x: 12.6, z: 13.2, coat: "cream" },
   { x: -24.5, z: 12.0, coat: "cocoa" }, { x: -66.0, z: 27.5, coat: "cream" }, { x: -18.6, z: -31.2, coat: "ginger" },

@@ -1,4 +1,4 @@
-/* Fig. 4: the gait. DogRig.ts, ported in dog-kit.js, driving the real dog in a side view,
+/* Fig. 4: the gait. The game's dog rig, ported in dog-kit.js, driving the real dog in a side view,
    with the stride drawn out: which paws are down (FOOTFALL + duty) and one hip's angle
    (legCycle) through a stride. */
 import * as THREE from "three";
@@ -117,7 +117,7 @@ export function mountDogGait(fig) {
     hip = { L, R, T, B, stance, swing, dot, k1 };
     drawHip();
   });
-  // DogRig.ts:445-468: each gait votes on the hip, weighted; the cycle shows by `stride`
+  // each gait votes on the hip, weighted; the cycle shows by `stride`
   function hipAt(p) {
     const ws = [g.wWalk, g.wTrot, g.wGallop];
     let a = 0;

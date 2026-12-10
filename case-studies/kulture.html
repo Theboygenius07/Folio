@@ -4,18 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Building KULTURE* · Seyi Ogundipe</title>
-  <meta name="description" content="How KULTURE* was branded and built: a one-night party in Lagos framed as a flight, with a boarding pass you can tilt and sign, a departures board, a checkout, and print made from code. 430 tickets in 5 days." />
+  <meta name="description" content="How KULTURE* was branded and built: a one-night party in Lagos framed as a flight, with a boarding pass you can tilt and sign, a departures board, a checkout, and print made from code. 430 tickets online in 5 days, then a sell-out." />
   <meta name="author" content="Seyi Ogundipe" />
   <meta name="theme-color" content="#f3f1ea" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Building KULTURE*: a party with a boarding pass" />
-  <meta property="og:description" content="A one-night street-culture party in Ojo, Lagos, sold with a ticket people played with before they bought one. 430 tickets in 5 days." />
+  <meta property="og:description" content="A one-night street-culture party in Ojo, Lagos, sold with a ticket people played with before they bought one. 430 tickets online in 5 days, then a sell-out." />
   <link rel="icon" href="../images/kulture-icon.svg" type="image/svg+xml" />
   <link rel="preload" href="fonts-kulture/FuturaCyrillicHeavy.woff" as="font" type="font/woff" crossorigin />
   <link rel="stylesheet" href="study.css?v=20261209" />
   <link rel="stylesheet" href="/case-studies/kit.css?v=3" />
-  <link rel="stylesheet" href="/assets/island.css?v=4" />
-  <link rel="stylesheet" href="kulture/page.css?v=20261210" />
+  <link rel="stylesheet" href="/assets/island.css?v=5" />
+  <link rel="stylesheet" href="kulture/page.css?v=20261210b" />
 </head>
 <body style="--tint:#c8a94a; --tint-ink:#7d6118">
   <div class="page">
@@ -31,7 +31,7 @@
         <header class="a-head">
           <p class="eyebrow"><i></i> Case study / 005</p>
           <h1>Building KULTURE*: a&nbsp;party with a boarding pass</h1>
-          <p class="stand">A one-night street-culture party in Ojo, Lagos, for students coming off exams. I built the identity, the site, the ticket flow and the print around a single idea: the night is a flight. 430 tickets went in 5 days.</p>
+          <p class="stand">A one-night street-culture party in Ojo, Lagos, for students coming off exams. I built the identity, the site, the ticket flow and the print around a single idea: the night is a flight. 430 tickets went online in 5 days, the last 70 sold in person, and the night sold out.</p>
           <p class="meta"><b>2026</b><span></span>Brand, web, tickets and print</p>
         </header>
 
@@ -45,7 +45,7 @@
           <div><dt>The idea</dt><dd>The night is a flight. The ticket is a boarding pass from OJO to PTY, Lagos to Party. The countdown is a departures board, the tiers are classes, and doors at 9PM became a departure at 21:00. Everything I made comes from that one idea, on screen and on paper.</dd></div>
           <div><dt>The call</dt><dd>The first screen hands you the pass, to tilt, sign and switch class on. I threw away <span class="cut">the brief&rsquo;s hero of a giant wordmark, a spinning asterisk, a countdown and 2 buttons</span>. The pass carries what was certain, the place and the 21:00 doors, and makes you want to hold one.</dd></div>
           <div><dt>What I made</dt><dd>The identity: the KULTURE* wordmark and its asterisk, 2 typefaces with opposite jobs, and a palette of black, cream, red, green and yellow. The site: a single page with motion on scroll and on the cursor, later rebuilt in Next.js with a checkout. The pass: on the first screen, as the gate ticket, and as a PDF you can download. The print: 3 passes and a step-and-repeat backdrop in 9 versions, all drawn from code.</dd></div>
-          <div><dt>The result</dt><dd><span class="n">430</span> tickets sold in <span class="n">5</span> days, out of <span class="n">500</span> places.</dd></div>
+          <div><dt>The result</dt><dd><span class="n">430</span> tickets sold online in <span class="n">5</span> days, and the other <span class="n">70</span> in person: all <span class="n">500</span> places, sold out.</dd></div>
         </dl>
         <figure class="stage k k-hero" id="kHero">
           <div class="stage-canvas k-hero-canvas" data-overlay>
@@ -111,13 +111,13 @@
 
         <figure class="stage k k-seats" id="kSeats">
           <div class="stage-canvas k-seats-canvas">
-            <svg class="k-seats-svg" role="img" aria-label="500 small passes in a grid, one per place: 430 filled in, sold in 5 days, and 70 left open"></svg>
+            <svg class="k-seats-svg" role="img" aria-label="500 small passes in a grid, one per place: 430 sold online in 5 days and 70 sold in person, so every place sold"></svg>
             <ul class="k-seats-key" aria-hidden="true">
-              <li><i class="on"></i>Sold in 5 days <b>430</b></li>
-              <li><i></i>Still open <b>70</b></li>
+              <li><i class="on"></i>Online, in 5 days <b>430</b></li>
+              <li><i class="inp"></i>In person <b>70</b></li>
             </ul>
           </div>
-          <figcaption><b>Fig. 2</b> The room, a pass per place. The site promised strictly 500 guests. 430 passes went in 5 days, an average of 86 a day.</figcaption>
+          <figcaption><b>Fig. 2</b> The room, a pass per place. The site promised strictly 500 guests. 430 passes went online in 5 days, an average of 86 a day, and the other 70 sold in person. Every place sold.</figcaption>
         </figure>
 
         <section class="g s" id="intro" aria-labelledby="intro-h">
@@ -125,7 +125,7 @@
           <h2 id="intro-h">Intro</h2>
           <div class="col">
             <p>KULTURE* was a single night in Ojo, on the Lagos mainland, for students who had just finished exams. Doors at 9PM, 18 and over, room for 500.</p>
-            <p>I made the brand, the website, the ticket flow and the print. The website was the part that had to turn interest into tickets, on a phone as much as on a laptop, and 430 went in 5 days.</p>
+            <p>I made the brand, the website, the ticket flow and the print. The website was the part that had to turn interest into tickets, on a phone as much as on a laptop. 430 went online in 5 days, and the night sold out.</p>
             <p>The brief gave the site 3 jobs:</p>
           </div>
           <p class="quote">Inform guests about the event. Sell tickets. Capture the brand energy and get people hyped.</p>
@@ -975,7 +975,7 @@
           <h2 id="end-h">Conclusion</h2>
           <div class="col">
             <p>What holds KULTURE* together is a single idea, used everywhere. The night is a flight, so the ticket is a boarding pass, the countdown is a departures board, the tiers are classes, and the print is a stack of passes. The site didn&rsquo;t describe the party. It handed you a ticket and let you put your name on it.</p>
-            <p>430 people bought one in 5 days. The pass that opens this case study runs on the site&rsquo;s own markup and numbers.</p>
+            <p>430 people bought one online in 5 days, and the other 70 places sold in person. The pass that opens this case study runs on the site&rsquo;s own markup and numbers.</p>
           </div>
           <ol class="process">
             <li><b>Brand</b>The idea, the type, the colour, the asterisk.<span>&gt; Futura, Riposte, 6 colours</span></li>
@@ -1008,6 +1008,6 @@
   <script src="study.js?v=20261124" defer></script>
   <script src="/case-studies/kit.js?v=4" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
-  <script type="module" src="kulture/page.js?v=20261210"></script>
+  <script type="module" src="kulture/page.js?v=20261210b"></script>
 </body>
 </html>

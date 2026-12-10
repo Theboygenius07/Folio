@@ -1,8 +1,8 @@
 /* Fig. 5: four kinds of light.
 
-     world/TimeOfDay.ts:93-238      the four presets and the auto clock (modeForHour)
-     world/Atmosphere.ts:56-131     the sky dome shader: horizon to zenith ramp, stars, sun glow
-     world/Atmosphere.ts:144,242    TRANSITION = 1.1 s, smoothstep k, lerpLive (sun slerped)
+     the four presets and the auto clock (modeForHour)
+     the sky dome shader: horizon to zenith ramp, stars, sun glow
+     TRANSITION = 1.1 s, smoothstep k, lerpLive (sun slerped)
 
    The sky strip runs the shader's maths on the CPU across the whole dome. Colours are
    converted to linear, mixed and written raw, which is what the game's ShaderMaterial does
@@ -16,7 +16,6 @@ const PRESETS = {
   night: { label: "Night", sunDir: [-0.38, 0.7, -0.5], sunIntensity: 0.6, skyHorizon: 0x1d2d4a, skyZenith: 0x070c1c, glowColor: 0xd4e2ff, glowStrength: 0.95, fogNear: 42, fogFar: 215, exposure: 1.2, lamps: 1.55, stars: 1.0, bloom: 0.62 },
 };
 const TRANSITION = 1.1;
-/* TimeOfDay.ts:224-229 */
 const modeForHour = (h) => (h >= 5 && h < 9 ? "morning" : h >= 9 && h < 17 ? "day" : h >= 17 && h < 20 ? "evening" : "night");
 
 const srgbToLinear = (c) => (c < 0.04045 ? c * 0.0773993808 : Math.pow(c * 0.9478672986 + 0.0521327014, 2.4));
@@ -38,7 +37,7 @@ function lerpLive(a, b, k) {
     sunIntensity: n(a.sunIntensity, b.sunIntensity), fogNear: n(a.fogNear, b.fogNear), fogFar: n(a.fogFar, b.fogFar), exposure: n(a.exposure, b.exposure), lamps: n(a.lamps, b.lamps), stars: n(a.stars, b.stars), bloom: n(a.bloom, b.bloom) };
 }
 
-/* Atmosphere.ts:66-106, Dave Hoskins' hash31 and the star field */
+/* Dave Hoskins' hash31 and the star field */
 const fract = (x) => x - Math.floor(x);
 function hash31(x, y, z) {
   x = fract(x * 0.1031); y = fract(y * 0.1031); z = fract(z * 0.1031);

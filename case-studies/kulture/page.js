@@ -1164,8 +1164,8 @@ function seats() {
     svg.replaceChildren();
     for (let i = 0; i < ALL; i++) {
       const x = (i % cols) * (cw + gap), y = Math.floor(i / cols) * (ch + gap), sold = i < SOLD;
-      el("rect", { x: (x + 0.5).toFixed(2), y: (y + 0.5).toFixed(2), width: (cw - 1).toFixed(2), height: (ch - 1).toFixed(2), rx: 1.5, class: sold ? "s-on" : "s-off" }, svg);
-      if (sold) el("line", { x1: (x + cw * 0.77).toFixed(2), y1: (y + 2).toFixed(2), x2: (x + cw * 0.77).toFixed(2), y2: (y + ch - 2).toFixed(2), class: "s-perf" }, svg);
+      el("rect", { x: (x + 0.5).toFixed(2), y: (y + 0.5).toFixed(2), width: (cw - 1).toFixed(2), height: (ch - 1).toFixed(2), rx: 1.5, class: sold ? "s-on" : "s-inp" }, svg);
+      el("line", { x1: (x + cw * 0.77).toFixed(2), y1: (y + 2).toFixed(2), x2: (x + cw * 0.77).toFixed(2), y2: (y + ch - 2).toFixed(2), class: "s-perf" }, svg);
     }
   };
   onResize(fig, draw);

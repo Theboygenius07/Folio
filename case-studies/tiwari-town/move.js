@@ -1,6 +1,6 @@
 /* Fig. 9: W means forward, at every heading.
 
-     player/PlayerController.ts:286-304   the movement basis, and a wrong one beside it: the input
+     the movement basis, and a wrong one beside it: the input
                                           rotated by minus yaw, right at 0° and 180°, mirrored elsewhere.
      tools/check-movement.mjs:20-38       HEADINGS, KEYS, TOLERANCE = 0.985 */
 import { s, txt, fitSvg, tabs, readout, drag } from "./util.js";
@@ -18,7 +18,7 @@ const rad = (d) => (d * Math.PI) / 180;
 /* camera.rotation.set(pitch, yaw, 0, 'YXZ'): forward (-sin y, -cos y), right (cos y, -sin y) */
 const forward = (y) => [-Math.sin(y), -Math.cos(y)];
 const right = (y) => [Math.cos(y), -Math.sin(y)];
-/* PlayerController.ts:301-304, as shipped */
+/* as shipped */
 const fixed = (ix, iz, y) => { const sn = Math.sin(y), c = Math.cos(y); return [ix * c + iz * sn, iz * c - ix * sn]; };
 /* a wrong basis: X mirrored wherever sin(yaw) isn't zero */
 const before = (ix, iz, y) => { const sn = Math.sin(y), c = Math.cos(y); return [ix * c - iz * sn, iz * c + ix * sn]; };
@@ -113,7 +113,7 @@ export function mountMove(fig) {
   fitSvg(grid, () => 236, (w, h) => {
     grid.textContent = "";
     const L = 92, top = 34, rowH = 23, cw = Math.min(64, (w - L) / 4);
-    txt(grid, 0, 12, "check:movement, 8 headings × 4 keys", { class: "ann", fill: ink });
+    txt(grid, 0, 12, "The movement check: 8 headings × 4 keys", { class: "ann", fill: ink });
     KEYS.forEach((k, j) => txt(grid, L + j * cw + cw / 2, top - 4, k.label, { "text-anchor": "middle", fill: ink2, "font-size": 12.5, "font-weight": 600, style: "font-family: var(--mono)" }));
     const rows = HEADINGS.map((hd, i) => {
       const y = top + 6 + i * rowH;

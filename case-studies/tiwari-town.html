@@ -4,15 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Building Tiwari Town: a birthday you can walk through · Seyi Ogundipe</title>
-  <meta name="description" content="How a walkable 3D world was built as a birthday gift: the map drawn by the game's own ground function, a dog made of spheres that plants its feet, four kinds of light, captions that talk like a vlog, a Connect 4 engine and live boat racing. Shown live on the project's own code." />
+  <meta name="description" content="How a walkable 3D world was built as a birthday gift: the ground as one function, a dog made of spheres that plants its feet, 8 lamps out of 54, a Connect 4 engine, 4 boats with their own handling, a thumbstick for phones. Shown live on the project's own code." />
   <meta name="author" content="Seyi Ogundipe" />
   <meta name="theme-color" content="#f3f1ea" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Building Tiwari Town: a birthday you can walk through" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✸</text></svg>" />
   <link rel="stylesheet" href="study.css?v=20261209" />
-  <link rel="stylesheet" href="/assets/island.css?v=4" />
-  <link rel="stylesheet" href="tiwari-town/page.css?v=20261124" />
+  <link rel="stylesheet" href="/case-studies/kit.css?v=3" />
+  <link rel="stylesheet" href="/assets/island.css?v=5" />
+  <link rel="stylesheet" href="tiwari-town/page.css?v=20261210" />
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
@@ -43,13 +44,15 @@
         <!-- ============================== TL;DR ============================== -->
         <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
-          <div><dt>The problem</dt><dd>A birthday present for Saleena, due on 3 August 2026: a small world she walks in a browser tab, on a laptop or a phone held sideways. Places from her life sit at the ends of the roads, and a door at the end opens the next present.</dd></div>
-          <div><dt>How I framed it</dt><dd>One rule held throughout: no art files. Everything is made in code from one seed, so every load is identical. And nothing in the world asks her to decide anything.</dd></div>
+          <div><dt>What it is</dt><dd>A walkable 3D world, made as a birthday present for Saleena and due on 3 August 2026. It runs in a browser tab, on a laptop or on a phone held sideways, with nothing to install. A town square sits in the middle of a 220 m map, and its roads run out to places from her life: Kiel's harbour, a Nepal overlook, a museum and the Tech Tower.</dd></div>
+          <div><dt>Who it's for</dt><dd>Her first. Then her friends, who can race her out of the harbour or play her at Connect 4 from another country, live. Nobody would be there to explain it, so the controls are walk, look, and 1 key for everything else.</dd></div>
+          <div><dt>The problem</dt><dd>A present has to work the first time, on whatever it's opened on. A 3D world is a lot to ask of a phone, and a lot to ask of anyone at the start: menus, a tutorial, a choice to make before anything has happened.</dd></div>
+          <div><dt>How I framed it</dt><dd>2 rules held throughout. No art files: the ground, the houses, the dogs and the sound are all made by code, and every random number comes from one seed, so every load is identical. And nothing in the world asks her to decide anything. It talks to her in captions, like a vlog she's narrating, and lets her walk.</dd></div>
+          <div><dt>What I made</dt><dd>The world: terrain, a town of 6 houses, 9 places on the map, 8 dogs and 4 kinds of light. 2 games: a Connect 4 board on an island, with an engine to play, and a boat race out of the harbour with 4 boats to choose from. The movement, on keys and mouse or a thumbstick. A soundscape synthesised as she walks, and the captions.</dd></div>
           <div><dt>The call</dt><dd>I built a ceremony where she picked 1 of 3 dogs on a plinth, then threw away <span class="cut">the starter choice</span> for 8 dogs that wander the town. Nothing else there asks her to make a decision, and a podium in the town square turns a walk into a game with a compulsory first step.</dd></div>
-          <div><dt>The numbers</dt><dd>Walkable by her birthday, then 18 more days of features. In the performance test, a frame went from <span class="n">764.8</span> to <span class="n">48.3</span> milliseconds once lamps turned out to be about 98% of it. Now only the <span class="n">8</span> nearest lamps are lit, <span class="n">4</span> on phones.</dd></div>
+          <div><dt>The result</dt><dd>Walkable by her birthday, then 18 more days of features. In the performance test, a frame went from <span class="n">764.8</span> to <span class="n">48.3</span> milliseconds once lamps turned out to be about 98% of it. Now only the <span class="n">8</span> nearest lamps are lit, <span class="n">4</span> on phones, and a phone with a 3× screen draws a quarter of its pixels.</dd></div>
         </dl>
 
-        <!-- Fig. 1: the world's own map, baked live from the ported heightAt + surfaceColor -->
         <figure class="stage mp-fig" id="mapFig" aria-label="The map of Tiwari Town, drawn from the game's own ground function, with a pin for each place">
           <div class="stage-canvas mp-stage">
             <div class="mp-plate" data-overlay>
@@ -72,7 +75,7 @@
             <li><b>220 m</b> across</li>
             <li>north up</li>
           </ul>
-          <figcaption><b>Fig. 1</b> The world's map, redrawn here by the game's own ground function and palette. Point at a pin, or focus the map and use the arrow keys, to see where the map lands you and what you face when you arrive. 2 pins stay a question mark until you've been near them.</figcaption>
+          <figcaption><b>Fig.&nbsp;1</b> The world's map, redrawn here by the game's own ground function and palette. Point at a pin, or focus the map and use the arrow keys, to see where the map lands you and what you face when you arrive. 2 pins stay a question mark until you've been near them.</figcaption>
         </figure>
 
         <section class="g s" id="intro" aria-labelledby="intro-h">
@@ -80,16 +83,18 @@
           <h2 id="intro-h">Intro</h2>
           <div class="col">
             <p>Her birthday was 3 August 2026, and that was the deadline. The gift is published as Project Tiwari. I call it Tiwari Town.</p>
-            <p>The shape comes from Pallet Town, the first town in the old Pokémon games: a small square, a few houses, roads out to somewhere. I kept the shape and put places from her life at the ends of the roads. Kiel's harbour is to the west, a Nepal overlook to the north-east, the Tech Tower due north. At the end of the walk, the door under the tower opens the next present.</p>
+            <p>The town is small on purpose: 6 houses round a well, a momo shop facing the way she starts, and 4 roads out. Kiel's harbour is to the west, a Nepal overlook to the north-east, the Tech Tower due north and the museum due south, in the only quarter of the map that had nothing in it. At the end of the walk, the door under the tower opens the next present.</p>
             <p>It was walkable by her birthday, and it kept growing for 18 days after: phone support, a boat race in the harbour, an observatory with a lift up the outside, and racing a friend live.</p>
           </div>
+          <p class="tw-big" aria-label="764.8 milliseconds a frame, then 48.3"><span>764.8 ms</span><i aria-hidden="true">→</i><span>48.3 ms</span></p>
+          <p class="tw-big-cap">One frame of the town square in the performance test, before and after I stopped lighting every pixel with all 45 lamps: 15.8 times faster. The whole story is in <a href="#light">4 kinds of light</a>.</p>
           <p class="note"><b>Where it runs.</b> In any modern browser, on a laptop or on a phone turned sideways, which gets its own thumbstick. Nothing to install.</p>
         </section>
 
         <section class="reel" id="reel" aria-label="The walk, recorded" data-chapters='[{"title":"Boot","at":0},{"title":"Nepal Overlook","at":3.5},{"title":"Kiel Harbour","at":7.5},{"title":"The Museum","at":12},{"title":"Tech Tower","at":16.5}]'>
           <video data-src="../videos/tiwari-town.mp4" width="1280" height="712" muted loop playsinline preload="none" poster="media/tiwari-town/reel-poster.webp" aria-label="A screen recording of Tiwari Town: the pixel boot screen reading Project Tiwari, then the Nepal overlook under prayer flags, the Kiel jetty, the glass pyramid of the museum, and the arch of the Tech Tower"></video>
           <div class="reel-cap">
-            <b>Fig. 2 &nbsp;The walk</b>
+            <b>Fig.&nbsp;2 &nbsp;The walk</b>
             <span>The boot screen, then 4 places from the map, recorded on the live site. 20 seconds.</span>
             <ol class="reel-chapters" aria-label="Chapters"></ol>
           </div>
@@ -99,22 +104,113 @@
           <p class="kick">Where to next</p>
           <h2>Pick the part you came for</h2>
           <ul class="doors">
-            <li><a class="door" href="#world"><span class="k">For 3D</span><span class="t">The world<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">No art files: a dog made of spheres that plants its feet, 4 kinds of light, and captions that talk like a vlog.</span></a></li>
-            <li><a class="door" href="#games"><span class="k">For engineers</span><span class="t">Games<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">A Connect 4 engine you can play, live boat races against friends, and the checks that drive a real browser.</span></a></li>
-            <li><a class="door" href="#walk"><span class="k">For a walk</span><span class="t">Walk it<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The door under the tower that opens the next present, then Tiwari Town itself, loaded in this page.</span></a></li>
+            <li><a class="door" href="#world"><span class="k">For 3D</span><span class="t">The world<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The ground as one function, a dog made of spheres that plants its feet, 4 kinds of light for 8 lamps, and captions that talk like a vlog.</span></a></li>
+            <li><a class="door" href="#games"><span class="k">For engineers</span><span class="t">Games<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">A Connect 4 engine you can play, 4 boats with their real handling, and live races against friends.</span></a></li>
+            <li><a class="door" href="#walk"><span class="k">For a walk</span><span class="t">Walk it<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">How walking feels, the thumbstick and the phone profile, the door under the tower, and Tiwari Town itself, loaded in this page.</span></a></li>
           </ul>
         </div>
         </section>
 
         <!-- ============================== THE WORLD ============================== -->
         <section data-track="world" data-name="The world">
-        <section class="g s" id="code" aria-labelledby="code-h">
+        <section class="g s" id="ground" aria-labelledby="ground-h">
           <p class="num">02</p>
+          <h2 id="ground-h">The ground is one function</h2>
+          <div class="col">
+            <p>Everything in Tiwari Town stands on one function. Give it a point on the map and it returns the height of the ground there. The terrain mesh asks it at 68,121 points, a vertex every 85 cm across 220 m. Her feet ask it every frame. So do the minimap, the trees, the dogs, the butterflies and the circles that trigger the narration, so none of them can disagree about where the ground is.</p>
+            <p>It's built in layers, each blended over the last. Rolling noise gives the base, ±7 m. A finer layer adds ±55 cm of bumps. Ridged noise raises the Nepal range in the north-east, to 38.8 m at its highest, fading in over 72 m so the mountains come up out of the fields. The west is pulled down toward 5.5 m below the sea, and that's the Baltic. Then the town is flattened, each place gets a level pad, the museum gets a well dug into its pad, and a pond is scooped out round the Connect 4 island. Fig.&nbsp;3 adds them one at a time.</p>
+          </div>
+          <figure class="stage tr-fig" id="terrainFig" aria-label="The ground of Tiwari Town built up one layer at a time, with a cross-section from the sea to the mountains">
+            <div class="stage-canvas tr-stage">
+              <div class="tr-plate" data-overlay>
+                <canvas class="tr-ground" width="220" height="220" aria-hidden="true"></canvas>
+                <svg class="tr-svg" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+                <span class="mp-n" aria-hidden="true">N</span>
+              </div>
+              <div class="tr-side" data-overlay>
+                <p class="tr-step" aria-live="polite"><b></b><span></span></p>
+                <svg class="tr-prof" role="img" aria-label="Cross-section of the ground from the sea in the west to the mountains in the north-east"></svg>
+                <ul class="readout tr-read" aria-live="off">
+                  <li>highest <b data-r="hi">0 m</b></li>
+                  <li>lowest <b data-r="lo">0 m</b></li>
+                  <li>under water <b data-r="wet">0%</b></li>
+                  <li>town centre <b data-r="town">0 m</b></li>
+                </ul>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs tabs--small" role="tablist" aria-label="Layers of the ground">
+                <button type="button" role="tab" aria-selected="false" data-layer="0">Base</button>
+                <button type="button" role="tab" aria-selected="false" data-layer="1">Detail</button>
+                <button type="button" role="tab" aria-selected="false" data-layer="2">Mountains</button>
+                <button type="button" role="tab" aria-selected="false" data-layer="3">Sea</button>
+                <button type="button" role="tab" aria-selected="false" data-layer="4">Town</button>
+                <button type="button" role="tab" aria-selected="false" data-layer="5">Pads</button>
+                <button type="button" role="tab" aria-selected="true" data-layer="6">Pond</button>
+              </div>
+            </div>
+            <figcaption><b>Fig.&nbsp;3</b> The ground function, ported, built up 1 layer at a time and shaded with the game's own palette and light. The line is a straight walk from the sea in the west, through the town, to the mountains in the north-east: solid is this layer, grey the one before. The last layer is the whole function the game ships.</figcaption>
+          </figure>
+
+          <div class="decs">
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/d-ground.webp" width="1280" height="720" alt="The town from above: 6 houses with red and blue roofs round a sandy square, roads leading out, the coast curving away to the right" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>A function, not a modelled landscape</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A heightfield from one function: seeded noise, then smooth blends that flatten the town and level a pad under every place.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A landscape sculpted once and exported as a file.</s></dd></div>
+                  <div><dt>Why</dt><dd>A function can be asked anything at any time. Moving a place means changing its position, and its pad and the map follow. A file would need re-sculpting, and the minimap redrawing by hand.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/d-mountains.webp" width="1280" height="720" alt="The Nepal overlook from above, a white stupa on a level pad, with green ridged mountains rising behind it" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Mountains that come out of the ground</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Ridged noise raised to the power 1.3 and multiplied by 72 m, blended in over 72 m toward the north-east.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Squaring the ridged noise, the usual recipe for sharp peaks.</s></dd></div>
+                  <div><dt>Why</dt><dd>The range took several passes. Squared, every peak came out a needle. Then the range vanished, then a hillside filled the camera at the overlook. 1.3 keeps the ridgelines and loses the needles, and the overlook's 18 m pad keeps the stupa on level ground in front of them.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/d-shore.webp" width="1280" height="720" alt="The Kiel jetty at noon: sailing boats moored either side, signal flags overhead, pale sand where the jetty meets the shore" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Sand only where the sea is</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Sand painted by height and by distance west, so a beach only forms on the Baltic side, within 2.2 m of the waterline.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Sand by height alone.</s></dd></div>
+                  <div><dt>Why</dt><dd>The town square sits low. With sand keyed on height alone, the first version painted it as a beach. The same palette colours the mesh and the map, so the fix landed in both.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/d-boardwalk.webp" width="1280" height="720" alt="A flat wooden boardwalk with rope rails crossing a pond to an island, where a giant blue Connect 4 board stands among trees" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>A flat boardwalk, not a bridge</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A causeway left standing when the pond is scooped out, with a flat deck laid on it to the island.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>An arched bridge over the water.</s></dd></div>
+                  <div><dt>Why</dt><dd>Her feet follow the ground function and nothing else, so a bridge arcing over the water would be scenery she walks straight through and into the pond. Cutting the causeway into the ground means the ground itself carries her across. The deck is 9 cm thick for the same reason: any plank thicker than a boot swallows her ankles.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="g s" id="code" aria-labelledby="code-h">
+          <p class="num">03</p>
           <h2 id="code-h">Every shape is code</h2>
           <div class="col">
             <p>One rule holds throughout: no art files. The ground is a heightfield. Buildings and props are boxes with rounded edges. Anything organic is a pile of spheres melted into a single skin by marching cubes. Every random number hangs off a single seed, 20260803, her birthday, so the world is the same on every load.</p>
             <p>That last part is what made it buildable. Each model was tuned by a script that photographs it and saves the pictures, about 10 seconds a round. If the ground shifted between runs, no picture could tell you whether an edit helped.</p>
-            <p>The dog is the clearest case. Fig. 3 builds it the way the game does, in your browser. Drag the resolution and watch the triangle count. Turn the weld off and you get the faceted dog the weld fixed.</p>
+            <p>The dog is the clearest case. The first pass read as a lamb: spheres fatten wherever their fields overlap, so a dog built from sensible radii comes out plump, and every radius in the final dog is thinner than instinct says. Fig.&nbsp;4 builds it the way the game does, in your browser. Drag the resolution and watch the triangle count. Turn the weld off and you get the faceted dog the weld fixed.</p>
           </div>
           <figure class="stage db-fig" id="dogBuild" aria-label="The dog, built live from metaballs by marching cubes">
             <div class="stage-canvas db-stage" tabindex="0" role="img" aria-label="The dog on a turntable. Drag, or use the left and right arrow keys, to turn it.">
@@ -143,21 +239,60 @@
               <li>vertices <b data-r="verts">0</b></li>
               <li>built in <b data-r="ms">0 ms</b></li>
             </ul>
-            <figcaption><b>Fig. 3</b> The dog&rsquo;s code, ported and built live: spheres, a falloff field, marching cubes, then a weld. Drag to turn it. “The spheres” shows what it's made of; the 2 red ones are negative and carve the brow.</figcaption>
+            <figcaption><b>Fig.&nbsp;4</b> The dog&rsquo;s code, ported and built live: spheres, a falloff field, marching cubes, then a weld. Drag to turn it. “The spheres” shows what it's made of; the 2 red ones are negative and carve the brow.</figcaption>
           </figure>
+
+          <div class="decs">
+            <article class="dec">
+              <div class="dec-shot"><div class="frame tw-shot tw-shot--sq"><img src="media/tiwari-town/d-dog.webp" width="640" height="640" alt="The cream dog in the studio, three-quarter view: a smooth single skin over rounded legs, a curled tail and pointed ears" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>Sculpt only what's alive</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Melted spheres for the dogs and nothing else. Houses, benches, boats and the board are boxes with rounded edges.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>One way of making everything.</s></dd></div>
+                  <div><dt>Why</dt><dd>Built things are made of flat faces in real life too, and a rounded edge is enough to catch the light. A dog has no flat faces, and its skin is where the budget goes: at resolution 64 the studio dog is 17,452 triangles.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame tw-shot tw-shot--sq"><img src="media/tiwari-town/d-face.webp" width="640" height="640" alt="The dog from the front: 2 dark eyes and a black nose sitting on the smooth skin of its face" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>Eyes and nose sit on top</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Eyes and nose as small separate meshes placed on the skin.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Melting them into the field with the rest of the head.</s></dd></div>
+                  <div><dt>Why</dt><dd>They're about 4 cm across. Resolving a 4 cm feature in the field means a finer grid across the whole dog, and paying for it everywhere, for 3 spots.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame tw-shot tw-shot--sq"><img src="media/tiwari-town/d-pivot.webp" width="640" height="640" alt="The dog sitting, three-quarter view, its back legs folded under it and its head turned, with no gaps at the joints" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>Rigid parts that pivot</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>7 rigid parts, each its own skin, each turning about a joint. The first sphere of every part sits on its pivot.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>1 skin that bends with the legs.</s></dd></div>
+                  <div><dt>Why</dt><dd>A part built once can be turned forever for free. With a sphere centred on every pivot, the joint stays round at any angle, so the seam hides inside it. That's how the same dog sits, lies down and sniffs.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
           <p class="note"><b>No audio files either.</b> Footsteps, wind and the sound of each place are synthesised in the browser as she walks. The whole soundscape downloads 0 bytes of audio.</p>
         </section>
 
         <section class="g s" id="dog" aria-labelledby="dog-h">
-          <p class="num">03</p>
+          <p class="num">04</p>
           <h2 id="dog-h">A dog that plants its feet</h2>
           <div class="col">
-            <p>A walk cycle built on sine waves never plants a foot: the paw moves fastest exactly when it should be standing still on the ground, and the dog looks dragged rather than walking.</p>
-            <p>So each leg's cycle here has 2 halves. On the ground, the hip sweeps back at a constant rate, which holds the paw still while the body passes over it. In the air, it eases forward with the knee tucked. The stride rate isn't tuned at all. It falls out of the geometry:</p>
+            <p>The first walk cycle was a sine wave, turning at 4.4 + 1.5 × speed radians a second. At a 3.6 m/s trot that's a stride of 2.3 m on a 0.75 m dog, and a sine never plants a foot anyway: the paw moves fastest exactly when it should be standing still on the ground, and the dog looks dragged rather than walking.</p>
+            <p>So each leg's cycle here has 2 halves. On the ground, the hip sweeps back at a constant rate, which holds the paw still while the body passes over it. In the air, it eases forward with the knee tucked. The stride rate isn't tuned at all. It falls out of the geometry, with a hip 46 cm off the ground, capped at 4.3 strides a second:</p>
           </div>
           <p class="tw-eq">stride rate = speed × duty ÷ (2 × hip height × sin swing)</p>
           <div class="col">
-            <p>Walk, trot and gallop are all worked out and blended by speed, because a dog changes which feet land together as it speeds up. In Fig. 4, drag the speed and watch the bars: they're the paws on the ground.</p>
+            <p>Walk, trot and gallop are all worked out and blended by speed, because a dog changes which feet land together as it speeds up. A walk keeps each paw down 62% of the stride, a trot 48%, a gallop 33%, and the legs swing wider as it goes. Rather than blend the phases, which would tangle the feet, the rig blends the angles. In Fig.&nbsp;5, drag the speed and watch the bars: they're the paws on the ground.</p>
           </div>
           <figure class="stage dg-fig" id="dogGait" aria-label="The dog walking in place, with its footfall pattern and one hip's angle through a stride">
             <div class="stage-canvas dg-stage">
@@ -186,20 +321,34 @@
               <li>duty <b data-r="duty">0</b></li>
               <li>stride <b data-r="hz">0 Hz</b></li>
             </ul>
-            <figcaption><b>Fig. 4</b> The dog&rsquo;s rig, ported. The ground ticks move at the dog's speed, so a planted paw should keep pace with them. The bars show which paws are down through a stride; the curve is the left front hip, straight while the paw is planted.</figcaption>
+            <figcaption><b>Fig.&nbsp;5</b> The dog&rsquo;s rig, ported. The ground ticks move at the dog's speed, so a planted paw should keep pace with them. The bars show which paws are down through a stride; the curve is the left front hip, straight while the paw is planted.</figcaption>
           </figure>
-          <p class="note"><b>8 dogs, no starter.</b> Nothing in the world asks her to decide anything, so there's no starter to pick. 8 dogs wander the town, the picnic, the harbour and the vistas, and she meets them wherever she happens to be.</p>
+
+          <div class="decs">
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/d-starter.webp" width="1280" height="720" alt="The first version at night: a brown dog in the town square and a prompt under the caption reading a dog is looking at you, E to choose" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>8 dogs instead of a starter</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>8 dogs placed by hand where she has a reason to be: the square, the momo counter, a doorstep, the picnic, the harbour, the vistas. Each ambles at 1.25 m/s, within 4.5 m of its spot in town and 7 m in open country.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The first version's ceremony: 3 dogs on a plinth in the square, “a dog is looking at you”, E to choose.</s></dd></div>
+                  <div><dt>Why</dt><dd>Nothing else in the world asks her to decide anything, and a podium in the town square turns a walk into a game with a compulsory first step. Wandering dogs do a quieter job: she comes back from a vista and a dog has moved, which is the cheapest possible sign that a place is lived in.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section class="g s" id="light" aria-labelledby="light-h">
-          <p class="num">04</p>
+          <p class="num">05</p>
           <h2 id="light-h">4 kinds of light</h2>
           <div class="col">
             <p>The world has a morning, a day, an evening and a night, plus Auto, which reads your clock. The idea came from Cohort's website, which changes mood with the time of day.</p>
             <p>A mood is a table of numbers: where the sun is and its colour, the sky from horizon to zenith, fog, exposure, how hard the lamps burn, stars, the tint of the water. Changing mood blends between 2 tables over 1.1 seconds on a smoothstep. Everything it drives is a shader uniform or a light setting, so the blend adds no render pass. The one exception came later: bloom on the lamps, which only evening and night pay for.</p>
             <p>Day is the original hard-coded palette, to the digit. Every model had been tuned against that noon sky, and if day drifted, every one of those judgements would quietly be wrong.</p>
           </div>
-          <figure class="stage lt-fig" id="lightFig" aria-label="The town square in four moods, with the sky shader drawn across the dome and the blend curve">
+          <figure class="stage lt-fig" id="lightFig" aria-label="The town square in 4 moods, with the sky shader drawn across the dome and the blend curve">
             <div class="frame lt-shot">
               <img data-mode="morning" src="media/tiwari-town/light-morning.webp" width="1440" height="810" alt="The town square at morning: low sun from the left, long shadows, a warm horizon" loading="lazy" decoding="async" />
               <img data-mode="day" src="media/tiwari-town/light-day.webp" width="1440" height="810" alt="The town square at noon: blue sky, short shadows" loading="lazy" decoding="async" />
@@ -214,7 +363,7 @@
               </div>
             </div>
             <div class="lt-row">
-              <svg class="lt-clock" viewBox="0 0 520 76" role="img" aria-label="The 24 hours of a day, split into the four moods Auto picks from"></svg>
+              <svg class="lt-clock" viewBox="0 0 520 76" role="img" aria-label="The 24 hours of a day, split into the 4 moods Auto picks from"></svg>
               <svg class="lt-curve" viewBox="0 0 220 120" role="img" aria-label="The blend curve, a smoothstep over 1.1 seconds"></svg>
             </div>
             <div class="stage-bar">
@@ -235,18 +384,62 @@
               <li>stars <b data-r="stars">0.00</b></li>
               <li>bloom <b data-r="bloom">0.00</b></li>
             </ul>
-            <figcaption><b>Fig. 5</b> The town square in each mood, captured from the live site. The strip under it is the game&rsquo;s sky shader, run across the whole dome with the horizon at the bottom, on the same 1.1 second blend as the game. Pick a mood. Auto uses your own clock.</figcaption>
+            <figcaption><b>Fig.&nbsp;6</b> The town square in each mood, captured from the live site. The strip under it is the game&rsquo;s sky shader, run across the whole dome with the horizon at the bottom, on the same 1.1 second blend as the game. Pick a mood. Auto uses your own clock.</figcaption>
           </figure>
-          <p class="note"><b>8 lamps, always.</b> three.js lights every pixel with every point light in the scene, however far away. With 45 in the world, lighting only the 8 nearest, re-picked 4 times a second, took a frame in the perf test from 764.8 ms to 48.3 ms. Always exactly 8: if the count changed, every shader in the world would recompile.</p>
+
+          <div class="col">
+            <p>The lamps nearly sank it. three.js lights every pixel with every point light in the scene, however far away it is, and the world had reached 45 lamps as the places went in. In the performance test the town square took 764.8 ms a frame. Turning the shadow map off saved nothing. Removing every point light took it to 16.7 ms: the lamps were about 98% of the frame, not the triangles, not the draw calls, not the shadows.</p>
+            <p>Bloom was the same lesson on a smaller scale. It cost about 20 ms a frame at night, and halving the blur's resolution changed nothing. The cost was the multisampled buffer the effect has to draw into, not the effect. At 2 samples instead of 4 it costs about 4 ms and the masts, fences and rooflines still don't crawl. Fig.&nbsp;7 has both measurements.</p>
+          </div>
+          <figure class="stage pf-fig" id="costFig" aria-label="Frame times from the performance test, as bars">
+            <div class="stage-bar pf-bar">
+              <div class="tabs" role="tablist" aria-label="Which measurement">
+                <button type="button" role="tab" aria-selected="true" data-set="lamps">Lamps</button>
+                <button type="button" role="tab" aria-selected="false" data-set="bloom">Bloom</button>
+              </div>
+            </div>
+            <div class="stage-canvas pf-stage">
+              <svg class="pf-bars" role="img" aria-label="Milliseconds per frame for each change"></svg>
+            </div>
+            <p class="pf-say" aria-live="polite"></p>
+            <figcaption><b>Fig.&nbsp;7</b> Frame times from the game's own performance tests, at a pixel ratio of 2. Lamps: the town square with 45 lamps, each change tried on its own in the same run, then the shipped fix measured after it landed. Bloom: the same night frame with the effect on, by buffer samples. These are headless numbers, so trust the ranking, not the milliseconds.</figcaption>
+          </figure>
+
+          <div class="decs">
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/d-lamps.webp" width="1280" height="720" alt="The momo shop at night under a starry sky, its counter lit warm by the lamps beside it" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">09</p>
+                <h3>Always exactly 8 lamps</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Light the 8 nearest lamps, re-picked 4 times a second as she walks, and hide the rest. 4 on a phone.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Every lamp within a radius of her.</s></dd></div>
+                  <div><dt>Why</dt><dd>three.js builds the light count into every shader, so a count that changes recompiles every material in the world and the walk hitches. The nearest 8 is always 8; only which lamps fill the slots changes. Hidden rather than dimmed, because a lamp at 0 brightness still costs the full lighting maths on every pixel. The live site has 54 lamps now, and still lights 8.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/d-picker.webp" width="1280" height="720" alt="The momo shop at noon, with a small panel in the top left corner reading change the light, and buttons for Auto, Morning, Day, Evening and Night" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">10</p>
+                <h3>The light picker leaves on its own</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A small panel in the corner that shows itself for 6.5 seconds when the world opens, then goes. L brings it back for 2.8 seconds, and her choice survives a reload.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A settings menu, or a panel that stays on screen.</s></dd></div>
+                  <div><dt>Why</dt><dd>It has to be found once without anyone explaining it, then stay out of the view. A menu is a thing to open; a panel that stays is a thing in every photo.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section class="g s" id="voice" aria-labelledby="voice-h">
-          <p class="num">05</p>
+          <p class="num">06</p>
           <h2 id="voice-h">It talks like a vlog</h2>
           <div class="col">
             <p>There's no dialogue and there are no menus. The world speaks in captions, as if she were narrating her own vlog: “Walking. This is the walking part of the video.”</p>
             <p>Every line belongs to a circle on the ground. Walk into one and its lines join a queue. 2 rules run the whole system: nothing cuts anything off, and what's on screen depends only on elapsed time, so a screenshot taken at 0.12 seconds always looks the same.</p>
-            <p>A line fades in over 0.34 seconds and holds for 1.5 seconds plus 1 for every 14 characters, kept between 2.2 and 7.5. Then it fades out over 0.42, with 0.24 before the next. When 2 or more lines are waiting, the hold is cut to 60%. Walk through the town in Fig. 6.</p>
+            <p>A line fades in over 0.34 seconds and holds for 1.5 seconds plus 1 for every 14 characters, kept between 2.2 and 7.5. Then it fades out over 0.42, with 0.24 before the next. When 2 or more lines are waiting, the hold is cut to 60%. Between places, an ambient line can fill a silence, but only after 26 seconds of quiet and 45 m of walking since the last one, and the queue never holds more than 4. Walk through the town in Fig.&nbsp;8.</p>
           </div>
           <figure class="stage vc-fig" id="voiceFig" aria-label="The town from above with the narration trigger circles, a walker you can drag, the caption and its timing">
             <div class="stage-canvas vc-stage">
@@ -273,21 +466,33 @@
               <li>silence <b data-r="silence">0.0 s</b></li>
               <li>walked <b data-r="walked">0 m</b></li>
             </ul>
-            <figcaption><b>Fig. 6</b> The narration and the town&rsquo;s trigger circles, ported with their real lines. Drag the walker, or focus it and use the arrow keys. Grey circles have spoken; the dashed one repeats. The plot is the caption's opacity over the last 12 seconds.</figcaption>
+            <figcaption><b>Fig.&nbsp;8</b> The narration and the town&rsquo;s trigger circles, ported with their real lines. Drag the walker, or focus it and use the arrow keys. Grey circles have spoken; the dashed one repeats. The plot is the caption's opacity over the last 12 seconds.</figcaption>
           </figure>
           <p class="note"><b>Its opening line.</b> The moment the world appears, before she has taken a step, it says “Willkommen. Welcome. स्वागतम्.” in German, English and Nepali.</p>
+
+          <h3 class="sub">The small things</h3>
+          <ul class="rows">
+            <li><div><b>Shadows follow her</b><p>The sun's shadow map covers a 120 m square re-centred on her, not the whole 220 m map. At 2048 px on a laptop that's a texel every 5.9 cm, where spreading it over the whole map would make it 10.7 cm.</p></div></li>
+            <li><div><b>Night came down once bloom arrived</b><p>Night's lamps were set to 2.4 before bloom existed, when raw brightness was the only way to make a lamp look lit, and the momo stall read as floodlit. With bloom saying “this is a light source”, the light only has to say “and it falls on this”. Night is 1.55 now.</p></div></li>
+            <li><div><b>The glass gets the square root</b><p>Lamp glass brightens with the square root of the lamp level, not the level itself. At the full level every bulb blew past the bloom threshold and came back as a shapeless white blob with no lamp inside it.</p></div></li>
+            <li><div><b>Brightness moved from the air to the object</b><p>The momo shop faces away from the sun by design, so by day it was lit by a strong fill, 9 over 11 m, to look inviting from the shade. After dark that read as a floodlit stall. The fill is a third of that now, over 8 m, and the lanterns carry the warmth.</p></div></li>
+            <li><div><b>Stars bigger than a pixel</b><p>The first star field drew 0.7 px dots. A dot smaller than a pixel falls between pixels, so the stars flickered out as she turned.</p></div></li>
+            <li><div><b>A sky that read as a ceiling</b><p>A crochet sky of granny squares was built and is switched off. Overhead, a grid of squares reads as a coffered ceiling.</p></div></li>
+            <li><div><b>The default cube</b><p>In the museum, on its own plinth behind a rope, the cube every new 3D file starts with. Its label says “Deleted approximately 40,000 times”.</p></div></li>
+            <li><div><b>The boot screen talks too</b><p>While the world builds, a line changes every 4 seconds: “Waking up the neighbourhood”, “Planting the tall grass”, “Teaching the dog to sit”, “Hanging the photographs”, “Folding the prayer flags”.</p></div></li>
+          </ul>
         </section>
         </section>
 
         <!-- ============================== GAMES ============================== -->
         <section data-track="games" data-name="Games">
         <section class="g s" id="c4" aria-labelledby="c4-h">
-          <p class="num">06</p>
+          <p class="num">07</p>
           <h2 id="c4-h">A Connect 4 board the size of a barn</h2>
           <div class="col">
             <p>Off the main path, south-east of town, there's a pond with an island, and on the island a Connect 4 board. The grid is 4.3 m wide and its top row is about 4.7 m up. Nothing leads there. The map shows a question mark until you've been within 34 m.</p>
             <p>An opponent that follows a few rules (take a win, block a loss, lean to the middle) can't see a double threat coming. This one is a negamax search with alpha-beta pruning, given a time budget instead of a depth. It searches 1 move ahead, then 2, then 3, and plays the best move from the last depth it finished.</p>
-            <p>The default is Hard, 150 ms a move, because the 2 people it was built for are good at Connect 4. Fig. 7 is that engine, running in this page. You're red.</p>
+            <p>Order matters as much as depth. It tries the middle column first and works outwards, and after each depth it re-sorts the columns by their last scores, so the pruning cuts off more of the tree. At the horizon it scores every line of 4 cells that only 1 colour can still complete: 1 for a lone piece, 12 for 2, 90 for 3, and 6 more for each piece in the middle column, which sits on more lines than any other. On Hard it reaches about 7 to 8 moves ahead in its 150 ms. Fig.&nbsp;9 is that engine, running in this page. You're red.</p>
           </div>
           <figure class="stage c4-fig" id="c4Fig" aria-label="A playable Connect 4 board against the game's engine">
             <div class="stage-canvas c4-stage">
@@ -313,20 +518,164 @@
               <li>the match <b data-r="list">[]</b></li>
               <li><b data-r="bytes">2</b> bytes</li>
             </ul>
-            <figcaption><b>Fig. 7</b> The Connect 4 game and its engine, ported whole. Click a column, or focus the board and use ← → and Space, the keys the board uses in the world. The bars over the columns are the engine's score for each move at the last depth it finished.</figcaption>
+            <figcaption><b>Fig.&nbsp;9</b> The Connect 4 game and its engine, ported whole. Click a column, or focus the board and use ← → and Space, the keys the board uses in the world. The bars over the columns are the engine's score for each move at the last depth it finished.</figcaption>
           </figure>
+
+          <div class="col">
+            <p>Each level is 3 numbers: how deep it may search, how long it may think, and how often it slips. A slip ignores the search and plays a different legal move. It never throws away a win the search has found, and it never skips a block. A shallow search plays consistently weak moves, which reads as a stupid opponent. An occasional slip from a good one reads as a person having a lapse, and the win still feels earned. Fig.&nbsp;10 has the levels and the series each one had to win before it shipped.</p>
+          </div>
+          <figure class="stage lv-fig" id="levelFig" aria-label="The 4 levels of the Connect 4 engine, and the results of the test series between them">
+            <div class="stage-canvas lv-stage">
+              <svg class="lv-table" role="img" aria-label="Each level's search depth, time budget and slip chance"></svg>
+              <svg class="lv-duels" role="img" aria-label="Wins, draws and losses in 3 test series"></svg>
+            </div>
+            <figcaption><b>Fig.&nbsp;10</b> The engine's 4 levels, from its source, and 3 of the series its tests play, 10 games each, with sides alternating so neither gets red's first move for free. The stronger side is on the left, and the test fails if it loses more games than it wins.</figcaption>
+          </figure>
+
+          <div class="decs">
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/g-hard.webp" width="1280" height="720" alt="The giant blue Connect 4 board on its island deck under prayer flags, with a prompt reading Connect 4, E to step up and play" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>Hard is the default</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Hard, 150 ms a move, the first time anyone steps up to the board. D changes it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Starting on Easy and letting her turn it up.</s></dd></div>
+                  <div><dt>Why</dt><dd>The 2 people it was built for are good at Connect 4. An engine they could beat on habit would have been scenery. Hard won its test series against a rule-following opponent 6 to 0, with 4 draws.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--text">
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Easier levels slip, they don't go blind</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Each level searches to its own depth, then sometimes plays another move: 35% of the time on Easy, 12% on Medium, 2% on Hard. Ruthless never slips.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Making a level easier only by searching less deeply.</s></dd></div>
+                  <div><dt>Why</dt><dd>A blind opponent makes the same weak move every time and feels stupid. A good one that lapses feels human. The lapse never hands over a game: it can't throw a found win or skip a block, because a level that gives you the game outright isn't easy, it's broken.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/g-board.webp" width="1280" height="592" alt="The Connect 4 board on a phone held sideways in the evening, with a bar of buttons along the bottom: Back, Hard, left, right and Drop" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>The board takes the keys</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>E squares her up to the board and hands the keys over: ← → pick a column, Space drops, D changes the level, Escape gives the walk back. On a phone it's a bar: Back, the level, ◀ ▶ and Drop.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Aiming at a column with the mouse.</s></dd></div>
+                  <div><dt>Why</dt><dd>The grid is 4.3 m wide and she's looking up at it. Aim drifts as the view moves, and a mis-drop in Connect 4 loses the game. A key press picks the same column every time.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
           <p class="note"><b>A match is a list of column numbers.</b> 2 people can play the same board from different countries. Replaying the list rebuilds the board, the turn and the winner exactly, so 2 screens can't disagree, and a whole game is at most 42 small numbers. A Cloudflare Durable Object keeps it, so either player can close the tab and come back to the same position.</p>
         </section>
 
         <section class="g s" id="race" aria-labelledby="race-h">
-          <p class="num">07</p>
-          <h2 id="race-h">Racing a friend, live</h2>
+          <p class="num">08</p>
+          <h2 id="race-h">A race out to sea</h2>
           <div class="col">
-            <p>After the birthday, Kiel got a boat race. Since the harbour was built, 5 boats had sat frozen on the water, heeled over in a race that never started. They became the opposition, on a single 660 m run out to sea through 5 gates, with nothing to go round.</p>
-            <p>Then friends, on the water at the same time. A remote boat's newest known position is 211 to 336 ms old at the median, so it's drawn 250 ms in the past, between 2 positions that have already arrived, and that delay rises with measured jitter up to 600 ms. Your own boat never waits for the network. The countdown is an absolute time on the server's clock, so the gun fires within a few milliseconds everywhere.</p>
-            <p>Starting together is a handshake. Picking a boat sends <code>ready</code>, and the relay fires the start the moment everyone connected is ready, so no clock starts while a friend is still choosing. If a friend never readies up, your client starts anyway after 15 seconds. Fig. 8 runs it beside the simpler rule, start on pick, so you can see the difference.</p>
+            <p>After the birthday, Kiel got a boat race. Since the harbour was built, 5 boats had sat frozen on the water, heeled over in a race that never started. They became the opposition.</p>
+            <p>The first version was a sailing game: 2 laps of a triangle, yachts only, and the one rule of sailing, that you can't point at the wind, so you tack. It was confusing to play. Which mark, which side, which lap. And 1 rule makes a demonstration more than a race. So the course became a single run out to sea through 5 gates, 653.1 m from the start line to the finish through each gate's centre, with nothing to go round. The roster grew to 4 boats, 3 of them with engines that don't care where the wind is.</p>
+            <p>The sailing rule stayed, on the yacht alone. That keeps the yacht a different vehicle rather than a slower speedboat, and it makes picking a boat a choice instead of a difficulty setting. Each boat is the same step function with its own tuning: top speed, how fast it gains and sheds speed, turn rate, how much speed the rudder needs to bite, nitro's power, tank and refill, and whether the wind applies. Fig.&nbsp;11 runs all 4 through the same manoeuvres.</p>
           </div>
-          <figure class="stage rc-fig" id="raceFig" aria-label="The race start handshake between two players and the relay, and the race on the offshore course">
+          <figure class="stage bt-fig" id="boatFig" aria-label="The 4 boats run through the same manoeuvre with the game's own physics">
+            <div class="stage-bar bt-bar">
+              <div class="tabs" role="tablist" aria-label="Which manoeuvre">
+                <button type="button" role="tab" aria-selected="true" data-test="launch">Flat out</button>
+                <button type="button" role="tab" aria-selected="false" data-test="turn">Hard turn</button>
+                <button type="button" role="tab" aria-selected="false" data-test="nitro">Nitro</button>
+                <button type="button" role="tab" aria-selected="false" data-test="wind">The wind</button>
+              </div>
+            </div>
+            <div class="stage-canvas bt-stage">
+              <svg class="bt-plot" role="img" aria-label="The 4 boats in this manoeuvre"></svg>
+            </div>
+            <p class="bt-say" aria-live="polite"></p>
+            <ul class="bt-keys" aria-label="The 4 boats"></ul>
+            <figcaption><b>Fig.&nbsp;11</b> The boats' step function and their tunings, ported, run 60 times a simulated second. Flat out: full throttle from rest. Hard turn: full rudder from top speed, seen from above. Nitro: lit at top speed until the tank runs dry. The wind: the speed each boat can hold at every angle to the wind.</figcaption>
+          </figure>
+
+          <div class="decs">
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/g-open.webp" width="1280" height="720" alt="The start of the race: her boat on the line with a countdown reading 5 in a panel at the top, and the caption I have taken the helm, I do not know what I am doing but I have taken the helm" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>Open sea, not laps</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>1 way out, on a long lazy S through 5 gates you drive through, from 62 m wide to a 90 m finish. No laps, nothing to round, and no wrong side of anything.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>2 laps of a triangle round marks.</s></dd></div>
+                  <div><dt>Why</dt><dd>From the helm the lap course read as a slalom park: pylons and buoys stacked 3 deep, with no way to tell at a glance which to aim at. A straight run would be one held key; an S makes the fastest line a judgement without a rule to learn. The first gates are close together, 90 m then 120, to teach what a gate is while she's still slow.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/g-roster.webp" width="1280" height="592" alt="The boat picker on a phone: 4 cards for the Speedboat, RIB, Harbour launch and Sailing yacht, each with a line of description and bars for speed, pickup, handling and nitro, and a Take the helm button" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>No boat is the best boat</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>4 boats, each best at 1 thing. The speedboat is quickest at 19.5 m/s and turns on a 20.5 m radius flat out. The RIB tops out at 15 and turns on 8.1 m. The launch carries 6.5 seconds of nitro and the most weight. The yacht turns tightest and can't sail at the wind.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Boats that differ only in speed: a difficulty setting by another name.</s></dd></div>
+                  <div><dt>Why</dt><dd>The course is straights and gates, so each boat wins somewhere and loses somewhere else. The picker says it in 1 line each: “Quickest thing on the water and it will not turn. Pick your line early.”</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--text">
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>The yacht keeps a soft no-go</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Within 38° of the wind the yacht still moves, at 14% to 48% of its speed, and the computer's yachts tack out of it on their own.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A hard no-go that stops the boat dead.</s></dd></div>
+                  <div><dt>Why</dt><dd>A boat with no way on can't steer, so a hard zero is a dead end reachable by holding 1 key. A sailor would back the jib; she has no jib, so the model gives her steerage instead, and turning off the wind picks her up again. The wind never shifts during a race, because a shifting breeze would make it unlearnable in the 90 seconds anyone spends on it.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/g-fleet.webp" width="1280" height="720" alt="Racing the speedboat just off the beach with a yacht alongside and the town behind, the race panel reading 6th of 6, Gate 1, 90 m, and the caption Nobody asked me if I could sail" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>A light hand on the fleet</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>5 computer boats of mixed kinds, each a little better than the last, at 90% to 101% of their boat's speed. A rubber band nudges each one by her progress, never more than 4.5% slower or 7% faster.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A rubber band strong enough to keep every boat beside her.</s></dd></div>
+                  <div><dt>Why</dt><dd>Bigger numbers turn an opponent into a piece of elastic that is always exactly beside her, and that's far more obvious from the helm than losing is.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/g-hazard.webp" width="1280" height="720" alt="Racing the speedboat along the beach past a striped pink marker and a dark pylon in the water, the race panel reading 6th of 6, and the caption Okay, hold on. Those boats are not just sitting there. They are racing." loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>A crash costs speed, not the race</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A hit cuts her speed to between 86% and 42% of what it was, by how hard, and wears the hull, which caps top speed at 78% when it's worn through. Scraping along something never drops her below 1.6 m/s. A shield on the course makes hits free for 9 seconds.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Sinking, or being sent back to the start.</s></dd></div>
+                  <div><dt>Why</dt><dd>At 1.6 m/s the rudder still answers, so a collision is a setback rather than a dead end. Gates are just as forgiving. One counts if she's within 62% of its width, or got close and is now drawing away, because a speedboat on a 20 m turning radius could otherwise circle a gate it drifted past, forever. Nothing in this race is a precision test.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/g-helm.webp" width="1280" height="592" alt="Racing at sunset on a phone held sideways: the thumbstick on the left, a race panel on the right showing 4 and On the plane, and buttons for Leave helm and Nitro" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">09</p>
+                <h3>The stick is the helm</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>At the helm, the same thumbstick steers and sets the throttle. Walking gets a hard zero, so she can't wander off the boat. 2 buttons appear: Leave helm and Nitro.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A second set of controls for the boat.</s></dd></div>
+                  <div><dt>Why</dt><dd>Her thumb already knows the stick. On a keyboard the boat holds 70% with no key down, W takes it to full and S only takes it down to 15%: the rudder needs speed to bite, so a boat allowed to stop dead couldn't be turned back out of wherever it stopped.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <p>Then friends, on the water at the same time. A remote boat's newest known position is 211 to 336 ms old at the median, so it's drawn 250 ms in the past, between 2 positions that have already arrived, and that delay rises with measured jitter up to 600 ms. Your own boat never waits for the network. The countdown is an absolute time on the server's clock, so the gun fires within a few milliseconds everywhere.</p>
+            <p>Starting together is a handshake. Picking a boat tells the relay she's ready, and the relay fires the start the moment everyone connected is ready, so no clock starts while a friend is still choosing. If a friend never readies up, your client starts anyway after 15 seconds. Fig.&nbsp;12 runs it beside the simpler rule, start on pick, so you can see the difference.</p>
+          </div>
+          <figure class="stage rc-fig" id="raceFig" aria-label="The race start handshake between 2 players and the relay, and the race on the offshore course">
             <div class="stage-bar rc-bar">
               <div class="tabs" role="tablist" aria-label="Which version of the start">
                 <button type="button" role="tab" aria-selected="true" data-mode="ready">Wait for everyone</button>
@@ -348,17 +697,116 @@
               <li>gun <b data-r="gun">not set</b></li>
             </ul>
             <svg class="rc-course" viewBox="0 0 960 300" role="img" aria-label="The offshore course from the start line through 5 gates, with the boats"></svg>
-            <figcaption><b>Fig. 8</b> The race&rsquo;s start handshake and its race room, rebuilt with their constants, then the race on the real course. Press the 2 buttons in any order, or press one and wait. The boats follow the gates on a simple path, not the game's physics, at 4× speed.</figcaption>
+            <figcaption><b>Fig.&nbsp;12</b> The race&rsquo;s start handshake and its race room, rebuilt with their constants, then the race on the real course. Press the 2 buttons in any order, or press one and wait. The boats follow the gates on a simple path, not the game's physics, at 4× speed.</figcaption>
           </figure>
           <p class="note"><b>Measured, not assumed.</b> One request at a time against the deployed relay, the round trip settled near 200 ms, and the relay itself took 0.6 ms of it. That's what makes racing live possible. When nobody else is online, you race a recording of a friend's run instead.</p>
+
+          <h3 class="sub">The small things</h3>
+          <ul class="rows">
+            <li><div><b>Her boat has a name</b><p>The fleet are Seeadler, Nordwind, Möwe, Fördeblick and Sturmvogel. Hers is Geburtstagskind: birthday child.</p></div></li>
+            <li><div><b>The race camera sits off the stern</b><p>Fixed 0.28 radians, about 16°, off dead astern, so she can see past her own boat. The field of view widens from 62° to 74° with speed.</p></div></li>
+            <li><div><b>A start line with room</b><p>36 m wide, up from 22, with the boats 9 m apart: 6 boats accelerating off a line want room, and a wide line is the first thing that says this course won't be fussy.</p></div></li>
+            <li><div><b>Hazards you can always go round</b><p>Scattered by the seed either side of the line between gates, roughly 1 every 80 m, and pushed clear of the line itself, so nothing is ever unavoidably in the way.</p></div></li>
+            <li><div><b>The wake is laid by distance</b><p>A ribbon of 48 segments laid every so many metres, not every so many frames. By time, a boat drifting at the line waiting for the gun stacks its wake into a bright blob at the stern, and that's the first thing anyone sees. Spray is hers alone, and stops below walking pace.</p></div></li>
+            <li><div><b>Nitro surges</b><p>It spends 1 second of tank a second and refills by the boat's own rate. The boost eases in rather than switching on, so it arrives as a surge she can feel building.</p></div></li>
+            <li><div><b>Solo touches no network</b><p>Playing the board alone, the default, never opens a connection. A match a player retires is flagged closed, not deleted: a deleted match looks like a mistyped code and would hand her a new, empty game to sit in alone.</p></div></li>
+            <li><div><b>4 of 8 is enough</b><p>8 balls of yarn are hidden round the world, floating 42 cm up so they clear grass that stands 40 to 60 cm tall in places. Finding 4 completes the crochet dog, because a reward gated on all 8 is one most walks never reach.</p></div></li>
+          </ul>
+        </section>
+        </section>
+
+        <!-- ============================== WALK IT ============================== -->
+        <section data-track="walk" data-name="Walk it">
+        <section class="g s" id="walking" aria-labelledby="walking-h">
+          <p class="num">09</p>
+          <h2 id="walking-h">How walking feels</h2>
+          <div class="col">
+            <p>Walking is what she does most, so it got the most tuning. Her eye is 1.62 m up. She walks at 4.6 m/s and jogs at 8.2 with Shift, and her speed eases toward the target at a rate of 12, so she reaches 95% of it in a quarter of a second: quick enough to feel direct, slow enough not to feel like a switch. A long frame counts as 50 ms at most, so a stall can never move her more than 41 cm in one step.</p>
+            <p>Everything she can't walk through is a circle, because the movement only understands circles. The town alone is 103 of them. A house is a row of circles along its long side, spaced so the chain bulges at most 15 cm past the wall, with 30 cm of padding: walking into a wall you can't see is worse than being stopped 20 cm early by an eave you can. One big circle round a house stopped her 1.5 m short of a flat wall, which feels like an invisible force field.</p>
+            <p>Movement is tried 1 axis at a time. Walk into a wall at an angle and the blocked axis stops while the other carries on, so she slides along it. Try both at once and any blocked diagonal stops her dead. Walk the square in Fig.&nbsp;13.</p>
+          </div>
+          <figure class="stage wk-fig" id="walkFig" aria-label="The town square from above with every circle she collides with, and a walker you can steer">
+            <div class="stage-canvas wk-stage">
+              <div class="wk-plate" data-overlay tabindex="0" role="application" aria-label="The town square. Use W A S D or the arrow keys to walk, Shift to jog. Or press and hold to walk toward the pointer.">
+                <svg class="wk-svg" aria-hidden="true"></svg>
+              </div>
+              <div class="wk-side" data-overlay>
+                <svg class="wk-plot" role="img" aria-label="Her speed over the last 3 seconds"></svg>
+                <ul class="readout wk-read" aria-live="off">
+                  <li>speed <b data-r="v">0.0 m/s</b></li>
+                  <li>walked <b data-r="d">0 m</b></li>
+                  <li>slid <b data-r="slid">0 m</b></li>
+                  <li>stopped dead <b data-r="dead">0</b></li>
+                </ul>
+                <p class="wk-hint">W A S D or the arrow keys, Shift to jog. Or press and hold on the square.</p>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="How a blocked step is handled">
+                <button type="button" role="tab" aria-selected="true" data-rule="axis">1 axis at a time</button>
+                <button type="button" role="tab" aria-selected="false" data-rule="both">Both at once</button>
+              </div>
+              <button class="link-btn wk-demo" type="button">Walk into a wall</button>
+              <button class="link-btn wk-reset" type="button">Back to the start</button>
+            </div>
+            <figcaption><b>Fig.&nbsp;13</b> The town's 103 real blockers, taken from the game as it builds the town, and the movement step ported with its constants. Grey is everything she collides with. The plot is her speed over the last 3 seconds, easing toward the walk or the jog.</figcaption>
+          </figure>
+
+          <div class="col">
+            <p>Height is the other half. Her feet follow the ground asymmetrically: rising ground is taken at once, and falling ground eases down at a rate of 18. Easing both ways looks smooth standing still and feels wrong walking. On a climb the easing always trails the rising ground, so her eyeline sits below the hillside the whole way up, and it reads as wading. A step up is instant in life, and a descent that eases doesn't feel like a drop. Anything that rises more than 1.5 m in a single step she refuses to climb, which keeps her out of the mountains.</p>
+          </div>
+          <figure class="stage gf-fig" id="followFig" aria-label="Her feet against the real ground on a straight walk from the town square to the Nepal overlook, under 2 rules">
+            <div class="stage-canvas gf-stage">
+              <svg class="gf-plot" role="img" aria-label="The ground, and how far her feet sit above or below it, along the walk"></svg>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs tabs--small" role="tablist" aria-label="Pace">
+                <button type="button" role="tab" aria-selected="false" data-pace="walk">Walk, 4.6 m/s</button>
+                <button type="button" role="tab" aria-selected="true" data-pace="jog">Jog, 8.2 m/s</button>
+              </div>
+            </div>
+            <ul class="readout gf-read" aria-live="off">
+              <li>eased both ways: sunk up to <b data-r="sunk">0 cm</b></li>
+              <li>shipped: sunk up to <b data-r="ship">0 cm</b></li>
+              <li>above it on the way down <b data-r="float">0 cm</b></li>
+            </ul>
+            <figcaption><b>Fig.&nbsp;14</b> A straight walk from the town square to the Nepal overlook over the game's real ground, stepped 60 times a second with both rules. Top: the ground. Below: how far her feet are from it, in centimetres. Below the line is her eyeline sinking into the hill.</figcaption>
+          </figure>
+
+          <div class="decs">
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/w-spawn.webp" width="1280" height="720" alt="The first frame: the momo shop across the square at noon, a brown dog in front of the counter, and the caption Hi. Good morning. I have absolutely no idea where I am." loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>She starts 4.5 m from the well</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The first frame looks across the square at the momo shop from 4.5 m off the centre, far enough to see the whole front and the sky above it.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Starting 8 m out, nearer the shop.</s></dd></div>
+                  <div><dt>Why</dt><dd>At 8 m the first frame was countertop. The first thing she sees should be a place, not a surface.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/w-pier.webp" width="1280" height="720" alt="Walking out along the Kiel jetty between moored sailing boats, a lighthouse at the far end under strings of signal flags" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>A built surface owns the ground under it</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Where something built claims a point, the jetty or the museum's lower floor, its height wins and the terrain only answers where nothing does.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Standing on whichever is higher, terrain or floor.</s></dd></div>
+                  <div><dt>Why</dt><dd>Higher-wins works for a jetty over the seabed and quietly forbids anything below ground. The museum's lower floor sits 5 m under its pad, so its stairs would always lose to the ground above them. Ownership keeps the jetty working and lets a basement exist.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section class="g s" id="tests" aria-labelledby="tests-h">
-          <p class="num">08</p>
-          <h2 id="tests-h">Tested like a product</h2>
+          <p class="num">10</p>
+          <h2 id="tests-h">W means forward, at every heading</h2>
           <div class="col">
             <p>A screenshot can show that something is there. It can't show that it works. So the world is checked the way a product is: scripts that drive a real browser with real keys and real touches, and fail loudly.</p>
-            <p>Movement is the clearest case. W has to mean forward at every heading, and a basis that turns the input the wrong way is still right at 0° and 180°, where the sine is zero, so a screenshot facing north or south would never catch it. <code>check:movement</code> holds each key at 8 headings and compares where she went with where the camera faced. Turn the dial in Fig. 9 and set the shipped basis beside a wrong one.</p>
+            <p>Movement is the clearest case. W has to mean forward at every heading, and a basis that turns the input the wrong way is still right at 0° and 180°, where the sine is zero, so a screenshot facing north or south would never catch it. The movement check holds each key at 8 headings and compares where she went with where the camera faced. Looking up or down is left out of movement on purpose, so looking at the sky never slows her. Turn the dial in Fig.&nbsp;15 and set the shipped basis beside a wrong one.</p>
           </div>
           <figure class="stage mv-fig" id="moveFig" aria-label="A compass dial showing where the W key sends her at a heading, under the shipped movement and a wrong one, and the 32 cases of the movement check">
             <div class="stage-canvas mv-stage">
@@ -379,52 +827,205 @@
               <li>off by <b data-r="err">0°</b></li>
               <li>failed <b data-r="fail">0 of 32</b></li>
             </ul>
-            <figcaption><b>Fig. 9</b> The movement check, run in this page against the game&rsquo;s movement basis and against one turned the wrong way, rebuilt here. Drag the dial, or focus it and use the arrow keys. A case passes when she moves in the expected direction to within the check's tolerance, a cosine of 0.985.</figcaption>
+            <figcaption><b>Fig.&nbsp;15</b> The movement check, run in this page against the game&rsquo;s movement basis and against one turned the wrong way, rebuilt here. Drag the dial, or focus it and use the arrow keys. A case passes when she moves in the expected direction to within the check's tolerance, a cosine of 0.985.</figcaption>
           </figure>
           <h3 class="sub">What each check proves</h3>
           <ul class="rows tw-checks">
-            <li><div><b><code>check:landmarks</code></b><p>Every place the map sends her is a place she can walk away from. It stands her at each arrival point and holds every key in turn.</p></div></li>
-            <li><div><b><code>check:light</code></b><p>The mood picker shows itself, leaves on its own, comes back on L, changes the world and survives a reload. 8 of 8.</p></div></li>
-            <li><div><b><code>check:bloom</code></b><p>Switching to night never shows a blank frame. It measures each frame's JPEG size rather than its brightness, because night is meant to be dark: a blank frame compresses to about 3 KB and a drawn one to about 60 KB.</p></div></li>
-            <li><div><b><code>check:playmode</code> and <code>check:boardfocus</code></b><p>The Connect 4 cursor with real keys, end to end. E squares her up to the board, walking stops, Escape gives it back. The play mode passes 9 of 9.</p></div></li>
-            <li><div><b><code>check:ai</code></b><p>The stronger engine must not lose the series. Hard against a 3 rule opponent: 6 wins, 0 losses, 4 draws.</p></div></li>
-            <li><div><b><code>check:touch</code></b><p>Real touch events: walk with the thumbstick, turn with a second thumb while walking, let go and stop. 30 assertions.</p></div></li>
-            <li><div><b><code>check:race</code></b><p>The course is sailable and nothing on it is aground. It probes the ground under all 30 course points. 34 of 34.</p></div></li>
-            <li><div><b><code>check:sounds</code></b><p>Pressing things makes sound, measured at the last node before the speakers, and the sound page downloads 0 bytes of audio. There isn't an audio file in the project.</p></div></li>
+            <li><div><b>Every arrival can walk away</b><p>Every place the map sends her is a place she can walk away from. It stands her at each arrival point and holds every key in turn.</p></div></li>
+            <li><div><b>The light picker</b><p>The mood picker shows itself, leaves on its own, comes back on L, changes the world and survives a reload. 8 of 8.</p></div></li>
+            <li><div><b>Night is never blank</b><p>Switching to night never shows a blank frame. It measures each frame's JPEG size rather than its brightness, because night is meant to be dark: a blank frame compresses to about 3 KB and a drawn one to about 60 KB.</p></div></li>
+            <li><div><b>The board with real keys</b><p>The Connect 4 cursor, end to end. E squares her up to the board, walking stops, Escape gives it back. The play mode passes 9 of 9.</p></div></li>
+            <li><div><b>The engine wins its series</b><p>The stronger engine must not lose the series. Hard against a 3 rule opponent: 6 wins, 0 losses, 4 draws.</p></div></li>
+            <li><div><b>Real touches</b><p>Real touch events: walk with the thumbstick, turn with a second thumb while walking, let go and stop. 30 assertions.</p></div></li>
+            <li><div><b>The course is sailable</b><p>Nothing on the race course is aground. It probes the ground under all 30 course points. 34 of 34.</p></div></li>
+            <li><div><b>Pressing things makes sound</b><p>Measured at the last stage before the speakers, and the sound page downloads 0 bytes of audio. There isn't an audio file in the project.</p></div></li>
           </ul>
           <p class="note"><b>And the relay.</b> The Cloudflare Worker that carries Connect 4 and the races has its own suites: 87 of 87 across 4, run against a live Worker.</p>
         </section>
+
+        <section class="g s" id="phone" aria-labelledby="phone-h">
+          <p class="num">11</p>
+          <h2 id="phone-h">On a phone, sideways</h2>
+          <div class="col">
+            <p>On a laptop, the first click takes the mouse and quietly does 2 more jobs: it's the gesture that lets audio play, and the moment the page may ask for full screen. A phone has none of that, and iOS has no mouse lock at all, so without its own controls the world would load, render and be impossible to walk into. Touch is detected by the pointer, a coarse one with touch points, not by the width of the window.</p>
+            <p>The left 45% of the screen walks and the rest looks. Put a thumb down anywhere on the left and the stick's ring centres under it, so there's nothing to aim for. The ring is 58 px in radius. The first 14% of travel does nothing, because a resting thumb wanders a few pixels and she'd drift as if the world were on a slope, and the rest is rescaled so the stick still reaches full. Past 82% of what's left after the dead zone, about 85% of the way to the ring, she blends into a jog: pushing further is the whole run control, because a run button is one more thing to find with a thumb that's already busy. On the right, a drag turns her 0.0035 radians a pixel, so a 350 px swipe turns her about 70°. Both thumbs at once is the point, so every touch is tracked on its own. Try it in Fig.&nbsp;16.</p>
+          </div>
+          <figure class="stage sk-fig" id="stickFig" aria-label="A phone held sideways with the thumbstick zone and the look zone, and how far the stick is pushed against her speed">
+            <div class="stage-canvas sk-stage">
+              <svg class="sk-phone" viewBox="0 0 844 390" role="application" tabindex="0" aria-label="A phone screen, 844 by 390. Press on the left to walk with the stick, drag on the right to look. Or use the arrow keys to push the stick."></svg>
+              <svg class="sk-plot" role="img" aria-label="Her speed against how far the stick is pushed"></svg>
+            </div>
+            <ul class="readout sk-read" aria-live="off">
+              <li>pushed <b data-r="raw">0%</b></li>
+              <li>after the dead zone <b data-r="cut">0%</b></li>
+              <li>speed <b data-r="v">0.0 m/s</b></li>
+              <li>turned <b data-r="turn">0°</b></li>
+            </ul>
+            <figcaption><b>Fig.&nbsp;16</b> The touch controls' geometry and the movement's speed curve, ported, at the size of a phone held sideways: 844 by 390. Press anywhere on the left and drag; drag on the right to turn. Both at once works, the way it does in the hand.</figcaption>
+          </figure>
+
+          <figure class="tw-anno" id="hudFig" aria-label="The phone screen, annotated">
+            <div class="frame tw-anno-shot">
+              <img src="media/tiwari-town/w-hud.webp" width="1600" height="740" alt="Tiwari Town on a phone held sideways at dusk, near the Tech Tower. A light panel top left, a prompt top centre, the minimap top right, a camera button on the right, the thumbstick bottom left, an Enter button bottom right and a caption bottom centre" loading="lazy" decoding="async" />
+              <span class="anno-pin" style="left:10%;top:78%" aria-hidden="true">1</span>
+              <span class="anno-pin" style="left:63%;top:40%" aria-hidden="true">2</span>
+              <span class="anno-pin" style="left:88.5%;top:80%" aria-hidden="true">3</span>
+              <span class="anno-pin" style="left:77.5%;top:6%" aria-hidden="true">4</span>
+              <span class="anno-pin" style="left:88.5%;top:5%" aria-hidden="true">5</span>
+              <span class="anno-pin" style="left:26.5%;top:26%" aria-hidden="true">6</span>
+              <span class="anno-pin" style="left:93%;top:44%" aria-hidden="true">7</span>
+              <span class="anno-pin" style="left:31%;top:66%" aria-hidden="true">8</span>
+            </div>
+            <ol class="tw-anno-list">
+              <li><span class="anno-n">1</span><div><b>The stick rests where she can see it</b><span>116 px across, 84 px in from the left and 26 px up. A fixed stick makes her look down to find it and an invisible one is never found. This one is both visible and wherever the thumb lands.</span></div></li>
+              <li><span class="anno-n">2</span><div><b>Everything else looks</b><span>The right 55% of the screen. A touch that starts in the middle is far more often a look than a walk, so the stick's side stops just short of half.</span></div></li>
+              <li><span class="anno-n">3</span><div><b>The button says the verb</b><span>Take, Look, Enter, Play, on a button 84 by 58 px. It only appears when something is in range. “[E] to take it” means nothing on a phone, so the button says what E would have done.</span></div></li>
+              <li><span class="anno-n">4</span><div><b>The prompt moves to the top</b><span>Where neither thumb covers it. Every key hint in the game is rewritten for touch in 1 place: “[E] to step through” becomes “tap to step through”.</span></div></li>
+              <li><span class="anno-n">5</span><div><b>The map, top right</b><span>Clear of the thumbs, and the same map Fig.&nbsp;1 redraws.</span></div></li>
+              <li><span class="anno-n">6</span><div><b>The light, top left</b><span>Shown when the world opens, then out of the way.</span></div></li>
+              <li><span class="anno-n">7</span><div><b>Photo mode</b><span>P on a keyboard, a camera button here.</span></div></li>
+              <li><span class="anno-n">8</span><div><b>The caption stays put</b><span>Bottom centre, between the thumbs, as it sits on a laptop.</span></div></li>
+            </ol>
+            <figcaption><b>Fig.&nbsp;17</b> The live site on a phone held sideways, standing at the door under the tower. Nothing is modal except the board and the helm: on a screen 390 px tall, an empty screen while she walks is the whole design budget.</figcaption>
+          </figure>
+
+          <div class="col">
+            <p>A phone also gets a lighter world. An 844 by 390 phone screen at a pixel ratio of 3 is 2,962,440 pixels a frame. The phone profile draws at 1.5, which is 740,610: a quarter of the pixels. Antialiasing goes, the shadow map drops from 2048 px to 1024, 4 lamps are lit instead of 8, and the trees, bushes and grass thin out. In a phone-sized test at night, a frame went from 13.5 ms to 5.4. Fig.&nbsp;18 has every dial.</p>
+          </div>
+          <figure class="stage ph-fig" id="profileFig" aria-label="The pixels a phone would draw against the pixels the phone profile draws, and frame times under each">
+            <div class="stage-canvas ph-stage">
+              <svg class="ph-px" role="img" aria-label="A phone screen at a pixel ratio of 3 against 1.5, drawn to scale"></svg>
+              <svg class="ph-ms" role="img" aria-label="Frame times on the laptop profile and the phone profile, night and day"></svg>
+            </div>
+            <figcaption><b>Fig.&nbsp;18</b> The box: an 844 by 390 phone screen at a pixel ratio of 3 and at 1.5, to scale. The bars: the game's own phone test at that size, the laptop profile against the phone profile, median frame and the slowest 5%. Headless numbers, so the ratio is what counts: 2.5 times faster at night, 2.46 by day.</figcaption>
+          </figure>
+          <table class="ba tw-dials">
+            <thead><tr><th scope="col">Dial</th><th scope="col">Laptop</th><th scope="col">Phone</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Pixel ratio</th><td>2</td><td>1.5</td></tr>
+              <tr><th scope="row">Antialiasing</th><td>On</td><td>Off</td></tr>
+              <tr><th scope="row">Texture filtering</th><td>16×</td><td>4×</td></tr>
+              <tr><th scope="row">Shadow map</th><td>2048 px, soft</td><td>1024 px, plain</td></tr>
+              <tr><th scope="row">Lamps lit</th><td>8</td><td>4</td></tr>
+              <tr><th scope="row">Trees, bushes</th><td>500, 250</td><td>300, 170</td></tr>
+              <tr><th scope="row">Grass, litter drawn to</th><td>46 m, 26 m</td><td>32 m, 18 m</td></tr>
+              <tr><th scope="row">Bloom buffer samples</th><td>2</td><td>0</td></tr>
+            </tbody>
+          </table>
+
+          <div class="decs">
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/w-stick.webp" width="1280" height="592" alt="A phone held sideways inside the momo shop, the thumbstick resting bottom left over the counter, and the caption Okay. We are recording." loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>A stick that floats</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A stick that rests in the corner, then jumps to wherever her thumb lands on the left.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A stick fixed in the corner, or an invisible one.</s></dd></div>
+                  <div><dt>Why</dt><dd>A fixed stick asks her to look down to find it. An invisible one is never discovered. Resting where she can see it, and moving to her thumb, it's both.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--tall">
+              <div class="dec-shot"><div class="frame tw-shot tw-shot--tall"><img src="media/tiwari-town/w-portrait.webp" width="520" height="1126" alt="A phone held upright showing a dark card with an outline of a phone and the words Turn your phone sideways. There's a whole world out there and it's wider than it is tall." loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>Portrait is refused, kindly</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Held upright, the world waits behind a card: “Turn your phone sideways. There's a whole world out there and it's wider than it is tall.” It goes the instant the phone turns.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A portrait layout.</s></dd></div>
+                  <div><dt>Why</dt><dd>A first-person world in portrait is a keyhole. The horizon sits in the middle of a tall thin frame, the stick and the buttons collide in the bottom third, and the caption, which carries the whole voice of the gift, wraps to 5 lines. Landscape is the format the world was composed in.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/w-tap.webp" width="1280" height="592" alt="A dark card on a phone reading Happy birthday, Best with sound on, phone sideways, and a button reading Tap to begin" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>1 tap does 3 jobs</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>“Happy birthday. Best with sound on, phone sideways.” Tap to begin starts the sound, asks for full screen and locks the phone sideways, all inside the one gesture.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Dropping her straight into the world.</s></dd></div>
+                  <div><dt>Why</dt><dd>Without it she'd land in a muted world with the address bar across the top, and on a phone held sideways the browser's bars take about a quarter of the height. Where a phone can't go full screen or lock, the rotate card is the fallback.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/w-boot.webp" width="1280" height="800" alt="The boot screen: pixel art clouds over a blue sky and green ground, the words Project Tiwari in a pixel font, and a green progress bar" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>The first paint is the page's own</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A pixel title screen drawn by the page itself before any of the world's code loads, with a progress bar and a new line every 4 seconds. It leaves 2 frames after the world first draws, over 700 ms.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A blank page while the world builds, or leaving after 1 frame.</s></dd></div>
+                  <div><dt>Why</dt><dd>The world takes real seconds to build, and the wait should look like the start of the present. After 1 frame she saw a single black flash: the frame callback runs before the paint it belongs to, so the second one is the first moment the world is actually on the glass.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
         </section>
 
-        <!-- ============================== WALK IT ============================== -->
-        <section data-track="walk" data-name="Walk it">
         <section class="g s" id="gate" aria-labelledby="gate-h">
-          <p class="num">09</p>
+          <p class="num">12</p>
           <h2 id="gate-h">The door under the tower</h2>
           <div class="col">
             <p>The walk ends at the Tech Tower. Under its 1888 arch is a door, and within 9 m of it the world says: “The door under the tower goes somewhere I built for you. [E] to step through.” Press E and the next present opens in a new tab: the Saleena Tiwari showcase.</p>
-            <p>The door has one job: open the next present without taking the world away. That rules out the obvious call. <code>window.open</code> with <code>noopener</code> returns null by design, and the usual popup-blocked fallback reads that null as a failure and sends the current tab away as well.</p>
-            <p>So the door clicks a hidden link instead: the same new tab, the same <code>noopener</code>, and nothing returned to misread. Fig. 10 runs both.</p>
+            <p>The door has one job: open the next present without taking the world away. That rules out the obvious call. Asking the browser for a new window that's cut off from this one returns nothing, by design, and the usual popup-blocked fallback reads that nothing as a failure and sends the current tab away as well.</p>
+            <p>So the door clicks a hidden link instead: the same new tab, the same cut-off, and nothing returned to misread. Fig.&nbsp;19 runs both.</p>
           </div>
           <figure class="stage gt-fig" id="gateFig" aria-label="2 ways to open the next present, and what each does to the browser's tabs">
             <div class="stage-canvas gt-stage">
-              <pre class="gt-code" data-overlay aria-label="The gate's interact method"></pre>
+              <pre class="gt-code" data-overlay aria-label="What the door does when she presses E, step by step"></pre>
               <svg class="gt-tabs" viewBox="0 0 440 300" role="img" aria-label="The browser's tabs when she presses E at the door"></svg>
             </div>
             <div class="stage-bar">
               <div class="tabs" role="tablist" aria-label="Which version">
-                <button type="button" role="tab" aria-selected="true" data-ver="before">window.open</button>
+                <button type="button" role="tab" aria-selected="true" data-ver="before">Open a window</button>
                 <button type="button" role="tab" aria-selected="false" data-ver="after">A hidden link</button>
               </div>
               <button class="button button--line gt-press" type="button">Press E at the door</button>
             </div>
-            <figcaption><b>Fig. 10</b> The gate&rsquo;s code, written with <code>window.open</code> and with a hidden link. Press E to run each and watch the tabs.</figcaption>
+            <figcaption><b>Fig.&nbsp;19</b> What the door does when she presses E, written both ways in plain steps. Press E to run each and watch the tabs.</figcaption>
           </figure>
-          <p class="note"><b>2 tabs, on purpose.</b> The world takes real seconds to build and she is standing in it. Opening the next present in a new tab means she can come back to the world without waiting for it again.</p>
+
+          <div class="decs">
+            <article class="dec dec--wide">
+              <div class="dec-shot"><div class="frame tw-shot"><img src="media/tiwari-town/w-door.webp" width="1280" height="720" alt="The red brick Tech Tower up close, its arched windows and the door below, with the prompt The door under the tower goes somewhere I built for you, E to step through" loading="lazy" decoding="async" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>The door doesn't promise what it can't do</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Until the door has somewhere to go, it says “The door under the tower is still being built.” and lets E fall through to anything else nearby.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Opening a placeholder page.</s></dd></div>
+                  <div><dt>Why</dt><dd>With no destination the door is scenery. It mustn't promise a step-through it can't deliver, and refusing the press also stops the goodbye line playing for a journey that never happened.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec dec--text">
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>A new tab, on purpose</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The showcase opens beside the world, and the world tab keeps running.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Sending this tab to the showcase.</s></dd></div>
+                  <div><dt>Why</dt><dd>The world takes real seconds to build and she is standing in it. Replacing it would mean she can't come back without waiting all over again.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="sub">The small things</h3>
+          <ul class="rows">
+            <li><div><b>Footsteps land on the bob</b><p>Her head bobs 3.5 cm at walking pace, scaled by how fast she's actually moving, and each footstep plays at the bottom of the bob: 2.64 a second walking, 4.70 jogging, never closer than 0.17 s, with a different sound on each of 7 surfaces.</p></div></li>
+            <li><div><b>Arrivals never land in a wall</b><p>When the map sends her somewhere, the arrival point is nudged clear of anything solid before she lands, in up to 8 passes.</p></div></li>
+            <li><div><b>The thumb wins a tie</b><p>A key is on or off and the stick is analog, so they can't be added together. Whichever is held wins, and on a tablet with a keyboard the thumb wins a tie.</p></div></li>
+            <li><div><b>The door breathes</b><p>2 veils turn in the doorway in opposite directions and pulse out of step, so they never peak together.</p></div></li>
+            <li><div><b>Reduced motion is respected</b><p>With reduced motion set, the boot screen's animation stops, the rotate card and the minimap's pulse hold still, and the soundscape starts muted. Her own choice, once made, wins.</p></div></li>
+          </ul>
         </section>
 
         <section class="g s" id="live" aria-labelledby="live-h">
-          <p class="num">10</p>
+          <p class="num">13</p>
           <h2 id="live-h">Walk it</h2>
           <div class="col">
             <p>The real thing, in this page. Click into it to look around. On a phone it has its own thumbstick.</p>
@@ -434,7 +1035,7 @@
               <img src="media/tiwari-town/cover.webp" width="1600" height="889" alt="" loading="lazy" />
               <button class="live-go" type="button">Load Tiwari Town here</button>
             </div>
-            <figcaption><b>Fig. 11</b> Loads the live site in place. It builds the whole world in your browser before you see it, so it waits until you ask.</figcaption>
+            <figcaption><b>Fig.&nbsp;20</b> Loads the live site in place. It builds the whole world in your browser before you see it, so it waits until you ask.</figcaption>
           </div>
           <dl class="keys">
             <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk. Shift to jog.</dd></div>
@@ -459,7 +1060,7 @@
         </div>
 
         <section class="g s end" id="end" aria-labelledby="end-h">
-          <p class="num">11</p>
+          <p class="num">14</p>
           <h2 id="end-h">Conclusion</h2>
           <div class="col">
             <p>Tiwari Town gave her a world to walk on her birthday: a town, a harbour, a mountain overlook, a museum, a board to play on and a door at the end that opens the next present. Then it let her bring friends into it, racing live across the bay.</p>
@@ -488,6 +1089,6 @@
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
-  <script type="module" src="tiwari-town/page.js"></script>
+  <script type="module" src="tiwari-town/page.js?v=20261210"></script>
 </body>
 </html>

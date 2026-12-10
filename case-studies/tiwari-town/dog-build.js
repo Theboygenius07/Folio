@@ -1,4 +1,4 @@
-/* Fig. 3: the dog, built live. Dog.ts + Sculpt.ts, ported in dog-kit.js. */
+/* Fig. 3: the dog, built live. The game's dog and sculpting code, ported in dog-kit.js. */
 import * as THREE from "three";
 import { createDog, addBallLayer, COATS, BALL_COUNT, studio } from "./dog-kit.js";
 import { Study, tabs, readout, comma, drag } from "./util.js";

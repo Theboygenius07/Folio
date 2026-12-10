@@ -55,20 +55,20 @@
 .mp-read { justify-content: flex-start !important; margin-top: 12px !important; }
 .mp-bake { justify-content: center; }
 
-/* ---------- Fig. 3, building the dog ---------- */
+/* ---------- Fig. 4, building the dog ---------- */
 .db-stage { height: clamp(300px, 40vw, 460px); cursor: grab; touch-action: pan-y; outline-offset: 4px; }
 .db-stage:active { cursor: grabbing; }
 .db-stage canvas { position: absolute; inset: 0; }
 .db-scrub { margin-top: 8px; }
 
-/* ---------- Fig. 4, the gait ---------- */
+/* ---------- Fig. 5, the gait ---------- */
 .dg-stage { height: clamp(220px, 26vw, 320px); }
 .dg-stage canvas { position: absolute; inset: 0; }
 .dg-plots { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; width: min(100%, 960px); margin: 18px auto 0; }
 .dg-plots svg { display: block; width: 100%; height: auto; overflow: visible; }
 .dg-scrub { width: min(100%, 380px); margin: 0; }
 
-/* ---------- Fig. 5, the light ---------- */
+/* ---------- Fig. 6, the light ---------- */
 .lt-fig { width: min(100%, 960px); }
 .lt-shot { aspect-ratio: 16 / 9; }
 .lt-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
@@ -83,7 +83,7 @@
 .lt-row { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 32px; align-items: end; margin-top: 18px; }
 .lt-row svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-/* ---------- Fig. 6, the voice ---------- */
+/* ---------- Fig. 8, the voice ---------- */
 .vc-stage {
   display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 460px);
   justify-content: center; align-items: center; column-gap: clamp(28px, 4vw, 56px);
@@ -118,7 +118,7 @@
 .vc-queue li.is-empty { color: var(--ink-3); }
 .vc-queue li.is-empty::before { content: ""; }
 
-/* ---------- Fig. 7, Connect 4 ---------- */
+/* ---------- Fig. 9, Connect 4 ---------- */
 .c4-fig { width: min(100%, 640px); }
 .c4-stage { min-height: 0; touch-action: manipulation; }
 .c4-board { display: block; width: min(100%, 520px); height: auto; margin: 0 auto; overflow: visible; cursor: pointer; outline-offset: 6px; }
@@ -127,7 +127,7 @@
 .c4-match { margin-top: 4px !important; }
 .c4-match b[data-r="list"] { display: inline-block; max-width: 34ch; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; white-space: nowrap; }
 
-/* ---------- Fig. 8, the race ---------- */
+/* ---------- Fig. 12, the race ---------- */
 .rc-stage { min-height: 0; }
 .rc-seq, .rc-course { display: block; width: 100%; height: auto; overflow: visible; }
 .rc-course { margin-top: 30px; }
@@ -136,25 +136,129 @@
 .rc-actions .button { padding: 10px 16px; font-size: 14px; }
 .rc-actions .button[disabled] { opacity: 0.4; cursor: default; }
 
-/* ---------- Fig. 9, the movement check ---------- */
+/* ---------- Fig. 15, the movement check ---------- */
 .mv-fig { width: min(100%, 960px); }
 .mv-stage { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 440px); justify-content: center; align-items: center; column-gap: clamp(28px, 5vw, 72px); }
 .mv-dial { display: block; width: 100%; height: auto; overflow: visible; cursor: grab; touch-action: none; outline-offset: 6px; padding: 8px 0 0; }
 .mv-dial:focus-visible { outline: 2px solid var(--tint-ink); }
 .mv-grid { display: block; width: 100%; height: auto; overflow: visible; }
 
-/* ---------- Fig. 10, the gate ---------- */
+/* ---------- Fig. 19, the door ---------- */
 .gt-fig { width: min(100%, 1040px); }
 .gt-stage { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; column-gap: clamp(24px, 4vw, 56px); min-height: 0; }
-.gt-code {
-  margin: 0; padding: 0; overflow: hidden; white-space: pre-wrap; word-break: break-word;
-  font: 500 12.5px/1.65 var(--mono); color: var(--ink-2); tab-size: 2;
-}
-.gt-code span { display: block; padding: 0 6px; border-left: 2px solid transparent; }
-.gt-code span.c { color: var(--ink-3); }
+/* the door's steps, in plain words: numbered, one statement a line */
+.gt-code { margin: 0; padding: 0; white-space: normal; font: 400 15px/1.5 var(--font); color: var(--ink-2); }
+.gt-code span { display: grid; grid-template-columns: 1.7em minmax(0, 1fr); padding: 7px 10px 7px 8px; border-left: 2px solid transparent; }
+.gt-code span::before { content: attr(data-n); color: var(--ink-3); font: 500 12px/1.9 var(--mono); }
+.gt-code span.c { display: block; padding-left: 10px; color: var(--ink); font-weight: 600; }
+.gt-code span.c::before { content: none; }
 .gt-code span.is-on { color: var(--ink); background: var(--hl); border-left-color: var(--tint-ink); }
 .gt-code span.is-bad { color: #8a2d1f; background: rgba(200, 70, 50, 0.1); border-left-color: #b8432f; }
 .gt-tabs { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ---------- the TL;DR's doors keep study.css's spacing; kit.css opens it up ---------- */
+.doors { margin-top: 4px; }
+
+/* ---------- the big number in the intro ---------- */
+.tw-big {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 0.32em;
+  margin: var(--gap-f) 0 0; font: 400 clamp(40px, 7.4vw, 108px)/1.05 var(--font); letter-spacing: -0.035em; font-variant-numeric: tabular-nums;
+}
+.tw-big span:first-child { color: var(--ink-3); }
+.tw-big span:last-child { color: var(--tint-ink); }
+.tw-big i { font-style: normal; font-size: 0.55em; color: var(--ink-3); }
+.tw-big-cap { grid-column: 4 / span 6; margin: 18px 0 0; text-align: center; text-wrap: balance; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
+
+/* ---------- screenshots in the decisions ---------- */
+.tw-shot img { display: block; height: auto; }
+.tw-shot--tall { width: min(100%, 290px); margin: 0 auto; border-radius: 20px; }
+/* landscape shots take more of the row; text-only decisions sit in the middle */
+@media (min-width: 861px) {
+  .dec--wide .dec-shot { grid-column: 1 / span 6; }
+  .dec--wide .dec-text { grid-column: 8 / span 5; }
+  .dec--wide:nth-child(even) .dec-shot { grid-column: 7 / span 6; }
+  .dec--wide:nth-child(even) .dec-text { grid-column: 1 / span 5; }
+  .dec--tall .dec-shot { grid-column: 3 / span 3; }
+  .dec--tall .dec-text { grid-column: 7 / span 5; }
+  .dec--tall:nth-child(even) .dec-shot { grid-column: 8 / span 3; }
+  .dec--tall:nth-child(even) .dec-text { grid-column: 2 / span 5; }
+  .dec--text .dec-text, .dec--text:nth-child(even) .dec-text { grid-column: 4 / span 6; }
+}
+/* text after a run of decisions gets the decisions' own gap */
+.s > .decs + :is(.col, .note) { margin-top: clamp(80px, 10vw, 140px); }
+
+/* ---------- Fig. 3, the ground ---------- */
+.tr-fig { width: min(100%, 1000px); }
+.tr-stage { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 460px); justify-content: center; align-items: center; column-gap: clamp(28px, 4vw, 56px); min-height: 0; }
+.tr-plate { position: relative; width: 100%; aspect-ratio: 1; }
+.tr-ground { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 3px; }
+.tr-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.tr-step { min-height: 4.6em; margin: 0 0 14px; font-size: 15.5px; line-height: 1.5; text-wrap: pretty; }
+.tr-step b { font-weight: 600; }
+.tr-prof { display: block; width: 100%; overflow: visible; }
+.tr-read { justify-content: flex-start !important; margin-top: 12px !important; }
+
+/* ---------- Fig. 7, frame cost ---------- */
+.pf-fig { width: min(100%, 860px); }
+.pf-bar { margin: 0 0 20px; }
+.pf-stage { min-height: 0; }
+.pf-bars { display: block; width: 100%; overflow: visible; }
+.pf-say { max-width: 62ch; min-height: 3.1em; margin: 14px auto 0; text-align: center; text-wrap: balance; font-size: 15px; line-height: 1.55; }
+
+/* ---------- Fig. 10, the engine's levels ---------- */
+.lv-fig { width: min(100%, 760px); }
+.lv-stage { display: grid; row-gap: 36px; min-height: 0; }
+.lv-table, .lv-duels { display: block; width: 100%; overflow: visible; }
+
+/* ---------- Fig. 11, the boats ---------- */
+.bt-fig { width: min(100%, 960px); }
+.bt-bar { margin: 0 0 20px; }
+.bt-stage { min-height: 0; }
+.bt-plot { display: block; width: 100%; overflow: visible; }
+.bt-say { max-width: 64ch; min-height: 4.7em; margin: 14px auto 0; text-align: center; text-wrap: balance; font-size: 15px; line-height: 1.55; }
+.bt-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.4; }
+.bt-keys li { display: flex; align-items: center; gap: 7px; }
+.bt-keys i { flex: none; width: 12px; height: 12px; border-radius: 2px; }
+.bt-keys b { font-weight: 600; }
+.bt-keys span { color: var(--ink-2); font: 500 12.5px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- Fig. 13, walking the square ---------- */
+.wk-fig { width: min(100%, 960px); }
+.wk-stage { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 340px); justify-content: center; align-items: center; column-gap: clamp(28px, 4vw, 56px); min-height: 0; }
+.wk-plate { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 3px; cursor: crosshair; touch-action: pan-y pinch-zoom; outline-offset: 4px; user-select: none; -webkit-user-select: none; }
+.wk-plate:focus-visible { outline: 2px solid var(--tint-ink); }
+.wk-ground, .wk-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wk-plot { display: block; width: 100%; overflow: visible; }
+.wk-read { justify-content: flex-start !important; margin-top: 12px !important; }
+.wk-hint { margin: 14px 0 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.5; }
+
+/* ---------- Fig. 14, her feet on the ground ---------- */
+.gf-fig { width: min(100%, 860px); }
+.gf-stage { min-height: 0; }
+.gf-plot { display: block; width: 100%; overflow: visible; }
+
+/* ---------- Fig. 16, the thumbstick ---------- */
+.sk-fig { width: min(100%, 1040px); }
+.sk-stage { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 300px); justify-content: center; align-items: center; column-gap: clamp(24px, 4vw, 56px); min-height: 0; }
+.sk-phone { display: block; width: 100%; height: auto; aspect-ratio: 876 / 422; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; outline-offset: 6px; }
+.sk-phone:focus-visible { outline: 2px solid var(--tint-ink); }
+.sk-plot { display: block; width: 100%; overflow: visible; }
+
+/* ---------- Fig. 17, the phone screen annotated ---------- */
+.tw-anno { grid-column: 1 / -1; width: min(100%, 1120px); margin: var(--gap-f) auto 0; }
+.tw-anno-shot img { display: block; height: auto; }
+.tw-anno-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px var(--gap); margin: 30px 0 0; padding: 0; list-style: none; }
+.tw-anno-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; align-items: start; }
+.tw-anno-list b { display: block; margin-bottom: 4px; font: 700 15.5px/1.35 var(--hand); }
+.tw-anno-list div > span { display: block; color: var(--ink-2); font-size: 14px; line-height: 1.55; text-wrap: pretty; }
+.tw-anno > figcaption { margin-top: 30px; }
+.s > .tw-anno + .col { margin-top: var(--gap-f); }
+
+/* ---------- Fig. 18, the phone profile, and its dials ---------- */
+.ph-fig { width: min(100%, 960px); }
+.ph-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 4vw, 56px); min-height: 0; }
+.ph-px, .ph-ms { display: block; width: 100%; overflow: visible; }
+.tw-dials td { font-variant-numeric: tabular-nums; }
 
 /* ---------- reel: on a phone, show the whole frame and put the words under it ---------- */
 @media (max-width: 760px) {
@@ -167,6 +271,8 @@
 /* ---------- smaller screens ---------- */
 @media (max-width: 1180px) {
   .tw-eq { grid-column: 2 / span 10; }
+  .tw-big-cap { grid-column: 3 / span 8; }
+  .tw-anno-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .tw-eq { grid-column: 1 / -1; }
@@ -180,6 +286,12 @@
   .dg-plots { grid-template-columns: 1fr; gap: 18px; }
   .lt-row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .lt-row .lt-curve { max-width: 260px; justify-self: center; }
+  .tw-big-cap { grid-column: 1 / -1; }
+  .tr-stage, .wk-stage, .sk-stage, .ph-stage { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+  .tr-plate, .wk-plate { max-width: 440px; justify-self: center; }
+  .tr-step { min-height: 0; }
+  .sk-plot, .wk-side { width: 100%; max-width: 440px; justify-self: center; }
+  .tr-side { width: 100%; max-width: 520px; justify-self: center; }
 }
 @media (max-width: 560px) {
   .mp-pin { font-size: 10.5px; gap: 3px; }
@@ -188,13 +300,19 @@
   .mp-pin.is-left { transform: translate(calc(-100% + 5px), -50%); }
   .mp-pin span { padding: 2px 3px; }
   .mp-title { font-size: 22px; }
-  .gt-code { font-size: 11.5px; }
+  .gt-code { font-size: 14px; }
   .rc-actions .button { padding: 9px 12px; font-size: 13.5px; }
+  .tw-anno-list { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  /* smaller pins on a small screen, so they point at the controls without covering them */
+  .tw-anno-shot .anno-pin { width: 16px; height: 16px; margin: -8px 0 0 -8px; font-size: 9.5px; box-shadow: 0 0 0 1.5px var(--paper); }
+  .bt-keys { justify-content: flex-start; gap: 6px 18px; }
+  .bt-keys li { width: 100%; }
+  .bt-say, .pf-say { text-align: left; }
 }
 
 /* focus rings for the keyboard only; a click on a figure shouldn't draw a box round it */
-[data-input="mouse"] :is(.mv-dial, .c4-board, .db-stage, .vc-walker, .mp-pin span):focus-visible { outline: none; }
-:is(.mv-dial, .c4-board, .db-stage, .vc-walker, .mp-pin):focus:not(:focus-visible) { outline: none; }
+[data-input="mouse"] :is(.mv-dial, .c4-board, .db-stage, .vc-walker, .mp-pin span, .wk-plate, .sk-phone):focus-visible { outline: none; }
+:is(.mv-dial, .c4-board, .db-stage, .vc-walker, .mp-pin, .wk-plate, .sk-phone):focus:not(:focus-visible) { outline: none; }
 
 /* phones: the map's labels and the walker keep their size, but take a thumb */
 @media (pointer: coarse), (max-width: 560px) {

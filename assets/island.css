@@ -71,6 +71,9 @@
 .isle-item:hover, .isle-item:focus-visible { color: var(--isle-fg); text-decoration: none; }
 .isle-item:focus-visible { outline: 2px solid var(--isle-accent); outline-offset: -2px; }
 .isle-item[aria-current] { color: var(--isle-fg); }
+/* the island's own colours win over any page's link styles (a page rule like ".page a { color: inherit }" would paint them ink on black) */
+.isle .isle-item { color: var(--isle-dim); }
+.isle .isle-item:hover, .isle .isle-item:focus-visible, .isle .isle-item[aria-current], .isle .isle-say { color: var(--isle-fg); }
 .isle-t { position: relative; display: block; }
 .isle-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

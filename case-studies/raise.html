@@ -11,9 +11,10 @@
   <meta property="og:title" content="Building Cohort / Raise: an investor page that isn't a deck" />
   <link rel="icon" href="../images/cohort-work-icon.svg" type="image/svg+xml" />
   <link rel="preload" href="raise/centold.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="/case-studies/kit.css?v=3" />
   <link rel="stylesheet" href="study.css?v=20261209" />
-  <link rel="stylesheet" href="/assets/island.css?v=4" />
-  <link rel="stylesheet" href="raise/page.css" />
+  <link rel="stylesheet" href="/assets/island.css?v=5" />
+  <link rel="stylesheet" href="raise/page.css?v=3" />
 </head>
 <body style="--tint:#4b63ff; --tint-ink:#2f45d6">
   <div class="page">
@@ -38,10 +39,12 @@
         <!-- ============================== TL;DR ============================== -->
         <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
-          <div><dt>The problem</dt><dd>Cohort needed to reach pre-seed investors without a deck. An unlisted page had to take an investor from the problem to the opportunity in one sitting, and make them want to reply.</dd></div>
-          <div><dt>How I framed it</dt><dd>No sections, no headers, no slide-deck structure. The depth lives inside the pills.</dd></div>
+          <div><dt>The product</dt><dd>Cohort is an AI assistant that students text through iMessage. It keeps ahead of their deadlines, books rooms and office hours, and introduces them to the right people on their campus. This page is its investor letter: an unlisted link sent to pre-seed investors in place of a pitch deck.</dd></div>
+          <div><dt>The problem</dt><dd>An investor had to get from the problem to the opportunity in one sitting, believe that a student network gets stronger with every student, and want to reply. Most of what makes Cohort credible is evidence: 500 student interviews, a waitlist with no paid acquisition, a network effect. On slides, evidence gets skimmed.</dd></div>
+          <div><dt>How I framed it</dt><dd>One rule, written before anything else: no sections, no headers, no slide-deck structure. The depth lives inside the pills. So the page is one letter of 8 short paragraphs, 191 words as it arrives, with 14 chips that open the evidence for the claim they sit in. Below it, 13 straight answers cover the doubts a letter can&rsquo;t.</dd></div>
+          <div><dt>What I made</dt><dd>The design and the front end: the letter in 4 lights, the chips and what each one opens, the network graph behind &ldquo;the network compounds&rdquo;, one motion language for the whole page, and the question list. It shares its paper, type, chips and lamp with the student page, so the 2 read as one company.</dd></div>
           <div><dt>The call</dt><dd>The questions section started as an iMessage phone mockup. I threw away <span class="cut">the phone mockup</span> for a plain list that opens one answer at a time, set in the letter&rsquo;s own type, so it reads as part of the letter and not as a prop.</dd></div>
-          <div><dt>The numbers</dt><dd>The page led to <span class="n">4</span> investor conversations and <span class="n">3</span> signed letters of intent. It answers 13 questions, rotates 3 proof points every 4 seconds, and grows a network graph of 32 nodes as they connect.</dd></div>
+          <div><dt>The numbers</dt><dd>The page led to <span class="n">4</span> investor conversations. Its corner turns over 3 proof points every 4 seconds: 2,083 students waiting, zero paid acquisition and the launch. Open &ldquo;traction&rdquo; and 87% would use Cohort daily counts up beside them.</dd></div>
         </dl>
         <figure class="stage rz-hero" id="letter" aria-label="The opening of the investor letter and the student letter, rebuilt live">
           <div class="rz-letter" data-reader="investor">
@@ -57,7 +60,7 @@
               <div class="rz-copy" data-for="student" aria-hidden="true">
                 <p>They said University would be some of the <button type="button" class="rz-chip" data-ix aria-expanded="false" tabindex="-1">best years</button> of your life<span class="rz-ix" hidden> - the people you'd meet, the memories you'd create, and the opportunities you'd find</span>. But nobody spoke about how <button type="button" class="rz-chip" data-ix aria-expanded="false" tabindex="-1">overwhelming</button> it is<span class="rz-ix" hidden> - Deadlines, <button type="button" class="rz-chip" data-fan="apps" tabindex="-1">Apps</button>, Emails, Events, Group&nbsp;chats, Calendars, Classes - all scattered across systems that were never designed to work together. Not anymore</span>.</p>
                 <p>Meet <button type="button" class="rz-chip rz-chip--logo" data-logo data-ix aria-expanded="false" tabindex="-1"><img class="rz-chip-img" src="raise/cohort-logo.webp" alt="" width="20" height="20" /><span>Cohort</span></button><span class="rz-ix" hidden> - a proactive AI assistant that coordinates student life across a shared network</span>, the friend who knows you and everyone, remembers everything, and handles the parts of university you shouldn't have to think about. It lives in your <span class="rz-imsg">messages</span>, helping you stay ahead of deadlines, book office hours before they fill up, coordinate meetings, discover <button type="button" class="rz-chip" data-ix data-tail aria-expanded="false" tabindex="-1">opportunities</button><span class="rz-ix" hidden> - internships, events, and communities that fit you show up in your DMs, not buried in emails; it finds you the right rooms, projects, and people, just by asking</span><span class="rz-tail">, and connect with the right <button type="button" class="rz-chip" data-fan="people" tabindex="-1">people</button> at the right time</span>.</p>
-                <p><button type="button" class="rz-chip" data-ix aria-expanded="false" tabindex="-1">Built by students</button><span class="rz-ix" hidden> - two students, Seyi and Saleena, who wanted a better way to manage university and find the right people along the way -</span> for students.</p>
+                <p><button type="button" class="rz-chip" data-ix aria-expanded="false" tabindex="-1">Built by students</button><span class="rz-ix" hidden> - two students who wanted a better way to manage university and find the right people along the way -</span> for students.</p>
               </div>
             </div>
           </div>
@@ -80,15 +83,16 @@
             <p>This page does a pitch deck's job as a letter. An investor reads 8 short paragraphs in one sitting, opens only the claims they want evidence for, finds straight answers to 13 common investor questions, and replies with one button.</p>
             <p>It's unlisted and marked noindex, so search engines leave it alone. It only works if it arrives as a link from one of us, so it reads like a letter from one of us.</p>
           </div>
-          <p class="note"><b>Rebuilt here.</b> Every figure below rebuilds the investor page's mechanics from its own code and constants, with the 3 proof points it shows in its corner.</p>
+          <p class="rz-big"><b>4</b><span>investor conversations came out of it. The page isn&rsquo;t linked from anywhere, so every reader got it by hand, as a letter in place of a deck.</span></p>
+          <p class="note"><b>Rebuilt here.</b> Every figure below rebuilds the investor page&rsquo;s mechanics from its own code and constants, with the 3 proof points it shows in its corner. Nothing private is shown: the notes, the questions and the answers are blank.</p>
         </section>
         <div class="g s s--doors">
           <p class="kick">Where to next</p>
           <h2>Pick the part you came for</h2>
           <ul class="doors">
-            <li><a class="door" href="#the-letter"><span class="k">For designers</span><span class="t">The letter<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Why the pitch is one letter and not a deck, and how it shares one system with the student page.</span></a></li>
-            <li><a class="door" href="#network"><span class="k">For engineers</span><span class="t">The network<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The graph behind "the network compounds", ported with the original's forces and growth rule.</span></a></li>
-            <li><a class="door" href="#motion"><span class="k">For motion</span><span class="t">Motion<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">A wall of sticky notes, a pen stroke through "ads", a phone that burns in and a button that leans towards you.</span></a></li>
+            <li><a class="door" href="#the-letter"><span class="k">For designers</span><span class="t">The letter<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Why the pitch is one letter and not a deck: its length, its type and light, its 14 chips, and 8 calls with what each one ruled out.</span></a></li>
+            <li><a class="door" href="#network"><span class="k">For engineers</span><span class="t">The network<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The graph behind &ldquo;the network compounds&rdquo;: its forces, one frame of it, the rule that grows hubs, and the hard parts.</span></a></li>
+            <li><a class="door" href="#motion"><span class="k">For motion</span><span class="t">Motion<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">16 tweens in 4 families, a wall of sticky notes, a pen stroke through &ldquo;ads&rdquo;, a phone that burns in, and what reduced motion keeps.</span></a></li>
           </ul>
         </div>
         </section>
@@ -111,8 +115,34 @@
             <figcaption><b>Fig. 2</b> The real page in its evening colours, the way an investor meets it after dark.</figcaption>
           </figure>
         </section>
-        <section class="g s" id="system" aria-labelledby="system-h">
+        <section class="g s" id="length" aria-labelledby="length-h">
           <p class="num">03</p>
+          <h2 id="length-h">A letter you can open</h2>
+          <div class="col">
+            <p>The letter is short on purpose. As it arrives it&rsquo;s 191 words in 8 paragraphs, about the length of a long email. Open all 14 chips and it grows to 315. The 13 answers below it hold another 959 words, for the reader who wants them.</p>
+            <p>Fig. 3 draws the letter as word shapes, one bar per word, so you can see where the claims and the evidence sit without reading a line. Every paragraph has at least 1 chip. The paragraph that introduces Cohort and the one that carries the market, the traction and the team have 3 each, because that&rsquo;s where the numbers are.</p>
+            <p>2 chips do something a footnote can&rsquo;t. Open &ldquo;traction&rdquo; and the end of the sentence, &ldquo;is 2,000+ on the waitlist with zero paid spend&rdquo;, steps aside for the exact numbers. Open &ldquo;team&rdquo; and &ldquo;are two CS students who lived this&rdquo; does the same. The open letter never says the same thing twice.</p>
+          </div>
+          <figure class="stage rz-words" id="wordsfig" aria-label="The investor letter drawn as word shapes">
+            <div class="stage-bar">
+              <div class="tabs" role="group" aria-label="Which letter">
+                <button type="button" aria-pressed="true" data-state="closed">As it arrives</button>
+                <button type="button" aria-pressed="false" data-state="open">Every chip open</button>
+              </div>
+            </div>
+            <div class="rz-words-page" aria-hidden="true"></div>
+            <ul class="rz-key" aria-hidden="true"><li><i class="k0"></i>the letter</li><li><i class="k1"></i>a chip</li><li><i class="k2"></i>what a chip opens</li><li><i class="k3"></i>a summary that steps aside</li></ul>
+            <div class="rz-words-scale" aria-hidden="true">
+              <p><span>As it arrives</span><i style="--w:.15"></i><b>191</b></p>
+              <p><span>Every chip open</span><i style="--w:.247"></i><b>315</b></p>
+              <p><span>With all 13 answers</span><i style="--w:1"></i><b>1,274</b></p>
+            </div>
+            <ul class="readout" aria-live="polite"><li>words <b data-k="w">191</b></li><li>paragraphs <b>8</b></li><li>chips <b>14</b></li><li>in the answers <b>959</b></li></ul>
+            <figcaption><b>Fig. 3</b> The investor letter as word shapes, measured from the page itself. Each bar is one word at its real length. Switch to Every chip open to watch the evidence arrive and the 2 summaries step aside. The bars underneath compare the letter closed, open, and with all 13 answers.</figcaption>
+          </figure>
+        </section>
+        <section class="g s" id="system" aria-labelledby="system-h">
+          <p class="num">04</p>
           <h2 id="system-h">Same system, different reader</h2>
           <div class="col">
             <p>The investor page is a sibling of the student page. Same paper, same ink, same Century Old Style, same chips, same 4 times of day, the same lamp hanging in the corner. Fig. 1 flips between the 2 openings.</p>
@@ -161,12 +191,141 @@
               </ul>
               <button type="button" class="link-btn rz-play" hidden>Play</button>
             </div>
-            <figcaption><b>Fig. 3</b> The corner and the greeting, rebuilt live with the original timings and drawn on one 20 second timeline. The plot is a single swap: the old words leave on power2.in, the new ones arrive on power2.out, and the greeting does it faster.</figcaption>
+            <figcaption><b>Fig. 4</b> The corner and the greeting, rebuilt live with the original timings and drawn on one 20 second timeline. The plot is a single swap: the old words leave on power2.in, the new ones arrive on power2.out, and the greeting does it faster.</figcaption>
           </figure>
-          <p class="note"><b>Two opacities.</b> The corner sits at 50% opacity and the proof point at 70% inside it, so it reads at 35% until you point at it.</p>
+          <p class="note"><b>2 opacities.</b> The corner sits at 50% opacity and the proof point at 70% inside it, so it reads at 35% until you point at it.</p>
         </section>
-        <section class="g s" id="process" aria-labelledby="process-h">
-          <p class="num">04</p>
+        <section class="g s" id="type" aria-labelledby="type-h">
+          <p class="num">05</p>
+          <h2 id="type-h">One typeface, 4 lights</h2>
+          <div class="col">
+            <p>The letter uses one typeface at one size. Century Old Style sets every word of it, from the greeting to the 13 questions, at a size that grows with the screen from about 18 to 28 pixels, on a 1.55 line height. Only the greeting is italic. There are no headings, because a letter doesn&rsquo;t have any.</p>
+            <p>2 other faces have small jobs. PP Neue Montreal sets the answers to the questions, at 1.15rem in the muted ink, so an answer reads as a second voice under the question. Menlo sets the corner in tracked capitals at half opacity, which makes it read like an instrument on the wall rather than a headline.</p>
+            <p>Colour comes from the reader&rsquo;s clock. Between 5 and 10 in the morning the paper is warm sand and the accent a burnt orange. From 10 until 5 it&rsquo;s an off-white with blue. From 5 until 9 in the evening the page turns dark brown with amber type, and after 9 it&rsquo;s near black. The accent mostly waits until you point at a chip, so the letter itself stays 2 colours: paper and ink.</p>
+          </div>
+          <figure class="stage rz-lights" id="lightsfig" aria-label="The top of the letter in its 4 lights">
+            <div class="stage-bar">
+              <div class="tabs" role="group" aria-label="Which light">
+                <button type="button" aria-pressed="false" data-l="morning">Morning</button>
+                <button type="button" aria-pressed="true" data-l="day">Day</button>
+                <button type="button" aria-pressed="false" data-l="evening">Evening</button>
+                <button type="button" aria-pressed="false" data-l="night">Night</button>
+              </div>
+            </div>
+            <div class="frame rz-lights-frame"><img src="media/raise/light-day.webp" width="1600" height="600" alt="The top of the investor letter by day: the greeting, the first paragraph with its 2 chips, and the corner clock under the lamp" /></div>
+            <ul class="readout" aria-live="polite"><li>hours <b data-k="h">10 to 5</b></li><li>paper <b data-k="p">#EDE8DC</b></li><li>ink <b data-k="i">#1A1A14</b></li><li>accent <b data-k="a">#2D5BE3</b></li></ul>
+            <figcaption><b>Fig. 5</b> The top of the real letter in each of its 4 lights: the greeting, the first paragraph with its 2 chips, and the corner clock under the lamp. It opens on the light for your hour, the way the page does; you can pull the lamp to change it there.</figcaption>
+          </figure>
+          <table class="ba rz-pal">
+            <thead><tr><th scope="col"></th><th scope="col">Morning</th><th scope="col">Day</th><th scope="col">Evening</th><th scope="col">Night</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Hours</th><td>5 to 10</td><td>10 to 5</td><td>5 to 9</td><td>9 to 5</td></tr>
+              <tr><th scope="row">Paper</th><td><i style="--c:#E0C0A0"></i>#E0C0A0</td><td><i style="--c:#EDE8DC"></i>#EDE8DC</td><td><i style="--c:#1C0A02"></i>#1C0A02</td><td><i style="--c:#090909"></i>#090909</td></tr>
+              <tr><th scope="row">Ink</th><td><i style="--c:#2A1508"></i>#2A1508</td><td><i style="--c:#1A1A14"></i>#1A1A14</td><td><i style="--c:#F0C87A"></i>#F0C87A</td><td><i style="--c:#F0EDE8"></i>#F0EDE8</td></tr>
+              <tr><th scope="row">Accent</th><td><i style="--c:#C2410C"></i>#C2410C</td><td><i style="--c:#2D5BE3"></i>#2D5BE3</td><td><i style="--c:#D2560A"></i>#D2560A</td><td><i style="--c:#1C34F5"></i>#1C34F5</td></tr>
+            </tbody>
+          </table>
+          <p class="note"><b>Muted is a share, not a grey.</b> Answers and quiet text use the light&rsquo;s own ink at 42 to 45% opacity, so the muted colour is always made of the page&rsquo;s ink and never a fifth colour.</p>
+        </section>
+<section class="g s" id="chips" aria-labelledby="chips-h">
+          <p class="num">06</p>
+          <h2 id="chips-h">What the 14 chips open</h2>
+          <div class="col">
+            <p>Every chip is the same component as on the student page: a rounded pill at 6% ink with a 1 pixel ring. Point at it and it fills with the accent and its words turn white. Once it&rsquo;s open it gives up the pill and becomes plain text, underlined only on hover, so a fully opened letter still reads clean.</p>
+            <p>What each one opens depends on what its claim needs. Some need evidence, some a picture, and 2 need the whole screen.</p>
+          </div>
+          <table class="ba rz-chips">
+            <thead><tr><th scope="col">Chip</th><th scope="col">What it opens</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">six apps</span></th><td>6 app icons fan out above the chip on back.out(1.8), and turn as the pointer moves along it</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">right people</span></th><td>3 faces fan out on a wider arc, 50° apart, on back.out(1.7)</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">500 students</span></th><td>Up to 24 sticky notes cover the screen, then 3 findings count up inside the sentence</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">Cohort</span></th><td>The logo lifts out of the chip to 160 pixels and leans after the pointer</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">coordinating</span></th><td>A sentence on what the assistant does, in place</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">shared network</span></th><td>The letter fades and a graph of 18 students draws across the whole screen</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">the network compounds</span></th><td>The letter fades and the graph grows from 1 node to 32</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">denser</span></th><td>Why density matters, in place</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">businesses</span></th><td>One line on what businesses get from the network</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">experiences</span></th><td>4 ways Cohort grows, with 2 emoji popping in on back.out(2)</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">market</span></th><td>The market, in place</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">traction</span></th><td>4 numbers count up, and the summary after the chip steps aside</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">team</span></th><td>The 2 founders, with faces that grow out of the sentence and a card that follows the pointer</td></tr>
+              <tr><th scope="row"><span class="rz-chip rz-chip--static">the campuses</span></th><td>Names them, in place</td></tr>
+            </tbody>
+          </table>
+          <div class="col col--gap">
+            <p>The app fan is the most memorable move on the page and the hardest to fit on a phone. 6 icons, 52 pixels each, fan out on a 120 pixel radius, 30° apart, each tilted by 13% of its own angle. The whole fan turns by up to 30° as the pointer moves along the chip, so the icons feel attached to it. On a laptop there&rsquo;s room for all of that. On a phone the chip can sit anywhere on a line 390 pixels wide.</p>
+            <p>So the fan went through 3 versions on the phone. The first fanned exactly as on a laptop, and when the chip sat near an edge, icons left the screen. The second held each icon 6 pixels inside the edge, which kept them on screen but stacked them on top of each other. The third turns the whole fan 90° towards the open side of the screen, and that&rsquo;s the one that stayed.</p>
+          </div>
+          <figure class="stage rz-fan" id="fanfig" aria-label="The app fan on a laptop and in its 3 phone versions">
+            <div class="rz-fan-desk" data-v="desk"></div>
+            <div class="rz-fan-phones">
+              <div data-v="none"><p>1. As on a laptop</p></div>
+              <div data-v="held"><p>2. Held 6 pixels in</p></div>
+              <div data-v="turned"><p>3. Turned to the open side</p></div>
+            </div>
+            <div class="scrub">
+              <label for="fan-x">Chip</label>
+              <input id="fan-x" type="range" min="40" max="350" step="1" value="60" aria-valuetext="60 pixels from the left" />
+              <output for="fan-x">60 px</output>
+            </div>
+            <div class="stage-bar"><button type="button" class="link-btn" data-act="replay">Open it again</button></div>
+            <figcaption><b>Fig. 6</b> The fan from its own numbers: 52 pixel icons on a 120 pixel radius, 30° apart, opening on back.out(1.8) with each icon 0.055 seconds after the last. The phones are 390 pixels wide. Drag the chip along the line and watch the first version lose icons off the edge, the second pile them up, and the third turn away from the edge.</figcaption>
+          </figure>
+        </section>
+<section class="g s" id="questions" aria-labelledby="questions-h">
+          <p class="num">07</p>
+          <h2 id="questions-h">13 questions, one open at a time</h2>
+          <div class="col">
+            <p>Some doubts a letter can&rsquo;t answer without turning into a deck. So under the letter there are 13 questions, the ones investors ask about Cohort most, from the business model to the competition. Each answer runs 33 to 111 words, short enough to read in one breath.</p>
+            <p>The questions are set in the letter&rsquo;s serif and the answers in the sans, muted, at most 640 pixels wide. Only one answer is open at a time: opening a question closes the last one, so the list never becomes a wall. The height slides over 0.38 seconds on the curve the student page uses everywhere, cubic-bezier(0.16, 1, 0.3, 1), and the plus turns 45° into a cross over 0.32.</p>
+          </div>
+          <figure class="stage rz-qs" id="qsfig" aria-label="The question list with its words blanked">
+            <div class="rz-qs-grid">
+              <ul class="rz-qs-list"></ul>
+              <div class="rz-qs-curve"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><p>height against time, 0.38 s</p></div>
+            </div>
+            <figcaption><b>Fig. 7</b> The question list with its real mechanics and its words blanked. Open a question: the one before closes, and the height slides on the curve drawn with it. The rows stand in for the first 5 of the 13 questions, and each answer&rsquo;s bars add up to its real length: 59, 94, 83, 111 and 89 words.</figcaption>
+          </figure>
+        </section>
+<section class="g s" id="letter-calls" aria-labelledby="letter-calls-h">
+          <p class="num">08</p>
+          <h2 id="letter-calls-h">The calls behind the letter</h2>
+          <div class="decs rz-decs">
+<article class="dec"><div class="dec-text"><p class="dec-n">01</p><h3>One letter, no slides</h3><dl><div><dt>Chose</dt><dd>A greeting and 8 short paragraphs, 191 words as the page arrives.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>A deck&rsquo;s structure: sections, headers and a slide for each claim.</s></dd></div><div><dt>Why</dt><dd>An investor can read the whole argument in about a minute and then choose which claims need their evidence.</dd></div></dl></div></article>
+<article class="dec is-wide"><div class="dec-shot"><div class="frame"><img src="media/raise/fan-desk.webp" width="1520" height="640" alt="The six apps chip open on a laptop, with 6 app icons fanned above it" loading="lazy" /></div></div><div class="dec-text"><p class="dec-n">02</p><h3>The evidence lives on the words</h3><dl><div><dt>Chose</dt><dd>14 chips inside the sentences, each opening the proof for the claim it sits in.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>Footnotes, an appendix, or a link out to the deck for every number.</s></dd></div><div><dt>Why</dt><dd>Nobody has to leave the sentence to check it. &ldquo;six apps&rdquo; shows the 6 apps.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">03</p><h3>The summary steps aside</h3><dl><div><dt>Chose</dt><dd>When &ldquo;traction&rdquo; or &ldquo;team&rdquo; opens, the short end of the sentence hides and the detail takes its place.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>Opening the detail under a sentence that still says the summary.</s></dd></div><div><dt>Why</dt><dd>The reader never reads the same claim twice, and &ldquo;2,000+&rdquo; becomes the exact 2,083 as it counts up.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">04</p><h3>Proof in the corner</h3><dl><div><dt>Chose</dt><dd>The clock in the corner carries 3 proof points, a new one every 4 seconds, at 35% opacity.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>A banner, or a row of numbers above the letter.</s></dd></div><div><dt>Why</dt><dd>Every glance at the corner shows a different proof point, and the first line of the page still belongs to the greeting.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-shot"><div class="frame"><img src="media/raise/fan-phone.webp" width="780" height="640" alt="The app fan on a phone, turned 90 degrees towards the open side of the screen" loading="lazy" /></div></div><div class="dec-text"><p class="dec-n">05</p><h3>On a phone, the fan turns</h3><dl><div><dt>Chose</dt><dd>Under 768 pixels the fan turns 90° towards whichever side of the screen has room.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>Holding each icon 6 pixels inside the edge, the version before it.</s></dd></div><div><dt>Why</dt><dd>Held in, the icons piled on top of each other at the edge. Turned, all 6 stay apart and on screen (Fig. 6).</dd></div></dl></div></article>
+<article class="dec is-wide"><div class="dec-shot"><div class="frame"><img src="media/raise/logo-desk.webp" width="1520" height="760" alt="The Cohort logo lifted out of its chip above the letter" loading="lazy" /></div></div><div class="dec-text"><p class="dec-n">06</p><h3>The logo comes out of its chip</h3><dl><div><dt>Chose</dt><dd>Pointing at &ldquo;Cohort&rdquo; lifts the logo out of the chip to 160 pixels. It leans after the pointer, up to 44 pixels and 8°, and the chip closes up behind it.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>The brief&rsquo;s plan for this chip: the logo and a short demo chat.</s></dd></div><div><dt>Why</dt><dd>The name is the one chip that needs no evidence, only a face. The chat already has its own phone on the page.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">07</p><h3>The light follows the reader&rsquo;s clock</h3><dl><div><dt>Chose</dt><dd>4 lights picked from the reader&rsquo;s hour, and a lamp on a cord to change it: pull past 26 of the cord&rsquo;s 40 units and let go.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>One dark page for every reader at every hour.</s></dd></div><div><dt>Why</dt><dd>The letter arrives in the reader&rsquo;s own light, the way the student page greets students, and the lamp gives anyone who finds it something to play with.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">08</p><h3>A plain list for the questions</h3><dl><div><dt>Chose</dt><dd>13 questions in the letter&rsquo;s own type, with one answer open at a time.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>The first version: an iMessage phone mockup with the answers as messages.</s></dd></div><div><dt>Why</dt><dd>On a phone mockup the answers looked like a prop. As a list they read as part of the letter, and all 13 questions fit in one look.</dd></div></dl></div></article>
+</div>
+        </section>
+<div class="g s">
+<h2>The small things</h2>
+<ul class="rows">
+<li><div><b>Hello in 12 languages</b><p>The greeting changes language every 5 seconds, from 12 versions for your time of day: Good afternoon, Buenas tardes, Bon après-midi and on to İyi günler. Tap it and it changes for you.</p></div></li>
+<li><div><b>A chip that&rsquo;s bigger than it looks</b><p>The Cohort chip&rsquo;s hit area reaches 0.4em past its left edge, 1.7em past its right and 0.25em above and below, so the logo can lift out of it without the pointer losing it on the way.</p></div></li>
+<li><div><b>A lamp on a pendulum</b><p>The lamp swings with gravity at 220 and loses 1.6% of its swing every frame. A tap on the cord lights the bulb. A pull past 26 changes the light with a burst of 28 sparks in the new light&rsquo;s colours.</p></div></li>
+<li><div><b>Particles you can switch off</b><p>The menu under the clock has a switch for the ambient particles: 72 stars at night, 8 embers in the evening, 11 motes of dust by day. The page remembers your choice, and your light, for next time.</p></div></li>
+<li><div><b>Quiet sounds</b><p>Pointing at a chip plays a 900 Hz tick for 0.04 seconds. Opening one plays 2 notes, 780 and then 1020 Hz. Closing goes down instead of up, 680 then 500.</p></div></li>
+<li><div><b>Smooth scroll, only with a mouse</b><p>Scrolling is smoothed over 1.2 seconds on a laptop and left alone on touch screens, where it would fight the thumb.</p></div></li>
+</ul>
+</div>
+<div class="g s">
+<h2>On a phone</h2>
+<ul class="rows">
+<li><div><b>The corner keeps the time</b><p>Under 480 pixels the proof point leaves the corner and only the clock stays. Under 380, the clock goes too and the lamp has the corner to itself.</p></div></li>
+<li><div><b>Hold, don&rsquo;t tap</b><p>The fans open on a 500 millisecond press with a 14 millisecond buzz, and dragging along the chip turns them, the same as moving a mouse.</p></div></li>
+<li><div><b>Half the wall</b><p>On screens under 640 pixels, &ldquo;500 students&rdquo; brings 12 sticky notes instead of 24, so the notes still cover the screen without hiding it completely.</p></div></li>
+<li><div><b>A smaller lamp</b><p>Under 480 pixels the lamp shrinks to 50 by 122 pixels and moves 8 pixels in from the edge.</p></div></li>
+<li><div><b>A shorter pause after hello</b><p>The space under the greeting drops from up to 9rem on a laptop to at most 3.5rem on a phone, so the first paragraph starts on the first screen.</p></div></li>
+<li><div><b>Flat cards on touch</b><p>The founder cards tilt up to 22° with the pointer on a laptop and stay flat on touch screens, where there&rsquo;s no pointer to follow.</p></div></li>
+</ul>
+</div>
+<section class="g s" id="process" aria-labelledby="process-h">
+          <p class="num">09</p>
           <h2 id="process-h">Process</h2>
           <div class="col">
             <p>One rule came first, the system came from the student page, and the build went into the 3 mechanics that carry the argument. Anything that made the letter longer without making it clearer was cut.</p>
@@ -175,7 +334,7 @@
             <li><b>Brief</b>A rule against slides, written down first.<span>&gt; One letter, depth in the chips</span></li>
             <li><b>Share</b>Palette, type and chips from the student page.<span>&gt; One system</span></li>
             <li><b>Build</b>The graph, the notes, the pen stroke.<span>&gt; Canvas, SVG, GSAP</span></li>
-            <li><b>Edit</b>The FAQ became a plain list.<span>&gt; One answer open at a time</span></li>
+            <li><b>Edit</b>The questions became a plain list.<span>&gt; One answer open at a time</span></li>
           </ol>
         </section>
         </section>
@@ -183,11 +342,11 @@
         <!-- ============================== THE NETWORK ============================== -->
         <section data-track="network" data-name="The network">
         <section class="g s" id="network" aria-labelledby="network-h">
-          <p class="num">05</p>
+          <p class="num">10</p>
           <h2 id="network-h">The network, live</h2>
           <div class="col">
             <p>The whole argument rests on one idea: every student who joins makes Cohort better for every other student. That's hard to believe in a sentence. So 2 chips, "shared network" and "the network compounds", don't open text. They fade the letter out and draw a graph across the whole screen.</p>
-            <p>The compounding graph starts as 1 node. Each new node links to up to 3 others within reach and makes each of them 1.4 pixels bigger, up to a radius of 22, so the nodes that keep getting picked turn into hubs. Three lines appear as it grows, at 12%, 42% and 75% of its 32 nodes.</p>
+            <p>The compounding graph starts as 1 node. Each new node links to up to 3 others within reach and makes each of them 1.4 pixels bigger, up to a radius of 22, so the nodes that keep getting picked turn into hubs. 3 lines appear as it grows, at 12%, 42% and 75% of its 32 nodes.</p>
             <p>Here it floats on the paper instead, with its insides opened up. The forces are the original's: nodes push apart at 700 over distance squared, edges pull like springs towards 40% of the reach, everything drifts to the middle at 0.007 of the distance, and each frame keeps 82% of the velocity. It runs on a plain 2D canvas.</p>
             <p>Turn the forces on and the shape makes sense. Repulsion is far stronger than the pull to the middle, so nodes slide outwards until a hard clamp stops them, 17% in from the sides and 14% from the top and bottom. Almost every node ends up on that line, so the graph reads as a frame of students with a few hubs pulling links across the middle.</p>
           </div>
@@ -233,16 +392,117 @@
               <li><i class="f-ctr"></i>centre, 0.007 × distance</li>
               <li><i class="f-wal"></i>the clamp, nodes on it ringed</li>
             </ul>
-            <figcaption><b>Fig. 4</b> Both graphs, ported with the original forces and growth rule. Press Grow it to watch 1 node become 32 at the original pace, or drag the slider. <span class="hover-only">Point at a node</span><span class="touch-only">Tap a node</span> to light its links. Show forces draws what moves each node; arrow length grows with the square root of the force.</figcaption>
+            <figcaption><b>Fig. 8</b> Both graphs, ported with the original forces and growth rule. Press Grow it to watch 1 node become 32 at the original pace, or drag the slider. <span class="hover-only">Point at a node</span><span class="touch-only">Tap a node</span> to light its links. Show forces draws what moves each node; arrow length grows with the square root of the force.</figcaption>
           </figure>
           <p class="note"><b>Early nodes become hubs.</b> Each new node picks its parent at index random × random × count, which leans towards the oldest, and links to the first 3 nodes in reach, also oldest first. Across 300 runs of the rule, the biggest hub was one of the first 4 nodes 98% of the time.</p>
         </section>
+<section class="g s" id="frame" aria-labelledby="frame-h">
+          <p class="num">11</p>
+          <h2 id="frame-h">One frame of the graph</h2>
+          <div class="col">
+            <p>Every frame, 60 times a second, the graph does the same 5 things in the same order. Fig. 9 lays them out with the counts from the graph in Fig. 8, so the numbers move as it grows.</p>
+            <p>The expensive step is the first. Every node pushes on every other node, so the work grows with the square of the count: 496 pairs at 32 nodes. Springs only run along edges, at most 3 for each new node, so never more than 93. Everything after that is one pass over the nodes.</p>
+            <p>Drawing is 2 passes. Lines go down first, so the nodes sit on top of them. Each node is drawn twice: a halo 4 pixels wider at 14% of its opacity, then the body. Its radius breathes by 1.4 pixels on a sine wave with its own phase, so the graph never looks frozen, even once it has settled.</p>
+          </div>
+          <figure class="stage rz-frame" id="framefig" aria-label="One frame of the graph, step by step">
+            <ol class="rz-frame-steps">
+              <li><span class="n">1</span><b>Push apart</b><p>Every pair of nodes, 700 over the distance squared</p><em><b data-k="pairs">496</b> pairs</em></li>
+              <li><span class="n">2</span><b>Pull along edges</b><p>A spring towards 40% of the reach, along each line</p><em><b data-k="springs">0</b> springs</em></li>
+              <li><span class="n">3</span><b>Settle each node</b><p>A pull to the middle of 0.007, then keep 82% of the speed, at most 4 pixels a frame</p><em><b data-k="nodes">32</b> nodes</em></li>
+              <li><span class="n">4</span><b>Clamp</b><p>17% in from the sides and 14% from the top and bottom</p><em><b data-k="wall">0</b> on the line</em></li>
+              <li><span class="n">5</span><b>Draw</b><p>Lines first, then each node twice: a halo, then the body</p><em><b data-k="draws">0</b> shapes</em></li>
+            </ol>
+            <figcaption><b>Fig. 9</b> One frame, in the order the code runs it. The counts under each step come from Fig. 8 as it runs: grow it, or drag its slider, and they follow.</figcaption>
+          </figure>
+        </section>
+        <section class="g s" id="grow" aria-labelledby="grow-h">
+          <p class="num">12</p>
+          <h2 id="grow-h">How it grows</h2>
+          <div class="col">
+            <p>The compounding graph is a schedule and a rule. The schedule: the second node arrives 0.4 seconds after the first, and then the wait between nodes drops as the graph grows. 500 milliseconds while it has fewer than 5 nodes, 280 under 14, 160 under 24, then 100, plus up to 80 milliseconds of chance each time. So 32 nodes take between 6.8 and 9.2 seconds, and the 3 lines arrive at nodes 4, 14 and 25.</p>
+            <p>The rule: each new node picks its parent at index random × random × count. Multiplying 2 random numbers leans hard towards 0, so the oldest nodes get picked far more than their share. When the 32nd node arrives, the first node has a 14.3% chance of being its parent, against a fair 3.2%. Then the new node links to the first 3 nodes within reach, also oldest first, and each link makes the older node 1.4 pixels bigger. There&rsquo;s no code for hubs. They come out of the rule.</p>
+          </div>
+          <figure class="stage rz-grow" id="growfig" aria-label="The growth schedule and the parent rule">
+            <div class="rz-grow-grid">
+              <div class="rz-grow-time"><svg aria-hidden="true"></svg><p class="rz-grow-sum" aria-live="polite">32 nodes in <b data-k="t">7.9</b> s</p><div class="stage-bar"><button type="button" class="link-btn" data-act="run">Run it again</button></div></div>
+              <div class="rz-grow-rule"><svg aria-hidden="true"></svg>
+                <div class="scrub"><label for="grow-n">Nodes so far</label><input id="grow-n" type="range" min="2" max="31" step="1" value="31" aria-valuetext="31 nodes" /><output for="grow-n">31</output></div>
+                <ul class="readout" aria-live="polite"><li>first node <b data-k="p0">14.3%</b></li><li>fair share <b data-k="fair">3.2%</b></li></ul>
+                <div class="stage-bar"><button type="button" class="link-btn" data-act="pick">Pick 1,000 parents</button></div></div>
+            </div>
+            <figcaption><b>Fig. 10</b> The schedule: each run draws a new staircase with its own chance in it, faster as it climbs, with the 3 lines at nodes 4, 14 and 25. The rule: the chance that each existing node becomes the next one&rsquo;s parent, against the dashed fair share. Pick 1,000 parents samples the real rule and shows where the picks land.</figcaption>
+          </figure>
+        </section>
+        <section class="g s" id="overlay" aria-labelledby="overlay-h">
+          <p class="num">13</p>
+          <h2 id="overlay-h">The real overlay</h2>
+          <div class="col">
+            <p>On the real page the graph isn&rsquo;t in a box. The chip fades the letter out over 0.4 seconds and the graph fades in over the whole screen in 0.5, with a close button in one corner and the clock still running in the other. Click anywhere or press Escape to go back; on a phone, tap the empty paper.</p>
+            <p>The clamp is what keeps the graph clear of both corners. On a laptop the frame is wide and the hubs pull long lines across the middle. On a phone it becomes 2 tall columns of students joined across the gap, which is why the clamp is a share of the screen and not a fixed margin.</p>
+          </div>
+          <figure class="fig fig--w rz-overlay">
+            <div class="rz-overlay-pair">
+              <div class="frame"><img src="media/raise/net-day.webp" width="1600" height="795" alt="The grown network graph over the whole screen by day on a laptop: blue nodes along a frame, with hubs pulling lines across the middle" loading="lazy" /></div>
+              <div class="frame"><img src="media/raise/net-phone.webp" width="780" height="1280" alt="The same graph on a phone, as 2 tall columns of nodes joined across the gap" loading="lazy" /></div>
+            </div>
+            <figcaption><b>Fig. 11</b> The grown graph on the real page, by day, on a laptop and on a phone. The same rule and the same clamp make a wide frame on one and 2 columns on the other.</figcaption>
+          </figure>
+        </section>
+        <section class="g s" id="net-calls" aria-labelledby="net-calls-h">
+          <p class="num">14</p>
+          <h2 id="net-calls-h">The calls behind the graph</h2>
+          <div class="decs rz-decs">
+<article class="dec is-wide"><div class="dec-shot"><div class="frame"><img src="media/raise/net-evening.webp" width="1600" height="1000" alt="The shared network overlay in the evening light: amber nodes and lines on dark brown" loading="lazy" /></div></div><div class="dec-text"><p class="dec-n">01</p><h3>The claim gets the whole screen</h3><dl><div><dt>Chose</dt><dd>&ldquo;shared network&rdquo; and &ldquo;the network compounds&rdquo; fade the letter out and draw the graph over the whole screen.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>The brief&rsquo;s small teaser graph of 8 to 10 dots inside the chip.</s></dd></div><div><dt>Why</dt><dd>It&rsquo;s the one claim that makes Cohort a company and not a feature. It deserved the whole screen.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">02</p><h3>Grow from 1 student</h3><dl><div><dt>Chose</dt><dd>The graph starts as 1 node and adds 31 more, each sooner than the last.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>The brief&rsquo;s 3 stages: 6 dots, then 14, then 30 or more, 1.2 seconds apart.</s></dd></div><div><dt>Why</dt><dd>Stages read as slides. A graph that speeds up as it grows is what compounding looks like.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">03</p><h3>Hubs without hub code</h3><dl><div><dt>Chose</dt><dd>Each new node picks its parent at random × random × the count, and every link grows the older node by 1.4 pixels, up to 22.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>A fair pick, where every node is as likely as any other.</s></dd></div><div><dt>Why</dt><dd>The first students become hubs by themselves, the way early users become connectors on a real campus.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">04</p><h3>The graph takes the light&rsquo;s colour</h3><dl><div><dt>Chose</dt><dd>Nodes in the light&rsquo;s own colour: burnt orange in the morning, blue by day, amber in the evening, white at night.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>The brief&rsquo;s warm off-white nodes on a dark background, whatever the light.</s></dd></div><div><dt>Why</dt><dd>The graph is part of the letter it opened from. In one fixed colour it would look like a different page.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">05</p><h3>Lines you can see, and one student&rsquo;s world</h3><dl><div><dt>Chose</dt><dd>Lines 2 pixels wide at 85% opacity. Pointing at a node raises its links to 2.5 pixels and drops everything else to 4%.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>The brief&rsquo;s 1 pixel lines at low opacity until hovered.</s></dd></div><div><dt>Why</dt><dd>Faint hairlines vanish on a phone, and fading everything else is what makes one student&rsquo;s links readable among 32.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">06</p><h3>A bigger target for a finger</h3><dl><div><dt>Chose</dt><dd>A node answers a mouse within its radius plus 14 pixels, and a finger within plus 22. Tapping empty paper closes the graph, and the hint at the bottom says so.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>Hover alone, which a phone can&rsquo;t do.</s></dd></div><div><dt>Why</dt><dd>A fingertip covers more than a cursor. The hint changes with the hand: &ldquo;tap a node to explore · tap empty to close&rdquo;.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">07</p><h3>A frame, not a ball</h3><dl><div><dt>Chose</dt><dd>Repulsion of 700 / d² against a pull to the middle of only 0.007, with a hard clamp 17% in from the sides and 14% from the top and bottom.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>The usual force graph that settles into a ball in the middle.</s></dd></div><div><dt>Why</dt><dd>Nodes slide out to the clamp, so the graph reads as a ring of students with hubs pulling links across an open middle, and nothing ever sits under the close button.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">08</p><h3>No library, and 32 nodes</h3><dl><div><dt>Chose</dt><dd>A plain 2D canvas and a force loop written by hand, capped at 32 nodes.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>D3-force, and the brief&rsquo;s cap of about 40.</s></dd></div><div><dt>Why</dt><dd>32 nodes is 496 pairs a frame, where 40 would be 780, and a loop written by hand let the clamp, the breathing and the growth rule share one frame with nothing extra to load.</dd></div></dl></div></article>
+</div>
+        </section>
+<div class="g s">
+<h2>The hard parts</h2>
+<ul class="rows">
+<li><div><b>A graph that fits any screen</b><p>Reach is 34% of the screen&rsquo;s shorter side and the clamp is a share of each side, so the same rule makes a wide frame on a laptop and 2 columns on a phone without a separate layout for either.</p></div></li>
+<li><div><b>2 nodes in one spot</b><p>Repulsion divides by distance squared. A new node can land exactly on an old one, so 1 is added to every d² and the pair pushes apart hard instead of breaking the frame.</p></div></li>
+<li><div><b>A speed limit</b><p>A node close to another gets a huge push. Speed is capped at 4 pixels a frame, so a new node never flings its neighbours across the screen.</p></div></li>
+<li><div><b>Letting go of the page</b><p>While the graph is open the letter underneath fades to nothing and stops scrolling, so the graph has the screen to itself. Closing gives both back.</p></div></li>
+<li><div><b>Touch without hover</b><p>On a phone a tap has 2 jobs: on a node it lights the links, on empty paper it closes the graph. The tap remembers whether it hit a node, so lighting a node never closes the graph by accident.</p></div></li>
+</ul>
+</div>
+<div class="g s">
+<h2>The small things</h2>
+<ul class="rows">
+<li><div><b>Nodes pop, links land</b><p>A new node appears on back.out(1.6) over 0.5 seconds, and the node it links to grows on back.out(1.8) over 0.45, so you see each link arrive.</p></div></li>
+<li><div><b>Lines after nodes</b><p>Each line fades in over 0.35 seconds, 0.06 seconds after its node, so a line never points at nothing.</p></div></li>
+<li><div><b>3 lines, not a legend</b><p>The compounding graph&rsquo;s 3 lines appear at 12%, 42% and 75% of its growth. The shared network&rsquo;s arrive at 0.8, 1.55 and 2.3 seconds, each rising 14 pixels on power3.out.</p></div></li>
+<li><div><b>The hint waits</b><p>The hint at the bottom fades in after 2 seconds, once the graph has had its moment.</p></div></li>
+<li><div><b>All at once, or one by one</b><p>The shared network places its 18 students at once and links every pair within reach. The compounding one builds the same kind of picture a node at a time.</p></div></li>
+<li><div><b>Escape</b><p>Escape closes the graph, and so does a click anywhere, so the way out is never the close button alone.</p></div></li>
+</ul>
+</div>
         </section>
 
         <!-- ============================== MOTION ============================== -->
         <section data-track="motion" data-name="Motion">
+        <section class="g s" id="curves" aria-labelledby="curves-h">
+          <p class="num">15</p>
+          <h2 id="curves-h">One motion language</h2>
+          <div class="col">
+            <p>The page runs on more than 70 tweens, and they use only 4 kinds of curve. Each kind has one job, so a reader learns the grammar without noticing it.</p>
+            <p>Things that leave speed up as they go, on power2.in: the corner&rsquo;s old proof point, a closing fan, the letter fading out for the graph, the notes falling. Things that arrive slow down as they land, on power2.out or power3.out. Things that come out of a chip overshoot and settle, on back.out between 1.55 and 2. And the few things that cross from one state to another, the pen stroke and a panel closing, ease at both ends.</p>
+            <p>The durations follow the same logic. Leaving is quick, 0.13 to 0.4 seconds, because nobody waits for something to go. Most arrivals take 0.3 to 0.6. The longest are the notes falling, up to 1.6 seconds, because by then you&rsquo;ve already read the wall.</p>
+          </div>
+          <figure class="stage rz-tw" id="twfig" aria-label="16 of the page's tweens in 4 families">
+            <div class="rz-tw-grid"></div>
+            <div class="stage-bar"><button type="button" class="link-btn" data-act="play">Play all 16</button></div>
+            <figcaption><b>Fig. 12</b> 16 of the page&rsquo;s tweens with their real eases and durations, on one time scale of 0.9 seconds, in their 4 families. Each curve is the tween&rsquo;s progress from start to finish; back.out rises past the line before it settles. <span class="hover-only">Point at a curve to pick it out.</span> Play all 16 runs them together in real time.</figcaption>
+          </figure>
+        </section>
         <section class="g s" id="wall" aria-labelledby="wall-h">
-          <p class="num">06</p>
+          <p class="num">16</p>
           <h2 id="wall-h">Research as a wall</h2>
           <div class="col">
             <p>We talked to 500 students. On the page that's a chip, and opening it covers the screen in sticky notes, up to 24, or 12 on a phone, before the findings count up inline after the sentence.</p>
@@ -277,11 +537,11 @@
               </ul>
               <button type="button" class="link-btn" data-act="replay">Replay</button>
             </div>
-            <figcaption><b>Fig. 5</b> The wall, rebuilt with the original timings and blank notes. Open the chip. The chart is the run's schedule, drawn before it starts, one row per note: the pop in its colour, the fall in grey. The real page counts up 3 findings at 1.1 s; this one counts its notes instead.</figcaption>
+            <figcaption><b>Fig. 13</b> The wall, rebuilt with the original timings and blank notes. Open the chip. The chart is the run's schedule, drawn before it starts, one row per note: the pop in its colour, the fall in grey. The real page counts up 3 findings at 1.1 s; this one counts its notes instead.</figcaption>
           </figure>
         </section>
         <section class="g s" id="strike" aria-labelledby="strike-h">
-          <p class="num">07</p>
+          <p class="num">17</p>
           <h2 id="strike-h">A word crossed out</h2>
           <div class="col">
             <p>The growth plan is one sentence: we grow through experiences, not ads. "Ads" is crossed out rather than argued with. When the sentence is half in view, a pen stroke draws through the word once and stays.</p>
@@ -317,14 +577,14 @@
               </ul>
               <button type="button" class="link-btn" data-act="replay">Replay</button>
             </div>
-            <figcaption><b>Fig. 6</b> The strike, with the original path and timing. Scroll it into view, press Replay, or drag through the tween. The bar above the plot is the mechanism: a 300 unit dash sliding into a much shorter path.</figcaption>
+            <figcaption><b>Fig. 14</b> The strike, with the original path and timing. Scroll it into view, press Replay, or drag through the tween. The bar above the plot is the mechanism: a 300 unit dash sliding into a much shorter path.</figcaption>
           </figure>
         </section>
         <section class="g s" id="phone" aria-labelledby="phone-h">
-          <p class="num">08</p>
+          <p class="num">18</p>
           <h2 id="phone-h">Students and businesses on one phone</h2>
           <div class="col">
-            <p>Cohort has 2 customers: students, and the businesses that want to reach them. The page closes on one phone that shows both, with a B2C and B2B toggle that crossfades a student's chat into a business's recruiting chat in 0.25 s.</p>
+            <p>Cohort has 2 customers: students, and the businesses that want to reach them. The page opens on one phone that shows both, with a B2C and B2B toggle that crossfades a student's chat into a business's recruiting chat in 0.25 s.</p>
             <p>Each phone burns in the first time you see it, with the same shader as the student site: 6 octaves of noise, tilted so the bottom of the picture comes in first, and a thin ember edge where pixels are about to appear. The chats keep their own voices. Cohort writes to the student in lower case and to the business in sentence case.</p>
           </div>
 
@@ -356,15 +616,15 @@
               <li>step <b>1.6% of the gap</b></li>
               <li>edge <b>0.055</b></li>
             </ul>
-            <figcaption><b>Fig. 7</b> The phone toggle with the original shader. Switch between B2C and B2B. Each side burns in once, the way the page does it; Replay burns the current one again. The curve is the burn's progress frame by frame at 60 Hz, and the band is where the pixels actually appear.</figcaption>
+            <figcaption><b>Fig. 15</b> The phone toggle with the original shader. Switch between B2C and B2B. Each side burns in once, the way the page does it; Replay burns the current one again. The curve is the burn's progress frame by frame at 60 Hz, and the band is where the pixels actually appear.</figcaption>
           </figure>
           <p class="note"><b>Fast in, slow to settle.</b> The burn closes 1.6% of the remaining gap every frame, so most of the picture is in within about a second and the last edges fade in after.</p>
         </section>
         <section class="g s" id="ask" aria-labelledby="ask-h">
-          <p class="num">09</p>
+          <p class="num">19</p>
           <h2 id="ask-h">One button to reply</h2>
           <div class="col">
-            <p>Before the end there's a FAQ: 13 common investor questions, opened one at a time, so a reader goes straight to the doubt they actually have. Then the letter ends on one line and one button: "If you can see it too, let's talk."</p>
+            <p>Before the end come the 13 questions (Fig. 7), opened one at a time, so a reader goes straight to the doubt they actually have. Then the letter ends on one line and one button: "If you can see it too, let's talk."</p>
             <p>The button does 3 small things. Point at it and the label swaps to Copy Email, out in 0.15 s and in over 0.18 s, the same move as the corner. Click and it copies the address and says Copied ✓ for 2 seconds; if the clipboard refuses, it opens your mail app. And it leans towards your cursor by 32% of the distance, measured from where the button already is, chasing it on a 0.5 s power3.out.</p>
           </div>
 
@@ -386,15 +646,60 @@
               <li>share of the reach <b data-k="s">0.00</b></li>
               <li>label <b data-k="l">email</b></li>
             </ul>
-            <figcaption><b>Fig. 8</b> The button with its original timings, rebuilt as a plain rectangle; the original is a rounded pill with a mail icon. <span class="hover-only">Move across it: the dashed outline is where it rests, the line is the pull. Click to copy.</span><span class="touch-only">Tap it to copy.</span> It copies my email, not Cohort's.</figcaption>
+            <figcaption><b>Fig. 16</b> The button with its original timings, rebuilt as a plain rectangle; the original is a rounded pill with a mail icon. <span class="hover-only">Move across it: the dashed outline is where it rests, the line is the pull. Click to copy.</span><span class="touch-only">Tap it to copy.</span> It copies my email, not Cohort's.</figcaption>
           </figure>
         </section>
+<section class="g s" id="motion-calls" aria-labelledby="motion-calls-h">
+          <p class="num">20</p>
+          <h2 id="motion-calls-h">The calls behind the motion</h2>
+          <div class="decs rz-decs">
+<article class="dec"><div class="dec-text"><p class="dec-n">01</p><h3>A curve for each job</h3><dl><div><dt>Chose</dt><dd>Leaving on power2.in, arriving on power2.out or power3.out, popping on back.out, crossing on an inOut.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>The brief&rsquo;s one reveal for everything: 0.7 to 0.9 seconds on a single curve.</s></dd></div><div><dt>Why</dt><dd>Things that leave speed up, things that arrive slow down, things that pop overshoot. A reader feels the difference without being told (Fig. 12).</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">02</p><h3>Notes, not quote cards</h3><dl><div><dt>Chose</dt><dd>&ldquo;500 students&rdquo; covers the screen in up to 24 sticky notes, then counts 3 findings up inside the sentence.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>The brief&rsquo;s 4 pull-quote cards in 2 rows, with the numbers underneath.</s></dd></div><div><dt>Why</dt><dd>The number of voices is the point. 24 notes say &ldquo;many&rdquo; before any number does, and once they fall the sentence is the same length as before.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">03</p><h3>Cross it out</h3><dl><div><dt>Chose</dt><dd>A pen stroke through &ldquo;ads&rdquo;, drawn once when the sentence is half in view.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>The brief&rsquo;s chip that opened a growth plan in 4 phases, with event tags floating up around it.</s></dd></div><div><dt>Why</dt><dd>One crossed-out word makes the argument in a gesture. The plan belongs in the conversation after.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-shot"><div class="frame"><img src="media/raise/phone.webp" width="1400" height="1687" alt="The phone at the top of the investor page, showing a student&#x27;s chat with Cohort" loading="lazy" /></div></div><div class="dec-text"><p class="dec-n">04</p><h3>Burn in once</h3><dl><div><dt>Chose</dt><dd>Each phone burns in with the student site&rsquo;s shader the first time you see it, and never again.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>A still mockup, or a burn every time you switch sides.</s></dd></div><div><dt>Why</dt><dd>The burn ties the 2 pages together. After that, switching between B2C and B2B is a 0.25 second crossfade, not a show.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">05</p><h3>Copy, don&rsquo;t fill in</h3><dl><div><dt>Chose</dt><dd>One button with the address on it. Point at it and it offers to copy; click and it does.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>A contact form.</s></dd></div><div><dt>Why</dt><dd>In the brief&rsquo;s words, the next step is a conversation, not a signup. A copied address goes into whatever email app the investor actually uses.</dd></div></dl></div></article>
+<article class="dec"><div class="dec-text"><p class="dec-n">06</p><h3>Turned down, not off</h3><dl><div><dt>Chose</dt><dd>With reduced motion the page keeps every word and every answer and drops only the movement: words swap in place, panels open at once, the pen stroke is already drawn.</dd></div><div><dt>Ruled out</dt><dd class="cut"><s>Switching the moving parts off and leaving their content behind them.</s></dd></div><div><dt>Why</dt><dd>Reduced motion is a request for less movement, not less page. A reader who asked for it still sees &ldquo;ads&rdquo; crossed out.</dd></div></dl></div></article>
+</div>
+        </section>
+        <section class="g s" id="reduced" aria-labelledby="reduced-h">
+          <p class="num">21</p>
+          <h2 id="reduced-h">When motion is turned down</h2>
+          <div class="col">
+            <p>Every moving part of the page checks the reader&rsquo;s reduced motion setting. This is what changes when it&rsquo;s on.</p>
+          </div>
+          <table class="ba rz-rm">
+            <thead><tr><th scope="col">Moment</th><th scope="col">Normally</th><th scope="col">Reduced motion</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Greeting</th><td>The old word lifts out and the new one drops in, every 5 seconds</td><td>The words swap in place</td></tr>
+              <tr><th scope="row">&ldquo;right people&rdquo;</th><td>3 faces fan out of the chip</td><td>The chip doesn&rsquo;t open; the sentence stands alone</td></tr>
+              <tr><th scope="row">Chip panels</th><td>Slide open over 0.55 seconds and close over 0.38</td><td>Open and close at once</td></tr>
+              <tr><th scope="row">Traction</th><td>4 numbers count up over 1.2 seconds, 0.18 seconds apart</td><td>The numbers are already there</td></tr>
+              <tr><th scope="row">&ldquo;ads&rdquo;</th><td>The pen stroke draws when the sentence is half in view</td><td>The stroke is already drawn</td></tr>
+              <tr><th scope="row">Founder cards</th><td>Follow the pointer and tilt up to 22°</td><td>Appear in place, flat</td></tr>
+              <tr><th scope="row">Phones</th><td>Tilt towards the pointer on a 1.1 second power3.out</td><td>Stay still</td></tr>
+              <tr><th scope="row">Email button</th><td>Leans 32% of the way to the pointer</td><td>Stays where it is</td></tr>
+              <tr><th scope="row">Questions</th><td>Rows rise in as the list arrives; answers slide open over 0.38 seconds</td><td>Rows are already there; answers open at once</td></tr>
+            </tbody>
+          </table>
+          <p class="note"><b>The figures here do the same.</b> With reduced motion on, every figure on this page starts still, and plays only when you press its button.</p>
+        </section>
+<div class="g s">
+<h2>The small things</h2>
+<ul class="rows">
+<li><div><b>The corner moves as a pair</b><p>The old proof point leaves 4 pixels upwards and the new one arrives from 4 pixels below, so the words seem to scroll past instead of blinking.</p></div></li>
+<li><div><b>A bounce for the party</b><p>Opening &ldquo;experiences&rdquo; pops 🎉 and 🤝 in from nothing on back.out(2) over 0.4 seconds, the only place the page goes past 1.8.</p></div></li>
+<li><div><b>Faces in the sentence</b><p>Opening &ldquo;team&rdquo; grows a small round photo in front of each founder&rsquo;s name, from no width to full on back.out(1.55) over 0.42 seconds, and the words make room.</p></div></li>
+<li><div><b>Phones that lean</b><p>The phone at the top of the page tilts towards the pointer on a 1.1 second power3.out, slow enough to feel heavy.</p></div></li>
+<li><div><b>Counting, not appearing</b><p>The 3 findings under &ldquo;500 students&rdquo; count up from 0 over 1 second on power2.out, so the biggest numbers land last.</p></div></li>
+<li><div><b>The letter rises once</b><p>On load each paragraph rises 22 pixels over 0.9 seconds, 0.12 seconds after the one before, the only time the page moves without being asked.</p></div></li>
+</ul>
+</div>
         </section>
 
         </div>
 
         <section class="g s end" id="end" aria-labelledby="end-h">
-          <p class="num">10</p>
+          <p class="num">22</p>
           <h2 id="end-h">Conclusion</h2>
           <div class="col">
             <p>A deck asks an investor to sit through your structure. This page lets them read at their own pace and open only what they're curious about, and it makes the one claim that matters, that the network compounds, something they can watch happen instead of something they have to take on trust.</p>
@@ -421,6 +726,7 @@
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
   <script src="/assets/island.js?v=4" defer></script>
-  <script type="module" src="raise/page.js?v=2"></script>
+  <script type="module" src="raise/page.js?v=3"></script>
+  <script type="module" src="raise/deep.js?v=1"></script>
 </body>
 </html>
