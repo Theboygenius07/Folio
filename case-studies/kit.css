@@ -46,7 +46,7 @@
 .ph-view { position: relative; aspect-ratio: 390 / 844; overflow: hidden; }
 .ph-view > img, .ph-view > .ph-s { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .ph-home { position: relative; height: calc(var(--ph-w) * 0.062); background: var(--ph-foot); }
-.ph-home::after { content: ""; position: absolute; left: 50%; bottom: 32%; width: 36%; height: 4px; border-radius: 999px; background: var(--ph-fg); transform: translateX(-50%); }
+.ph-home::after { content: ""; position: absolute; left: 50%; bottom: 32%; width: 36%; height: 4px; border-radius: 999px; background: var(--ph-bar, var(--ph-fg)); transform: translateX(-50%); }
 .ph--s { --ph-w: 220px; }
 .ph--m { --ph-w: 260px; }
 .ph--l { --ph-w: 330px; }

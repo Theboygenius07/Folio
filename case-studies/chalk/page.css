@@ -544,6 +544,8 @@ html { background: var(--u-paper); -webkit-text-size-adjust: 100%; scroll-behavi
 .ch-big { width: min(100%, 1120px); margin: clamp(40px, 5vw, 64px) auto 0; }
 .ch-big .ch-shot { border-radius: 22px; }
 .ph { --ph-bg: #F6F0E2; --ph-foot: #F6F0E2; --ph-fg: #1E2B40; }
+/* chalk's own notch hangs from the top of the page, so its phones are drawn without a camera island: under one it reads as a second island */
+.u-root .ph-isl { display: none; }
 .ph-dev { background: var(--u-ink); }
 
 /* ---------- decisions, in chalk's voice ---------- */
