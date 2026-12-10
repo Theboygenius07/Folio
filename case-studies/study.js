@@ -47,7 +47,11 @@
      With reduced motion they wait for a press of play instead. */
   document.querySelectorAll("video[data-src]").forEach((v) => {
     onVisible(v, () => {
-      if (!v.src) { v.src = v.dataset.src; if (reduce) v.controls = true; }
+      if (!v.src) {
+        v.src = v.dataset.src;
+        // the browser's own controls sit along the video's bottom edge, so a reel's caption moves up out of their way
+        if (reduce) { v.controls = true; const r = v.closest(".reel"); if (r) r.classList.add("has-controls"); }
+      }
       if (!reduce) v.play().catch(() => {});
     }, () => v.pause(), "0px");
   });
@@ -77,10 +81,21 @@
       steps.forEach((st, j) => st.classList.toggle("is-on", j === i));
       s.dispatchEvent(new CustomEvent("step", { detail: { index: i, step: steps[i] } }));
     };
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) set(steps.indexOf(e.target)); });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    steps.forEach((st) => io.observe(st));
+    // read from where the steps sit rather than which one crossed last, so a fast scroll back up,
+    // or a jump away and back, still lands on the right step (above the steps: the first one)
+    let near = false, queued = false;
+    const pick = () => {
+      queued = false;
+      if (!s.getClientRects().length) return;   // its section is hidden
+      const mid = innerHeight * 0.5;
+      let i = 0;
+      steps.forEach((st, j) => { if (st.getBoundingClientRect().top < mid) i = j; });
+      set(i);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; queue(); }, { rootMargin: "50% 0px" }).observe(s);
+    addEventListener("scroll", () => { if (near) queue(); }, { passive: true });
+    addEventListener("resize", queue);
     set(0);
   });
 

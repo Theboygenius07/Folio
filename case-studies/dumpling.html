@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&amp;family=Inter:wght@400;500&amp;display=swap" />
-  <link rel="stylesheet" href="study.css?v=20261209" />
-  <link rel="stylesheet" href="/case-studies/kit.css?v=3" />
+  <link rel="stylesheet" href="study.css?v=20261210" />
+  <link rel="stylesheet" href="/case-studies/kit.css?v=4" />
   <link rel="stylesheet" href="/assets/island.css?v=5" />
   <link rel="stylesheet" href="dumpling/page.css?v=4" />
 </head>
@@ -167,7 +167,7 @@
           </div>
 
           <div class="g s">
-            <h2>Three typefaces, three jobs</h2>
+            <h2>3 typefaces, 3 jobs</h2>
             <div class="col">
               <p>Every piece of text in Dumpling is one of three things: something you’d read aloud, a label the machine knows, or words you read at length. Each gets its own face, and none of them ever does another’s job.</p>
             </div>
@@ -302,7 +302,7 @@
           </div>
 
           <div class="g s" data-lights>
-            <h2>Eight decisions in the interface</h2>
+            <h2>8 decisions in the interface</h2>
             <div class="col">
               <p>Each one is what I chose, what I ruled out, and why. The screens are the real app on a phone, from the demo test cycle. Switch them to dark: every one has its own dark version.</p>
             </div>
@@ -420,12 +420,12 @@
                 <li><button type="button" aria-pressed="false" data-a="before-desk-signoff.webp" data-b="after-desk-signoff.webp" data-w="2000" data-h="1250">Sign-off</button></li>
                 <li><button type="button" aria-pressed="false" data-a="before-desk-insights.webp" data-b="after-desk-insights.webp" data-w="2000" data-h="1250">Insights</button></li>
               </ul>
+              <div class="cmp-ls" aria-hidden="true"><span class="cmp-l cmp-l--a">Before</span><span class="cmp-l cmp-l--b">After</span></div>
               <div class="cmp-box">
                 <img src="dumpling/m/before-review.webp" width="1440" height="900" loading="lazy" alt="Before: the screen in a plain sans, with an orange accent" />
                 <div class="cmp-b"><img src="dumpling/m/after-review.webp" width="1440" height="900" loading="lazy" alt="After: the same screen with Fraunces titles, the chilli accent and painted rules" /></div>
                 <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare before and after" />
                 <span class="cmp-h" aria-hidden="true"><i></i></span>
-                <span class="cmp-l cmp-l--a" aria-hidden="true">Before</span><span class="cmp-l cmp-l--b" aria-hidden="true">After</span>
               </div>
               <figcaption><b>Fig. 9</b> 4 screens, before and after the redesign. Pick one, then drag the handle. The layout never moves; the voice does.</figcaption>
             </figure>
@@ -496,13 +496,13 @@
               <p>So the phone isn’t the desktop, smaller. It’s its own design, built round one question: what is the one thing this person does next? On a tester’s phone that’s answering a step. On a manager’s it’s deciding a case. On a developer’s it’s reading a ticket.</p>
               <p>Testers are the reason it mattered most. A client’s staff testing on their own phones, between other jobs, are the people most likely to give up halfway through a script, and every note they don’t write is a bug nobody hears about. Below 860 points wide, every screen switches to its phone layout: the sidebar becomes tabs along the bottom, panels become sheets, and the controls grow to at least 40 points.</p>
             </div>
-            <figure class="cmp cmp--phone wide">
+            <figure class="cmp cmp--phone wide" id="phone-cmp">
+              <div class="cmp-ls" aria-hidden="true"><span class="cmp-l cmp-l--a">Before</span><span class="cmp-l cmp-l--b">After</span></div>
               <div class="cmp-box">
                 <img src="dumpling/m/before-step.webp" width="390" height="844" loading="lazy" alt="Before: the desktop tester page stacked on a phone, with a hint, a list of scripts and a card about the tester above the first step" />
                 <div class="cmp-b"><img src="dumpling/m/light-1-step.webp" width="390" height="844" loading="lazy" alt="After: one step on the screen, with the answers at the bottom" /></div>
                 <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare the phone screen before and after" />
                 <span class="cmp-h" aria-hidden="true"><i></i></span>
-                <span class="cmp-l cmp-l--a" aria-hidden="true">Before</span><span class="cmp-l cmp-l--b" aria-hidden="true">After</span>
               </div>
               <figcaption><b>Fig. 12</b> The tester’s screen on a phone. Before: the desktop page, stacked. After: one step.</figcaption>
             </figure>
@@ -600,7 +600,7 @@
           </div>
 
           <div class="g s" data-lights>
-            <h2>Ten decisions on a phone</h2>
+            <h2>10 decisions on a phone</h2>
             <div class="col">
               <p>Each one is what I chose, what I ruled out, and why. The first 6 are the tester’s path through a step; the last 4 are what happens around it.</p>
             </div>
@@ -756,7 +756,7 @@
         <section data-track="how" data-name="How it works">
           <section class="g s" id="problem" aria-labelledby="problem-h">
             <p class="num">01</p>
-            <h2 id="problem-h">One bug, five reports</h2>
+            <h2 id="problem-h">One bug, 5 reports</h2>
             <div class="col">
               <p>User acceptance testing is the last check before something ships. Real people run through a script and say what broke. What they write is honest and messy. Five testers hit the same bug and describe it five ways. One writes three careful sentences; another writes “doesn’t work”. Someone has a good idea halfway through, and it sinks under the bug reports.</p>
               <p>Four people pay for it. The tester never hears back, so next time they write less. The manager running the test merges and chases by hand. The developer gets notes too thin to start from. And product never sees the ideas.</p>
@@ -766,7 +766,7 @@
 
           <section class="g s" id="people" aria-labelledby="people-h">
             <p class="num">02</p>
-            <h2 id="people-h">Three people, three screens</h2>
+            <h2 id="people-h">3 people, 3 screens</h2>
             <div class="col">
               <p>A tester runs the script one step at a time and picks one of 5 answers: it worked, it didn’t work, something felt off, I have an idea, or I liked something. Then they write in their own words. Their browser, system, device and step are attached for them.</p>
               <p>About 850 milliseconds after they stop typing, Dumpling says back what it understood and asks one question, which they can skip with one tap. If someone has already reported something like it, the tester sees that too, with 2 buttons: same as mine, or different. The last thing they read before they move on is that a person reads every note. Later, a tracker shows their note go from sent, to understood, to reviewed, to an outcome.</p>
@@ -942,7 +942,7 @@
                   <p class="dp-tk-foot" data-so-foot>Saved with your name, the time and the numbers above. A sign-off is never edited; a new one is added on top.</p>
                 </div>
               </div>
-              <figcaption><b>Fig. 18</b> The sign-off rules, ported. It opens on the demo’s numbers from the live landing page: 3 blockers, 1 major, 9 of 12 steps run and 14 notes waiting. Change the evidence and watch the reading; then try to make the call. Go stays shut unless the reading is Ready.</figcaption>
+              <figcaption><b>Fig. 18</b> The sign-off rules, ported. It opens on the demo’s numbers from the live landing page: 3 blockers, 1 major, 9 of 12 steps run and 14 notes waiting. The sign-off screenshot in Design comes from the app’s own demo workspace, not the landing page, so it shows other numbers: 1 blocker and 18 notes waiting. Change the evidence and watch the reading; then try to make the call. Go stays shut unless the reading is Ready.</figcaption>
             </figure>
             <div class="col col--gap">
               <p>The call itself is a person’s, in different words: Go, Go with risks or No-go. Go is only open when the reading is Ready. Otherwise the page says “Dumpling’s reading is Not ready. To release anyway, choose Go with risks and name the risks you accept”, and each reason becomes a chip that writes “Accepting: …” into the note. A decision needs a note of at least 3 characters, and it’s saved with the person’s name, the time and the numbers it was made on. A sign-off is never edited; a new one goes on top.</p>
@@ -951,7 +951,7 @@
 
           <section class="g s" id="engine-decisions" aria-labelledby="engine-decisions-h">
             <p class="num">08</p>
-            <h2 id="engine-decisions-h">Eight decisions in the engine</h2>
+            <h2 id="engine-decisions-h">8 decisions in the engine</h2>
             <div class="decs decs--text">
               <article class="dec"><div class="dec-text"><p class="dec-n">01</p><h3>Keep every report</h3><dl>
                 <div><dt>Chose</dt><dd>Duplicates join a case as witnesses, with their words and setup intact.</dd></div>
@@ -1034,9 +1034,9 @@
     </article>
   </main>
   <script src="/assets/crayon.js?v=3" defer></script>
-  <script src="study.js?v=20261209" defer></script>
-  <script src="/case-studies/kit.js?v=4" defer></script>
+  <script src="study.js?v=20261210" defer></script>
+  <script src="/case-studies/kit.js?v=5" defer></script>
   <script src="dumpling/page.js?v=2" defer></script>
-  <script src="/assets/island.js?v=4" defer></script>
+  <script src="/assets/island.js?v=5" defer></script>
 </body>
 </html>

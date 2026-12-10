@@ -59,7 +59,13 @@
   });
 
   /* ---------- the prototype ---------- */
-  const RING = `<svg class="proto-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M10 36C14 8 88 2 96 38C101 74 40 100 9 76C-3 62 4 30 30 18"/></svg>`;
+  // the hand-drawn loop, in hundredths of its box; drawn at the box's real size so a wide, short ring still closes
+  const RING = `<svg class="proto-ring" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" /></svg>`;
+  const LOOP = [[10, 36], [14, 8], [88, 2], [96, 38], [101, 74], [40, 100], [9, 76], [-3, 62], [4, 30], [30, 18]];
+  const loop = (w, h) => {
+    const q = LOOP.map(([x, y]) => `${((x * w) / 100).toFixed(1)} ${((y * h) / 100).toFixed(1)}`);
+    return `M${q[0]}C${q[1]} ${q[2]} ${q[3]}C${q[4]} ${q[5]} ${q[6]}C${q[7]} ${q[8]} ${q[9]}`;
+  };
   $$("figure.proto").forEach((fig) => {
     const cfg = JSON.parse($('script[type="application/json"]', fig).textContent);
     const ph = $(".ph", fig);
@@ -97,8 +103,16 @@
       const h = cfg.screens[cur].hot?.[0];
       if (!h) return;
       hintT = setTimeout(() => {
-        const pad = 9, r = h.r;
-        ringEl.setAttribute("style", `left:calc(${(r[0] / W) * 100}% - ${pad}px);top:calc(${(r[1] / H) * 100}% - ${pad}px);width:calc(${(r[2] / W) * 100}% + ${pad * 2}px);height:calc(${(r[3] / H) * 100}% + ${pad * 2}px)`);
+        // a ring round a button that touches the screen's edge stays on the screen. Worked in the
+        // screenshot's own units, since the phone may not be laid out yet (its section hidden)
+        const k = (view.clientWidth || 330) / W, pad = 9 / k, m = 6 / k, r = h.r;
+        const x0 = Math.max(m, r[0] - pad), y0 = Math.max(m, r[1] - pad);
+        const x1 = Math.min(W - m, r[0] + r[2] + pad), y1 = Math.min(H - m, r[1] + r[3] + pad);
+        const pc = (v, of) => `${((v / of) * 100).toFixed(3)}%`;
+        ringEl.setAttribute("style", `left:${pc(x0, W)};top:${pc(y0, H)};width:${pc(x1 - x0, W)};height:${pc(y1 - y0, H)}`);
+        const w = (x1 - x0) * k, hh = (y1 - y0) * k;
+        ringEl.setAttribute("viewBox", `0 0 ${w.toFixed(1)} ${hh.toFixed(1)}`);
+        ringEl.firstElementChild.setAttribute("d", loop(w, hh));
         void ringEl.getBoundingClientRect();
         ringEl.classList.add("is-on");
       }, reduce ? 200 : 900);

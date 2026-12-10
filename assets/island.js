@@ -392,13 +392,15 @@
     const swap = () => { reveal(i); if (scrollY > top) scrollTo({ top, behavior: "instant" }); };
     if (reduce || !user) { swap(); return; }
     switching = true;
-    from.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-24 * dir}px)` }], { duration: 200, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" })
+    // sideways only where there's room: on a phone a section sliding past the edge makes the browser zoom the whole page out
+    const sx = innerWidth < 760 ? 0 : 1;
+    from.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-24 * dir * sx}px)` }], { duration: 200, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" })
       .finished.then(() => {
         from.getAnimations().forEach((a) => a.cancel());
         swap();
         // The new section arrives in a short cascade: its first few blocks, one after another.
         const kids = [...to.children].filter((k) => !k.classList.contains("track-next")).slice(0, 5);
-        kids.forEach((k, n) => k.animate([{ opacity: 0, transform: `translate(${28 * dir}px, 10px)` }, { opacity: 1, transform: "none" }], { duration: 620, delay: n * 55, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
+        kids.forEach((k, n) => k.animate([{ opacity: 0, transform: `translate(${28 * dir * sx}px, 10px)` }, { opacity: 1, transform: "none" }], { duration: 620, delay: n * 55, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
         switching = false;
       });
     open();

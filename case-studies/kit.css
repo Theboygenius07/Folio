@@ -104,6 +104,9 @@ figure.ph > figcaption { margin-top: 14px; }
 .cmp-l { position: absolute; top: 12px; z-index: 2; padding: 3px 9px 4px; border-radius: 8px 5px 9px 5px; background: var(--ink); color: var(--paper); font: 700 13px/1.2 var(--hand); pointer-events: none; }
 .cmp-l--a { left: 12px; }
 .cmp-l--b { right: 12px; background: var(--tint-ink); }
+/* the labels in a row above the picture, where they'd otherwise cover its corners */
+.cmp-ls { display: flex; justify-content: space-between; margin: 0 0 10px; }
+.cmp-ls .cmp-l { position: static; }
 .cmp.frame-ed .cmp-box { border-radius: 8px; box-shadow: 0 0 0 1px var(--rule); }
 /* a phone-shaped comparison */
 .cmp--phone { width: min(100%, 330px); }

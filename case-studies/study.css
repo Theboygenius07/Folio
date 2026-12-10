@@ -364,6 +364,7 @@ figcaption b { margin-right: 8px; color: var(--ink); font-weight: 600; font-vari
 .reel--band { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; background: #1d1b18; }
 .reel--band video { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: var(--ar, 16 / 9); max-height: 80svh; object-fit: cover; }
 .reel--band .reel-cap { position: relative; padding-top: 22px; text-shadow: none; }
+.reel.has-controls:not(.reel--band) .reel-cap { padding-bottom: max(84px, calc(env(safe-area-inset-bottom) + 64px)); }
 @media (max-width: 640px) { .reel-chapters { gap: 4px; } .reel-chapters span { display: none; } .reel-chapters i { margin-bottom: 0; height: 3px; } }
 
 /* ---------- conclusion, byline, next ---------- */
