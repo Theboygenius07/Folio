@@ -1,13 +1,13 @@
 /* Fig. 6: the narration.
 
-     ui/Narration.ts:79-366         the queue, the phases, the timing (ported below as Narration)
-     world/NarrationScript.ts       the town's trigger circles and their lines, the ambient pool,
-                                    and the welcome cue main.ts:237 says on arrival
-     player/PlayerController.ts:19  WALK_SPEED, for the walk */
+     the queue, the phases, the timing (ported below as Narration)
+     the town's trigger circles and their lines, the ambient pool,
+                                    and the welcome cue the game says on arrival
+     WALK_SPEED, for the walk */
 import { heightAt, surfaceColor, SEA_LEVEL, WATER, DEEP, makeRng, clamp, WORLD_SEED } from "./world.js";
 import { Study, s, txt, fitSvg, readout } from "./util.js";
 
-/* ---------------- Narration.ts ---------------- */
+/* ---------------- Narration ---------------- */
 const FADE_IN = 0.34, FADE_OUT = 0.42, GAP = 0.24, MAX_QUEUE = 4;
 const dwellFor = (text) => clamp(1.5 + text.length / 14, 2.2, 7.5);
 const toLine = (spec) => (typeof spec === "string" ? { text: spec } : spec);
@@ -95,7 +95,7 @@ class Narration {
   }
 }
 
-/* ---------------- NarrationScript.ts: the town's circles ---------------- */
+/* ---------------- Narration script: the town's circles ---------------- */
 const TRIGGERS = [
   { id: "spawn", x: 0, z: 8, radius: 7, lines: [{ text: "Okay. We are recording.", priority: 1 }, "Hi. Good morning. I have absolutely no idea where I am."] },
   { id: "first_steps", x: 0, z: 2, radius: 6, lines: ["Walking. This is the walking part of the video.", { text: "Riveting stuff.", tone: "aside" }] },
@@ -114,7 +114,8 @@ const AMBIENT = [
   { text: "Note to self: fewer establishing shots.", tone: "aside" },
 ];
 const WELCOME = [{ text: "Willkommen. Welcome. स्वागतम्.", tone: "title", priority: 3, dwell: 5 }];
-/* where each circle's name goes, so the crowded middle of town stays legible */
+/* each circle's name in plain words, and where it goes, so the crowded middle of town stays legible */
+const NAME = { spawn: "start", town_return: "back in town" };
 const LABEL_AT = {
   spawn: [7.4, 6.9, "start"], first_steps: [-6.4, 2.9, "end"], town_square: [6.6, -11, "start"], well: [4.3, -1.8, "start"],
   momo_shop: [5.2, 18.6, "start"], yarn: [-10, -12.5, "middle"], town_return: [-10.2, 11.6, "end"],
@@ -122,7 +123,7 @@ const LABEL_AT = {
 
 const WALK_SPEED = 4.6;
 const REGION = { x0: -22, x1: 18, z0: -18, z1: 27 }; // 40 m by 45 m, the middle of town, with room under it for the caption
-const SPAWN = { x: 0, z: 4.5 }; // where the world puts her on arrival (main.ts)
+const SPAWN = { x: 0, z: 4.5 }; // where the world puts her on arrival
 const PATH = [[0, 4.5], [0, 9.6], [0, 3], [0, -8], [-6, -10], [-11, -4], [-17, 4], [-12, 16], [-2, 17], [8, 8]];
 
 export function mountVoice(fig) {
@@ -169,7 +170,7 @@ export function mountVoice(fig) {
     const g = s("g", {}, svg);
     const c = s("circle", { cx: t.x, cy: t.z, r: t.radius, fill: "rgba(253,252,249,0.1)", stroke: "#fdfcf9", "stroke-width": 0.22, "stroke-dasharray": t.once === false ? "0.9 0.7" : null }, g);
     const [lx, lz, anchor] = LABEL_AT[t.id];
-    const l = txt(g, lx, lz, t.id, { "text-anchor": anchor, fill: "#fdfcf9", "font-size": 1.25, "font-weight": 600, "paint-order": "stroke", stroke: "rgba(10,12,18,0.7)", "stroke-width": 0.22, "stroke-linejoin": "round", style: "font-family: var(--mono)" });
+    const l = txt(g, lx, lz, NAME[t.id] || t.id.replace(/_/g, " "), { "text-anchor": anchor, fill: "#fdfcf9", "font-size": 1.25, "font-weight": 600, "paint-order": "stroke", stroke: "rgba(10,12,18,0.7)", "stroke-width": 0.22, "stroke-linejoin": "round", style: "font-family: var(--mono)" });
     circ[t.id] = { c, l };
   }
 
@@ -183,7 +184,7 @@ export function mountVoice(fig) {
     pos = { ...SPAWN };
     history = []; clockT = 0; starts = [];
     walking = null;
-    // main.ts:237, the world's opening line
+    // the world's opening line
     nar.say(WELCOME);
     placeWalker();
     paint();
@@ -195,7 +196,7 @@ export function mountVoice(fig) {
   }
 
   function paint() {
-    // Narration.ts:352-361: opacity, and a 9px rise as it lands
+    // opacity, and a 9px rise as it lands
     const a = nar.alpha;
     if (nar.current) { cap.textContent = nar.current.text; cap.dataset.tone = nar.current.tone ?? "say"; }
     cap.style.opacity = a.toFixed(3);

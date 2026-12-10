@@ -1,12 +1,9 @@
 /* KULTURE* case study: the live figures.
 
-   Every mechanic here is ported from the event site and its print scripts,
-   with the same constants. Sources, all in /Users/user/Downloads/Kulture:
-     js/main.js            hero panels 36-98, cursor 101-119, tilt 219-243,
-                           tiers and name 245-315, marquee 324-373,
-                           font cycle 376-430, experience cards 500-545,
-                           flip clock 553-608
-     tickets/generate.js   buildSVG(): the printed passes
+   Every mechanic here is ported from the event site, its rebuild and its print
+   scripts, with the same constants: the hero panels, the cursor, the tilt, the
+   classes and the name, the marquee, the font cycle, the lineup cards, the flip
+   clock, the payment wait, the printed passes and the backdrop.
    GSAP is the same 3.12.5 the site loaded from cdnjs.
 */
 const S = window.Study;
@@ -58,7 +55,7 @@ function nextDoors(now) {
   if (t <= now) t += 864e5;
   return t;
 }
-/* js/main.js:556-561 */
+/* the site's countdown units */
 const UNITS = [
   { t: "d0", u: "d1", get: (d) => Math.floor(d / 864e5) },
   { t: "h0", u: "h1", get: (d) => Math.floor((d % 864e5) / 36e5) },
@@ -67,10 +64,10 @@ const UNITS = [
 ];
 
 /* ------------------------------------------------------------------
-   The tilt. js/main.js:219-243, plus touch, pen and keys.
+   The tilt, as on the site, plus touch, pen and keys.
    ------------------------------------------------------------------ */
-const MAX_TILT = 12;  // js/main.js:223
-const PERSP = 900;    // js/main.js:224
+const MAX_TILT = 12;
+const PERSP = 900;
 
 function tilt(card, hooks = {}) {
   let on = !S.reduce, drag = false, kx = 0, ky = 0, n = 0;
@@ -104,9 +101,31 @@ function tilt(card, hooks = {}) {
   card.addEventListener("blur", () => { if (kx || ky) back(); });
   return { enable() { on = true; } };
 }
-/* A cast shadow under a floating card: the lifted edge throws its shadow further out. */
+/* A flat shadow under a floating card: no blur, it only slides, further out on the lifted edge. */
 function shadowFor(shadow, base) {
-  return (rx, ry) => { shadow.style.transform = `translate3d(${(-ry * 1.8).toFixed(2)}px, ${(base + rx * 1.8).toFixed(2)}px, 0) scale(0.97)`; };
+  return (rx, ry) => { shadow.style.transform = `translate3d(${(-ry * 0.8).toFixed(2)}px, ${(base + rx * 0.8).toFixed(2)}px, 0)`; };
+}
+
+/* The QR on the rebuilt site is a real one, made from the class code with error
+   correction M. These are those codes' 25 by 25 grids, a row per base-36 number. */
+const QRM = {
+  earlybird: ["juni7","a7nsx","ejhwd","ejd5p","ekaxp","a6fr5","jvfy7","fsw","daa6q","4op2c","59mvw","egj81","chgwv","8knz3","cgqc5","86ew3","aaosc","1li1","jtmqh","a63v8","el3av","ejwru","eky2l","a5d8b","jvw49"],
+  vip: ["jv1bz","a6am9","eit0d","ektp9","ekmsd","a7mm9","jvfy7","1mv4","aw06x","bma7z","7ptc7","1yt85","6415n","bzdz8","4b5vy","rmiv","hdiwo","261e","jvccy","a5bf4","el983","ejckx","ejkpy","a6hwf","jvh19"],
+  table: ["jvqm7","a5lc1","ej5nh","ekk7x","elc2l","a6nup","jvfy7","1q0w","awcu1","igsvz","7c4av","6na7p","9cyxn","a3yx0","17hji","z007","jmak8","1t02","juzbm","a60pc","ekw6r","ejp81","ejkpy","a5stb","jvh19"],
+};
+function drawQR(svg, rows) {
+  const g = svg.querySelector("g");
+  g.replaceChildren();
+  rows.forEach((r, y) => {
+    const bits = parseInt(r, 36).toString(2).padStart(25, "0");
+    for (let x = 0; x < 25;) {
+      if (bits[x] !== "1") { x++; continue; }
+      let w = 1;
+      while (x + w < 25 && bits[x + w] === "1") w++;
+      el("rect", { x, y, width: w, height: 1 }, g);
+      x += w;
+    }
+  });
 }
 
 /* ------------------------------------------------------------------
@@ -117,7 +136,7 @@ function hero() {
   const card = $("#ticketCard");
   if (!fig || !card) return;
   const rx = $("[data-rx]", fig), ry = $("[data-ry]", fig);
-  const cast = shadowFor($(".k-shadow", fig), 24);
+  const cast = shadowFor($(".k-shadow", fig), 14);
   const t = tilt(card);
   const go = $("[data-tilt-on]", fig);
   go && go.addEventListener("click", () => { t.enable(); go.remove(); });
@@ -132,14 +151,15 @@ function hero() {
   };
   S.onVisible(fig, () => { stop = S.raf(frame); }, () => stop && stop());
 
-  /* tiers, js/main.js:255-258 and 263-280 */
+  /* the classes */
   const tierData = {
     earlybird: { label: "EARLY BIRD", code: "KULTURE26 · EB · OJO" },
     vip: { label: "VIP", code: "KULTURE26 · VIP · OJO" },
     table: { label: "TABLE", code: "KULTURE26 · TBL · OJO" },
   };
-  const tierVal = $("#ticketTierVal"), stubTier = $("#stubTier"), code = $("#ticketCode");
+  const tierVal = $("#ticketTierVal"), stubTier = $("#stubTier"), code = $("#ticketCode"), qr = $("#ticketQr");
   const tabs = $(".tabs", fig);
+  drawQR(qr, QRM.vip);
   tabs.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-tier]");
     if (!b) return;
@@ -147,11 +167,13 @@ function hero() {
     pressOne(tabs, b);
     tierVal.textContent = d.label;
     stubTier.textContent = d.label;
-    code.textContent = d.code;
+    code.textContent = d.code + " · JUL 2026";
+    drawQR(qr, QRM[b.dataset.tier]);
+    qr.setAttribute("aria-label", "A QR code of " + d.code);
     if (!S.reduce) gsap.from(tierVal, { y: -6, opacity: 0, duration: 0.25, ease: "power2.out" });
   });
 
-  /* the name, mirrored to the stub. js/main.js:287-314 */
+  /* the name, mirrored to the stub */
   const name = $("#ticketName"), stub = $("#stubName");
   name.addEventListener("input", () => {
     const v = name.textContent.trim();
@@ -169,7 +191,7 @@ function hero() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 2: the pass as a build plan, on tickets/generate.js's grid
+   Fig. 3: the pass as a build plan, on the print script's grid
    (W 850, H 350, PERF_X 645, STUB_X 668, PAD 38)
    ------------------------------------------------------------------ */
 const QR = [
@@ -192,8 +214,8 @@ const QR = [
   [0,18,1,1],[2,18,3,1],[6,18,1,1],[9,18,1,1],[11,18,1,1],[14,18,1,1],[18,18,1,1],
   [0,19,1,1],[6,19,1,1],[8,19,1,1],[10,19,1,1],[16,19,1,1],[19,19,1,1],
   [0,20,7,1],[11,20,1,1],[14,20,1,1],[17,20,1,1],[20,20,1,1],
-]; // tickets/generate.js:12-36, the same 130 rectangles as the site's QR
-const BARS = [[0,2],[3,1],[5,2],[9,3],[13,1],[16,2],[20,3],[24,1],[27,2],[30,2],[33,1],[35,2]]; // generate.js:39
+]; // the first build's drawn QR: 130 rectangles, shared by the site and the print script
+const BARS = [[0,2],[3,1],[5,2],[9,3],[13,1],[16,2],[20,3],[24,1],[27,2],[30,2],[33,1],[35,2]];
 
 function anatomy() {
   const box = $("#kAnat");
@@ -266,7 +288,7 @@ function anatomy() {
   T(stub.built, STUB_X + 20, 210, "JUL 2026", 11, "fu ink-2", { "letter-spacing": 2 });
   const bg = el("g", { class: "ink" }, stub.built);
   BARS.forEach(([x, w]) => el("rect", { x: STUB_X + 20 + x * 2.8, y: 255, width: w * 2.8, height: 32 }, bg));
-  T(stub.built, STUB_X + 20, 304, "OJO LAG · JUL25", 10, "fu ink-2", { "letter-spacing": 1 });
+  T(stub.built, STUB_X + 20, 304, "OJO LAG · JUL26", 10, "fu ink-2", { "letter-spacing": 1 });
 
   const parts = [shape, route, pass, gate, cls, qr, stub];
   const classes = ["EARLY BIRD", "VIP", "TABLE"];
@@ -286,7 +308,7 @@ function anatomy() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 3: the tilt with its numbers drawn out
+   Fig. 4: the tilt with its numbers drawn out
    ------------------------------------------------------------------ */
 function tiltFigure() {
   const fig = $("#kTilt");
@@ -295,7 +317,7 @@ function tiltFigure() {
   const trace = $(".k-trace", fig);
   const [easeF, easeR] = $$(".k-ease", fig);
   const out = { px: $("[data-px]", fig), py: $("[data-py]", fig), rx: $("[data-rx]", fig), ry: $("[data-ry]", fig), n: $("[data-n]", fig) };
-  const cast = shadowFor($(".k-pad-shadow", fig), 20);
+  const cast = shadowFor($(".k-pad-shadow", fig), 12);
   const followE = gsap.parseEase("power2.out");
   const returnE = gsap.parseEase("elastic.out(1,0.5)");
 
@@ -428,7 +450,7 @@ function tiltFigure() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 4: the 3 panels in miniature. js/main.js:36-98 and 101-119
+   Fig. 7: the 3 panels in miniature
    ------------------------------------------------------------------ */
 function sideways() {
   const fig = $("#kSide");
@@ -443,7 +465,7 @@ function sideways() {
      screen. The same condition here: only while the miniature is wholly on screen. */
   const onScreen = () => { const r = heroWrap.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; };
 
-  /* Wheel to sideways. js/main.js:40-53 */
+  /* Wheel to sideways */
   heroWrap.addEventListener("wheel", (e) => {
     if (!onScreen()) return;
     const maxScroll = heroWrap.scrollWidth - heroWrap.clientWidth;
@@ -553,7 +575,7 @@ function sideways() {
   heroWrap.addEventListener("scroll", () => { cancelAnimationFrame(q); q = requestAnimationFrame(paint); }, { passive: true });
   onResize(canvas, draw);
 
-  /* the site's cursor. js/main.js:101-119 */
+  /* the site's cursor */
   if (S.hover) {
     const dot = $(".k-cur-dot", fig), ring = $(".k-cur-ring", fig);
     const moveX = gsap.quickTo(ring, "x", { duration: 0.55, ease: "power3" });
@@ -587,7 +609,7 @@ function sideways() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 5: the type cycle. js/main.js:376-430
+   Fig. 8: the type cycle
    ------------------------------------------------------------------ */
 const FONTS = [
   "'Bebas Neue', sans-serif",
@@ -600,7 +622,7 @@ const FONTS = [
   "'Helvetica Neue', Arial, sans-serif",
   "Georgia, 'Times New Roman', serif",
   "Impact, 'Arial Black', sans-serif",
-]; // js/main.js:377-388
+];
 
 function typeCycle() {
   const fig = $("#kCycle");
@@ -610,7 +632,7 @@ function typeCycle() {
   const outs = $$("[data-f]", fig);
   const playBtn = $("[data-play]", fig), speedTabs = $(".tabs", fig);
   const LINES = ["FOR", "THE", "KULTURE"];
-  /* js/main.js:396-405: line i waits i × 40ms, then swaps every 120 + i × 23ms, starting from face i */
+  /* line i waits i × 40ms, then swaps every 120 + i × 23ms, starting from face i */
   const plan = els.map((_, i) => ({ start: i * 40, every: 120 + i * 23 }));
   const WIN = 2000;
   let cycling = false, allowed = !S.reduce, paused = false, speed = 1;
@@ -694,7 +716,7 @@ function typeCycle() {
     outs.forEach((o) => { o.textContent = "Futura"; });
     vt = 0; paint(true);
   };
-  /* js/main.js:420-429: start and stop at 30% visible */
+  /* start and stop at 30% visible */
   new IntersectionObserver((entries) => {
     entries.forEach((entry) => { if (entry.isIntersecting) start(); else stop(); });
   }, { threshold: 0.3 }).observe(canvas);
@@ -714,7 +736,7 @@ function typeCycle() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 6: the departures board. js/main.js:553-608
+   Fig. 9: the departures board
    ------------------------------------------------------------------ */
 function board() {
   const fig = $("#kBoard");
@@ -835,7 +857,7 @@ function board() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 7: the velocity marquee. js/main.js:324-373, on this page's scroll
+   Fig. 11: the velocity marquee, on this page's scroll
    ------------------------------------------------------------------ */
 function marquee() {
   const fig = $("#kMq");
@@ -844,7 +866,7 @@ function marquee() {
     { dir: -1, speed: 1.4 },
     { dir: 1, speed: 1.1 },
     { dir: -1, speed: 1.7 },
-  ]; // js/main.js:325-329
+  ];
   const tracks = $$(".mq-track", fig);
   const spark = $(".k-mq-spark", fig);
   const outB = $("[data-boost]", fig), outS = $("[data-speed]", fig);
@@ -900,9 +922,8 @@ function marquee() {
 
   let allowed = !S.reduce, stopLoop = null;
   const frame = () => {
-    // js/main.js:346-348: decay toward 1, 5% a frame
+    // decay toward 1, 5% a frame
     velocityMult += (1 - velocityMult) * 0.05;
-    // js/main.js:364-371
     rows.forEach((r) => {
       r.x += r.dir * r.speed * velocityMult;
       if (r.dir === -1 && r.x <= -r.w) r.x += r.w;
@@ -922,7 +943,7 @@ function marquee() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 8: the experience cards. js/main.js:500-545 (the desktop branch)
+   Fig. 12: the experience cards (the desktop branch)
    ------------------------------------------------------------------ */
 function lineup() {
   const fig = $("#kExp");
@@ -933,12 +954,12 @@ function lineup() {
   const gantt = $(".k-exp-gantt", fig), tabs = $(".tabs", fig);
   const names = ["Red Carpet", "Photo Activation", "DJ Sets", "VIP Section", "Lagos Vibes", "Limited Entry"];
 
-  /* js/main.js:515-522: off-screen with alternating tilt */
+  /* off-screen with alternating tilt */
   cards.forEach((card, i) => {
     const fromLeft = card.dataset.from === "left";
     gsap.set(card, { xPercent: fromLeft ? -130 : 130, rotation: fromLeft ? -14 : 14, zIndex: i + 1 });
   });
-  /* js/main.js:525-544, with the ScrollTrigger swapped for this slider */
+  /* the timeline, with the ScrollTrigger swapped for this slider */
   const tl = gsap.timeline({ paused: true });
   cards.forEach((card, i) => {
     const fromLeft = card.dataset.from === "left";
@@ -948,8 +969,9 @@ function lineup() {
   const TOTAL = tl.duration(); // 5 × 0.9 + 1 = 5.5
 
   /* scrub: 1.5. ScrollTrigger chases the scroll with a tween of that many seconds on the
-     "expo" ease (gsap/src/ScrollTrigger.js, the scrubTween); this does the same to the slider. */
-  let scrub = 1.5, target = +range.value / 1000, chase = null;
+     "expo" ease; this does the same to the slider. */
+  let scrub = S.reduce ? 0 : 1.5, target = +range.value / 1000, chase = null;
+  if (S.reduce) pressOne(tabs, $('button[data-scrub="0"]', tabs));
   tl.totalProgress(target);
   const to = (v) => {
     target = v;
@@ -1024,16 +1046,18 @@ function lineup() {
 }
 
 /* ------------------------------------------------------------------
-   Fig. 9: the printed passes. tickets/generate.js buildSVG(), in the browser
+   Fig. 13: the printed passes, drawn by the print script's layout in the browser
    ------------------------------------------------------------------ */
 const TIERS = [
   { id: "regular", label: "REGULAR", code: "KULTURE26 · REG · OJO", bg: "#EDD9A3", text: "#0E1807", accent: "#C01920", rule: "rgba(14,24,7,0.15)", muted: "rgba(14,24,7,0.45)" },
   { id: "vip", label: "VIP", code: "KULTURE26 · VIP · OJO", bg: "#080C05", text: "#EDD9A3", accent: "#C01920", rule: "rgba(237,217,163,0.15)", muted: "rgba(237,217,163,0.45)" },
   { id: "table", label: "TABLE", code: "KULTURE26 · TBL · OJO", bg: "#C01920", text: "#EDD9A3", accent: "#080C05", rule: "rgba(237,217,163,0.2)", muted: "rgba(237,217,163,0.5)" },
-]; // tickets/generate.js:42-73
+];
 
-function buildSVG(tier) {
-  const { bg, text, accent, rule, muted, label, code, id } = tier;
+let svgN = 0;
+function buildSVG(tier, view) {
+  const { bg, text, accent, rule, muted, label, code } = tier;
+  const id = tier.id + "-" + (++svgN);
   const W = 850, H = 350, PERF_X = 645, STUB_X = 668, PAD = 38;
   const QR_SIZE = 70, QR_UNIT = QR_SIZE / 21, QR_X = PAD, QR_Y = 208;
   const qrRects = QR.map(([x, y, w, h]) => `<rect x="${QR_X + x * QR_UNIT}" y="${QR_Y + y * QR_UNIT}" width="${w * QR_UNIT}" height="${h * QR_UNIT}"/>`).join("");
@@ -1043,8 +1067,8 @@ function buildSVG(tier) {
   const arrowHead = `M${arrowX2 - 8},${arrowY - 5} L${arrowX2},${arrowY} L${arrowX2 - 8},${arrowY + 5}`;
   const FD = `font-family="FuturaCyrillic, Futura, sans-serif" font-weight="900"`;
   const FU = `font-family="Riposte, 'Arial Narrow', sans-serif"`;
-  /* The script paints white circles over the notches (generate.js:131-132). Here a mask cuts them. */
-  return `<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}" aria-hidden="true">
+  /* The script paints white circles over the notches. Here a mask cuts them. */
+  return `<svg viewBox="${view || `0 0 ${W} ${H}`}" xmlns="${NS}" aria-hidden="true">
   <defs><mask id="notch-${id}"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${PERF_X + 11}" cy="0" r="14" fill="#000"/><circle cx="${PERF_X + 11}" cy="${H}" r="14" fill="#000"/></mask></defs>
   <g mask="url(#notch-${id})">
   <rect width="${W}" height="${H}" fill="${bg}"/>
@@ -1081,7 +1105,7 @@ function buildSVG(tier) {
   <text x="${STUB_X + 20}" y="200" ${FU} font-size="9" fill="${muted}" letter-spacing="2">JUL 2026</text>
   <text x="${STUB_X + 20}" y="230" ${FU} font-size="8" fill="${muted}" letter-spacing="1.5">ADMITS ONE</text>
   <g fill="${text}">${barRects}</g>
-  <text x="${BAR_X_START}" y="${BAR_Y + BAR_H + 14}" ${FU} font-size="7" fill="${muted}" letter-spacing="1">OJO LAG · JUL25</text>
+  <text x="${BAR_X_START}" y="${BAR_Y + BAR_H + 14}" ${FU} font-size="7" fill="${muted}" letter-spacing="1">OJO LAG · JUL26</text>
   </g></svg>`;
 }
 
@@ -1121,6 +1145,424 @@ function printPasses() {
   show(front);
 }
 
+/* ------------------------------------------------------------------
+   Fig. 2: the room, a pass per place
+   ------------------------------------------------------------------ */
+function seats() {
+  const fig = $("#kSeats");
+  if (!fig) return;
+  const svg = $(".k-seats-svg", fig);
+  const SOLD = 430, ALL = 500;
+  const draw = () => {
+    const avail = Math.round(fig.getBoundingClientRect().width) || 600;
+    const cols = avail < 560 ? 20 : 25, rows = ALL / cols;
+    const W = Math.min(avail, 760), gap = cols === 25 ? 4 : 3;
+    const cw = (W - gap * (cols - 1)) / cols, ch = cw / 2.43; // the pass's own 850 by 350
+    const H = Math.ceil(rows * ch + (rows - 1) * gap);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("width", W); svg.setAttribute("height", H);
+    svg.replaceChildren();
+    for (let i = 0; i < ALL; i++) {
+      const x = (i % cols) * (cw + gap), y = Math.floor(i / cols) * (ch + gap), sold = i < SOLD;
+      el("rect", { x: (x + 0.5).toFixed(2), y: (y + 0.5).toFixed(2), width: (cw - 1).toFixed(2), height: (ch - 1).toFixed(2), rx: 1.5, class: sold ? "s-on" : "s-inp" }, svg);
+      el("line", { x1: (x + cw * 0.77).toFixed(2), y1: (y + 2).toFixed(2), x2: (x + cw * 0.77).toFixed(2), y2: (y + ch - 2).toFixed(2), class: "s-perf" }, svg);
+    }
+  };
+  onResize(fig, draw);
+}
+
+/* ------------------------------------------------------------------
+   Fig. 5: the wait. The pending page's schedule: check at once, and after
+   the nth miss wait min(1000 + 100n, 5000) ms; after 60 checks, stop.
+   ------------------------------------------------------------------ */
+function waitFig() {
+  const fig = $("#kWait");
+  if (!fig) return;
+  const svg = $(".k-wait-svg", fig), range = $("#kWaitRange", fig), out = $("[data-out]", fig);
+  const oK = $("[data-k]", fig), oAt = $("[data-at]", fig), oW = $("[data-w]", fig), oWa = $("[data-wa]", fig), oWb = $("[data-wb]", fig);
+  const T = [0];
+  for (let n = 1; n < 60; n++) T.push(T[n - 1] + Math.min(1000 + 100 * n, 5000));
+  const END = T[59]; // 217,000 ms
+  const secs = (ms) => {
+    const s = ms / 1000;
+    if (s < 60) return s.toFixed(1) + "s";
+    const m = Math.floor(s / 60);
+    return m + " min " + (s - m * 60).toFixed(1) + "s";
+  };
+  let g = null;
+  const draw = () => {
+    const w = sizeSvg(svg, 156);
+    const narrow = w < 520;
+    const L = 2, R = w - 2, top = 34, B = 112, MAX = 226000;
+    const X = (ms) => L + (ms / MAX) * (R - L);
+    const hgt = (gap) => (gap / 5000) * (B - top);
+    el("line", { x1: L, y1: B - hgt(5000), x2: X(END), y2: B - hgt(5000), class: "ax-d" }, svg);
+    el("text", { x: L, y: B - hgt(5000) - 8, class: "lbl" }, svg, narrow ? "gaps grow to 5s" : "each gap 100ms longer than the last, up to 5s");
+    const bars = el("g", {}, svg);
+    for (let i = 0; i < 59; i++) {
+      const gp = T[i + 1] - T[i];
+      el("rect", { x: X(T[i]).toFixed(2), y: (B - hgt(gp)).toFixed(2), width: Math.max(0.6, X(T[i + 1]) - X(T[i]) - (narrow ? 0.6 : 1.2)).toFixed(2), height: hgt(gp).toFixed(2), class: "w-gap" }, bars);
+    }
+    el("line", { x1: L, y1: B, x2: R, y2: B, class: "ax" }, svg);
+    const tk = T.map((t) => el("line", { x1: X(t).toFixed(2), y1: B, x2: X(t).toFixed(2), y2: B + 7, class: "w-tick" }, svg));
+    [[0, "0"], [60000, "1 min"], [120000, "2 min"], [180000, "3 min"]].forEach(([ms, s], i) => el("text", { x: X(ms), y: B + 24, "text-anchor": i ? "middle" : "start", class: "lbl-m" }, svg, s));
+    el("line", { x1: X(END), y1: 6, x2: X(END), y2: B + 7, class: "ax-d" }, svg);
+    el("text", { x: X(END) - 6, y: 16, "text-anchor": "end", class: "lbl" }, svg, narrow ? "check 60: stops" : "check 60, at 3 min 37s: it stops");
+    const clr = el("line", { y1: top - 8, y2: B + 7, stroke: "var(--live)", "stroke-width": 1.5 }, svg);
+    const hit = el("circle", { r: 4.5, cy: B, class: "dot-live" }, svg);
+    g = { X, tk, clr, hit };
+    paint();
+  };
+  let lastK = -1;
+  const paint = () => {
+    const ms = (+range.value / 10) * 1000;
+    out.textContent = secs(ms);
+    let k = T.findIndex((t) => t >= ms);
+    if (k < 0) { oK.textContent = "none"; oAt.textContent = "never"; oWa.textContent = "the checks stop at "; oW.textContent = secs(END); oWb.textContent = ", then a message"; }
+    else { oK.textContent = String(k + 1); oAt.textContent = secs(T[k]); oWa.textContent = "you wait "; oW.textContent = secs(T[k] - ms); oWb.textContent = " after it clears"; }
+    if (!g) return;
+    g.clr.setAttribute("x1", g.X(ms).toFixed(1)); g.clr.setAttribute("x2", g.X(ms).toFixed(1));
+    if (lastK >= 0 && g.tk[lastK]) g.tk[lastK].setAttribute("class", "w-tick");
+    if (k >= 0) { g.tk[k].setAttribute("class", "w-tick is-on"); g.hit.setAttribute("cx", g.X(T[k]).toFixed(1)); g.hit.setAttribute("opacity", 1); }
+    else g.hit.setAttribute("opacity", 0);
+    lastK = k;
+  };
+  range.addEventListener("input", paint);
+  onResize(fig, draw);
+  paint();
+}
+
+/* ------------------------------------------------------------------
+   Fig. 6: every text style, by size and letter-spacing. From the site's
+   stylesheet: [name, face, size, letter-spacing em, weight, sample, italic].
+   A size is px, [min, vw, max] for a clamp, or {vh: [...]} for a vh clamp.
+   ------------------------------------------------------------------ */
+const STYLES = [
+  ["Hero title", "f", [80, 20.5, 360], -0.01, 900, "KULTURE"],
+  ["FOR THE KULTURE", "f", [78, 14, 190], -0.045, 900, "FOR THE", 1],
+  ["Countdown title", "f", [56, 9.5, 130], -0.045, 900, "JULY*"],
+  ["Countdown digits", "f", [100, 13.6, 196], -0.02, 900, "21"],
+  ["Section titles", "f", [48, 7.5, 104], -0.04, 900, "THE EXPERIENCE"],
+  ["Marquee", "f", { vh: [44, 14, 160] }, -0.035, 900, "DJ SETS"],
+  ["Lineup titles", "f", [40, 6, 80], -0.04, 900, "RED CARPET"],
+  ["Lineup numbers", "f", [80, 13, 170], -0.06, 900, "06"],
+  ["House rules, behind", "f", [100, 14, 190], -0.06, 900, "18+"],
+  ["Footer wordmark", "f", [64, 8, 120], -0.04, 900, "KULTURE*"],
+  ["Menu links", "f", [32, 5, 62], -0.02, 900, "TICKETS"],
+  ["Stats", "f", [44, 5.5, 72], -0.04, 900, "500"],
+  ["Ticket names", "f", [26, 4.2, 60], -0.04, 900, "EARLY BIRD"],
+  ["Ticket prices", "f", [22, 3, 44], -0.04, 900, "₦100K+"],
+  ["Dress code title", "f", [28, 2.8, 40], -0.03, 900, "DRESS LIKE LAGOS."],
+  ["House rules titles", "f", [20, 2.4, 30], -0.03, 900, "DRESS CODE"],
+  ["Loader wordmark", "f", 36, -0.04, 900, "KULTURE*"],
+  ["Pass wordmark", "f", 24, -0.04, 900, "KULTURE*"],
+  ["Stub mark", "f", 22, -0.04, 900, "K*"],
+  ["Passenger name", "f", 20, -0.02, 900, "YOUR NAME"],
+  ["City codes", "f", 14, 0.08, 900, "OJO"],
+  ["Pass values", "f", 13, 0.02, 700, "21:00"],
+  ["Eyebrows", "r", 10, 0.38, 700, "WHAT TO EXPECT"],
+  ["Buttons", "r", 11, 0.14, 300, "GET YOUR TICKET →"],
+  ["Hero info row", "r", 10, 0.22, 300, "OJO, LAGOS · JULY 2026"],
+  ["Scroll hint", "r", 10, 0.25, 300, "↓ SCROLL DOWN TO EXPLORE"],
+  ["Class switch", "r", 9, 0.18, 300, "EARLY BIRD"],
+  ["City names", "r", 8, 0.12, 300, "LAGOS"],
+  ["Pass labels", "r", 7.5, 0.3, 700, "PASSENGER"],
+  ["Booking code", "r", 8, 0.18, 300, "KULTURE26 · VIP · OJO"],
+  ["Scan to verify", "r", 7, 0.15, 300, "SCAN TO VERIFY"],
+  ["Pass button", "r", 10, 0.18, 300, "SECURE YOUR TICKET →"],
+  ["Stub label", "r", 7, 0.25, 700, "BOARDING PASS"],
+  ["Stub class", "r", 11, 0.2, 900, "VIP"],
+  ["Stub name", "r", 9, 0.1, 700, "YOUR NAME"],
+  ["Panel footer", "r", 10, 0.25, 700, "RED CARPET · DJ SETS"],
+  ["Board labels", "r", 8, 0.32, 300, "DAYS"],
+  ["Stat labels", "r", 9, 0.28, 700, "GUESTS"],
+  ["Lineup tags", "r", 9, 0.32, 700, "01 · ARRIVAL"],
+  ["Lineup copy", "r", [14, 1.4, 17], 0, 300, "The night starts before the night."],
+  ["About copy", "r", 17, 0, 400, "Post-exams. Pre-everything."],
+  ["Ticket perks", "r", 13, 0, 300, "Red carpet access"],
+  ["Ticket numbers", "r", 8.5, 0.28, 700, "01"],
+  ["Venue labels", "r", 9, 0.28, 700, "AREA"],
+  ["Venue values", "r", 15, 0, 300, "Ojo, Lagos Mainland"],
+  ["Footer links", "r", 10, 0.22, 700, "ABOUT · TICKETS"],
+  ["Footer small print", "r", 9, 0.2, 700, "FOR THE KULTURE"],
+];
+function typeMap() {
+  const fig = $("#kType");
+  if (!fig) return;
+  const svg = $(".k-type-svg", fig), range = $("#kTypeRange", fig), out = $("[data-out]", fig);
+  const spec = $("[data-spec]", fig), specP = $(".k-type-spec", fig);
+  const o = { name: $("[data-name]", fig), size: $("[data-size]", fig), ls: $("[data-ls]", fig), w: $("[data-w]", fig) };
+  let vw = 1440, sel = 0, g = null;
+  const sizeAt = (s) => {
+    if (typeof s === "number") return s;
+    if (Array.isArray(s)) return clamp(s[1] * vw / 100, s[0], s[2]);
+    const vh = vw <= 430 ? 844 : 900;
+    return clamp(s.vh[1] * vh / 100, s.vh[0], s.vh[2]);
+  };
+  const lsTxt = (v) => (v === 0 ? "0" : minus(String(v))) + "em";
+  const draw = () => {
+    const w = sizeSvg(svg, 300);
+    const L = 44, R = w - 8, T = 30, B = 262;
+    const lx = (v) => Math.log(v);
+    const X = (s) => L + (lx(s) - lx(6)) / (lx(420) - lx(6)) * (R - L);
+    const Y = (v) => T + (0.42 - v) / (0.42 + 0.08) * (B - T);
+    el("line", { x1: L, y1: B, x2: R, y2: B, class: "ax" }, svg);
+    el("line", { x1: L, y1: T - 8, x2: L, y2: B, class: "ax" }, svg);
+    el("line", { x1: L, y1: Y(0), x2: R, y2: Y(0), class: "ax-d" }, svg);
+    [-0.05, 0, 0.1, 0.2, 0.3, 0.4].forEach((v) => el("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", class: "lbl-m" }, svg, v === 0 ? "0" : minus(String(v))));
+    el("text", { x: L - 6, y: T - 14, "text-anchor": "end", class: "lbl-m" }, svg, "em");
+    const xs = w < 460 ? [8, 16, 32, 64, 128, 256] : [7, 10, 14, 20, 28, 40, 60, 90, 140, 200, 300];
+    xs.forEach((v) => { el("line", { x1: X(v), y1: B, x2: X(v), y2: B + 5, class: "ax" }, svg); el("text", { x: X(v), y: B + 19, "text-anchor": "middle", class: "lbl-m" }, svg, String(v)); });
+    el("text", { x: R, y: B + 34, "text-anchor": "end", class: "lbl" }, svg, "size, px, on a log scale");
+    el("text", { x: L + 8, y: T - 12, class: "lbl-b" }, svg, "Riposte Light: small and wide");
+    el("text", { x: R, y: Y(0.07), "text-anchor": "end", class: "lbl-b" }, svg, "Futura Cyrillic: big and tight");
+    const dots = el("g", {}, svg);
+    const ring = el("circle", { r: 9, fill: "none", stroke: "var(--live)", "stroke-width": 2 }, svg);
+    g = { X, Y, dots, ring, pts: [] };
+    place();
+  };
+  const place = () => {
+    if (!g) return;
+    g.dots.replaceChildren();
+    g.pts = STYLES.map((s, i) => {
+      const x = g.X(sizeAt(s[2])), y = g.Y(s[3]);
+      el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 4.5, class: s[1] === "f" ? "t-f" : "t-r" }, g.dots);
+      return { x, y, i };
+    });
+    pick(sel);
+  };
+  const pick = (i) => {
+    sel = i;
+    const s = STYLES[i], px = sizeAt(s[2]);
+    if (g) { g.ring.setAttribute("cx", g.pts[i].x.toFixed(1)); g.ring.setAttribute("cy", g.pts[i].y.toFixed(1)); }
+    o.name.textContent = s[0];
+    o.size.textContent = (Math.round(px * 10) / 10) + "px";
+    o.ls.textContent = lsTxt(s[3]);
+    o.w.textContent = String(s[4]);
+    const cap = Math.min(specP.getBoundingClientRect().width < 500 ? 56 : 104, px);
+    spec.textContent = s[5];
+    spec.style.fontFamily = s[1] === "f" ? "var(--font-display)" : "var(--font-ui)";
+    spec.style.fontWeight = s[1] === "f" ? s[4] : 300;
+    spec.style.fontStyle = s[6] ? "italic" : "normal";
+    spec.style.fontSize = cap + "px";
+    spec.style.letterSpacing = s[3] + "em";
+    let shown = cap;
+    const room = specP.clientWidth - 8;
+    if (spec.scrollWidth > room && room > 0) { shown = Math.max(7, cap * room / spec.scrollWidth); spec.style.fontSize = shown + "px"; }
+    specP.dataset.note = shown < px - 0.05 ? `set at ${Math.round(px)}px, shown here at ${Math.round(shown)}px` : `shown at its real size, ${Math.round(px * 10) / 10}px`;
+  };
+  document.fonts && document.fonts.ready.then(() => pick(sel));
+  const nearest = (e) => {
+    if (!g) return;
+    const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const x = (e.clientX - r.left) * (vb.width / r.width), y = (e.clientY - r.top) * (vb.height / r.height);
+    let best = -1, bd = 26 * 26;
+    g.pts.forEach((p) => { const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = p.i; } });
+    if (best >= 0 && best !== sel) pick(best);
+  };
+  svg.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") nearest(e); });
+  svg.addEventListener("pointerdown", nearest);
+  const order = () => g.pts.slice().sort((a, b) => a.x - b.x || a.y - b.y).map((p) => p.i);
+  svg.addEventListener("keydown", (e) => {
+    if (!g || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+    e.preventDefault();
+    const ord = order(), k = ord.indexOf(sel);
+    pick(ord[(k + (e.key === "ArrowRight" ? 1 : ord.length - 1)) % ord.length]);
+  });
+  range.addEventListener("input", () => { vw = +range.value; out.textContent = vw + "px"; place(); });
+  onResize(fig, draw);
+}
+
+/* ------------------------------------------------------------------
+   Fig. 10: every scroll moment, on the live site's own measurements.
+   Section tops and heights, and each trigger element's top, were read off
+   the deployed page at 1440 by 900 and 390 by 844.
+   ------------------------------------------------------------------ */
+const MAP = {
+  desk: { vh: 900, doc: 11647, secs: [["Hero", 0, 900], ["Bands", 900, 959], ["About", 1859, 1157], ["Lineup", 3017, 4501], ["Tickets", 7518, 1278], ["Venue", 8795, 771], ["Rules", 9567, 1194], ["Footer", 10760, 887]] },
+  phone: { vh: 844, doc: 10254, secs: [["Hero", 0, 844], ["Bands", 844, 804], ["About", 1648, 1396], ["Lineup", 3044, 2202], ["Tickets", 5246, 1590], ["Venue", 6836, 986], ["Rules", 7822, 1449], ["Footer", 9271, 983]] },
+};
+// [what, top on a laptop, top on a phone, trigger as a share of the window, what it does]
+const MOMENTS = [
+  ["About: eyebrow and headline rise", 1979, 1736, 0.88, "up 110% of their height, 0.72s and 1s"],
+  ["About: paragraphs lift", 2302, 1960, 0.85, "24px and a fade, 0.7s, 0.12s apart"],
+  ["About: dress code card lifts", 2342, 2399, 0.85, "40px and a fade, 0.8s"],
+  ["About: stats lift", 2762, 2796, 0.88, "20px and a fade, 0.55s, 0.08s apart"],
+  ["About: 500 counts up", 2823, 2845, 0.85, "0 to 500 in 1.8s, power2.out"],
+  ["Lineup: eyebrow and headline rise", 3118, 3133, 0.88, "up 110% of their height"],
+  ["Lineup: the 6 cards", 3017, 3044, "pin", ""],
+  ["Tickets: eyebrow and headline rise", 7638, 5334, 0.88, "up 110% of their height"],
+  ["Tickets: cards lift", 7953, 5551, 0.82, "36px and a fade, 0.65s, 0.09s apart"],
+  ["Venue: eyebrow and headline rise", 8915, 6924, 0.88, "up 110% of their height"],
+  ["Venue: details lift", 9086, 7046, 0.85, "36px and a fade, 0.65s, 0.09s apart"],
+  ["Rules: eyebrow and headline rise", 9687, 7910, 0.88, "up 110% of their height"],
+  ["Rules: cards lift", 9849, 8024, 0.85, "36px and a fade, 0.65s, 0.09s apart"],
+];
+function scrollMap() {
+  const fig = $("#kMap");
+  if (!fig) return;
+  const svg = $(".k-map-svg", fig), list = $(".k-map-list", fig), range = $("#kMapRange", fig), out = $("[data-out]", fig);
+  const tabs = $(".tabs", fig), oY = $("[data-y]", fig), oN = $("[data-n]", fig), oT = $("[data-t]", fig);
+  const num = (v) => Math.round(v).toLocaleString("en-GB");
+  let dev = "desk", ev = [], reached = 0, g = null;
+  const build = () => {
+    const m = MAP[dev], phone = dev === "phone";
+    ev = MOMENTS.map(([what, dt, pt, at, how]) => {
+      const top = phone ? pt : dt;
+      if (at === "pin") {
+        if (phone) return { what, fire: Math.max(0, Math.round(top - 0.8 * m.vh)), trig: "top at 80%", how: "6 cards lift 40px and fade, 0.12s apart" };
+        const end = top + MAP.desk.secs[3][2] - m.vh;
+        return { what, fire: top, end, trig: "top at 0%", how: `pins and the cards fly in, scrub 1.5, until ${num(end)}px` };
+      }
+      return { what, fire: Math.max(0, Math.round(top - at * m.vh)), trig: `top at ${Math.round(at * 100)}%`, how };
+    }).sort((a, b) => a.fire - b.fire);
+    list.innerHTML = ev.map((e, i) => `<li><span class="k-map-n">${i + 1}</span><span class="k-map-t"><b>${e.what}</b><span>${e.trig} · at ${num(e.fire)}px · ${e.how}</span></span></li>`).join("");
+    oT.textContent = ev.length;
+    reached = 0;
+    range.value = 0;
+    draw();
+  };
+  const draw = () => {
+    const m = MAP[dev];
+    const w = sizeSvg(svg, 128);
+    const L = 1, R = w - 1, top = 30, h = 30;
+    const X = (y) => L + (y / m.doc) * (R - L);
+    m.secs.forEach(([n, y, hh], i) => {
+      el("rect", { x: X(y).toFixed(1), y: top, width: (X(y + hh) - X(y)).toFixed(1), height: h, class: i % 2 ? "m-sec m-sec--b" : "m-sec" }, svg);
+      if (X(y + hh) - X(y) > (w < 460 ? 40 : 46)) el("text", { x: (X(y) + 4).toFixed(1), y: top - 8, class: "lbl" }, svg, n);
+    });
+    const pin = ev.find((e) => e.end);
+    if (pin) el("rect", { x: X(pin.fire), y: top + h + 4, width: X(pin.end) - X(pin.fire), height: 4, class: "m-pin" }, svg);
+    const lanes = [], marks = [];
+    ev.forEach((e, i) => {
+      const x = X(e.fire);
+      let lane = 0;
+      while (lanes[lane] != null && x - lanes[lane] < 15) lane++;
+      lanes[lane] = x;
+      const y = top + h + 12 + lane * 15;
+      el("line", { x1: x.toFixed(1), y1: top, x2: x.toFixed(1), y2: y - 4, class: "m-tick" }, svg);
+      marks.push([x, y, i]);
+    });
+    // labels go on after every tick, with a paper halo, so no tick runs through a number
+    marks.forEach((a, k) => { marks[k] = el("text", { x: a[0].toFixed(1), y: a[1] + 6, "text-anchor": "middle", class: "lbl-m m-num" }, svg, String(a[2] + 1)); });
+    const win = el("rect", { y: top - 4, height: h + 8, class: "m-win" }, svg);
+    g = { X, win, marks, m };
+    paint();
+  };
+  const paint = () => {
+    const m = MAP[dev], maxY = m.doc - m.vh;
+    const y = Math.round((+range.value / 1000) * maxY);
+    reached = Math.max(reached, y);
+    out.textContent = num(y) + "px";
+    oY.textContent = num(y);
+    let n = 0;
+    [...list.children].forEach((li, i) => { const on = ev[i].fire <= reached; li.classList.toggle("is-on", on); if (on) n++; });
+    oN.textContent = n;
+    if (g) {
+      g.win.setAttribute("x", g.X(y).toFixed(1));
+      g.win.setAttribute("width", Math.max(3, g.X(y + m.vh) - g.X(y)).toFixed(1));
+      g.marks.forEach((t, i) => t.classList.toggle("is-on", ev[i].fire <= reached));
+    }
+  };
+  range.addEventListener("input", paint);
+  tabs.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-dev]");
+    if (!b || b.dataset.dev === dev) return;
+    pressOne(tabs, b);
+    dev = b.dataset.dev;
+    build();
+  });
+  $("[data-reset]", fig)?.addEventListener("click", () => { reached = 0; range.value = 0; paint(); });
+  build();
+  onResize(fig, draw);
+}
+
+/* ------------------------------------------------------------------
+   Fig. 14: the step-and-repeat backdrop, from its script's constants.
+   The partners' logos are drawn as numbered boxes.
+   ------------------------------------------------------------------ */
+const BD_V = [
+  { BG: "#080C05", TEXT: "#EDD9A3", ACCENT: "#C01920" },
+  { BG: "#C01920", TEXT: "#EDD9A3", ACCENT: "#080C05" },
+  { BG: "#0B2310", TEXT: "#EDD9A3", ACCENT: "#C01920" },
+];
+const BD_S = [{ W: 2400, H: 2400 }, { W: 2400, H: 3000 }, { W: 3000, H: 2400 }];
+let bdN = 0;
+function backdropSVG(W, H, v, safe) {
+  const { BG, TEXT, ACCENT } = v;
+  const uid = "bd" + (++bdN);
+  const COLS = 5, CELL_W = W / COLS;
+  const LOGO_ROW_H = Math.round(CELL_W * 0.40), TEXT_ROW_H = Math.round(LOGO_ROW_H * 0.34);
+  const PATTERN_H = LOGO_ROW_H + TEXT_ROW_H, LOGO_PX = CELL_W * 0.74;
+  const CX = W / 2, CY = H / 2, SAFE_W = W * 0.72, SAFE_H = H * 0.28;
+  const TILE = "FOR THE KULTURE*  ·  OJO · LAGOS · JULY 2026  ·  ";
+  const fontSize = Math.round(CELL_W * 0.038);
+  let grid = "", row = 0, idx = 0, n = 0, dim = 0;
+  for (let y = -PATTERN_H; y < H + PATTERN_H; y += PATTERN_H) {
+    const textY = y, logoY = y + TEXT_ROW_H;
+    grid += `<line x1="0" y1="${textY}" x2="${W}" y2="${textY}" stroke="${TEXT}" stroke-width="0.6" opacity="0.12"/>`;
+    grid += `<text x="-400" y="${(textY + TEXT_ROW_H * 0.72).toFixed(1)}" font-family="Riposte, sans-serif" font-weight="300" font-size="${fontSize}" fill="${TEXT}" opacity="0.22" letter-spacing="4" xml:space="preserve">${TILE.repeat(8)}</text>`;
+    const odd = row % 2 === 1, xShift = odd ? CELL_W / 2 : 0;
+    for (let col = 0; col < COLS + (odd ? 1 : 0); col++) {
+      const cellX = xShift + col * CELL_W;
+      const inSafe = cellX + CELL_W > CX - SAFE_W / 2 && cellX < CX + SAFE_W / 2 && logoY + LOGO_ROW_H > CY - SAFE_H / 2 && logoY < CY + SAFE_H / 2;
+      const k = (idx++ % 7) + 1;
+      const imgX = cellX + (CELL_W - LOGO_PX) / 2, imgY = logoY + LOGO_ROW_H * 0.12, imgH = LOGO_ROW_H * 0.76;
+      if (imgX + LOGO_PX > 0 && imgX < W && imgY + imgH > 0 && imgY < H) { n++; if (inSafe) dim++; }
+      grid += `<g opacity="${inSafe ? 0.07 : 0.65}"><rect x="${imgX.toFixed(1)}" y="${imgY.toFixed(1)}" width="${LOGO_PX.toFixed(1)}" height="${imgH.toFixed(1)}" rx="${(imgH * 0.08).toFixed(1)}" fill="none" stroke="${TEXT}" stroke-width="${(CELL_W * 0.008).toFixed(1)}"/><text x="${(imgX + LOGO_PX / 2).toFixed(1)}" y="${(imgY + imgH * 0.66).toFixed(1)}" text-anchor="middle" font-family="FuturaCyrillic, sans-serif" font-weight="900" font-size="${(imgH * 0.44).toFixed(1)}" fill="${TEXT}">${k}</text></g>`;
+    }
+    row++;
+  }
+  const WM_W = SAFE_W * 0.60, WM_H = WM_W / 2.733, STAR_H = WM_H * 0.92, STAR_W = STAR_H * 1.038, GAP = WM_H * 0.05;
+  const TOTAL_W = WM_W + GAP + STAR_W, WM_X = CX - TOTAL_W / 2, WM_Y = CY - WM_H / 2;
+  const STAR_X = WM_X + WM_W + GAP, STAR_Y = CY - STAR_H / 2;
+  const TAG_Y = WM_Y + WM_H + Math.round(WM_H * 0.18), DATE_Y = TAG_Y + Math.round(WM_H * 0.14);
+  const tagSize = Math.round(WM_H * 0.085), dateSize = Math.round(WM_H * 0.060);
+  const zone = safe ? `<rect x="${CX - SAFE_W / 2}" y="${CY - SAFE_H / 2}" width="${SAFE_W}" height="${SAFE_H}" fill="none" stroke="${TEXT}" stroke-width="${W / 300}" stroke-dasharray="${W / 80} ${W / 120}"/>` : "";
+  const svg = `<defs><radialGradient id="vig-${uid}" cx="50%" cy="50%" r="46%" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="${BG}" stop-opacity="1"/><stop offset="38%" stop-color="${BG}" stop-opacity="0.88"/><stop offset="68%" stop-color="${BG}" stop-opacity="0.30"/><stop offset="100%" stop-color="${BG}" stop-opacity="0"/></radialGradient><clipPath id="clip-${uid}"><rect width="${W}" height="${H}"/></clipPath></defs>
+  <rect width="${W}" height="${H}" fill="${BG}"/>
+  <g clip-path="url(#clip-${uid})">${grid}</g>
+  <ellipse cx="${CX}" cy="${CY}" rx="${(SAFE_W * 0.78).toFixed(1)}" ry="${(SAFE_H * 2.4).toFixed(1)}" fill="url(#vig-${uid})"/>
+  <image href="media/kulture/wordmark.svg" x="${WM_X.toFixed(1)}" y="${WM_Y.toFixed(1)}" width="${WM_W.toFixed(1)}" height="${WM_H.toFixed(1)}" preserveAspectRatio="xMidYMid meet"/>
+  <image href="media/kulture/mark.svg" x="${STAR_X.toFixed(1)}" y="${STAR_Y.toFixed(1)}" width="${STAR_W.toFixed(1)}" height="${STAR_H.toFixed(1)}" preserveAspectRatio="xMidYMid meet"/>
+  <text x="${CX}" y="${TAG_Y}" text-anchor="middle" font-family="Riposte, sans-serif" font-weight="300" font-size="${tagSize}" fill="${TEXT}" opacity="0.60" letter-spacing="10">FOR THE KULTURE<tspan font-family="FuturaCyrillic, sans-serif" font-weight="900" fill="${ACCENT}">*</tspan></text>
+  <text x="${CX}" y="${DATE_Y}" text-anchor="middle" font-family="Riposte, sans-serif" font-weight="300" font-size="${dateSize}" fill="${TEXT}" opacity="0.32" letter-spacing="8">OJO · LAGOS · JULY 2026</text>
+  ${zone}`;
+  return { svg, n, dim };
+}
+function backdrop() {
+  const fig = $("#kBd");
+  if (!fig) return;
+  const svg = $(".k-bd-svg", fig), safeBtn = $("[data-safe]", fig);
+  const tv = $('[data-bd="v"]', fig), ts = $('[data-bd="s"]', fig);
+  const oWH = $("[data-wh]", fig), oN = $("[data-n]", fig), oD = $("[data-dim]", fig);
+  let v = 0, s = 0, safe = false;
+  const render = () => {
+    const { W, H } = BD_S[s];
+    const r = backdropSVG(W, H, BD_V[v], safe);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.style.aspectRatio = `${W} / ${H}`;
+    svg.innerHTML = r.svg;
+    oWH.textContent = `${W} × ${H}`;
+    oN.textContent = r.n; oD.textContent = r.dim;
+  };
+  tv.addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (!b) return; pressOne(tv, b); v = +b.dataset.v; render(); });
+  ts.addEventListener("click", (e) => { const b = e.target.closest("button[data-s]"); if (!b) return; pressOne(ts, b); s = +b.dataset.s; render(); });
+  safeBtn.addEventListener("click", () => { safe = !safe; safeBtn.setAttribute("aria-pressed", String(safe)); safeBtn.textContent = safe ? "Hide the safe zone" : "Show the safe zone"; render(); });
+  render();
+}
+
+/* the print decisions: passes drawn by the same layout, cropped where it helps */
+function decPasses() {
+  $$(".k-dec-pass").forEach((box) => {
+    const p = box.dataset.pass;
+    if (p === "all") { box.innerHTML = TIERS.map((t) => `<div class="k-dp">${buildSVG(t)}</div>`).join(""); return; }
+    const t = TIERS[+p];
+    const view = box.classList.contains("k-dec-pass--stub") ? "650 0 200 350" : box.classList.contains("k-dec-pass--crop") ? "0 0 640 220" : null;
+    box.innerHTML = buildSVG(t, view);
+  });
+}
+
 function tocAway() {
   $$(".k-tilt-grid, .k-mq-bands, .k-exp-stage, .k-bd-sheet").forEach((n) => { n.dataset.wide = ""; });
 }
@@ -1129,12 +1571,18 @@ function tocAway() {
 if (S && gsap) {
   tocAway();
   hero();
+  seats();
   anatomy();
   tiltFigure();
+  waitFig();
+  typeMap();
   sideways();
   typeCycle();
   board();
+  scrollMap();
   marquee();
   lineup();
   printPasses();
+  decPasses();
+  backdrop();
 }

@@ -1,9 +1,9 @@
 /* The dog, ported.
 
-     fx/Sculpt.ts:142-315              metaSurface + marching cubes (tables from three's own addon)
-     world/creatures/Dog.ts:30-434     coats, pivots, ball layouts, weld, assembly
-     world/creatures/DogRig.ts:52-622  the gait: stance and swing, three gaits blended, postures
-     viewer.ts:132-187                 the studio the dog was tuned in
+     metaSurface + marching cubes (tables from three's own addon)
+     coats, pivots, ball layouts, weld, assembly
+     the gait: stance and swing, three gaits blended, postures
+     the studio the dog was tuned in
 
    Same numbers, same order of operations. */
 import * as THREE from "three";
@@ -11,7 +11,7 @@ import { edgeTable, triTable } from "three/addons/objects/MarchingCubes.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { clamp, lerp, smoothstep, makeRng, range, WORLD_SEED } from "./world.js";
 
-/* ---------------- Sculpt.ts ---------------- */
+/* ---------------- Sculpt ---------------- */
 function boxProjectedUV(geo, scale = 1) {
   const pos = geo.attributes.position, nor = geo.attributes.normal;
   const uv = new Float32Array(pos.count * 2);
@@ -45,7 +45,7 @@ export function metaSurface(balls, opts = {}) {
   const nz = Math.max(8, Math.ceil((size.z / maxDim) * resolution));
   const dx = size.x / (nx - 1), dy = size.y / (ny - 1), dz = size.z / (nz - 1);
   const field = new Float32Array(nx * ny * nz);
-  // Wyvill falloff: finite support, nothing past 2r (Sculpt.ts:203-218)
+  // Wyvill falloff: finite support, nothing past 2r
   const sample = (px, py, pz) => {
     let sum = 0;
     for (const b of balls) {
@@ -107,7 +107,7 @@ function polygonize(field, nx, ny, nz, origin, dx, dy, dz, iso) {
   return geo;
 }
 
-/* ---------------- Dog.ts ---------------- */
+/* ---------------- Dog ---------------- */
 export const COATS = {
   cream: { base: 0xe8cfa9, belly: 0xf6e8d2, nose: 0x3b2f2a },
   charcoal: { base: 0x5d5f66, belly: 0x8d9099, nose: 0x2a2a2e },
@@ -176,7 +176,7 @@ function ballSpan(balls) {
   const size = box.getSize(new THREE.Vector3());
   return Math.max(size.x, size.y, size.z);
 }
-/* Dog.ts:260-268. Marching cubes emits unwelded soup, so computeVertexNormals can only give
+/* Marching cubes emits unwelded soup, so computeVertexNormals can only give
    face normals: the faceting. Welding first gives averaged normals: one smooth coat. */
 function smoothSkin(geo) {
   geo.deleteAttribute("normal");
@@ -217,7 +217,7 @@ export function dogGeometries(resolution, weld = true) {
 
 const coatMesh = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; m.userData.coat = true; return m; };
 
-/** Dog.ts:323-434, plus an optional sphere layer hung on the same pivots. */
+/** The dog's assembly, plus an optional sphere layer hung on the same pivots. */
 export function createDog({ variant = "cream", resolution = 64, weld = true } = {}) {
   const coat = COATS[variant];
   const geo = dogGeometries(resolution, weld);
@@ -271,7 +271,7 @@ export function addBallLayer(dog, color) {
   return { meshes: out, pos, set(on) { out.forEach((m) => (m.visible = on)); } };
 }
 
-/* ---------------- DogRig.ts ---------------- */
+/* ---------------- Dog rig ---------------- */
 const TAU = Math.PI * 2;
 export const HIP_HEIGHT = 0.46;
 const GAIT_ON = 0.12, GAIT_FULL = 0.8;
@@ -295,7 +295,7 @@ export const POSTURES = {
 };
 const frac = (x) => x - Math.floor(x);
 
-/** DogRig.ts:254-271. Stance is linear in time; swing is eased at both ends. */
+/** Stance is linear in time; swing is eased at both ends. */
 export function legCycle(p, duty, swing, kneeSwing) {
   if (p < duty) {
     const u = p / duty;
@@ -306,7 +306,7 @@ export function legCycle(p, duty, swing, kneeSwing) {
   return { hip: swing - 2 * swing * ease, knee: kneeSwing * Math.sin(Math.PI * v) };
 }
 
-/** DogRig.ts:338-345, the gait mix. */
+/** The gait mix. */
 export function gaitMix(speed) {
   const wGallop = smoothstep(4.6, 6.6, speed);
   const wWalk = (1 - smoothstep(1.1, 2.3, speed)) * (1 - wGallop);
@@ -406,7 +406,7 @@ export class DogRig {
   envelope(remaining, total) { return remaining <= 0 ? 0 : Math.sin(Math.PI * (1 - remaining / total)); }
 }
 
-/* ---------------- a small studio, after viewer.ts ---------------- */
+/* ---------------- a small studio, like the one the dog was tuned in ---------------- */
 export function studio(canvas, { radius = 0.8, shadow = true } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));

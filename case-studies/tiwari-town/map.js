@@ -1,19 +1,19 @@
 /* Fig. 1: the world's map, live.
 
-   The ground is baked exactly the way src/ui/MiniMap.ts:366-418 bakes it: a 352 by
+   The ground is baked exactly the way the game's minimap bakes it: a 352 by
    352 grid of heightAt samples, coloured by surfaceColor (the same function the
    terrain mesh uses), hill-shaded from the north-west, with the sea and the
-   garden pond drawn as water. Pins come from Landmarks.ts; the dashed roads out
-   of town are MiniMap.ts:430-447. Nothing here is a picture of the map. */
+   garden pond drawn as water. Pins come from the game's landmarks; the dashed roads out
+   of town are drawn the way the game's minimap draws them. Nothing here is a picture of the map. */
 import { LANDMARKS, TERRAIN, SEA_LEVEL, GARDEN, GARDEN_WATER, CONNECT4, WATER, DEEP, GATE, STRAYS, DISCOVER_RADIUS,
   heightAt, surfaceColor, yawToward } from "./world.js";
 import { s, txt, Study, comma } from "./util.js";
 
-const BAKE = 352; // MiniMap.ts:51
-const LIGHT = [-0.52, 0.74, -0.43]; // MiniMap.ts:381-384, raking light from the north-west
-const COATS = { cream: "#e8cfa9", charcoal: "#5d5f66", ginger: "#c8763c", cocoa: "#7a5240" }; // Dog.ts:30-35
+const BAKE = 352;
+const LIGHT = [-0.52, 0.74, -0.43]; // raking light from the north-west
+const COATS = { cream: "#e8cfa9", charcoal: "#5d5f66", ginger: "#c8763c", cocoa: "#7a5240" };
 
-/* The line each place's own trigger plays, from NarrationScript.ts. The Observatory has none. */
+/* The line each place's own trigger plays, from the game's narration script. The Observatory has none. */
 const LINES = {
   town: ["spawn", "Hi. Good morning. I have absolutely no idea where I am."],
   momo: ["momo_shop", "A momo shop. Of course there is a momo shop."],
@@ -117,7 +117,7 @@ export function mountMap(fig) {
     if (current === i) return;
     current = i;
     if (m.secret && user) {
-      // named once she has been near it, Landmarks.ts:41-50; here, once you've looked
+      // named once she has been near it, the game's landmarks; here, once you've looked
       found.add(m.key);
       pins[i].querySelector("span").textContent = m.label;
       pins[i].classList.remove("is-secret");
@@ -231,7 +231,7 @@ export function mountMap(fig) {
       if (pass < 2) { requestAnimationFrame(tick); return; }
       ctx.putImageData(imgData, 0, 0);
       baked = true; baking = false;
-      bakeOut.textContent = `${comma(BAKE * BAKE)} heightAt samples, baked in ${Math.round(spent)} ms`;
+      bakeOut.textContent = `${comma(BAKE * BAKE)} ground samples, baked in ${Math.round(spent)} ms`;
     };
     requestAnimationFrame(tick);
   }

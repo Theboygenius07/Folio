@@ -53,6 +53,8 @@
     .cool__back { font-size: .95rem; color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color .3s var(--ease); }
     .cool__back:hover { border-color: var(--ink); }
   </style>
+  <link rel="stylesheet" href="/assets/island.css?v=5" />
+  <style>/* the caption sits above the island */ .has-isle .grill__cap, .has-isle .grill__index, .has-isle .grill__hint { bottom: calc(clamp(1.25rem, 4.5vh, 2.75rem) + 64px); }</style>
 </head>
 <body class="cool">
   <div class="grain" aria-hidden="true"></div>
@@ -60,11 +62,6 @@
   <header class="nav" id="top">
     <div class="nav__left">
       <a href="/" class="nav__brand">Seyi&nbsp;Ogundipe</a>
-      <nav class="nav__links" aria-label="Primary">
-        <a href="/#work" class="nav__link"><span>Work</span></a>
-        <a href="/#about" class="nav__link"><span>Experience</span></a>
-        <a href="/#contact" class="nav__link"><span>Contact</span></a>
-      </nav>
     </div>
   </header>
 
@@ -323,5 +320,6 @@
   </main>
 
   <script src="/grill/grill.js?v=20261025m"></script>
+  <script src="/assets/island.js?v=4"></script>
 </body>
 </html>

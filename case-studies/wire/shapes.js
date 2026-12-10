@@ -1,7 +1,7 @@
-/* Fig. 4: Flow's 4 shapes, as a walkthrough of lib/flow/create.ts. Nothing here calls a
-   model. Each sentence is placed in the lane the system prompt's own rules point to
-   (create.ts:19-52), and each lane lists exactly what that branch of the prompt calls and
-   returns. The split is withPayoutSplit (create.ts:68-82), added after the model chooses. */
+/* Flow's 4 shapes, as a walkthrough. Nothing here calls a model. Each sentence is placed
+   in the lane the system prompt's own rules point to, and each lane lists exactly what
+   that branch of the prompt calls and returns. The payout split is added in code, after
+   the model chooses. */
 import { S, $, $$, svgEl, tabs, relRect } from "./util.js";
 import { EXAMPLE_PROMPTS as EX } from "./typewriter.js";
 
@@ -42,10 +42,8 @@ function code(lane, payout) {
   if (lane === "info") return `<p class="fs-none">Nothing to split.</p>`;
   const where = lane === "tiers" ? "joins each tier's invoice at purchase" : lane === "rec" ? "spliced onto create_invoice" : "spliced onto both calls";
   if (!payout) return `<div class="fs-split"><p class="fs-none">No payout account: the tools pass through unchanged, and sales land in the platform's account.</p></div>`;
-  return `<div class="fs-split"><p class="fs-none">withPayoutSplit, ${where}</p><pre>incomeSplitConfig: [{
-  subAccountCode,
-  splitPercentage: 100
-}]</pre></div>`;
+  return `<div class="fs-split"><p class="fs-none">The seller's payout account, ${where}</p><pre>pay to: the seller's account
+share:  100% of each sale</pre></div>`;
 }
 
 function result(lane, s) {

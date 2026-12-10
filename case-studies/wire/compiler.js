@@ -1,9 +1,9 @@
-/* Fig. 7: Relay's compiler, live. The parsing is parse.js (a line-for-line port of
-   lib/gateway/parseCurl.ts, parseOpenApi.ts and index.ts). This file only draws: the
-   pasted text with each meaningful part underlined, the spec it becomes, the Zod schema
-   compile.ts would build from it, and a line between whichever pair you point at. */
+/* Relay's compiler, live. The parsing is parse.js, a line-for-line port of Relay's
+   curl and OpenAPI readers. This file only draws: the pasted text with each meaningful
+   part underlined, the spec it becomes, the Zod schema the compiler would build from it,
+   and a line between whichever pair you point at. */
 import { S, $, $$, tabs, wirePath, relRect } from "./util.js";
-import { parseInput, zodLine } from "./parse.js";
+import { readInput, zodLine } from "./parse.js";
 
 const PRESETS = {
   paystack: `curl https://api.paystack.co/transaction/initialize \\
@@ -76,7 +76,7 @@ export function initCompiler(fig) {
 
   const drawTool = () => {
     if (res.error) {
-      tool.innerHTML = `<p class="fc-err"><b>parseInput throws</b>${esc(res.error)}</p>`;
+      tool.innerHTML = `<p class="fc-err"><b>The compiler stops here</b>${esc(res.error)}</p>`;
       sum.textContent = "the original's own error message";
       return;
     }
@@ -90,7 +90,7 @@ export function initCompiler(fig) {
       h += line(`  ${K("baseUrl")}: ${J(spec.baseUrl)},`, "baseUrl");
       h += line(`  ${K("path")}: ${J(op.path)},`, "path");
       h += line(`  ${K("auth")}: ${J(spec.auth)},`, res.src.auth ? "auth" : null);
-      if (res.authValue !== undefined) h += line(`  ${K("authValue")}: ${J(res.authValue)},`, "authValue");
+      if (res.authValue !== undefined) h += line(`  <span class="k">// the secret, held back from the schema:</span> ${J(res.authValue)}`, "authValue");
       h += line(`  ${K("params")}: [`);
       op.params.forEach((p, i) => { h += paramLine(p, "p:" + p.name, i === op.params.length - 1); });
       h += line("  ]");
@@ -98,7 +98,7 @@ export function initCompiler(fig) {
       h += `<p class="fc-sub">the compiler turns it into a schema</p>`;
       if (!op.params.length) h += line("{ }  no inputs");
       op.params.forEach((p) => { h += line(`${esc(p.name)}: ${zodLine(p)}${p.nested ? "  <span class=\"k\">// nested, sent as a JSON string</span>" : ""}`, "p:" + p.name); });
-      sum.innerHTML = `parseInput → <b>curl</b> · <b>${op.params.length}</b> input${op.params.length === 1 ? "" : "s"} · auth <b>${spec.auth.type}</b>`;
+      sum.innerHTML = `read as <b>curl</b> · <b>${op.params.length}</b> input${op.params.length === 1 ? "" : "s"} · auth <b>${spec.auth.type}</b>`;
     } else {
       h += line(`${K("baseUrl")}: ${J(spec.baseUrl)}`);
       h += line(`${K("auth")}: ${J(spec.auth)}`);
@@ -108,7 +108,7 @@ export function initCompiler(fig) {
         op.params.forEach((p, i) => { h += paramLine(p, null, i === op.params.length - 1); });
         h += line("  ] }");
       });
-      sum.innerHTML = `parseInput → <b>OpenAPI JSON</b> · <b>${spec.operations.length}</b> operations · first auth scheme only`;
+      sum.innerHTML = `read as <b>OpenAPI JSON</b> · <b>${spec.operations.length}</b> operations · first auth scheme only`;
     }
     tool.innerHTML = h;
   };
@@ -140,7 +140,7 @@ export function initCompiler(fig) {
 
   const run = () => {
     const text = ta.value;
-    try { res = parseInput(text); } catch (e) { res = { error: e.message, src: {} }; }
+    try { res = readInput(text); } catch (e) { res = { error: e.message, src: {} }; }
     drawMirror(text, res.src || {});
     drawTool();
     fields = res.error ? [] : $$(".fc-line[data-f]", tool).map((l) => l.dataset.f).filter((f, i, a) => a.indexOf(f) === i);

@@ -22,7 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&text=%20%2C01246789ABCDHLMPRSTVabcdefghiklmnoprtuvwy&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,540,100&text=dumpling&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Lilita+One&text=%20!%27%2C%E2%80%99HINOacdefghklmnostuvy&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=11" />
+  <link rel="stylesheet" href="assets/site.css?v=13" />
+  <link rel="stylesheet" href="/assets/island.css?v=5" />
 </head>
 <body>
   <!-- chalk's crayon grain, for its name and for what its nib draws -->
@@ -45,8 +46,8 @@
 
   <header class="top">
     <a class="top__name" href="#hello" data-seyi>Seyi Ogundipe</a>
-    <nav class="top__nav" aria-label="Primary">
-      <a href="work.html">Work</a><a href="skills.html">Skills</a><a href="cool.html">/cool</a><a href="#worked">Experience</a><a href="#hello-again">Contact</a>
+    <nav class="top__nav" aria-label="CV">
+      <a href="assets/Seyi_Ogundipe_CV.pdf" target="_blank" rel="noopener">My CV</a>
     </nav>
   </header>
 
@@ -62,7 +63,7 @@
         <button class="pill" data-for="r-growth" aria-expanded="false">growth</button><span class="reveal" id="r-growth"> (I&rsquo;ve run online communities of thousands)</span> and
         <button class="pill" data-for="r-writing" aria-expanded="false">writing</button><span class="reveal" id="r-writing"> (I&rsquo;m an award-winning writer too)</span> on the side.
       </p>
-      <p class="aside"><span>Right now: chalk, Cohort, and Computer Science at the University of Liverpool. Looking for a Summer 2027 internship in design engineering or product design, in the UK or anywhere in the world.</span><a href="work.html">See all my work</a><a href="skills.html">Everything I can do</a><a href="assets/Seyi_Ogundipe_CV.pdf" target="_blank" rel="noopener">My CV</a></p>
+      <p class="aside"><span>Right now: chalk, Cohort, and Computer Science at the University of Liverpool.</span><a href="work.html">See all my work</a><a href="skills.html">Everything I can do</a><a href="assets/Seyi_Ogundipe_CV.pdf" target="_blank" rel="noopener">My CV</a></p>
     </section>
 
     <!-- chalk: its nib points, circles and draws -->
@@ -71,7 +72,7 @@
       <p class="kicker"><b>01</b><span>2026 · Founder and CEO</span></p>
       <p class="voice">
         I founded and built <a class="name name--chalk" href="case-studies/chalk.html">chalk</a>, an AI teacher that draws the lesson while it talks you through it.
-        On a Mac it <button class="pill" data-for="r-point" aria-expanded="false">points at the real button</button><span class="reveal" id="r-point">. On a test of 182 named controls, naming the control hit 97%; guessing a pixel hit 59%</span>.
+        With it you can <button class="pill" data-for="r-point" aria-expanded="false">learn anything</button><span class="reveal" id="r-point">, from Blender and Spanish to the guitar and your exams. On a Mac it points at the real button in the app you&rsquo;re learning</span>.
       </p>
       <div class="work">
         <figure class="media"><video data-src="assets/img/chalk-landing.mp4" poster="assets/img/chalk-landing.jpg" muted loop playsinline preload="none" aria-label="chalk on a Mac: it boxes the table, points at Chart, then at Column"></video></figure>
@@ -170,7 +171,7 @@
       <p class="kicker"><b>08</b><span>2026 · Events</span></p>
       <p class="voice">
         For <a class="name name--kulture" href="case-studies/kulture.html">Kulture</a>, a night in Ojo, Lagos, I made the site, the tickets and the print.
-        430 tickets went in 5 days.
+        430 tickets went online in 5 days, and the night sold out.
       </p>
       <div class="work">
         <figure class="media"><video data-src="videos/kulture.mp4" poster="assets/img/p/kulture-web.jpg" muted loop playsinline preload="none" aria-label="Kulture's site and its ticket"></video></figure>
@@ -241,7 +242,7 @@
     <section class="sec sec--end" id="hello-again" data-bg="#15140F" data-fg="#F3F1EA" data-muted="rgba(243,241,234,.56)" data-accent="#F5B21E">
       <p class="kicker">Say hello</p>
       <p class="voice">Building something? I probably want to hear about it.</p>
-      <p class="email"><a href="mailto:ogemgoldsmith07@gmail.com">ogemgoldsmith07@gmail.com</a></p>
+      <p class="email"><a href="mailto:ogemgoldsmith07@gmail.com" data-copy="ogemgoldsmith07@gmail.com" data-copied="Email copied">ogemgoldsmith07@gmail.com</a></p>
       <p class="links">
         <a href="https://www.linkedin.com/in/oluwaseyiogundipe/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="https://github.com/Theboygenius07" target="_blank" rel="noopener">GitHub ↗</a>
@@ -252,11 +253,13 @@
     </section>
   </main>
 
-  <footer class="foot" data-bg="#15140F"><span>Seyi Ogundipe · Liverpool · 2026</span><a href="#hello">Back to top ↑</a></footer>
+  <footer class="foot" data-bg="#15140F"><span>Seyi Ogundipe · Liverpool · 2026</span><span class="eggs">Designers, hold <kbd>⌥</kbd>. Developers, press <kbd>`</kbd>.</span><a href="#hello">Back to top ↑</a></footer>
 
+  <!-- the island says this once a visit, before it turns into the menu -->
   <img class="peek" id="peek" alt="" aria-hidden="true" />
   <div class="caption" id="caption" aria-live="polite" hidden></div>
   <script src="assets/crayon.js?v=3"></script>
   <script src="assets/site.js?v=8"></script>
+  <script src="/assets/island.js?v=4"></script>
 </body>
 </html>

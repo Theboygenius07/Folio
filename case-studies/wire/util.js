@@ -15,7 +15,7 @@ export function svgEl(tag, attrs = {}, parent) {
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const fmt = (n) => n.toLocaleString("en-NG");
-export const naira = (n) => "₦" + n.toLocaleString("en-NG"); // dashboard/page.tsx:15-17
+export const naira = (n) => "₦" + n.toLocaleString("en-NG");
 
 /* Redbrick-style text tabs: click, or arrow keys between them. onPick(button, index). */
 export function tabs(group, onPick, attr = "aria-selected") {

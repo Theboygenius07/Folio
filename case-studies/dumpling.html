@@ -4,34 +4,27 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Building Dumpling · Seyi Ogundipe</title>
-  <meta name="description" content="How Dumpling turns messy user acceptance testing feedback into one ticket per problem, with a person approving every step. Sole winner of the Pfizer AI Studio Hackathon." />
+  <meta name="description" content="How Dumpling turns messy user acceptance testing feedback into one ticket per problem, with a person approving every step. Its design, its phone app, and how it works. Sole winner of the Pfizer AI Studio Hackathon." />
   <meta name="author" content="Seyi Ogundipe" />
-  <meta name="theme-color" content="#F6F3EC" />
+  <meta name="theme-color" content="#F3F1EA" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Building Dumpling: UAT feedback, neatly folded" />
   <meta property="og:image" content="https://seyi-xyz.vercel.app/assets/og.png" />
-  <link rel="stylesheet" href="study.css?v=20261124" />
-  <link rel="stylesheet" href="dumpling/page.css?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&amp;family=Inter:wght@400;500&amp;display=swap" />
+  <link rel="stylesheet" href="study.css?v=20261209" />
+  <link rel="stylesheet" href="/case-studies/kit.css?v=3" />
+  <link rel="stylesheet" href="/assets/island.css?v=5" />
+  <link rel="stylesheet" href="dumpling/page.css?v=4" />
 </head>
 <body style="--tint:#DD3312; --tint-ink:#C42D0F">
   <div class="page">
     <header class="bar">
       <a class="bar-home" href="/" data-seyi>Seyi Ogundipe</a>
-      <nav class="bar-nav" aria-label="Site"><a href="/work.html">Work</a><a href="/skills.html">Skills</a><a class="bar-open" href="https://tasty-dumpling-kohl.vercel.app/" target="_blank" rel="noopener">Open Dumpling ↗</a></nav>
+      <nav class="bar-nav" aria-label="Dumpling"><a class="bar-open" href="https://tasty-dumpling-kohl.vercel.app/" target="_blank" rel="noopener">Open Dumpling ↗</a></nav>
     </header>
   </div>
-
-  <nav class="toc" aria-label="Contents">
-    <p class="label">Contents</p>
-    <ol>
-      <li><a href="#problem"><span>01</span> One bug, five reports</a></li>
-      <li><a href="#people"><span>02</span> Two people</a></li>
-      <li><a href="#sure"><span>03</span> How sure, in words</a></li>
-      <li><a href="#calls"><span>04</span> Every call is a person&rsquo;s</a></li>
-      <li><a href="#witnesses"><span>05</span> Witnesses</a></li>
-      <li><a href="#end"><span>06</span> Conclusion</a></li>
-    </ol>
-  </nav>
 
   <main>
     <article>
@@ -39,140 +32,989 @@
         <header class="a-head">
           <p class="eyebrow"><i></i> Case study / 003</p>
           <h1>Building Dumpling: UAT feedback, neatly folded</h1>
-          <p class="stand">Testers say what went wrong in their own words. Dumpling folds the duplicates into one ticket, asks for what&rsquo;s missing, and leaves every call to a person. It was the sole winner of the Pfizer AI Studio Hackathon.</p>
-          <p class="meta"><b>2026</b><span></span>Product design and engineering</p>
+          <p class="stand">Testers say what went wrong in their own words. Dumpling folds the duplicates into one ticket, asks for what’s missing, and leaves every call to a person. It was the sole winner of the Pfizer AI Studio Hackathon.</p>
+          <p class="meta"><b>2026</b><span></span>Product design and engineering<span></span>Web and phone</p>
         </header>
 
-        <dl class="brief" aria-label="The short version">
-          <div><dt>The problem</dt><dd>In user acceptance testing, one bug comes in as 5 reports in 5 different wordings. Some notes just say &ldquo;weird&rdquo;. Ideas get buried, and testers never hear what happened to what they said. Whoever runs the test sorts all of it by hand.</dd></div>
-          <div><dt>How I framed it</dt><dd>Dumpling proposes; it never approves. It reads every note and suggests what belongs together and what&rsquo;s missing, and a person makes every call. Its confidence comes in words first and a number second, and the two can never disagree.</dd></div>
-          <div><dt>The call</dt><dd>Doubtful matches stay outside the group for a person to decide. I ruled out <span class="cut">merging whatever looked similar</span>. A report folds into a bug on its own only when Dumpling reads it as the same problem at <span class="n">68%</span> or above. From <span class="n">45%</span>, it waits in a separate list for the manager.</dd></div>
-          <div><dt>The numbers</dt><dd>Sole winner of the Pfizer AI Studio Hackathon, for its &ldquo;UAT, Untangled&rdquo; challenge. In the demo test cycle, <span class="n">21</span> notes from <span class="n">6</span> testers become <span class="n">17</span> cases to decide: <span class="n">14</span> bug reports fold into <span class="n">11</span> bugs, and <span class="n">5</span> ideas into <span class="n">4</span> themes. Every one still waits for a person.</dd></div>
-        </dl>
+        <div class="tracks-host">
 
-        <figure class="fig">
-          <div class="frame"><img src="/assets/img/dumpling.jpg?v=4" width="2000" height="1125" alt="Dumpling's site: get clear feedback from every tester, above the review screen with its queue of cases to decide" /></div>
-          <figcaption><b>Fig. 1</b> Dumpling&rsquo;s site, with the manager&rsquo;s review screen under it: a queue of cases to decide, one at a time.</figcaption>
-        </figure>
-
-        <section class="g s" id="problem" aria-labelledby="problem-h">
-          <p class="num">01</p>
-          <h2 id="problem-h">One bug, five reports</h2>
-          <div class="col">
-            <p>User acceptance testing is the last check before something ships. Real people run through a script and say what broke. What they write is honest and messy. Five testers hit the same bug and describe it five ways. One writes three careful sentences; another writes &ldquo;doesn&rsquo;t work&rdquo;. Someone has a good idea halfway through, and it sinks under the bug reports.</p>
-            <p>Four people pay for it. The tester never hears back, so next time they write less. The manager running the test merges and chases by hand. The developer gets notes too thin to start from. And product never sees the ideas.</p>
-            <p>So Dumpling had two jobs that pull against each other: do the sorting a manager dreads, without ever taking a decision away from them.</p>
-          </div>
-        </section>
-
-        <section class="g s" id="people" aria-labelledby="people-h">
-          <p class="num">02</p>
-          <h2 id="people-h">Two people, two screens</h2>
-          <div class="col">
-            <p>A tester runs the script one step at a time and picks one of 4 answers: it worked, it didn&rsquo;t work, something felt off, or I have an idea. Then they write in their own words. Their browser, system, device and step are attached for them, so nobody types &ldquo;Safari on an iPad&rdquo; again.</p>
-            <p>About 850 milliseconds after they stop typing, Dumpling says back what it understood and asks one question, which they can skip with one tap. If someone has already reported something like it, the tester sees that too, with 2 buttons: same as mine, or different. The last thing they read before they move on is that a person reads every note. Later, a tracker shows their note go from sent, to understood, to reviewed, to an outcome.</p>
-            <p>The manager gets a queue to decide, grouped into bugs, already known, ideas, questions and praise, and notes waiting on testers. They work it one case at a time, with j and k on the keyboard. Each case opens with Dumpling&rsquo;s read in a single line: how sure it is these reports are one problem, whether there&rsquo;s enough to act on, and how bad it looks.</p>
-          </div>
-        </section>
-
-        <section class="g s" id="sure" aria-labelledby="sure-h">
-          <p class="num">03</p>
-          <h2 id="sure-h">How sure, in words</h2>
-          <div class="col">
-            <p>A percentage on its own asks for trust it hasn&rsquo;t earned. So Dumpling leads with words: very likely the same, likely the same, related but probably not the same, probably different, or not sure, your call. The number comes second, and it&rsquo;s held inside the band its words name. A &ldquo;probably different&rdquo; can never carry 90%.</p>
-            <p>Under the words, the score is plain arithmetic. How alike the wording is counts for 70% of a first pass, and where in the script the two notes came from counts for 30%. Pairs under 0.3 are never compared at all. The rest get a closer read, and the score blends the first pass (40%) with that read (60%). A tester&rsquo;s own &ldquo;same as mine&rdquo; lifts it to at least 90%; their &ldquo;different&rdquo; caps it at 40%.</p>
-          </div>
-
-          <figure class="stage dp" id="match">
-            <div class="dp-ui">
-              <div class="dp-pair">
-                <div class="dp-note"><p class="dp-who"><i>T1</i>Tester 1 <span>Safari · Step <b data-step-a>3</b></span></p><p>Pressed Pay and nothing happened. Tried twice.</p></div>
-                <div class="dp-note"><p class="dp-who"><i>T2</i>Tester 2 <span>Chrome · Step <b data-step-b>3</b></span></p><p>The pay button doesn&rsquo;t do anything on the first tap.</p></div>
-              </div>
-              <div class="dp-read">
-                <span class="dp-label" data-label>Likely the same</span>
-                <span class="dp-meter" aria-hidden="true"><i data-meter></i></span>
-                <b class="dp-pct" data-pct>74%</b>
-              </div>
-              <p class="dp-fate" data-fate>Folds into the bug</p>
+        <!-- ============================== TL;DR ============================== -->
+        <section data-track="tldr" data-name="TL;DR">
+          <figure class="lock">
+            <div class="lock-stage">
+              <div class="lock-desk frame"><img src="dumpling/m/desk-review.webp" width="2000" height="1250" alt="Dumpling's review screen on a laptop: a queue of bugs on the left, one case open on the right with Dumpling's read and a draft ticket" /></div>
+              <div class="ph lock-ph" data-shot="dumpling/m/light-4-question.webp" data-alt="Dumpling on a phone: what it understood, one question, and the closest match from other testers"></div>
             </div>
-            <div class="stage-bar dp-bar">
-              <label class="scrub"><span>Wording alike</span><input type="range" min="20" max="100" step="1" value="80" data-cos aria-label="How alike the wording is, as embedding cosine" /><output data-cos-out>0.80</output></label>
-              <label class="scrub"><span>Closer read</span><input type="range" min="0" max="100" step="1" value="80" data-p aria-label="The closer read's probability that they are the same" /><output data-p-out>80%</output></label>
-            </div>
-            <div class="stage-bar dp-bar">
-              <div class="dp-pick"><span>Where</span><ul class="tabs tabs--small" data-pick="step">
-                <li><button type="button" aria-pressed="true" data-v="1">Same step</button></li><li><button type="button" aria-pressed="false" data-v="0.6">Next step</button></li><li><button type="button" aria-pressed="false" data-v="0.3">Same script</button></li><li><button type="button" aria-pressed="false" data-v="0">Another script</button></li></ul></div>
-              <div class="dp-pick"><span>The read says</span><ul class="tabs tabs--small" data-pick="verdict">
-                <li><button type="button" aria-pressed="true" data-v="same">Same</button></li><li><button type="button" aria-pressed="false" data-v="related">Related</button></li><li><button type="button" aria-pressed="false" data-v="unsure">Unsure</button></li><li><button type="button" aria-pressed="false" data-v="different">Different</button></li></ul></div>
-              <div class="dp-pick"><span>The tester said</span><ul class="tabs tabs--small" data-pick="tester">
-                <li><button type="button" aria-pressed="true" data-v="">Nothing</button></li><li><button type="button" aria-pressed="false" data-v="same">Same as mine</button></li><li><button type="button" aria-pressed="false" data-v="different">Different</button></li></ul></div>
+            <figcaption><b>Fig. 1</b> The manager’s review screen on a laptop, and a tester’s phone the moment Dumpling asks its one question.</figcaption>
+          </figure>
+
+          <dl class="brief" aria-label="The short version">
+            <div><dt>What it is</dt><dd>Dumpling is a tool for user acceptance testing: the last check before software ships, when real people run through a script and say what broke. Testers say what went wrong in their own words. Dumpling folds the duplicates into one ticket, asks for what’s missing, and leaves every call to a person. It was the sole winner of the Pfizer AI Studio Hackathon in November 2026, for its “UAT, Untangled” challenge.</dd></div>
+            <div><dt>Who it’s for</dt><dd>3 people share a test cycle. Testers, often a client’s own staff, run a script one step at a time. The UAT manager runs the cycle: they decide what becomes a ticket and, at the end, whether to release. Developers get the tickets, in GitHub, Jira, Linear or Azure DevOps. Each role gets its own screens, and on a phone its own tabs.</dd></div>
+            <div><dt>The problem</dt><dd>One bug comes in as 5 reports in 5 different wordings. Some notes just say “weird”. Ideas get buried under the bug reports. Testers never hear what happened to what they said, so next time they write less. And whoever runs the test sorts all of it by hand, across spreadsheets, emails and chat threads.</dd></div>
+            <div><dt>The idea</dt><dd>Dumpling proposes; it never approves. It reads each note as it’s written, says back what it understood, and asks one question if something’s missing. It matches every report against the others, so 5 reports of one bug become 5 witnesses in one case. A person decides every case, one at a time. Dumpling’s confidence comes in words first and a number second, and the two can never disagree.</dd></div>
+            <div><dt>The scope</dt><dd>The whole product: the name, the mark and the dough character; the landing page and pricing; the interface in light and dark; the web app, with its own design for phones rather than the desktop squeezed; and the engine underneath that reads, matches, drafts and asks. Around the core sit a feedback button for any web app, tickets that sync with a team’s tracker, retests by the people who found each bug, and a sign-off page for the release call.</dd></div>
+            <div><dt>The design</dt><dd>Ink first, colour when something happens. Fraunces with its soft axis for the voice, DM Mono for labels, Inter for reading. One chilli red that only ever means “press this next” or “you are here”, and 4 paints that each mean one thing. The painted, picture-book look lives on the landing; the app keeps the restraint. I ruled out <span class="cut">the usual dashboard</span>: nobody wants to leave a note in a spreadsheet.</dd></div>
+            <div><dt>The result</dt><dd>Sole winner of the hackathon, and live with a public demo. In the demo’s test cycle, <span class="n">21</span> notes from <span class="n">6</span> testers become <span class="n">17</span> cases to decide: <span class="n">14</span> bug reports fold into <span class="n">11</span> bugs, and <span class="n">5</span> ideas into <span class="n">4</span> themes. Every one of the 17 still waits for a person. Fig. 2 shows the fold, note by note.</dd></div>
+          </dl>
+
+          <figure class="stage fold" id="fold">
+            <div class="fold-top">
+              <p class="fold-count" aria-live="polite"><b data-fold-n>21</b><span data-fold-what>notes from 6 testers, in the order they arrived</span></p>
+              <p class="fold-sum" data-fold-sum>Nothing sorted yet. Every note is a slip of its own.</p>
             </div>
             <div class="stage-bar">
-              <ul class="readout">
-                <li>alike <b data-r="alike">0.82</b></li>
-                <li>step <b data-r="step">1.0</b></li>
-                <li>first pass <b data-r="pre">0.87</b></li>
-                <li>read <b data-r="p">0.80</b> <span data-r="band">held in 0.60 to 1.00</span></li>
-                <li>score <b data-r="score">0.83</b></li>
+              <ul class="tabs" data-fold-tabs aria-label="Show the notes">
+                <li><button type="button" aria-pressed="true" data-v="in">As they arrive</button></li>
+                <li><button type="button" aria-pressed="false" data-v="fold">Folded into cases</button></li>
               </ul>
             </div>
-            <figcaption><b>Fig. 2</b> Dumpling&rsquo;s matching, on its own thresholds. Change how alike two notes are, where they came from, what the closer read said and what the tester told us, and watch the words, the number and where the report ends up. Drag the read past its band and the number stops at the edge. The notes are examples.</figcaption>
+            <div class="fold-ui" data-fold-ui></div>
+            <figcaption><b>Fig. 2</b> The demo test cycle, note by note. Fold it and 21 notes become 17 cases: Bayo’s, Femi’s and Esme’s reports of a board that never finished drawing become one bug, 2 reports of a share link that asks for a sign-in become another, and 2 requests to export or print a board become one idea. The notes, names and titles are the demo’s own.</figcaption>
           </figure>
 
-          <div class="col col--gap">
-            <p>A group is only as sure as its least sure pair. &ldquo;All of these are one problem&rdquo; never sounds more certain than the weakest link inside it.</p>
+          <div class="g s s--doors">
+            <p class="kick">Where to next</p>
+            <h2>Pick the part you came for</h2>
+            <ul class="doors">
+              <li><a class="door" href="#design"><span class="k">For designers</span><span class="t">Design<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Why it looks like somewhere you’d leave a note, not a dashboard: the landing, the vine, the type, the paint, the mark.</span></a></li>
+              <li><a class="door" href="#mobile"><span class="k">On a phone</span><span class="t">Mobile<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">One step, one screen. Tap through the real thing, as a tester, a manager and a developer.</span></a></li>
+              <li><a class="door" href="#how"><span class="k">How it works</span><span class="t">The engine<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">How a pile of notes becomes one case per problem, how sure Dumpling is, and why a person makes every call.</span></a></li>
+            </ul>
           </div>
         </section>
 
-        <section class="g s" id="calls" aria-labelledby="calls-h">
-          <p class="num">04</p>
-          <h2 id="calls-h">Every call is a person&rsquo;s</h2>
-          <div class="col">
-            <p>Dumpling drafts the ticket: a title, the steps, what was expected, what happened, and a severity. The manager can change all of it. When they change the severity, the control still marks Dumpling&rsquo;s pick and says plainly that they overruled it. Every judgement can be overruled in one click: not the same, ask the tester first, or change what kind of note it is.</p>
-            <p>The rules live on the server, not just in the interface. There&rsquo;s no approve-all button, and the server takes one decision per request, so nothing is approved in a batch and nothing is created without a person. A note too thin to act on isn&rsquo;t rejected. It&rsquo;s marked as needing a little more, and the tester gets a question.</p>
-            <p>Dumpling keeps score of itself, too. Its insights count how often the manager agreed with it, so trust in the tool is earned, not assumed. And once a manager makes a call on a pair, that call outlives any later re-reading of those notes.</p>
-          </div>
-
-          <!-- Fig. 3: the draft ticket's severity control and create button, as on Dumpling's review screen -->
-          <figure class="stage dp" id="ticket">
-            <div class="dp-ui dp-ticket">
-              <p class="dp-tk-top"><span>New ticket</span><span>Drafted by Dumpling</span></p>
-              <p class="dp-tk-title">Pay button does nothing on the first tap</p>
-              <p class="dp-tk-k">Severity</p>
-              <div class="dp-sev" role="radiogroup" aria-label="Severity">
-                <button type="button" role="radio" aria-checked="false" data-sev="blocker">Blocker</button>
-                <button type="button" role="radio" aria-checked="true" data-sev="major" class="is-pick">Major<em>Dumpling</em></button>
-                <button type="button" role="radio" aria-checked="false" data-sev="minor">Minor</button>
-                <button type="button" role="radio" aria-checked="false" data-sev="cosmetic">Cosmetic</button>
-              </div>
-              <p class="dp-tk-say" data-say>Payments can&rsquo;t be completed on the first try.</p>
-              <p class="dp-over" data-over hidden>You overruled Dumpling</p>
-              <button type="button" class="dp-create" data-create>Create ticket</button>
-              <p class="dp-tk-foot" data-foot>All 3 testers are told and credited.</p>
+        <!-- ============================== DESIGN ============================== -->
+        <section data-track="design" data-name="Design">
+          <div class="g s">
+            <p class="kick">Design</p>
+            <h2>Ink first. Colour when something happens.</h2>
+            <p class="lede">Most testing tools look like a spreadsheet with opinions. I wanted Dumpling to feel like somewhere you’d happily leave a note: warm paper, black ink, a serif with soft corners, and colour only where something has happened.</p>
+            <div class="col">
+              <p>Dumpling has 2 very different readers. A tester is often a client’s member of staff, doing a favour on their own phone, who stops writing the moment it feels like admin. A manager spends an afternoon deciding 17 cases in a row and needs to stay sharp for the last one. The design had to be warm enough for the first and quiet enough for the second, from one system.</p>
+              <p>The reference was a picture-book look: gouache plants and flowers in strong colour, on quiet pages set in black ink. The landing page takes the paint. The app takes the restraint, because the app is where people work, and paint behind a bug report is noise.</p>
             </div>
-            <figcaption><b>Fig. 3</b> The draft ticket. Dumpling picked the severity; pick another and it says so. Nothing is created until a person presses the button. The ticket is an example.</figcaption>
-          </figure>
-        </section>
+          </div>
 
-        <section class="g s" id="witnesses" aria-labelledby="witnesses-h">
-          <p class="num">05</p>
-          <h2 id="witnesses-h">Witnesses, not duplicates</h2>
-          <div class="col">
-            <p>The usual way treats 5 reports of one bug as noise: keep one, close four. Dumpling treats them as witnesses. Every report stays in the ticket with that tester&rsquo;s setup and their exact words, because the detail a developer needs could be in any one of them.</p>
-            <p>When the ticket is created, every tester who saw the bug is told and credited: others saw it too, and their detail is in the ticket. Testers see how many people reported something, never anyone else&rsquo;s note. The ticket goes to GitHub or Jira, labelled for UAT and with its severity.</p>
-            <p>The mark says the same thing. It&rsquo;s a dumpling whose pleats all fold into one point: many notes, one problem.</p>
+          <div class="g s">
+            <h2>The landing, one painted frame per step</h2>
+            <div class="col">
+              <p>The landing walks through a test cycle in the order it happens: 01 Test, 02 Integrations, 03 Review, 04 Ship, 05 Retest and 06 Sign-off. Each step has one paint, and its screenshot sits in a frame washed in that paint, with painted leaves in 2 corners and a cluster of flowers where the vine arrives. The wash only shows as an edge. The product is always the biggest thing painted.</p>
+              <p>The headline carries 3 testers inside the sentence: “Get clear feedback from every <span class="n">BA FL EH</span> tester”, set at 84px, with each set of initials in its own colour. I chose initials over illustrated faces, because initials are what the app itself shows: the first thing you read is people, in the form you’ll meet them again inside.</p>
+              <p>The screenshots are real and they can be read. Each one carries numbered spots: hover or press a number and the region it talks about is outlined, and Escape or a press anywhere else closes it. The retest step is a scene you can play: one “Still broken” reopens the ticket and its GitHub issue, and a “Fixed for me” with nobody against it marks it verified. Sign-off is the one moment the type goes to 96px, because it’s the moment the whole cycle exists for.</p>
+            </div>
+            <figure class="land-tabs wide" id="landing">
+              <ul class="tabs" data-land-tabs aria-label="Sections of the landing page">
+                <li><button type="button" aria-pressed="true" data-i="0">Hero</button></li>
+                <li><button type="button" aria-pressed="false" data-i="1">Sorted</button></li>
+                <li><button type="button" aria-pressed="false" data-i="2">01 Test</button></li>
+                <li><button type="button" aria-pressed="false" data-i="3">03 Review</button></li>
+                <li><button type="button" aria-pressed="false" data-i="4">05 Retest</button></li>
+                <li><button type="button" aria-pressed="false" data-i="5">06 Sign-off</button></li>
+              </ul>
+              <div class="frame land-shot"><img data-land-img src="dumpling/m/land-hero.webp" width="2000" height="1250" alt="The top of the landing page: 'Get clear feedback from every tester' in a large serif, with 3 testers' initials inside the headline" /></div>
+              <p class="land-say" data-land-say aria-live="polite">The hero. Testers’ initials sit inside the headline, and the real review queue starts just under the fold, on a soft painted wash.</p>
+              <script type="application/json" data-land-json>[
+                { "img": "land-hero", "alt": "The top of the landing page: 'Get clear feedback from every tester' in a large serif, with 3 testers' initials inside the headline", "say": "The hero. Testers’ initials sit inside the headline, and the real review queue starts just under the fold, on a soft painted wash." },
+                { "img": "land-sorted", "alt": "'UAT feedback, sorted before it reaches you', with 3 columns under celadon, sky and blossom rules", "say": "The promise in 3 columns, each under its paint: testers just write (celadon), duplicates are grouped for you (sky), people make the calls (blossom)." },
+                { "img": "land-test", "alt": "Step 01, Test: the tester's screen in a celadon frame with painted leaves and flowers at its corner", "say": "01 Test, in celadon. The vine comes down the right-hand margin and the flowers at the frame’s corner open as it arrives." },
+                { "img": "land-review", "alt": "Step 03, Review: the review screen in a blossom frame, with the vine crossing to the left margin", "say": "03 Review, in blossom, the paint bugs wear inside the app. The vine has crossed to the left in the white space between steps." },
+                { "img": "land-retests", "alt": "Step 05, Retest: a tester being asked to check a fix, with Fixed for me and Still broken buttons, beside the ticket's status", "say": "05 Retest, drawn in the page rather than screenshotted, so you can press Still broken and watch the ticket and its issue reopen." },
+                { "img": "land-signoff", "alt": "Step 06, Sign-off: 'Know when you're ready to release' at 96px over the sign-off page", "say": "06 Sign-off, the one 96px heading. Dumpling’s reading and the team’s call sit side by side, in different words." }
+              ]</script>
+              <figcaption><b>Fig. 3</b> The live landing page at 1440 points wide, section by section. The vine and flowers are shown fully grown, the way the page draws them for anyone who has asked for reduced motion.</figcaption>
+            </figure>
+          </div>
+
+          <div class="g s">
+            <h2>A vine instead of a scroll line</h2>
+            <div class="col">
+              <p>The first landing had a thin line down the page that filled as you scrolled. It told you how far you’d got, and nothing else. I replaced it with a vine that grows down the margins as you scroll, crosses sides in the white space between steps, and makes each frame’s flowers open when it reaches them.</p>
+              <p>It’s laid out once, from where the flowers sit, as a smooth curve through lanes 46px outside the frames (7px on a phone). The length drawn follows the scroll: the tip sits 62% of the way down the window, so it grows just ahead of what you’re reading and draws back when you scroll up. Across a gap it’s spread over a longer stretch of scroll than the gap is tall, so a crossing grows steadily instead of shooting over the page.</p>
+            </div>
+            <figure class="stage vine-fig" id="vine">
+              <div class="vine-box" data-vine-box tabindex="0" aria-label="A small landing page with the vine. Scroll inside it.">
+                <div class="vine-page" data-vine-page>
+                  <section class="vp-sec vp-first"><p class="vp-label"><i style="background:#E4E9DC"></i>01 Test</p><h3>Testers follow your script</h3><p class="vp-p">Write a test script once. Testers work through it step by step and describe anything that didn’t work in their own words.</p>
+                    <div class="vp-frame" data-t="celadon"><img src="dumpling/m/vine-test.webp" width="720" height="450" loading="lazy" alt="" /><span class="vp-bloom" data-n="2" data-side="r"></span></div></section>
+                  <section class="vp-sec"><p class="vp-label"><i style="background:#FBE3EC"></i>03 Review</p><h3>Review each problem once</h3><p class="vp-p">Reports of the same bug, written differently, are grouped into one problem, with every tester’s words side by side.</p>
+                    <div class="vp-frame" data-t="blossom"><img src="dumpling/m/vine-review-maybe.webp" width="720" height="450" loading="lazy" alt="" /><span class="vp-bloom" data-n="1" data-side="l"></span></div></section>
+                  <section class="vp-sec"><p class="vp-label"><i style="background:#FBEFC9"></i>04 Ship</p><h3>Tickets developers can actually fix</h3><p class="vp-p">A ticket is only created when a person clicks Create ticket.</p>
+                    <div class="vp-frame" data-t="sun"><img src="dumpling/m/vine-ticket.webp" width="720" height="450" loading="lazy" alt="" /><span class="vp-bloom" data-n="3" data-side="r"></span></div></section>
+                  <section class="vp-sec"><p class="vp-label"><i style="background:#FBE3EC"></i>06 Sign-off</p><h3>Know when you’re ready to release</h3><p class="vp-p">Dumpling gives a recommendation, and a named person makes the final call.</p>
+                    <div class="vp-frame" data-t="blossom"><img src="dumpling/m/vine-signoff.webp" width="720" height="450" loading="lazy" alt="" /><span class="vp-bloom" data-n="1" data-side="l"></span></div></section>
+                </div>
+                <svg class="vp-vine" data-vine-svg aria-hidden="true" focusable="false"><g class="vp-lines"></g><g class="vp-leaves"></g></svg>
+              </div>
+              <div class="stage-bar">
+                <label class="scrub"><span>Scroll</span><input type="range" min="0" max="1000" step="1" value="0" data-vine-scrub aria-label="Scroll the small page" /><output data-vine-out>0%</output></label>
+              </div>
+              <div class="stage-bar">
+                <ul class="readout">
+                  <li>drawn <b data-vr="drawn">0</b> of <b data-vr="total">0</b>px</li>
+                  <li>leaves <b data-vr="leaves">0</b></li>
+                  <li>tendrils <b data-vr="curls">0</b></li>
+                  <li>flowers open <b data-vr="open">0</b></li>
+                  <li>pieces redrawn <b data-vr="pieces">0</b></li>
+                </ul>
+              </div>
+              <figcaption><b>Fig. 4</b> The vine, ported from the landing’s own code and run on a small copy of the page. Scroll inside it, or drag the slider. The same seed places the same leaves every time; scroll back past a frame and its flowers fold away.</figcaption>
+            </figure>
+            <div class="col col--gap">
+              <p>A leaf appears every 170 to 260px of vine (150 to 240 on a phone), alternating sides, and unfurls over the next 70px of growth, swinging out from against the stem. A tendril every 520 to 820px uncoils over 90px. Both come from a seeded random, so the same leaves land in the same places on every visit, and both check the words on the page first: a leaf or tendril that would touch text, with 8px around it, isn’t drawn. A flower cluster opens the moment the tip reaches it, and only folds away once the vine has drawn 60px back past it, so a scroll that hovers at the point doesn’t make it flicker.</p>
+              <p>It has to stay cheap, because it runs on every frame of a scroll. The line is cut into pieces of at most 420px, so a frame only redraws the piece the tip is in. Every measurement is taken at layout, never on scroll. The flowers are flat shapes with no filters. Nothing moves on load, and with reduced motion the vine is simply there, fully grown, with every flower open.</p>
+            </div>
+          </div>
+
+          <div class="g s">
+            <h2>Three typefaces, three jobs</h2>
+            <div class="col">
+              <p>Every piece of text in Dumpling is one of three things: something you’d read aloud, a label the machine knows, or words you read at length. Each gets its own face, and none of them ever does another’s job.</p>
+            </div>
+            <figure class="spec">
+              <p class="spec-hero" aria-label="dumpling, set in Fraunces"><svg viewBox="0 0 32 32" aria-hidden="true"><mask id="sp-m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><path fill="#000" d="M15.9 8.3L14.6 8.6L13.4 9L12.2 9.5L11.1 10.1L10 10.8L9.1 11.7L8.2 12.6L7.4 13.7A0.95 0.95 0 0 0 9 14.7L9 14.7L9.6 13.7L10.3 12.7L11 11.9L11.8 11.1L12.7 10.4L13.8 9.8L14.9 9.3L16.1 8.9Z"/><path fill="#000" d="M15.8 8.4L15 9.1L14.2 9.9L13.5 10.8L13 11.7L12.5 12.7L12.1 13.7L11.8 14.8L11.7 16A0.95 0.95 0 0 0 13.5 16L13.5 16L13.6 15L13.7 14.1L13.9 13.1L14.1 12.2L14.5 11.3L15 10.5L15.5 9.6L16.2 8.8Z"/><path fill="#000" d="M15.7 8.6L15.7 9.5L15.7 10.4L15.8 11.4L15.9 12.4L16 13.4L16.2 14.5L16.4 15.6L16.7 16.7A0.95 0.95 0 0 0 18.5 16.1L18.5 16.1L18.1 15.1L17.8 14.1L17.4 13.1L17.1 12.1L16.9 11.2L16.7 10.3L16.5 9.4L16.3 8.6Z"/><path fill="#000" d="M15.9 8.8L16.7 9.5L17.6 10.1L18.4 10.9L19.2 11.7L19.9 12.5L20.6 13.5L21.3 14.5L22 15.5A0.95 0.95 0 0 0 23.6 14.5L23.6 14.5L22.7 13.4L21.9 12.4L21 11.5L20 10.7L19.1 10L18.1 9.4L17.1 8.8L16.1 8.4Z"/></mask><g mask="url(#sp-m)" fill="currentColor"><path d="M16 7.6C24.4 7.6 30 14 30 20.2C30 24.3 27.3 26.8 23.2 26.8H8.8C4.7 26.8 2 24.3 2 20.2C2 14 7.6 7.6 16 7.6Z"/><path d="M13.6 9C13.9 6.4 14.8 4.6 16 4.6C17.2 4.6 18.1 6.4 18.4 9Z"/></g></svg>dumpling</p>
+              <div class="spec-ctl">
+                <div>
+                  <label class="scrub"><span>Weight</span><input type="range" min="300" max="700" step="1" value="540" data-axis="wght" aria-label="Weight" /><output>540</output></label>
+                  <div class="spec-marks"><button type="button" data-axis="wght" data-v="460">Titles</button><button type="button" data-axis="wght" data-v="540">The name</button></div>
+                </div>
+                <div>
+                  <label class="scrub"><span>Soft</span><input type="range" min="0" max="100" step="1" value="100" data-axis="SOFT" aria-label="Softness" /><output>100</output></label>
+                  <div class="spec-marks"><button type="button" data-axis="SOFT" data-v="50">Titles</button><button type="button" data-axis="SOFT" data-v="100">The name</button></div>
+                </div>
+              </div>
+              <figcaption><b>Fig. 5</b> Fraunces has a soft axis that rounds its corners. Titles use 50; the name uses 100, so the word itself looks like dough. Drag either one, or press a mark to go back to Dumpling’s.</figcaption>
+              <div class="spec-row">
+                <div><p class="k">Fraunces, the voice</p><p class="eg eg--serif">Wait for the board to finish drawing.</p><p class="why">Titles, big numbers and the name: the things you’d read aloud. A step written by a person should sound like one.</p></div>
+                <div><p class="k">DM Mono, the labels</p><p class="eg eg--mono"><i></i>Step 3 of 6</p><p class="why">Small capitals for what the machine knows: the step, the count, the group. A page’s own label gets a chilli square. They never carry a sentence.</p></div>
+                <div><p class="k">Inter, everything you read</p><p class="eg eg--sans">Pressed Draw it, the little cursor moved around for ages and nothing came up on the board.</p><p class="why">Notes, answers and buttons. A tester’s own words are set plainly, and at 16px on a phone.</p></div>
+              </div>
+            </figure>
+            <div class="col col--gap">
+              <p>I ruled out one sans for everything. That’s how the first version looked, and it read like every other dashboard: correct, and forgettable. Fig. 9 shows the same screens before and after.</p>
+              <p>Inside the app the type runs on 7 sizes and no others: 12 for labels and meta, 13 for secondary lines, 14 for body, 16 for card titles, 20 for a case’s title, 24 for page titles and 32 for the big numbers. Fraunces is kept for titles and numbers, where its soft corners can be seen, and anything a tester types is set at 16 on a phone.</p>
+            </div>
+          </div>
+
+          <div class="g s">
+            <h2>One system underneath</h2>
+            <div class="col">
+              <p>Warmth is easy to fake with a font. What makes a tool feel calm is that nothing is improvised: every gap, size and corner comes from a short list, so 2 screens built weeks apart still sit together. Dumpling’s list is short enough to fit in one figure.</p>
+            </div>
+            <figure class="sys wide" id="system">
+              <div class="sys-row">
+                <p class="sys-k">Spacing<span>a 4px grid</span></p>
+                <ul class="sys-space" aria-label="Spacing steps">
+                  <li style="--v:4"><i></i>4</li><li style="--v:8"><i></i>8</li><li style="--v:12"><i></i>12</li><li style="--v:16"><i></i>16</li><li style="--v:20"><i></i>20</li><li style="--v:24"><i></i>24</li><li style="--v:32"><i></i>32</li><li style="--v:40"><i></i>40</li><li style="--v:48"><i></i>48</li><li style="--v:64"><i></i>64</li>
+                </ul>
+              </div>
+              <div class="sys-row">
+                <p class="sys-k">Type<span>7 sizes</span></p>
+                <ul class="sys-type" aria-label="Type sizes">
+                  <li><span style="font-size:12px" class="is-mono">Step 3 of 6</span><em>12 labels</em></li>
+                  <li><span style="font-size:13px">Safari 26 · Step 3</span><em>13 secondary</em></li>
+                  <li><span style="font-size:14px">stuck loading</span><em>14 body</em></li>
+                  <li><span style="font-size:16px">Shared board link requires sign-in</span><em>16 card titles</em></li>
+                  <li><span style="font-size:20px" class="is-serif">Board stays stuck loading</span><em>20 case titles</em></li>
+                  <li><span style="font-size:24px" class="is-serif">Can we release?</span><em>24 page titles</em></li>
+                  <li><span style="font-size:32px" class="is-serif">17</span><em>32 figures</em></li>
+                </ul>
+              </div>
+              <div class="sys-row">
+                <p class="sys-k">Corners<span>4 radii</span></p>
+                <ul class="sys-radii" aria-label="Corner radii">
+                  <li style="--r:4px"><i></i>4<em>tiny badges</em></li><li style="--r:6px"><i></i>6<em>chips</em></li><li style="--r:8px"><i></i>8<em>controls</em></li><li style="--r:12px"><i></i>12<em>panels, menus</em></li>
+                </ul>
+              </div>
+              <div class="sys-row">
+                <p class="sys-k">Controls<span>3 heights</span></p>
+                <ul class="sys-ctl" aria-label="Control heights">
+                  <li><b style="height:28px">28</b><em>compact</em></li><li><b style="height:32px">32</b><em>default</em></li><li><b style="height:40px" class="is-on">40</b><em>the least on a touch screen</em></li>
+                </ul>
+              </div>
+              <div class="sys-row">
+                <p class="sys-k">Depth<span>hairlines only</span></p>
+                <div class="sys-depth"><b>A sheet</b><b class="is-bevel">A control</b><p>Depth comes from hairlines and a 1px bevel. No glows, no gradients, no blur, and nothing slides in when a screen loads.</p></div>
+              </div>
+              <figcaption><b>Fig. 6</b> The whole system, drawn at its real sizes. The rules are written at the top of the app’s own stylesheet, so they’re the first thing anyone changing it reads.</figcaption>
+            </figure>
+          </div>
+
+          <div class="g s">
+            <h2>Every colour has a job</h2>
+            <div class="col">
+              <p>There’s one red, and it only ever means “press this next” or “you are here”. The 4 paints each mean one thing, everywhere they appear. Nothing is coloured to decorate, so when colour turns up, it’s telling you something.</p>
+              <p>Each paint comes as a pair: a soft panel and a stronger edge, drawn as a 3px rule or a hairline. The panel holds words; the edge carries the meaning when the panel is too small to see, as in the queue, where a group’s only colour is the rule over it. Text never sits in paint lighter than its contrast allows: the lightest grey in the app is 4.5:1 or better on every surface it’s used on.</p>
+            </div>
+            <ul class="sws" aria-label="Dumpling's colours">
+              <li class="sw"><button type="button" style="--c:#DD3312" aria-label="Copy chilli"></button><b>Chilli</b><code>#DD3312</code><span>The next thing to press, the step you’re on, the mark.</span></li>
+              <li class="sw"><button type="button" style="--c:#121210" aria-label="Copy ink"></button><b>Ink</b><code>#121210</code><span>Words, and “It worked”, the answer most people give.</span></li>
+              <li class="sw"><button type="button" style="--c:#E4E9DC; --e:#BFD0B0" aria-label="Copy celadon"></button><b>Celadon</b><code>#E4E9DC</code><span>What should happen, and what got sent. Settled.</span></li>
+              <li class="sw"><button type="button" style="--c:#DCEAF7; --e:#A9CDF0" aria-label="Copy sky"></button><b>Sky</b><code>#DCEAF7</code><span>Dumpling speaking: what it understood.</span></li>
+              <li class="sw"><button type="button" style="--c:#FBEFC9; --e:#F2C94C" aria-label="Copy sun"></button><b>Sun</b><code>#FBEFC9</code><span>A question for you. Optional, but warm.</span></li>
+              <li class="sw"><button type="button" style="--c:#FBE3EC; --e:#F7B5CD" aria-label="Copy blossom"></button><b>Blossom</b><code>#FBE3EC</code><span>Bugs, in the manager’s queue.</span></li>
+            </ul>
+            <p class="note"><b>Bugs are pink, not red.</b> Red already means the button you press next. A queue of red rows would shout over it. Press a swatch to copy it.</p>
+
+            <figure class="anno">
+              <ol class="anno-side anno-side--l">
+                <li data-pin="18,196"><b>Sky</b><span>What Dumpling understood, in one sentence, before anything else.</span></li>
+                <li data-pin="18,318"><b>Sun</b><span>Its one question. Optional, with answers you can tap instead of type.</span></li>
+              </ol>
+              <div class="ph" data-shot="dumpling/m/light-4-question.webp" data-alt="Dumpling's read and question on a phone"></div>
+              <ol class="anno-side anno-side--r" start="3">
+                <li data-pin="360,496"><b>Chilli, outlined</b><span>The closest match from other testers asks for a tap: same as mine, or different.</span></li>
+                <li data-pin="356,652"><b>Chilli, filled</b><span>Send, full width, docked above the tabs. The only filled red on the screen.</span></li>
+              </ol>
+              <figcaption><b>Fig. 7</b> Dumpling’s question on a phone. Sky is Dumpling talking, sun is Dumpling asking, and chilli is what you press.</figcaption>
+            </figure>
+          </div>
+
+          <div class="g s">
+            <h2>The review screen, piece by piece</h2>
+            <div class="col">
+              <p>The manager’s review screen is where Dumpling earns its keep, so it’s the screen I spent longest on. It has 3 columns that read left to right in the order a decision is made: what’s waiting, what the testers said, and what to do about it. Every number on it has a word beside it, and every judgement Dumpling makes is labelled as Dumpling’s.</p>
+            </div>
+            <figure class="pins wide" id="anatomy">
+              <div class="frame pins-shot">
+                <img src="dumpling/m/desk-review-light.webp" width="2000" height="1250" loading="lazy" alt="The review screen on a laptop: the sidebar by role, the queue grouped into bugs and ideas, a case with 4 testers' reports, and the draft ticket" />
+                <span class="anno-pin" style="left:9.6%;top:30.8%">1</span>
+                <span class="anno-pin" style="left:38.6%;top:17.9%">2</span>
+                <span class="anno-pin" style="left:91.6%;top:14.6%">3</span>
+                <span class="anno-pin" style="left:86.2%;top:22.3%">4</span>
+                <span class="anno-pin" style="left:70%;top:29%">5</span>
+                <span class="anno-pin" style="left:97.6%;top:43%">6</span>
+                <span class="anno-pin" style="left:97.6%;top:60%">7</span>
+                <span class="anno-pin" style="left:38.6%;top:90.2%">8</span>
+              </div>
+              <ol class="pins-list">
+                <li><b>The sidebar, by role</b>Tester, UAT manager, developer, product. Each person sees which part is theirs.</li>
+                <li><b>A painted rule per group</b>Bugs under blossom, ideas under sky. The rule is the group’s only colour.</li>
+                <li><b>The case, in Fraunces</b>The title is Dumpling’s draft. Under it: 4 reports from 4 testers, and on which browsers.</li>
+                <li><b>Dumpling’s read, in one line</b>How sure it is this is one problem, in words, then the meter and the number. Then the evidence, then the severity.</li>
+                <li><b>Every tester’s own words</b>Each report keeps its tester, browser and step. Its match to the case sits on the right, with the reasons behind it.</li>
+                <li><b>The draft ticket</b>Marked “Drafted by Dumpling”. Dumpling’s severity carries a tag, so it stays visible if the manager picks another.</li>
+                <li><b>The only filled red</b>Create ticket, and under it who will be told: 3 of 4, because 1 report came from the app and can’t hear back.</li>
+                <li><b>Ideas wait apart</b>Grouped into themes, never mixed into the bugs, and counted by testers rather than reports.</li>
+              </ol>
+              <figcaption><b>Fig. 8</b> The review screen in the live demo. The 17 on the queue is the 17 cases from Fig. 2; this case is the board that never finished drawing, with a 4th report that came in through the feedback button.</figcaption>
+            </figure>
+          </div>
+
+          <div class="g s" data-lights>
+            <h2>Eight decisions in the interface</h2>
+            <div class="col">
+              <p>Each one is what I chose, what I ruled out, and why. The screens are the real app on a phone, from the demo test cycle. Switch them to dark: every one has its own dark version.</p>
+            </div>
+            <div class="film-bar"><div class="lights" role="group" aria-label="Light or dark"><button type="button" data-t="light" aria-pressed="true">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></div>
+            <div class="decs">
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-7-review.webp" data-dark="dumpling/m/dark-7-review.webp" data-alt="The review queue on a phone, with a blossom rule over the bugs"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">01</p>
+                  <h3>Bugs are pink, not red</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>Blossom for bugs: a 3px pink rule over the group, and nothing else coloured in the row.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>Red for bugs, the colour every tracker uses.</s></dd></div>
+                    <div><dt>Why</dt><dd>Red already means the button you press next. A queue of 11 red rows would shout over the one thing on the screen that should shout. Pink still reads as “trouble” next to sky and sun, without borrowing the action colour.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-maybe.webp" data-dark="dumpling/m/dark-maybe.webp" data-alt="Reports Dumpling isn't sure about, each with its confidence in words, a meter and a number"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">02</p>
+                  <h3>Confidence in words, then a number</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>Every match leads with words: very likely the same, likely the same, related but probably not the same, probably different, or not sure, your call. Then a short meter, then the number.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>A bare percentage, coloured green to red.</s></dd></div>
+                    <div><dt>Why</dt><dd>“67%” asks the manager to know what 67% means. “Not sure, your call” tells them what to do. The number is still there for anyone who wants it, and it can never contradict its words: each verdict holds its number inside a band.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-case.webp" data-dark="dumpling/m/dark-case.webp" data-alt="A case on a phone: Dumpling's read in one line, then the draft ticket and Create ticket"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">03</p>
+                  <h3>Dumpling’s read fits on one line</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>3 chips in a row: how sure it is the reports are one problem, whether there’s enough to act on, and how bad it looks. The reasoning sits behind each chip.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>A paragraph of reasoning at the top of every case.</s></dd></div>
+                    <div><dt>Why</dt><dd>A manager deciding 17 cases needs the verdict at a glance and the argument on request. The reasons for and against are one tap away, marked + and −, with where they came from: how alike the wording is, whether it was the same step.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-overrule.webp" data-dark="dumpling/m/dark-overrule.webp" data-alt="The draft ticket with Major picked, a Dumpling tag still on Blocker, and 'You overruled Dumpling'"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">04</p>
+                  <h3>An overrule stays on the screen</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>When the manager picks another severity, Dumpling’s pick keeps its small “Dumpling” tag, and a line says “You overruled Dumpling”.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>The control simply moving to the new pick.</s></dd></div>
+                    <div><dt>Why</dt><dd>Disagreeing with the tool should feel normal, and be visible. Every overrule is kept, and Insights counts how often the manager agreed with Dumpling, so trust in it is earned in public.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-8-case.webp" data-dark="dumpling/m/dark-8-case.webp" data-alt="Create ticket, full width in chilli, with who will be told underneath"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">05</p>
+                  <h3>The only filled red says who’s told</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>Create ticket is the one solid chilli button on the screen, and the line under it says what pressing it does to people: “4 of 5 are told and credited.”</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>An Approve button, with the consequences in a tooltip.</s></dd></div>
+                    <div><dt>Why</dt><dd>The button that changes things for other people should say so before it’s pressed. Here 1 of the 5 reports came through the app’s feedback button, so the line says that person can’t be contacted here, instead of pretending they’ll hear back.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-ask.webp" data-dark="dumpling/m/dark-ask.webp" data-alt="A thin note marked 'Needs a little more', with a kind question to the tester drafted by Dumpling"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">06</p>
+                  <h3>“Needs a little more”, never “rejected”</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>Evidence in 3 plain levels: enough to act on, useful with one gap, needs a little more. A thin note gets “A kind question for Chen”, drafted by Dumpling and edited freely.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>Invalid, Rejected or Insufficient as a status.</s></dd></div>
+                    <div><dt>Why</dt><dd>Chen wrote one word: “weird”. A tester who is told off writes nothing next time. So the draft says “That isn’t a no: ask one question first”, and whatever the tester answers is read back into it.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-signoff.webp" data-dark="dumpling/m/dark-signoff.webp" data-alt="The sign-off page on a phone: Dumpling's reading of the evidence is Not ready, with its reasons"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">07</p>
+                  <h3>Recommend in one set of words, decide in another</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>Dumpling reads the evidence as Ready, Ready with risks or Not ready. The team decides Go, Go with risks or No-go. The 2 vocabularies never overlap.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>One status, set by the tool and confirmed by a person.</s></dd></div>
+                    <div><dt>Why</dt><dd>If the words were the same, a person agreeing would look like a person rubber-stamping. Different words make the call visibly theirs, saved with their name, the time and the numbers it was made on.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-empty-notes.webp" data-dark="dumpling/m/dark-empty-notes.webp" data-alt="My notes with nothing sent yet: the dough character and a line saying what will appear here"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">08</p>
+                  <h3>An empty screen says what fills it</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>The dough character, a heading with your name in it, one line on what will land here, and a link to the thing that fills it: “Nothing sent yet, Grace.”</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>“No data”, or a blank table with headers.</s></dd></div>
+                    <div><dt>Why</dt><dd>Most people meet each screen empty first. That’s the moment to say how it works: “Tickets appear here when the UAT manager approves one.” The same character falls asleep in the queue once every case is decided.</dd></div>
+                  </dl>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="g s">
+            <h2>Same layout, a new voice</h2>
+            <div class="col">
+              <p>The redesign moved nothing. Every screen kept every column and every control. The type, the colour and the logo changed, and the paint went in at the edges: a 3px rule over each group in the queue, celadon behind what should happen, sky behind Dumpling’s replies. If the structure is right, the voice is what’s left to fix.</p>
+              <p>The before had the same bones in one plain sans and a dull orange. It worked, and nothing about it said who made it or why you’d trust it. After, page titles are Fraunces, each page’s own label is a DM Mono eyebrow with a chilli square, and the orange became the brighter chilli. Pick a screen and drag the handle.</p>
+            </div>
+            <figure class="cmp frame-ed wide" id="before-after">
+              <ul class="tabs tabs--small cmp-tabs" data-cmp-tabs aria-label="Screen">
+                <li><button type="button" aria-pressed="true" data-a="before-review.webp" data-b="after-review.webp" data-w="1440" data-h="900">Review</button></li>
+                <li><button type="button" aria-pressed="false" data-a="before-desk-ticket.webp" data-b="after-desk-ticket.webp" data-w="2000" data-h="1250">Ticket</button></li>
+                <li><button type="button" aria-pressed="false" data-a="before-desk-signoff.webp" data-b="after-desk-signoff.webp" data-w="2000" data-h="1250">Sign-off</button></li>
+                <li><button type="button" aria-pressed="false" data-a="before-desk-insights.webp" data-b="after-desk-insights.webp" data-w="2000" data-h="1250">Insights</button></li>
+              </ul>
+              <div class="cmp-box">
+                <img src="dumpling/m/before-review.webp" width="1440" height="900" loading="lazy" alt="Before: the screen in a plain sans, with an orange accent" />
+                <div class="cmp-b"><img src="dumpling/m/after-review.webp" width="1440" height="900" loading="lazy" alt="After: the same screen with Fraunces titles, the chilli accent and painted rules" /></div>
+                <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare before and after" />
+                <span class="cmp-h" aria-hidden="true"><i></i></span>
+                <span class="cmp-l cmp-l--a" aria-hidden="true">Before</span><span class="cmp-l cmp-l--b" aria-hidden="true">After</span>
+              </div>
+              <figcaption><b>Fig. 9</b> 4 screens, before and after the redesign. Pick one, then drag the handle. The layout never moves; the voice does.</figcaption>
+            </figure>
+          </div>
+
+          <div class="g s">
+            <h2>Many notes, one point</h2>
+            <div class="col">
+              <p>The mark is a xiaolongbao seen from the side, whose 4 pleats all fold into one point: many notes, one problem. It’s the product in one shape. It sits in chilli beside the name and nowhere else, with no tile behind it, so it never turns into an app icon on a page that isn’t one.</p>
+              <p>For empty and quiet moments there’s a character made of the same dough, drawn in outline with a face and pink cheeks. It looks up at you on the welcome screen, and falls asleep when every note has been decided. It never appears on a screen with work on it: the moment there’s a case to decide, it gets out of the way.</p>
+            </div>
+            <div class="marks">
+              <button class="mark-big" type="button" aria-label="Fold 4 notes into the mark">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path fill="currentColor" d="M16 7.6C24.4 7.6 30 14 30 20.2C30 24.3 27.3 26.8 23.2 26.8H8.8C4.7 26.8 2 24.3 2 20.2C2 14 7.6 7.6 16 7.6Z"/>
+                  <path fill="currentColor" d="M13.6 9C13.9 6.4 14.8 4.6 16 4.6C17.2 4.6 18.1 6.4 18.4 9Z"/>
+                  <path class="pleat" d="M16 8.6Q10.8 9.8 8.2 14.2"/><path class="pleat" d="M16 8.6Q12.8 11.6 12.6 16"/><path class="pleat" d="M16 8.6Q16.2 12 17.6 16.4"/><path class="pleat" d="M16 8.6Q19.8 10.6 22.8 15"/>
+                  <circle class="note-dot" cx="16" cy="8.6" r="0"/><circle class="note-dot" cx="16" cy="8.6" r="0"/><circle class="note-dot" cx="16" cy="8.6" r="0"/><circle class="note-dot" cx="16" cy="8.6" r="0"/>
+                </svg>
+              </button>
+              <div>
+                <ul class="buns">
+                  <li><button type="button" class="bun" aria-label="The character, looking up"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bun-dough" d="M13.6 9C13.9 6.4 14.8 4.6 16 4.6C17.2 4.6 18.1 6.4 18.4 9Z"/><path class="bun-dough" d="M16 7.6C24.4 7.6 30 14 30 20.2C30 24.3 27.3 26.8 23.2 26.8H8.8C4.7 26.8 2 24.3 2 20.2C2 14 7.6 7.6 16 7.6Z"/><path d="M16 8.6Q10.8 9.8 8.2 14.2" stroke-width=".75"/><path d="M16 8.6Q12.8 11.6 12.6 16" stroke-width=".75"/><path d="M16 8.6Q16.2 12 17.6 16.4" stroke-width=".75"/><path d="M16 8.6Q19.8 10.6 22.8 15" stroke-width=".75"/><ellipse class="bun-cheek" cx="9.4" cy="22" rx="1.6" ry=".9" stroke="none"/><ellipse class="bun-cheek" cx="22.6" cy="22" rx="1.6" ry=".9" stroke="none"/><g class="e-a"><circle cx="12.2" cy="19.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="19.8" cy="19.6" r="1.05" fill="currentColor" stroke="none"/></g><g class="e-b"><path d="M10.9 20.4Q12.2 18.9 13.5 20.4"/><path d="M18.5 20.4Q19.8 18.9 21.1 20.4"/></g><path d="M15 21.9Q16 22.9 17 21.9"/></svg></button>Welcome</li>
+                  <li><button type="button" class="bun" aria-label="The character, asleep"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bun-dough" d="M13.6 9C13.9 6.4 14.8 4.6 16 4.6C17.2 4.6 18.1 6.4 18.4 9Z"/><path class="bun-dough" d="M16 7.6C24.4 7.6 30 14 30 20.2C30 24.3 27.3 26.8 23.2 26.8H8.8C4.7 26.8 2 24.3 2 20.2C2 14 7.6 7.6 16 7.6Z"/><path d="M16 8.6Q10.8 9.8 8.2 14.2" stroke-width=".75"/><path d="M16 8.6Q12.8 11.6 12.6 16" stroke-width=".75"/><path d="M16 8.6Q16.2 12 17.6 16.4" stroke-width=".75"/><path d="M16 8.6Q19.8 10.6 22.8 15" stroke-width=".75"/><ellipse class="bun-cheek" cx="9.4" cy="22" rx="1.6" ry=".9" stroke="none"/><ellipse class="bun-cheek" cx="22.6" cy="22" rx="1.6" ry=".9" stroke="none"/><g class="e-a"><path d="M10.9 19.4Q12.2 20.8 13.5 19.4"/><path d="M18.5 19.4Q19.8 20.8 21.1 19.4"/><path d="M24.4 4.2H27L24.4 7H27M28.2 1.6H29.8L28.2 3.4H29.8" stroke-width="0.7"/></g><g class="e-b"><circle cx="12.2" cy="19.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="19.8" cy="19.6" r="1.05" fill="currentColor" stroke="none"/><path d="M15 21.9Q16 22.9 17 21.9"/></g></svg></button>All decided</li>
+                </ul>
+                <p class="marks-cap"><b>Fig. 10</b> The mark, and the character in its 2 moods. Press either.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="g s" data-lights>
+            <h2>Lights off</h2>
+            <div class="col">
+              <p>Dark mode isn’t the light one turned inside out. Light is “dough”: warm paper, white sheets, ink. Dark is “soy”: a warm near-black <code>#17130F</code>, lifted sheets and cream text <code>#F4EEE4</code>, never grey. Every paint has a deep version that still reads as itself: sky becomes <code>#1A2330</code>, celadon <code>#20261F</code>, blossom <code>#2B1E24</code>, sun <code>#2A2417</code>, each with its own stronger edge.</p>
+              <p>The chilli lifts to <code>#E4421C</code> so it keeps its contrast on the brown-black. The colours in Insights, where every outcome needs its own hue, were checked as a set against the dark surface, so no 2 of them collapse into one at night. The switch is a sun and moon in the top bar, and the choice is remembered.</p>
+            </div>
+            <div class="film-bar"><div class="lights" role="group" aria-label="Light or dark"><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="true">Dark</button></div></div>
+            <figure class="lights-desk wide"><div class="frame"><img src="dumpling/m/desk-review-dark.webp" data-light="dumpling/m/desk-review-light.webp" data-dark="dumpling/m/desk-review-dark.webp" width="2000" height="1250" loading="lazy" alt="The review screen on a laptop, in the theme picked above" /></div></figure>
+            <div class="film">
+              <figure><div class="ph" data-theme="dark" data-shot="dumpling/m/light-1-step.webp" data-dark="dumpling/m/dark-1-step.webp" data-alt="A step"></div><figcaption><b>A step</b>The answers, under the thumb.</figcaption></figure>
+              <figure><div class="ph" data-theme="dark" data-shot="dumpling/m/light-4-question.webp" data-dark="dumpling/m/dark-4-question.webp" data-alt="Dumpling's question"></div><figcaption><b>The question</b>Sky and sun, in either theme.</figcaption></figure>
+              <figure><div class="ph" data-theme="dark" data-shot="dumpling/m/light-7-review.webp" data-dark="dumpling/m/dark-7-review.webp" data-alt="The review queue"></div><figcaption><b>The queue</b>Blossom rules over each bug.</figcaption></figure>
+            </div>
+            <p class="note note--fig"><b>Fig. 11</b> The same screens in both themes. Switch them above; the laptop and all 3 phones follow.</p>
+          </div>
+
+          <div class="g s">
+            <h2>The small things</h2>
+            <ul class="rows">
+              <li><div><b>Contrast on every surface</b><p>The lightest grey text is 4.5:1 or better on every surface it’s used on, in light and in dark.</p></div></li>
+              <li><div><b>Nothing under 40 on touch</b><p>Controls are 28, 32 or 40px tall on a laptop, and never less than 40 on a touch screen.</p></div></li>
+              <li><div><b>Reduced motion, respected</b><p>The landing’s vine is fully grown with every flower open, the numbered spots and scenes lose their transitions, and nothing in the app slides in on load either way.</p></div></li>
+              <li><div><b>Keys for the queue</b><p>On a laptop, j and k move through the cases, so a manager can work the queue without the mouse.</p></div></li>
+              <li><div><b>Escape closes it</b><p>On the landing, a spot that’s been opened closes with Escape or a press anywhere else.</p></div></li>
+              <li><div><b>Words beside numbers</b><p>Every number in Insights has a line under it saying what it counts: “16 bug notes folded into 11: duplicates became witnesses.” The 16 are Fig. 2’s 14 bug reports, plus 2 that came in through the feedback button.</p></div></li>
+              <li><div><b>Labels never carry a sentence</b><p>DM Mono is kept to small capitals for what the machine knows, like the step, the count and the group. A sentence is always Inter or Fraunces.</p></div></li>
+            </ul>
           </div>
         </section>
 
-        <section class="g s end" id="end" aria-labelledby="end-h">
-          <p class="num">06</p>
-          <h2 id="end-h">Conclusion</h2>
-          <div class="col">
-            <p>A model is good at the sorting nobody wants to do, and bad at being accountable for it. Dumpling splits the work along that line. It reads, matches, drafts and asks. A person decides, and every decision, theirs or Dumpling&rsquo;s, is shown for what it is.</p>
+        <!-- ============================== MOBILE ============================== -->
+        <section data-track="mobile" data-name="Mobile">
+          <div class="g s">
+            <p class="kick">Mobile</p>
+            <h2>One step, one screen</h2>
+            <p class="lede">On a laptop a tester sees the script, the step, the answers and Dumpling all at once. Stacked onto a phone, that same page put the step you were meant to be testing at the very bottom edge of the screen.</p>
+            <div class="col">
+              <p>So the phone isn’t the desktop, smaller. It’s its own design, built round one question: what is the one thing this person does next? On a tester’s phone that’s answering a step. On a manager’s it’s deciding a case. On a developer’s it’s reading a ticket.</p>
+              <p>Testers are the reason it mattered most. A client’s staff testing on their own phones, between other jobs, are the people most likely to give up halfway through a script, and every note they don’t write is a bug nobody hears about. Below 860 points wide, every screen switches to its phone layout: the sidebar becomes tabs along the bottom, panels become sheets, and the controls grow to at least 40 points.</p>
+            </div>
+            <figure class="cmp cmp--phone wide">
+              <div class="cmp-box">
+                <img src="dumpling/m/before-step.webp" width="390" height="844" loading="lazy" alt="Before: the desktop tester page stacked on a phone, with a hint, a list of scripts and a card about the tester above the first step" />
+                <div class="cmp-b"><img src="dumpling/m/light-1-step.webp" width="390" height="844" loading="lazy" alt="After: one step on the screen, with the answers at the bottom" /></div>
+                <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare the phone screen before and after" />
+                <span class="cmp-h" aria-hidden="true"><i></i></span>
+                <span class="cmp-l cmp-l--a" aria-hidden="true">Before</span><span class="cmp-l cmp-l--b" aria-hidden="true">After</span>
+              </div>
+              <figcaption><b>Fig. 12</b> The tester’s screen on a phone. Before: the desktop page, stacked. After: one step.</figcaption>
+            </figure>
           </div>
-          <div class="actions"><a class="button" href="https://tasty-dumpling-kohl.vercel.app/" target="_blank" rel="noopener">Open Dumpling</a></div>
+
+          <div class="g s">
+            <h2>Tap through it</h2>
+            <div class="col">
+              <p>This is the real interface at 390 points wide, as a tester, a manager and a developer. Tap where the blue ring points. Tap anywhere else and everything you can tap lights up, the way a prototype in Figma does. The manager’s path follows one case from the queue to a decision, through an overrule and a “might be the same”, and on to the ideas and the sign-off.</p>
+            </div>
+            <figure class="proto">
+              <ol class="proto-steps" aria-label="Screens"></ol>
+              <div class="ph" data-theme="light"></div>
+              <div class="proto-why" aria-live="polite">
+                <span class="k"></span>
+                <p class="w"></p>
+                <p class="proto-do"></p>
+                <div class="proto-bar">
+                  <div class="lights" role="group" aria-label="Who's using it" data-proto-role><button type="button" data-r="tester" aria-pressed="true">Tester</button><button type="button" data-r="manager" aria-pressed="false">Manager</button><button type="button" data-r="developer" aria-pressed="false">Developer</button></div>
+                  <div class="lights" role="group" aria-label="Light or dark" data-proto-theme><button type="button" data-t="light" aria-pressed="true">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div>
+                  <button type="button" class="link-btn" data-proto-reset>Start again</button>
+                </div>
+              </div>
+              <figcaption><b>Fig. 13</b> Dumpling on a phone, screen by screen, in the demo test cycle. Every screen is the app.</figcaption>
+              <script type="application/json">{
+                "base": "dumpling/m/",
+                "roles": {
+                  "tester": { "start": "1", "steps": [["1", "Run a step"], ["3", "Say what happened"], ["4", "Dumpling asks"], ["5", "Sent"], ["6", "My notes"]] },
+                  "manager": { "start": "7", "steps": [["7", "The queue"], ["c", "A case"], ["o", "Overrule"], ["m", "Might be the same"], ["i", "Ideas"], ["s", "Sign-off"], ["9", "Insights"]] },
+                  "developer": { "start": "t", "steps": [["t", "Tickets"], ["k", "A ticket"]] }
+                },
+                "screens": {
+                  "1": { "img": "1-step", "title": "One step, one screen", "why": "The step’s words sit at the top, where you read. The answers sit at the bottom, where your thumb already is. “It worked” is the answer most people give, so it’s the biggest.", "do": "Tap <b>It didn’t work</b>.", "alt": "A step, with the answers at the bottom", "hot": [{ "r": [16, 540, 175, 55], "to": "3", "as": "fade", "tip": "It didn’t work" }, { "r": [16, 68, 358, 67], "to": "2", "as": "sheet", "tip": "Change script" }] },
+                  "2": { "img": "2-sheet", "step": "1", "title": "Scripts in a sheet", "why": "Switching scripts is rare, so it’s a sheet over the step, not a page, and your place stays underneath. It also says what’s attached to every note for you, so nobody types their browser.", "do": "Tap the script to go back.", "alt": "The scripts sheet", "hot": [{ "r": [8, 606, 374, 57], "to": "1", "as": "fade", "tip": "Draw your first board" }, { "r": [0, 0, 390, 549], "to": "1", "as": "fade", "tip": "Close" }] },
+                  "3": { "img": "3-picked", "title": "A pick folds the rest away", "why": "Once you’ve picked, the other answers fold into a Change link and the note box takes their place. The keyboard is about to take half the screen, so what’s left is the one thing you’re doing.", "do": "Dumpling reads the note 850 milliseconds after you stop typing. Tap the note.", "alt": "It didn't work, picked, with the tester's note", "hot": [{ "r": [16, 558, 358, 128], "to": "4", "as": "up", "tip": "Keep going" }] },
+                  "4": { "img": "4-question", "step": "4", "title": "Dumpling asks before you send", "why": "What it understood, on sky. One optional question, on sun. If others saw the same thing, it shows the closest match and you can say “same as mine”. A question is cheapest now, while you’re still on the step.", "do": "Tap <b>Send to the team</b>.", "alt": "Dumpling's read, its question and a matching report", "hot": [{ "r": [16, 630, 358, 44], "to": "5", "as": "fade", "tip": "Send to the team" }] },
+                  "5": { "img": "5-sent", "title": "You hear back at once", "why": "The thanks quotes your own words, tells you you’re not the only one, and promises that a person reads every note. Then it offers the next step.", "do": "Tap <b>Track it in My notes</b>.", "alt": "Sent, with a thank you", "hot": [{ "r": [187, 642, 146, 40], "to": "6", "as": "push", "tip": "Track it in My notes" }, { "r": [133, 786, 125, 52], "to": "6", "as": "fade", "tip": "My notes" }] },
+                  "6": { "img": "6-notes", "title": "Every note, tracked", "why": "My notes shows where each of your notes went, including the ones that didn’t become a ticket. Hearing back is what makes a tester bother next time.", "do": "Tap <b>Run tests</b> to start again.", "alt": "My notes", "hot": [{ "r": [8, 786, 125, 52], "to": "1", "as": "fade", "tip": "Run tests" }] },
+                  "7": { "img": "7-review", "title": "A queue to decide", "why": "Grouped into bugs, already known, ideas, questions and praise, each under its own paint. The tabs hold the 4 places a manager actually uses.", "do": "Tap the first bug.", "alt": "The manager's queue", "hot": [{ "r": [8, 152, 374, 72], "to": "c", "as": "push", "tip": "Open the first bug" }] },
+                  "c": { "img": "case", "title": "The decision first", "why": "A case opens on Dumpling’s read in one line, then the draft ticket with Dumpling’s severity tagged, then Create ticket, in reach of a thumb. The testers’ reports come after, for when you want the evidence.", "do": "Dumpling says Blocker. Tap <b>Major</b> to disagree.", "alt": "A case: Dumpling's read, the draft ticket and Create ticket", "hot": [{ "r": [115, 454, 79, 40], "to": "o", "as": "fade", "tip": "Major" }, { "r": [8, 786, 75, 52], "to": "7", "as": "back", "tip": "Review" }] },
+                  "o": { "img": "overrule", "title": "Overruled, and it says so", "why": "Major is yours now. Dumpling’s pick keeps its tag and a line says you overruled it. Insights will count it. Underneath are the reports, each with its own match to the case.", "do": "Tap the reports to scroll down.", "alt": "Major picked, with 'You overruled Dumpling'", "hot": [{ "r": [16, 400, 358, 370], "to": "m", "as": "up", "tip": "The reports" }, { "r": [34, 193, 79, 40], "to": "c", "as": "fade", "tip": "Blocker" }] },
+                  "m": { "img": "maybe", "title": "Might be the same: you decide", "why": "Reports Dumpling wasn’t sure enough to fold sit apart, with the words first: “Not sure, your call”. Open one and the reasons for and against are there, with 2 ways out: add it, or ask the tester first.", "do": "Tap <b>Ideas</b>.", "alt": "Might be the same problem: you decide", "hot": [{ "r": [83, 786, 75, 52], "to": "i", "as": "fade", "tip": "Ideas" }] },
+                  "i": { "img": "ideas", "title": "Ideas, kept apart", "why": "Ideas never sit in the bug queue. They’re gathered into themes, counted by testers, and each tester is told where their idea went.", "do": "Tap <b>Sign-off</b>.", "alt": "The ideas backlog", "hot": [{ "r": [232, 786, 75, 52], "to": "s", "as": "fade", "tip": "Sign-off" }] },
+                  "s": { "img": "signoff", "title": "Can we release?", "why": "Dumpling reads the evidence with plain rules and says Not ready, with every reason in order. The call itself sits further down, in different words, and it’s a person’s.", "do": "Tap <b>Insights</b>.", "alt": "Sign-off: Dumpling's reading is Not ready", "hot": [{ "r": [158, 786, 75, 52], "to": "9", "as": "fade", "tip": "Insights" }] },
+                  "9": { "img": "9-insights", "title": "Numbers that say what they count", "why": "Every number has a line of words under it, so nobody has to guess what 11 means. Two of them are about trust: how many testers heard back from a person, and how often the manager agreed with Dumpling.", "do": "Tap <b>Review</b> to go back.", "alt": "Insights", "hot": [{ "r": [8, 786, 75, 52], "to": "7", "as": "fade", "tip": "Review" }] },
+                  "t": { "img": "tickets", "title": "Only what a person approved", "why": "A developer’s tabs are Tickets and Sign-off. Every ticket here was approved by a person, with every tester who saw it, and it can sync both ways with the team’s tracker.", "do": "Tap <b>CH-101</b>.", "alt": "The tickets list with CH-101", "hot": [{ "r": [16, 228, 358, 44], "to": "k", "as": "push", "tip": "CH-101" }] },
+                  "k": { "img": "ticket", "title": "A ticket you can start from", "why": "Steps to reproduce from the script, what should have happened on celadon, what did happen in the testers’ words, and Copy as Markdown for any tracker.", "do": "Tap <b>Tickets</b> to go back.", "alt": "Ticket CH-101", "hot": [{ "r": [8, 786, 125, 52], "to": "t", "as": "back", "tip": "Tickets" }] }
+                }
+              }</script>
+            </figure>
+          </div>
+
+          <div class="g s">
+            <h2>A read, 850 milliseconds after you stop</h2>
+            <div class="col">
+              <p>Dumpling reads a note while the tester is still on the step. Once they’ve written at least 2 words and stopped typing for 850 milliseconds, it says back what it understood, judges how much there is to act on, asks one question if something’s missing, and looks for anyone else who saw the same. If they type again before the reply lands, that reply is dropped, so the screen never shows a read of words that have since changed.</p>
+              <p>In the live app a model does the reading. When there isn’t one, or a workspace has used its allowance, Dumpling falls back to plain rules, so a tester always gets a read. The figure below runs those rules, ported as they are. Under 6 words is thin and gets the question; under 15 is useful with one gap; anything longer is enough to act on. The closest matches use the rules’ own wording overlap, plus 0.3 for the same step, and need 0.45 to be shown.</p>
+            </div>
+            <figure class="stage dp" id="read">
+              <div class="dp-ui dp-phone">
+                <p class="dp-eyebrow"><i></i>Step 3 of 6</p>
+                <p class="dp-step">Wait for the board to finish drawing.</p>
+                <div class="dp-picks" role="radiogroup" aria-label="What happened">
+                  <button type="button" role="radio" aria-checked="true" data-verdict="failed">It didn’t work</button>
+                  <button type="button" role="radio" aria-checked="false" data-verdict="off">Something felt off</button>
+                  <button type="button" role="radio" aria-checked="false" data-verdict="idea">I have an idea</button>
+                </div>
+                <label class="dp-say"><span data-prompt>What happened instead? Your own words are perfect.</span><textarea data-note rows="3" spellcheck="false">stuck loading</textarea></label>
+                <p class="dp-wait"><span class="dp-timer" aria-hidden="true"><i data-timer></i></span><span data-wait>Reading…</span></p>
+                <div class="dp-coach" data-coach>
+                  <div class="dp-heard" data-heard></div>
+                  <div class="dp-ask" data-ask hidden></div>
+                  <div class="dp-sim" data-sim hidden></div>
+                </div>
+              </div>
+              <div class="stage-bar">
+                <span class="dp-try">Try</span>
+                <ul class="tabs tabs--small" data-try>
+                  <li><button type="button" data-v="stuck loading">A thin note</button></li>
+                  <li><button type="button" data-v="Pressed Draw it and the cursor kept circling, the board never finished and no sections appeared.">A clear note</button></li>
+                  <li><button type="button" data-v="Could you add a way to print the board for my class?">An idea</button></li>
+                </ul>
+              </div>
+              <div class="stage-bar">
+                <ul class="readout">
+                  <li>words <b data-r="words">2</b></li>
+                  <li>kind <b data-r="kind">unclear</b></li>
+                  <li>evidence <b data-r="ev">thin</b></li>
+                  <li>closest match <b data-r="match">none</b></li>
+                  <li>read after <b data-r="ms">850</b> ms</li>
+                </ul>
+              </div>
+              <figcaption><b>Fig. 14</b> Dumpling’s plain-rules read on the tester’s step, ported with its thresholds and run against the demo’s real notes. Type in the box, or try an example. It waits 850 milliseconds after your last key, as the app does.</figcaption>
+            </figure>
+          </div>
+
+          <div class="g s" data-lights>
+            <h2>Ten decisions on a phone</h2>
+            <div class="col">
+              <p>Each one is what I chose, what I ruled out, and why. The first 6 are the tester’s path through a step; the last 4 are what happens around it.</p>
+            </div>
+            <div class="film-bar"><div class="lights" role="group" aria-label="Light or dark"><button type="button" data-t="light" aria-pressed="true">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></div>
+            <div class="decs">
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-reach data-shot="dumpling/m/light-1-step.webp" data-dark="dumpling/m/dark-1-step.webp" data-alt="A step with the answers at the bottom"></div>
+                  <p class="dec-tool"><button type="button" class="link-btn" data-reach-toggle data-on="Show where a thumb reaches" data-off="Hide the thumb map" aria-pressed="false">Show where a thumb reaches</button></p></div>
+                <div class="dec-text">
+                  <p class="dec-n">01</p>
+                  <h3>Read at the top, tap at the bottom</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>The 5 answers docked at the bottom, above the tabs, with “It worked” full width and in ink.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>The answers under the step’s text, where the desktop puts them.</s></dd></div>
+                    <div><dt>Why</dt><dd>Most steps work, so the commonest answer should be the easiest tap. The words you read stay up top; everything you press sits where one thumb already reaches.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-3-picked.webp" data-dark="dumpling/m/dark-3-picked.webp" data-alt="An answer picked, with the note box"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">02</p>
+                  <h3>A pick folds the rest away</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>Picking an answer folds the other 4 into a Change link, and the note box takes their place.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>All 5 answers staying on screen while you type.</s></dd></div>
+                    <div><dt>Why</dt><dd>The keyboard takes half the screen. What’s left should be the one thing you’re doing.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-4-question.webp" data-dark="dumpling/m/dark-4-question.webp" data-alt="Dumpling's question above Send"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">03</p>
+                  <h3>The question comes before Send</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>Dumpling’s read and its one question sit above Send, and Send docks above the tabs.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>Asking afterwards, in a follow-up the tester may never open.</s></dd></div>
+                    <div><dt>Why</dt><dd>A tester answers while they still remember the step. Afterwards, they’ve moved on.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-7-review.webp" data-dark="dumpling/m/dark-7-review.webp" data-alt="The manager's queue with tabs along the bottom"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">04</p>
+                  <h3>Tabs by role</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>A tab bar along the bottom, different for each role. A tester gets Run tests and My notes. A manager gets Review, Ideas, Insights and Sign-off.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>The desktop sidebar, behind a menu button.</s></dd></div>
+                    <div><dt>Why</dt><dd>Each person uses 2 to 4 places. A menu hides all of them behind a tap.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-8-case.webp" data-dark="dumpling/m/dark-8-case.webp" data-alt="A case with the draft ticket first"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">05</p>
+                  <h3>A case opens on its decision</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>Dumpling’s read, the draft ticket and Create ticket first; the testers’ reports underneath.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>Reports first, with the decision at the end of a long scroll.</s></dd></div>
+                    <div><dt>Why</dt><dd>A manager opens a case to decide it. The evidence is one scroll away when they want it.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-2-sheet.webp" data-dark="dumpling/m/dark-2-sheet.webp" data-alt="The scripts sheet over the step"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">06</p>
+                  <h3>Scripts in a sheet</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>Changing script opens a sheet over the step, with how far you are in each one.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>A separate page of scripts.</s></dd></div>
+                    <div><dt>Why</dt><dd>You switch rarely and want to come straight back. A sheet keeps your place underneath.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-general.webp" data-dark="dumpling/m/dark-general.webp" data-alt="A note about no step: Problem, Idea or Praise, with what's attached for you"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">07</p>
+                  <h3>Room for a note about no step</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>“Something else to tell us?” on the test page opens a note about no step, as a Problem, an Idea or Praise, with the same attachments and the same read.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>Every note forced onto the nearest step.</s></dd></div>
+                    <div><dt>Why</dt><dd>Some of the best notes aren’t about a step. In the demo, “Dark mode please, I study at night” and a request to print boards for a class came in without a step. Pinning them to a step would have told the matching something false.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-notes-q.webp" data-dark="dumpling/m/dark-notes-q.webp" data-alt="My notes with a question for you pinned to the top, on sun"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">08</p>
+                  <h3>A question waits where you already look</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>When the manager asks something, the note rises to the top of My notes on sun, marked “Question for you”, and the My notes tab carries a count until it’s answered.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>An email that sends the tester somewhere else to reply.</s></dd></div>
+                    <div><dt>Why</dt><dd>The tester comes back to My notes to see what happened to their notes anyway. Putting the question there means it’s answered in the same place, by the same person, with the note it’s about right beside it.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-question.webp" data-dark="dumpling/m/dark-question.webp" data-alt="A note's tracker: sent, understood, reviewed, outcome, with the manager's question and answers to tap"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">09</p>
+                  <h3>Answers you can tap</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>The question comes with answers drafted from what’s missing, plus “Something else” to type. Above it, the note’s tracker: sent, understood, reviewed, outcome.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>A reply box and nothing else.</s></dd></div>
+                    <div><dt>Why</dt><dd>On a phone, a tap is an answer and a paragraph is a chore. Chen’s “weird” becomes “a course plan appeared, but looked wrong” in one tap, and the answer is read back into the note, which is matched again.</dd></div>
+                  </dl>
+                </div>
+              </article>
+              <article class="dec">
+                <div class="dec-shot"><div class="ph" data-shot="dumpling/m/light-empty-board.webp" data-dark="dumpling/m/dark-empty-board.webp" data-alt="The board view on a phone: The board needs a bigger screen, with a link to the queue"></div></div>
+                <div class="dec-text">
+                  <p class="dec-n">10</p>
+                  <h3>The board stays on bigger screens</h3>
+                  <dl>
+                    <div><dt>Chose</dt><dd>On a laptop, a manager can sort notes on a board: every case a frame, every note a sticky, and a drag is a decision. On a phone it says “The board needs a bigger screen” and points to the queue, which has every case.</dd></div>
+                    <div><dt>Ruled out</dt><dd class="cut"><s>The board shrunk to fit, with drag and drop under a thumb.</s></dd></div>
+                    <div><dt>Why</dt><dd>Each drop joins or splits a case, and a thumb drags imprecisely. On a phone that’s how 2 problems end up in one ticket by accident. The queue does the same job with buttons.</dd></div>
+                  </dl>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="g s">
+            <h2>The small things</h2>
+            <ul class="rows">
+              <li><div><b>Notes survive</b><p>What you type is saved for each script and step as you go, so a reload or a lost signal doesn’t cost you the note. Come back later and the page opens on the step with your latest half-written note.</p></div></li>
+              <li><div><b>Photos fit</b><p>Up to 3 screenshots a note. Each is turned into a JPEG on the phone, at most 1600px wide and 1MB: quality starts at 0.85 and drops in steps of 0.1 to 0.65, then the picture shrinks to 75%, for up to 6 tries.</p></div></li>
+              <li><div><b>No zoom when you type</b><p>Text boxes use 16px type on phones, so iOS doesn’t zoom the page the moment you tap one. The note box is at least 128 points tall, and its Send bar sticks to the bottom.</p></div></li>
+              <li><div><b>Thumb-sized</b><p>Tabs are 52 points tall with a 44 by 28 icon, answers at least 60, and every other touch control at least 40.</p></div></li>
+              <li><div><b>Round the home bar</b><p>The page runs edge to edge. The answer dock sits 65 points above the bottom plus the safe area, and content is padded 96 points plus the safe area, so nothing hides behind the tabs or the home bar.</p></div></li>
+              <li><div><b>Your setup, attached</b><p>Browser, system, device and step go with every note, so nobody types “Safari on an iPad” again.</p></div></li>
+              <li><div><b>The next step comes to you</b><p>After you answer a step, focus moves to the next one. A plain “It worked” is saved without a note, so passing a step costs one tap.</p></div></li>
+              <li><div><b>Only the latest read</b><p>Every read carries a number. If a newer one has started, the older reply is thrown away when it lands, so a slow answer can’t overwrite a newer one.</p></div></li>
+            </ul>
+            <div class="qr-row">
+              <div class="qr">
+                <svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="A code that opens Dumpling on your phone"><path stroke="currentColor" d="M0 0.5h7m2 0h1m4 0h1m1 0h4m2 0h7M0 1.5h1m5 0h1m2 0h4m2 0h2m3 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m3 0h2m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m4 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h5m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m2 0h2m2 0h1m1 0h2m3 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h3m3 0h1m2 0h2M0 8.5h1m1 0h5m2 0h1m1 0h3m3 0h1m1 0h1m2 0h5M2 9.5h4m5 0h3m3 0h4m1 0h3m3 0h1M2 10.5h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m2 0h3m1 0h1M0 11.5h2m2 0h1m3 0h1m1 0h3m1 0h3m6 0h3m1 0h1M0 12.5h1m3 0h1m1 0h2m1 0h2m6 0h1m1 0h1m1 0h1m1 0h1m1 0h2M0 13.5h4m1 0h1m1 0h2m2 0h3m2 0h9m3 0h1M0 14.5h2m4 0h4m1 0h1m1 0h4m1 0h1m3 0h2m1 0h2M0 15.5h2m1 0h1m1 0h1m2 0h1m4 0h1m1 0h2m1 0h1m1 0h1m3 0h1m2 0h1M1 16.5h2m2 0h2m4 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h2M0 17.5h3m2 0h1m2 0h1m2 0h2m3 0h9m1 0h1m1 0h1M0 18.5h1m1 0h1m1 0h1m1 0h2m1 0h3m3 0h2m6 0h2m1 0h1M0 19.5h1m2 0h1m1 0h1m2 0h1m5 0h1m3 0h1m2 0h1m2 0h1m2 0h1M0 20.5h1m2 0h1m2 0h5m4 0h1m1 0h2m1 0h5m1 0h3M8 21.5h2m2 0h3m1 0h5m3 0h5M0 22.5h7m4 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3M0 23.5h1m5 0h1m1 0h3m1 0h2m4 0h3m3 0h1m3 0h1M0 24.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h4m2 0h5m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h1m2 0h1m5 0h4M0 26.5h1m1 0h3m1 0h1m1 0h4m1 0h5m1 0h2m1 0h6M0 27.5h1m5 0h1m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h1M0 28.5h7m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m3 0h4"/></svg>
+                <p><b>Try it on your phone</b>Point your camera here, then press Try the live demo.</p>
+              </div>
+              <p class="touch-only center"><a class="button" href="https://tasty-dumpling-kohl.vercel.app/" target="_blank" rel="noopener">Open Dumpling</a></p>
+            </div>
+          </div>
         </section>
+
+        <!-- ============================== HOW IT WORKS ============================== -->
+        <section data-track="how" data-name="How it works">
+          <section class="g s" id="problem" aria-labelledby="problem-h">
+            <p class="num">01</p>
+            <h2 id="problem-h">One bug, five reports</h2>
+            <div class="col">
+              <p>User acceptance testing is the last check before something ships. Real people run through a script and say what broke. What they write is honest and messy. Five testers hit the same bug and describe it five ways. One writes three careful sentences; another writes “doesn’t work”. Someone has a good idea halfway through, and it sinks under the bug reports.</p>
+              <p>Four people pay for it. The tester never hears back, so next time they write less. The manager running the test merges and chases by hand. The developer gets notes too thin to start from. And product never sees the ideas.</p>
+              <p>The demo cycle shows it in miniature. Bayo wrote 3 careful sentences about a board that never finished drawing. Femi wrote 2 words: “stuck loading”. Esme pasted the console error. All 3 are one bug. Chen, at the step before, wrote “nothing happened when i clicked draw it”, which might be the same bug or a different one. So Dumpling had 2 jobs that pull against each other: do the sorting a manager dreads, without ever taking a decision away from them.</p>
+            </div>
+          </section>
+
+          <section class="g s" id="people" aria-labelledby="people-h">
+            <p class="num">02</p>
+            <h2 id="people-h">Three people, three screens</h2>
+            <div class="col">
+              <p>A tester runs the script one step at a time and picks one of 5 answers: it worked, it didn’t work, something felt off, I have an idea, or I liked something. Then they write in their own words. Their browser, system, device and step are attached for them.</p>
+              <p>About 850 milliseconds after they stop typing, Dumpling says back what it understood and asks one question, which they can skip with one tap. If someone has already reported something like it, the tester sees that too, with 2 buttons: same as mine, or different. The last thing they read before they move on is that a person reads every note. Later, a tracker shows their note go from sent, to understood, to reviewed, to an outcome.</p>
+              <p>The manager gets a queue to decide, grouped into bugs, already known, ideas, questions and praise, and notes waiting on testers. They work it one case at a time, with j and k on the keyboard. Each case opens with Dumpling’s read in a single line: how sure it is these reports are one problem, whether there’s enough to act on, and how bad it looks.</p>
+              <p>The developer only ever sees what a person approved: a ticket with steps to reproduce from the script, what should have happened, what did, and every tester’s words and setup. When they mark it fixed, the testers who found it are asked to check again. One “Still broken” reopens it, here and in the tracker, with that tester’s note attached; a “Fixed for me” with nobody against it marks it verified.</p>
+            </div>
+            <div class="pair">
+              <figure><div class="frame"><img src="dumpling/m/desk-test.webp" width="2000" height="1250" loading="lazy" alt="The tester's screen on a laptop: the script on the left, the step and its answers in the middle" /></div><figcaption>The tester’s screen.</figcaption></figure>
+              <figure><div class="frame"><img src="dumpling/m/desk-insights-dark.webp" width="2000" height="1250" loading="lazy" alt="Insights in dark mode: notes, distinct problems, tickets and testers heard back from" /></div><figcaption>The manager’s insights, in the dark.</figcaption></figure>
+            </div>
+          </section>
+
+          <section class="g s" id="pipeline" aria-labelledby="pipeline-h">
+            <p class="num">03</p>
+            <h2 id="pipeline-h">From a note to a decision</h2>
+            <div class="col">
+              <p>Every note takes the same 6 steps, whether it comes from a tester on a script, the feedback button inside someone’s app, or a connected tool. Dumpling does the middle 4. The last one is always a person’s, and nothing in the engine can take it: the code that reads, matches and groups never creates a ticket, closes a note or tells a tester anything beyond a thank you.</p>
+            </div>
+            <figure class="pipe wide" id="pipe">
+              <div class="pipe-lanes" aria-hidden="true"><span class="pipe-lane pipe-lane--d">Dumpling proposes</span><span class="pipe-lane pipe-lane--p">A person decides</span></div>
+              <ol class="pipe-steps">
+                <li><b><i>1</i>Note in</b><p>A tester picks an answer and writes in their own words. Setup and step come attached.</p><code>script · feedback button · tools</code></li>
+                <li class="is-d"><b><i>2</i>Understood</b><p>What kind of note it is, what happened, what’s missing, how bad it looks, and how much there is to act on.</p><code>bug · idea · question · praise · unclear</code></li>
+                <li class="is-d"><b><i>3</i>Matched</b><p>Compared with earlier notes of its family. Wording and step make a first pass; the closest 4 get a closer read.</p><code>compared from 0.3 · ideas 0.15</code></li>
+                <li class="is-d"><b><i>4</i>Grouped</b><p>It joins its strongest match if that match is sure enough. Otherwise it starts a case of its own.</p><code>bugs fold at 0.68 · ideas 0.45</code></li>
+                <li class="is-d"><b><i>5</i>Asked</b><p>If something’s missing, one question. The answer is read back into the note, and the note is matched again.</p><code>thin · some · strong</code></li>
+                <li class="is-p"><b><i>6</i>Decided</b><p>One action on one case: create a ticket, add a witness, split, join, file an idea, change its kind, ask, answer, thank or close.</p><code>1 decision per request</code></li>
+              </ol>
+              <figcaption><b>Fig. 15</b> The path every note takes. Steps 2 to 5 are proposals, shown with their reasons. Step 6 is the only one that changes anything for anyone, and only a person can take it.</figcaption>
+            </figure>
+          </section>
+
+          <section class="g s" id="sure" aria-labelledby="sure-h">
+            <p class="num">04</p>
+            <h2 id="sure-h">How sure, in words</h2>
+            <div class="col">
+              <p>A percentage on its own asks for trust it hasn’t earned. So Dumpling leads with words: very likely the same, likely the same, related but probably not the same, probably different, or not sure, your call. The number comes second, and it’s held inside the band its words name. A “probably different” can never carry 90%.</p>
+              <p>Under the words, the score is plain arithmetic. How alike the wording is counts for 70% of a first pass, and where in the script the 2 notes came from counts for 30%: the same step scores 1, the next step 0.6, the same script 0.3. Pairs under 0.3 are never compared at all, and only the closest 4 go further. Those get a closer read, and the score blends the first pass (40%) with that read (60%). A tester’s own “same as mine” lifts it to at least 90%; their “different” caps it at 40%.</p>
+              <p>A bug only folds into a case when the read says “same” and the score is 0.68 or more. Between 0.45 and 0.68 it waits beside the case as “might be the same: you decide”. Ideas gather into themes at 0.45, because 2 people asking for export and print want one feature, even if they’d never describe one bug the same way.</p>
+            </div>
+
+            <figure class="stage dp" id="match">
+              <div class="stage-bar dp-real">
+                <span class="dp-try">Real pairs</span>
+                <ul class="tabs tabs--small" data-pairs>
+                  <li><button type="button" aria-pressed="true" data-pair="0">Bayo and Femi</button></li>
+                  <li><button type="button" aria-pressed="false" data-pair="1">Femi and Femi</button></li>
+                  <li><button type="button" aria-pressed="false" data-pair="2">Chen and Femi</button></li>
+                  <li><button type="button" aria-pressed="false" data-pair="3">Bayo and Ada</button></li>
+                  <li><button type="button" aria-pressed="false" data-pair="4">Ada and Chen, ideas</button></li>
+                </ul>
+              </div>
+              <div class="dp-ui">
+                <div class="dp-pair">
+                  <div class="dp-note"><p class="dp-who"><i data-av-a>BA</i><span class="dp-name" data-name-a>Bayo Adeyemi</span><span data-where-a>Safari 26 · Step 3</span></p><p data-text-a></p></div>
+                  <div class="dp-note"><p class="dp-who"><i data-av-b>FL</i><span class="dp-name" data-name-b>Femi Lawal</span><span data-where-b>Safari 26 · Step 3</span></p><p data-text-b></p></div>
+                </div>
+                <div class="dp-read">
+                  <span class="dp-label" data-label>Likely the same</span>
+                  <span class="dp-meter" aria-hidden="true"><i data-meter></i></span>
+                  <b class="dp-pct" data-pct>74%</b>
+                </div>
+                <p class="dp-fate" data-fate>Folds into the bug</p>
+              </div>
+              <div class="stage-bar dp-bar">
+                <label class="scrub"><span>Wording alike</span><input type="range" min="0" max="100" step="1" value="86" data-alike aria-label="How alike the wording is, from 0 to 1" /><output data-alike-out>0.86</output></label>
+                <label class="scrub"><span>Closer read</span><input type="range" min="0" max="100" step="1" value="88" data-p aria-label="The closer read's chance that they are the same" /><output data-p-out>88%</output></label>
+              </div>
+              <div class="stage-bar dp-bar">
+                <div class="dp-pick"><span>Kind</span><ul class="tabs tabs--small" data-pick="fam">
+                  <li><button type="button" aria-pressed="true" data-v="bug">Bugs</button></li><li><button type="button" aria-pressed="false" data-v="idea">Ideas</button></li></ul></div>
+                <div class="dp-pick"><span>Where</span><ul class="tabs tabs--small" data-pick="step">
+                  <li><button type="button" aria-pressed="true" data-v="1">Same step</button></li><li><button type="button" aria-pressed="false" data-v="0.6">Next step</button></li><li><button type="button" aria-pressed="false" data-v="0.3">Same script</button></li><li><button type="button" aria-pressed="false" data-v="0">Another script</button></li><li><button type="button" aria-pressed="false" data-v="loose">No step</button></li></ul></div>
+              </div>
+              <div class="stage-bar dp-bar">
+                <div class="dp-pick"><span>The read says</span><ul class="tabs tabs--small" data-pick="verdict">
+                  <li><button type="button" aria-pressed="true" data-v="same">Same</button></li><li><button type="button" aria-pressed="false" data-v="related">Related</button></li><li><button type="button" aria-pressed="false" data-v="unsure">Unsure</button></li><li><button type="button" aria-pressed="false" data-v="different">Different</button></li><li><button type="button" aria-pressed="false" data-v="none">No read</button></li></ul></div>
+                <div class="dp-pick"><span>The tester said</span><ul class="tabs tabs--small" data-pick="tester">
+                  <li><button type="button" aria-pressed="true" data-v="">Nothing</button></li><li><button type="button" aria-pressed="false" data-v="same">Same as mine</button></li><li><button type="button" aria-pressed="false" data-v="different">Different</button></li></ul></div>
+              </div>
+              <div class="stage-bar">
+                <ul class="readout">
+                  <li>alike <b data-r="alike">0.86</b></li>
+                  <li>step <b data-r="step">1.0</b></li>
+                  <li>first pass <b data-r="pre">0.90</b></li>
+                  <li>read <b data-r="p">0.88</b> <span data-r="band">held in 0.60 to 1.00</span></li>
+                  <li>score <b data-r="score">0.89</b></li>
+                </ul>
+              </div>
+              <figcaption><b>Fig. 16</b> Dumpling’s matching, on its own thresholds. Pick a real pair from the demo and it loads that pair’s wording score, step and read; the score it lands on is the one the demo shows. Then change anything: how alike the notes are, where they came from, what the closer read said, what the tester told us. Drag the read past its band and the number stops at the edge.</figcaption>
+            </figure>
+
+            <div class="col col--gap">
+              <p>The pairs are worth a look one by one. Bayo and Femi fold at 0.89, though Femi wrote 2 words, because they were on the same step and the read was sure. Femi’s own 2 notes land on 0.67, one hundredth under the line, so they wait for the manager instead of folding. Chen and Femi worded their notes almost identically, 0.97, at the same step, and still stay apart: Chen saw nothing happen, Femi saw a cursor appear, and the read called that related, not the same. Bayo and Ada are 0.92 alike, but Ada’s board was slow and finished, and Bayo’s never did.</p>
+              <p>A group is only as sure as its least sure pair. “All of these are one problem” never sounds more certain than the weakest link inside it.</p>
+            </div>
+          </section>
+
+          <section class="g s" id="calls" aria-labelledby="calls-h">
+            <p class="num">05</p>
+            <h2 id="calls-h">Every call is a person’s</h2>
+            <div class="col">
+              <p>Dumpling drafts the ticket: a title, the steps, what was expected, what happened, and a severity. The manager can change all of it. When they change the severity, the control still marks Dumpling’s pick and says plainly that they overruled it. Every judgement can be overruled in one click: not the same, ask the tester first, or change what kind of note it is.</p>
+              <p>The rules live on the server, not just in the interface. There’s no approve-all button, and the server takes one decision per request, with one action and one target, so nothing is approved in a batch and nothing is created without a person. A note too thin to act on isn’t rejected. It’s marked as needing a little more, and the tester gets a question.</p>
+              <p>Dumpling keeps score of itself, too. Every field a manager edits is recorded, and an overrule is any severity that differs from Dumpling’s. Insights counts how often the manager agreed with it, so trust in the tool is earned, not assumed. And once a manager makes a call on a pair, that call outlives any later re-reading of those notes.</p>
+            </div>
+
+            <figure class="stage dp" id="ticket">
+              <div class="dp-ui dp-ticket">
+                <p class="dp-tk-top"><span>New ticket · CH-101</span><span>Drafted by Dumpling</span></p>
+                <p class="dp-tk-title">The board never finished drawing after about 3 minutes</p>
+                <p class="dp-tk-k"><span>Severity</span><span class="dp-over" data-over hidden>You overruled Dumpling</span></p>
+                <div class="dp-sev" role="radiogroup" aria-label="Severity">
+                  <button type="button" role="radio" aria-checked="true" data-sev="blocker" class="is-pick">Blocker<em>Dumpling</em></button>
+                  <button type="button" role="radio" aria-checked="false" data-sev="major">Major</button>
+                  <button type="button" role="radio" aria-checked="false" data-sev="minor">Minor</button>
+                  <button type="button" role="radio" aria-checked="false" data-sev="cosmetic">Cosmetic</button>
+                </div>
+                <p class="dp-tk-say" data-say>The board cannot be used because its content never appears.</p>
+                <p class="dp-tk-det"><span>Details</span>3 steps · expected · what happened</p>
+                <button type="button" class="dp-create" data-create>Create ticket</button>
+                <p class="dp-tk-foot" data-foot>3 of 4 are told and credited. The other one came from your app or a connected tool and can’t be contacted here.</p>
+              </div>
+              <figcaption><b>Fig. 17</b> The draft ticket for the demo’s first case, with Dumpling’s reason for its severity. Pick another severity and it says so. Nothing is created until a person presses the button.</figcaption>
+            </figure>
+          </section>
+
+          <section class="g s" id="witnesses" aria-labelledby="witnesses-h">
+            <p class="num">06</p>
+            <h2 id="witnesses-h">Witnesses, not duplicates</h2>
+            <div class="col">
+              <p>The usual way treats 5 reports of one bug as noise: keep one, close four. Dumpling treats them as witnesses. Every report stays in the ticket with that tester’s setup and their exact words, because the detail a developer needs could be in any one of them. In the demo’s first case, only Esme’s report quotes the console error, and only Femi was testing on an iPad.</p>
+              <p>When the ticket is created, every tester who saw the bug is told and credited: others saw it too, and their detail is in the ticket. Testers see how many people reported something, never anyone else’s note. A new witness joining a case clears its draft, so the ticket is always written from every report it holds. The ticket goes to GitHub, Jira, Linear or Azure DevOps, labelled for UAT and with its severity, or is copied as Markdown into anything else.</p>
+            </div>
+          </section>
+
+          <section class="g s" id="release" aria-labelledby="release-h">
+            <p class="num">07</p>
+            <h2 id="release-h">Ready is a reading. Go is a decision.</h2>
+            <div class="col">
+              <p>At the end of a cycle someone has to say whether it ships. Dumpling never says it. It reads the evidence with plain rules, no model, and names what the evidence suggests: Ready, Ready with risks, or Not ready. Every rule is written down and every reason is listed, heaviest first.</p>
+              <p>Any open blocker means Not ready, and so does a cycle where nothing has been tested. A major problem open, a blocker fixed but not yet retested, fewer than 80% of the steps run, or notes still waiting in Review each mean Ready with risks. Anything else is Ready. Browser gaps, other fixes awaiting a retest, minor and cosmetic problems and ideas are worth knowing, and they never hold a release.</p>
+            </div>
+            <figure class="stage dp" id="signoff">
+              <div class="dp-ui dp-so">
+                <div class="dp-so-in">
+                  <p class="dp-eyebrow"><i></i>The evidence</p>
+                  <div class="dp-steppers">
+                    <div class="dp-stp"><span>Steps run, of 12</span><button type="button" data-d="-1" data-k="run" aria-label="Fewer steps run">−</button><b data-v="run">9</b><button type="button" data-d="1" data-k="run" aria-label="More steps run">+</button></div>
+                    <div class="dp-stp"><span>Blockers open</span><button type="button" data-d="-1" data-k="blk" aria-label="Fewer blockers">−</button><b data-v="blk">3</b><button type="button" data-d="1" data-k="blk" aria-label="More blockers">+</button></div>
+                    <div class="dp-stp"><span>Majors open</span><button type="button" data-d="-1" data-k="maj" aria-label="Fewer majors">−</button><b data-v="maj">1</b><button type="button" data-d="1" data-k="maj" aria-label="More majors">+</button></div>
+                    <div class="dp-stp"><span>Blockers fixed, not retested</span><button type="button" data-d="-1" data-k="fix" aria-label="Fewer">−</button><b data-v="fix">0</b><button type="button" data-d="1" data-k="fix" aria-label="More">+</button></div>
+                    <div class="dp-stp"><span>Notes waiting in Review</span><button type="button" data-d="-1" data-k="rev" aria-label="Fewer notes waiting">−</button><b data-v="rev">14</b><button type="button" data-d="1" data-k="rev" aria-label="More notes waiting">+</button></div>
+                    <div class="dp-stp"><span>Possible blockers among them</span><button type="button" data-d="-1" data-k="pb" aria-label="Fewer">−</button><b data-v="pb">1</b><button type="button" data-d="1" data-k="pb" aria-label="More">+</button></div>
+                    <div class="dp-stp"><span>Minor or cosmetic open</span><button type="button" data-d="-1" data-k="min" aria-label="Fewer">−</button><b data-v="min">0</b><button type="button" data-d="1" data-k="min" aria-label="More">+</button></div>
+                  </div>
+                </div>
+                <div class="dp-so-out">
+                  <p class="dp-eyebrow">Dumpling’s reading of the evidence</p>
+                  <p class="dp-call" data-call>Not ready</p>
+                  <ul class="dp-reasons" data-reasons></ul>
+                  <p class="dp-worth" data-worth></p>
+                  <p class="dp-eyebrow dp-eyebrow--gap">Your call</p>
+                  <div class="dp-sev dp-decide" role="radiogroup" aria-label="Decision">
+                    <button type="button" role="radio" aria-checked="false" data-dec="go">Go</button>
+                    <button type="button" role="radio" aria-checked="false" data-dec="go-with-risks">Go with risks</button>
+                    <button type="button" role="radio" aria-checked="false" data-dec="no-go">No-go</button>
+                  </div>
+                  <p class="dp-gate" data-gate hidden></p>
+                  <div class="dp-chips" data-chips hidden></div>
+                  <textarea class="dp-note" data-so-note rows="3" placeholder="What has to change before you’d say go, e.g. “CH-101 must be fixed and retested on Safari.”" aria-label="Note"></textarea>
+                  <button type="button" class="dp-create" data-so-save disabled>Save the decision</button>
+                  <p class="dp-tk-foot" data-so-foot>Saved with your name, the time and the numbers above. A sign-off is never edited; a new one is added on top.</p>
+                </div>
+              </div>
+              <figcaption><b>Fig. 18</b> The sign-off rules, ported. It opens on the demo’s numbers from the live landing page: 3 blockers, 1 major, 9 of 12 steps run and 14 notes waiting. Change the evidence and watch the reading; then try to make the call. Go stays shut unless the reading is Ready.</figcaption>
+            </figure>
+            <div class="col col--gap">
+              <p>The call itself is a person’s, in different words: Go, Go with risks or No-go. Go is only open when the reading is Ready. Otherwise the page says “Dumpling’s reading is Not ready. To release anyway, choose Go with risks and name the risks you accept”, and each reason becomes a chip that writes “Accepting: …” into the note. A decision needs a note of at least 3 characters, and it’s saved with the person’s name, the time and the numbers it was made on. A sign-off is never edited; a new one goes on top.</p>
+            </div>
+          </section>
+
+          <section class="g s" id="engine-decisions" aria-labelledby="engine-decisions-h">
+            <p class="num">08</p>
+            <h2 id="engine-decisions-h">Eight decisions in the engine</h2>
+            <div class="decs decs--text">
+              <article class="dec"><div class="dec-text"><p class="dec-n">01</p><h3>Keep every report</h3><dl>
+                <div><dt>Chose</dt><dd>Duplicates join a case as witnesses, with their words and setup intact.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Keep the best report and close the rest.</s></dd></div>
+                <div><dt>Why</dt><dd>The best-written report rarely has every detail. The console error, the device and the exact words are spread across people.</dd></div></dl></div></article>
+              <article class="dec"><div class="dec-text"><p class="dec-n">02</p><h3>Hold the number inside its words</h3><dl>
+                <div><dt>Chose</dt><dd>Each verdict has a band: same 0.6 to 1, related 0.25 to 0.6, unsure 0.35 to 0.65, different 0 to 0.3. A read’s number is held inside its verdict’s band.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Trusting the number and the verdict separately.</s></dd></div>
+                <div><dt>Why</dt><dd>If “probably different” could come with 90%, the manager would have to decide which half to believe. Held in a band, the 2 always agree.</dd></div></dl></div></article>
+              <article class="dec"><div class="dec-text"><p class="dec-n">03</p><h3>Thin notes can’t sound sure</h3><dl>
+                <div><dt>Chose</dt><dd>When a note is too thin to tell, its read stays between 0.35 and 0.65.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Matching “doesn’t work” as confidently as a paragraph.</s></dd></div>
+                <div><dt>Why</dt><dd>2 words can match almost anything. The honest answer is “not sure, your call”, and a question to the tester.</dd></div></dl></div></article>
+              <article class="dec"><div class="dec-text"><p class="dec-n">04</p><h3>Wording alone never folds a bug</h3><dl>
+                <div><dt>Chose</dt><dd>When there’s no step to back a match and no closer read, the score is capped just under the fold line, unless the wording is a near copy, 0.9 or more.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Folding on similar words, the way a search engine would.</s></dd></div>
+                <div><dt>Why</dt><dd>2 notes can share every word and describe different faults. Without a step or a read, a person should look first.</dd></div></dl></div></article>
+              <article class="dec"><div class="dec-text"><p class="dec-n">05</p><h3>Ideas gather more loosely than bugs</h3><dl>
+                <div><dt>Chose</dt><dd>Ideas join a theme at 0.45, bugs fold at 0.68, and ideas are compared from 0.15 instead of 0.3.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>One threshold for everything.</s></dd></div>
+                <div><dt>Why</dt><dd>Ideas rarely share a script step, and 2 people wanting “export as PDF” and “print for my class” want one feature. Merging 2 bugs wrongly costs a fix; grouping 2 ideas costs nothing.</dd></div></dl></div></article>
+              <article class="dec"><div class="dec-text"><p class="dec-n">06</p><h3>Fail closed, to rules</h3><dl>
+                <div><dt>Chose</dt><dd>Without a model, or past a workspace’s allowance, every read falls back to plain rules, and each read says which it was: “the model compared both notes” or “rules only”.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Stopping the testers until the reading comes back.</s></dd></div>
+                <div><dt>Why</dt><dd>Testing can’t pause because a service is slow, and nothing should spend money by accident. The manager can always see how a judgement was made.</dd></div></dl></div></article>
+              <article class="dec"><div class="dec-text"><p class="dec-n">07</p><h3>A person’s call outlives the machine’s</h3><dl>
+                <div><dt>Chose</dt><dd>When a manager says 2 notes are the same, or different, that call survives every later re-reading of those notes.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Re-scoring everything when a note changes.</s></dd></div>
+                <div><dt>Why</dt><dd>A tester’s answer can re-read a note at any time. It must never quietly undo a decision a person already made.</dd></div></dl></div></article>
+              <article class="dec"><div class="dec-text"><p class="dec-n">08</p><h3>The demo links forwards in time</h3><dl>
+                <div><dt>Chose</dt><dd>When the demo is built, each report is matched only against the notes that arrived before it.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Matching every note against all the others at once.</s></dd></div>
+                <div><dt>Why</dt><dd>That’s how it works live. A demo that knew the future would show cleaner groups than the product ever could.</dd></div></dl></div></article>
+            </div>
+          </section>
+
+          <section class="g s" id="edges" aria-labelledby="edges-h">
+            <p class="num">09</p>
+            <h2 id="edges-h">The edge cases</h2>
+            <ul class="rows">
+              <li><div><b>Notes that can’t hear back</b><p>A report from an app’s feedback button or a connected tool has no tester account. It still counts as a witness, and Create ticket says plainly that the person who sent it can’t be contacted here.</p></div></li>
+              <li><div><b>One tester, 2 notes</b><p>Femi reported the same failure at 2 steps. The read said “same”, but 0.67 is under 0.68, so the 2 notes wait for the manager instead of folding.</p></div></li>
+              <li><div><b>The same words, a different fault</b><p>Chen’s and Femi’s notes are 0.97 alike at the same step. They stay apart, because what each of them saw was different.</p></div></li>
+              <li><div><b>Slow is not broken</b><p>Ada’s board took about 40 seconds to show its first section, then finished. It’s related to Bayo’s, at 0.53, and it gets its own case.</p></div></li>
+              <li><div><b>A thin note that turns out to matter</b><p>“weird” gets a question, not a verdict. When the tester answers, the note is read and matched again, with the answer in it.</p></div></li>
+              <li><div><b>A question isn’t a bug</b><p>In the plain rules, a note that ends in a question mark is read as a question, unless the tester said the step didn’t work. Then it’s still a problem, however it’s phrased.</p></div></li>
+              <li><div><b>A fix that didn’t fix it</b><p>One “Still broken” after a fix reopens the ticket, and the linked issue in the tracker, with the tester’s note. It takes a confirmation with nobody against it to mark a fix verified.</p></div></li>
+              <li><div><b>No batch, ever</b><p>The server accepts one action on one case per request. A script or a double-click can’t approve 17 cases at once.</p></div></li>
+            </ul>
+          </section>
+
+          <section class="g s end" id="end" aria-labelledby="end-h">
+            <p class="num">10</p>
+            <h2 id="end-h">Conclusion</h2>
+            <div class="col">
+              <p>A model is good at the sorting nobody wants to do, and bad at being accountable for it. Dumpling splits the work along that line. It reads, matches, drafts and asks. A person decides, and every decision, theirs or Dumpling’s, is shown for what it is.</p>
+              <p>In the demo that means 21 notes from 6 testers arrive as 17 cases, each with its witnesses, its read in words and its reasons, and not one of them is a ticket until someone presses the button.</p>
+            </div>
+            <div class="actions"><a class="button" href="https://tasty-dumpling-kohl.vercel.app/" target="_blank" rel="noopener">Open Dumpling</a></div>
+          </section>
+        </section>
+
+        </div>
 
         <a class="next" href="/wire">
           <span class="next-text">
@@ -185,13 +1027,16 @@
 
         <footer>
           <span>Dumpling, a case study</span>
-          <a href="/work.html">All work</a>
+          <span class="eggs hover-only">Designers, hold <kbd>⌥</kbd>. Developers, press <kbd>`</kbd>.</span>
+          <a href="/work">All work</a>
         </footer>
       </div>
     </article>
   </main>
   <script src="/assets/crayon.js?v=3" defer></script>
-  <script src="study.js?v=20261124" defer></script>
-  <script src="dumpling/page.js?v=1" defer></script>
+  <script src="study.js?v=20261209" defer></script>
+  <script src="/case-studies/kit.js?v=4" defer></script>
+  <script src="dumpling/page.js?v=2" defer></script>
+  <script src="/assets/island.js?v=4" defer></script>
 </body>
 </html>

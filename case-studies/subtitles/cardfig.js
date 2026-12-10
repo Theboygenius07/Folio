@@ -4,8 +4,8 @@
    5 - dy*10 and dx*9 over 0.4 s on power2.out, and swings back on elastic.out(1, 0.55)
    over 0.8 s when the pointer leaves. Here each curve is drawn with the live value on it. */
 import { WEEKS } from "./data.js";
-import { cloudinaryUrl, tween, ease, curvePath, fmt, clamp } from "./util.js";
-import { CARD } from "./focus.js";
+import { cloudinaryUrl, tween, ease, curvePath, fmt, clamp, unDash } from "./util.js?v=2";
+import { CARD } from "./focus.js?v=2";
 
 export function initCardFig(fig) {
   const area = fig.querySelector(".cf-area");
@@ -18,7 +18,7 @@ export function initCardFig(fig) {
   };
   const photo = WEEKS.find((p) => p.week === 30);
   img.src = cloudinaryUrl(photo.url, 760);
-  img.alt = `Week 30, with its subtitle burned in: ${photo.subtitle}`;
+  img.alt = `Week 30, with its subtitle burned in: ${unDash(photo.subtitle).replace(/\n/g, " ")}`;
 
   // the two curves
   const elastic = ease["elastic.out(1, 0.55)"];

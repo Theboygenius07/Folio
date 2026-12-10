@@ -5,7 +5,7 @@
    photos load at half the site's resolution, and the renderer stops off screen. */
 import * as THREE from "three";
 import { WEEKS } from "./data.js";
-import { cloudinaryUrl, tween, formatSubtitle, fmt, clamp } from "./util.js";
+import { cloudinaryUrl, tween, formatSubtitle, fmt, clamp } from "./util.js?v=2";
 import { ROOM_W, ROOM_H, ROOM_D, EYE_Y, WALL_X, layoutPhotos } from "./roomlayout.js";
 
 const LIGHTS = 24;                               // gallery.js:589

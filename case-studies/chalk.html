@@ -4,16 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>chalk · Seyi Ogundipe</title>
-  <meta name="description" content="How chalk works: an AI teacher that draws the lesson while it talks you through it. The model describes, code computes: more than 140 engines, a board drawn stroke by stroke with every line checked, and a Mac pointer that lands on the real control." />
+  <meta name="description" content="chalk, a learning app that draws the lesson while it talks you through it. How it looks, moves and works: one drawn language on the web, the Mac and the phone, films in its own crayon, and more than 140 engines under the boards." />
   <meta name="author" content="Seyi Ogundipe" />
   <meta name="theme-color" content="#FFFCF6" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="chalk: how an AI teacher that draws works" />
+  <meta property="og:title" content="chalk: a learning app that draws" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='28' height='24' rx='9' fill='%2329A383'/%3E%3Ccircle cx='12' cy='13' r='2.2' fill='%23fff'/%3E%3Ccircle cx='20' cy='13' r='2.2' fill='%23fff'/%3E%3Cpath d='M11 18.5q5 4.5 10 0' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&amp;family=Shantell+Sans:wght@500..800&amp;display=swap" />
-  <link rel="stylesheet" href="chalk/page.css?v=3" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Londrina+Solid:wght@900&amp;family=Shantell+Sans:wght@500..800&amp;display=swap" />
+  <link rel="stylesheet" href="/case-studies/kit.css?v=3" />
+  <link rel="stylesheet" href="chalk/page.css?v=5" />
+  <link rel="stylesheet" href="/assets/island.css?v=5" />
 </head>
 <body class="u-root">
   <!-- The 2 grains and the boil, once per page: one for words, one for shapes. -->
@@ -49,9 +51,7 @@
 
   <header class="cs-top">
     <a class="cs-name" href="/" data-seyi>Seyi Ogundipe</a>
-    <nav class="cs-nav" aria-label="Site">
-      <a href="/work.html">Work</a>
-      <a href="/skills.html">Skills</a>
+    <nav class="cs-nav" aria-label="chalk">
       <a class="cs-out" href="https://www.trychalk.tech" target="_blank" rel="noopener">trychalk.tech <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -60,38 +60,1180 @@
     <header class="u-hero">
       <p class="u-eyebrow"><span>Case study</span><span aria-hidden="true">·</span><span>2026</span><span aria-hidden="true">·</span><span>Founder and CEO</span></p>
       <h1 class="u-display">chalk.</h1>
-      <p class="u-dek">I founded chalk and built it in under 4 months: an AI teacher that draws the lesson while it talks you through it. Here’s how it works.</p>
-      <p class="u-meta">Launched 6 November 2026, on the web and the Mac · more than 140 engines</p>
+      <p class="u-dek">I founded and built chalk, a learning app that draws the lesson while it talks you through it. Here’s how it looks, how it moves, and how it works.</p>
+      <p class="u-meta">Launched on the web and the Mac together · more than 140 engines</p>
     </header>
     <div data-hero-art></div>
 
-    <dl class="u-brief" aria-label="The short version">
-      <div><dt>The problem</dt><dd>Ask an AI to explain something and you get a wall of text, or a diagram it guessed. A teacher that draws has to draw the right thing, in the right place, while it talks.</dd></div>
-      <div><dt>How I framed it</dt><dd>The model describes; code computes. The model says what the lesson needs, and chalk works out every position itself. No tool the model uses accepts a coordinate, and where a figure can be calculated, chalk&rsquo;s own code calculates it.</dd></div>
-      <div><dt>The call</dt><dd>On the Mac, chalk points at the real control by its name. I threw away <span class="u-cut">asking the model for a pixel position</span>. On a test of 182 named buttons across 13 recorded screens, naming the element hit <b>97%</b>; asking for a pixel position hit <b>59%</b>.</dd></div>
-      <div><dt>The numbers</dt><dd>Built in under 4 months and launched on 6 November 2026, on the web and the Mac together, with more than 140 engines. Students paid in the first week.</dd></div>
-    </dl>
+    <div class="tracks-host">
 
-    <nav class="u-rail" aria-label="In this case study">
-      <p class="u-rail-head">In this case study</p>
-      <a href="#the-rule" class="u-c-cobalt" data-rail="the-rule"><span class="u-rail-n">1</span><span class="u-rail-t">Describe, compute</span></a>
-      <a href="#engines" class="u-c-gold" data-rail="engines"><span class="u-rail-n">2</span><span class="u-rail-t">More than 140 engines</span></a>
-      <a href="#drawn-board" class="u-c-jade" data-rail="drawn-board"><span class="u-rail-n">3</span><span class="u-rail-t">The drawn board</span></a>
-      <a href="#checked" class="u-c-pink" data-rail="checked"><span class="u-rail-n">4</span><span class="u-rail-t">Every line checked</span></a>
-      <a href="#on-a-mac" class="u-c-sky" data-rail="on-a-mac"><span class="u-rail-n">5</span><span class="u-rail-t">On a Mac</span></a>
-      <a href="#crayon" class="u-c-red" data-rail="crayon"><span class="u-rail-n">6</span><span class="u-rail-t">The crayon hand</span></a>
-    </nav>
+      <!-- ============================================================ TL;DR -->
+      <section data-track="tldr" data-name="TL;DR" class="u-ch u-c-cobalt">
+        <header class="u-ch-words">
+          <p class="u-kicker"><span class="u-kicker-n">1</span>The short version</p>
+          <h2 class="u-display">It draws while it talks.</h2>
+          <p class="u-para">chalk is a learning app for anyone learning anything: Blender, Spanish, the guitar, an exam next month. Ask it about anything and it draws you a board, stroke by stroke, while it explains out loud. On a Mac, ask about anything on your screen and it points at the real button. Say what you want to learn and it builds the course.</p>
+        </header>
 
-    <article class="u-article">
+        <figure class="u-demo u-film ch-lead">
+          <figcaption class="u-cap"><span class="u-cap-tag is-played">Filmed in chalk</span><span>Draw a board, one of chalk’s how-to films. Silent here.</span></figcaption>
+          <div class="u-clip"><video src="chalk/media/films/board.mp4#t=4" poster="chalk/media/films/board-lead.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="chalk's how-to film: asked on Home why the sky is blue, chalk draws the board stroke by stroke and walks through it"></video></div>
+        </figure>
 
-      <!-- 1 -->
-      <section id="the-rule" class="u-ch u-c-cobalt">
-        <div class="u-ch-words">
-          <svg class="u-ch-art" viewBox="0 0 240 196" data-art="board" aria-hidden="true" focusable="false"></svg>
-          <p class="u-kicker"><span class="u-kicker-n">1</span>One rule</p>
+        <dl class="u-brief" aria-label="The short version">
+          <div><dt>Who it’s for</dt><dd>Anyone learning, at any age. chalk changes its voice for whoever is in front of it: big and playful for a 5-year-old, exam-sharp at university, rigorous for research, hands-on for anyone starting something new.</dd></div>
+          <div><dt>The problem</dt><dd>Ask an AI to explain something and you get a wall of text, or a diagram it guessed. People learn from watching an explanation being drawn, by a visible hand. On a computer, the hard part is often finding the button the explanation is about.</dd></div>
+          <div><dt>The idea</dt><dd>A teacher that draws. chalk draws the board while it talks, and its cursor is the hand. The model describes the lesson; chalk computes every position itself, so a graph is the real graph, and every board is fact-checked before it’s taught.</dd></div>
+          <div><dt>What I made</dt><dd>I’m chalk’s founder and CEO. I made the brand, the product design, the web app, the Mac app, the crayon-hand illustrations and every one of chalk’s films.</dd></div>
+          <div><dt>The look</dt><dd>One drawn language on every surface: white sheets on a cream table, navy ink, crayons at full strength, and one jade hand that is always chalk’s.</dd></div>
+        </dl>
+
+        <figure class="dla-ledger" aria-labelledby="dla-ledger-h">
+          <h3 class="ch-h" id="dla-ledger-h">What it did</h3>
+          <ol>
+            <li><b class="u-display">Anything</b><p>Learn anything from one box: Blender, Spanish, the guitar, binary search, an exam. Say what you want to learn and chalk builds the course.</p></li>
+            <li><b class="u-display">140+</b><p>More than 140 engines draw the boards. Where a figure can be calculated, chalk’s own code calculates it, so a graph is the real graph.</p></li>
+            <li><b class="u-display">Web + Mac</b><p>Launched on the web and the Mac together, with the same classes, boards and flashcards on both.</p></li>
+            <li><b class="u-display">100+</b><p>Launched to more than 100 upvotes on Product Hunt.</p></li>
+            <li><b class="u-display">Week 1</b><p>Students paid for it in the first week.</p></li>
+          </ol>
+        </figure>
+
+        <figure class="ch-verbs">
+          <figcaption class="u-cap">The whole product is 3 sentences. The landing teaches them in this order.</figcaption>
+          <ol>
+            <li><a href="#motion"><span class="ch-verbs-img"><img src="chalk/m/app-walk.webp" width="1600" height="900" loading="lazy" alt="chalk walking through a board on why the sky is blue, one block at a time" /></span><span class="ch-verbs-t">Ask about anything. <b>chalk draws you a board.</b></span></a></li>
+            <li><a href="#mac"><span class="ch-verbs-img"><img src="chalk/m/land-points.webp" width="1600" height="1000" loading="lazy" alt="chalk's notch over a design app, asked where to add auto layout" /></span><span class="ch-verbs-t">Ask about anything on your screen. <b>chalk points at it.</b></span></a></li>
+            <li><a href="#app"><span class="ch-verbs-img"><img src="chalk/m/app-course.webp" width="1600" height="900" loading="lazy" alt="A course page, Spanish for my trip to Mexico, with a rainbow behind the white page" /></span><span class="ch-verbs-t">Say what you want to learn. <b>chalk builds the course.</b></span></a></li>
+          </ol>
+        </figure>
+
+        <nav class="dla-toc" aria-labelledby="dla-toc-h">
+          <h3 class="ch-h" id="dla-toc-h">The rest of the page</h3>
+          <ol>
+            <li style="--k:#E86FA0"><a href="#design"><span class="dla-toc-n">2</span><span class="dla-toc-t">Design</span><span class="dla-toc-d">The table, the crayons, every ink measured, and chalk’s one face.</span></a></li>
+            <li style="--k:#F5B21E"><a href="#landing"><span class="dla-toc-n">3</span><span class="dla-toc-t">Landing</span><span class="dla-toc-d">A landing that runs the app: the real notch, one stage, one sentence per section.</span></a></li>
+            <li style="--k:#1F8C6E"><a href="#app"><span class="dla-toc-n">4</span><span class="dla-toc-t">App</span><span class="dla-toc-d">Courses, boards, practice and pages, and the parts every screen is built from.</span></a></li>
+            <li style="--k:#E4492A"><a href="#mobile"><span class="dla-toc-n">5</span><span class="dla-toc-t">Mobile</span><span class="dla-toc-d">A tab bar, boards that open readable, and the web first. Not a shrunken desktop.</span></a></li>
+            <li style="--k:#3A7FDB"><a href="#motion"><span class="dla-toc-n">6</span><span class="dla-toc-t">Motion</span><span class="dla-toc-d">Stroke by stroke in time with the voice, the boil, and the films in chalk’s own crayon.</span></a></li>
+            <li style="--k:#F5B21E"><a href="#engines"><span class="dla-toc-n">7</span><span class="dla-toc-t">Engines</span><span class="dla-toc-d">The model describes, code computes: the engines under the boards.</span></a></li>
+            <li style="--k:#1F8C6E"><a href="#mac"><span class="dla-toc-n">8</span><span class="dla-toc-t">Mac</span><span class="dla-toc-d">Hold ⌘⌥ in any app and ask. chalk points at the real thing.</span></a></li>
+          </ol>
+        </nav>
+      </section>
+
+      <!-- ============================================================ Design -->
+      <section data-track="design" data-name="Design" class="u-ch u-c-pink">
+        <header class="u-ch-words">
+          <svg class="u-ch-art" viewBox="0 0 240 196" data-art="crayons" aria-hidden="true" focusable="false"></svg>
+          <p class="u-kicker"><span class="u-kicker-n">2</span>Design</p>
+          <h2 class="u-display">White sheets on a cream table.</h2>
+          <p class="u-para">chalk looks like paper you draw on: navy ink, a box of crayons, and one jade hand. The brief I set it was 4 words: colourful, illustrative, sleek and clean. The drawings carry the first 2. The interface carries the last 2, so it stays flat: no gradient, glow, grain or drop shadow anywhere, because on a page this colourful a single soft shadow reads as a different product.</p>
+          <p class="u-para">It had to hold on every surface chalk runs on: a board that draws itself, a course, a page you write in, a notch over someone else’s app, a phone. So the system is small. One table, one ink at 4 strengths, 7 crayons that each mean something, and one hand that draws all of it.</p>
+        </header>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">The first board was grey.</h3>
+          <p class="u-para">In September the board looked like a printed form: cool grey inks, monospaced capitals on every label, square corners, and the whole narration in a paragraph beside the pointer. It was tidy, and it was cold. In October I redrew it in chalk’s own hand. Same lesson, same words.</p>
+        </div>
+        <figure class="u-demo dla-ba">
+          <div class="dla-ba-row">
+            <figure>
+              <div class="ch-shot"><img src="chalk/m/d-before.webp" width="1200" height="664" loading="lazy" alt="The board in September: grey text, a monospaced WATCH OUT label in capitals, square corners, and a long paragraph in a bubble beside the pointer" /></div>
+              <figcaption><b>September</b>Grey inks, mono capitals, square corners, a paragraph by the pointer.</figcaption>
+            </figure>
+            <figure>
+              <div class="ch-shot"><img src="chalk/m/app-cursor.webp" width="1400" height="500" loading="lazy" alt="The same board at launch: a Definition card with a sky crayon tile, navy words, round corners, ringed in jade, with one sentence beside the cursor" /></div>
+              <figcaption><b>At launch</b>Navy ink, a crayon tile for each kind of block, round corners, one sentence at a time.</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="ch-pal">
+          <h3 class="ch-h">The table</h3>
+          <p class="ch-sub">Flat, for the interface. Tap one to copy it.</p>
+          <ul class="sws ch-sws dla-sw7" aria-label="chalk's interface colours">
+            <li class="sw"><button type="button" style="--c:#F6F0E2" aria-label="Copy table"></button><b>Table</b><code>#F6F0E2</code><span>Under everything. Cream, never white.</span></li>
+            <li class="sw"><button type="button" style="--c:#FFFFFF" aria-label="Copy sheet"></button><b>Sheet</b><code>#FFFFFF</code><span>Where the work sits: boards, pages, cards.</span></li>
+            <li class="sw"><button type="button" style="--c:#FBF8F1" aria-label="Copy well"></button><b>Well</b><code>#FBF8F1</code><span>Ground inside a sheet, where a figure needs it.</span></li>
+            <li class="sw"><button type="button" style="--c:#1E2B40" aria-label="Copy ink"></button><b>Ink</b><code>#1E2B40</code><span>Every word and every outline. No pure black.</span></li>
+            <li class="sw"><button type="button" style="--c:#22344E" aria-label="Copy navy"></button><b>Navy</b><code>#22344E</code><span>A block’s own button, so a board of them stays calm.</span></li>
+            <li class="sw"><button type="button" style="--c:#E4492A" aria-label="Copy action"></button><b>Action</b><code>#E4492A</code><span>The page’s one action. Only one.</span></li>
+            <li class="sw"><button type="button" style="--c:#29A383" aria-label="Copy jade"></button><b>Jade</b><code>#29A383</code><span>chalk’s own hand, and nothing else.</span></li>
+          </ul>
+          <h3 class="ch-h">The crayons</h3>
+          <p class="ch-sub">With grain, for the drawings. On a board each one means a kind of block.</p>
+          <ul class="sws ch-sws is-crayon dla-jobs" aria-label="chalk's crayons">
+            <li class="sw"><button type="button" data-crayon="#148F48" aria-label="Copy green"></button><b>Green</b><code>#148F48</code><span>Something to do: a step, an exercise.</span></li>
+            <li class="sw"><button type="button" data-crayon="#B6DFE6" aria-label="Copy sky"></button><b>Sky</b><code>#B6DFE6</code><span>What a thing is. Also selection.</span></li>
+            <li class="sw"><button type="button" data-crayon="#F8A81B" aria-label="Copy marigold"></button><b>Marigold</b><code>#F8A81B</code><span>The idea that makes the rest make sense.</span></li>
+            <li class="sw"><button type="button" data-crayon="#E4492A" aria-label="Copy vermilion"></button><b>Vermilion</b><code>#E4492A</code><span>Watch out.</span></li>
+            <li class="sw"><button type="button" data-crayon="#46B4A6" aria-label="Copy teal"></button><b>Teal</b><code>#46B4A6</code><span>One case, looked at closely.</span></li>
+            <li class="sw"><button type="button" data-crayon="#8A8BCB" aria-label="Copy periwinkle"></button><b>Periwinkle</b><code>#8A8BCB</code><span>Something to look at: a figure.</span></li>
+            <li class="sw"><button type="button" data-crayon="#E86FA0" aria-label="Copy pink"></button><b>Pink</b><code>#E86FA0</code><span>Asked of you: a question.</span></li>
+          </ul>
+          <p class="ch-more">Crayons are fills, never words. Where a crayon has to be read as text it’s deepened until it reads: a right answer is <code>#0E7A3B</code>, a wrong one <code>#C23A1D</code>, a warning <code>#9A6200</code>.</p>
+        </div>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">One ink, 4 strengths.</h3>
+          <p class="u-para">Every word is the same navy at 4 strengths, and each strength has a job and a contrast it has to clear on every ground it sits on. The strongest is for titles, values and code. The palest is only ever used for something that is also said another way.</p>
+        </div>
+        <figure class="u-demo" id="fig-ink">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Pick a ground. Every ratio is worked out here, from the real colours.</span></figcaption>
+          <div class="u-card ik">
+            <div class="u-seg ik-pick" role="radiogroup" aria-label="Ground">
+              <button type="button" role="radio" aria-checked="true" data-g="sheet">Sheet</button>
+              <button type="button" role="radio" aria-checked="false" data-g="well">Well</button>
+              <button type="button" role="radio" aria-checked="false" data-g="table">Table</button>
+            </div>
+            <div class="ik-board">
+              <ol class="ik-rows" aria-live="polite"></ol>
+              <div class="ik-hues">
+                <p class="ik-k">Crayon, then deepened to be read</p>
+                <ol class="ik-pairs"></ol>
+              </div>
+            </div>
+            <p class="ik-say">The line is 4.5:1, the bar for body text. Ink 4 never carries meaning alone, so it doesn’t need to clear it.</p>
+          </div>
+        </figure>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">Less colour means less of it, never paler.</h3>
+          <p class="u-para">The first pass at calming the page down mixed every crayon toward the paper. It read as faded, and the whole app looked cheaper for it. The fix kept every crayon at full strength and gave it less room.</p>
+        </div>
+        <figure class="u-demo" id="fig-less">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>One header, 3 ways. Only the last one shipped.</span></figcaption>
+          <div class="u-card lc">
+            <svg class="lc-svg" viewBox="0 0 800 360" role="img" aria-label="A page header: a rainbow behind a white page of words"></svg>
+            <div class="lc-do">
+              <div class="u-seg lc-pick" role="radiogroup" aria-label="How the colour is cut">
+                <button type="button" role="radio" aria-checked="false" data-lc="loud">Everywhere</button>
+                <button type="button" role="radio" aria-checked="false" data-lc="pale">Paler</button>
+                <button type="button" role="radio" aria-checked="true" data-lc="less">Less of it</button>
+              </div>
+            </div>
+            <p class="lc-say" aria-live="polite"></p>
+          </div>
+        </figure>
+        <p class="ch-more">The paler version became a setting instead: Less colour, off by default, for anyone who finds the page loud. It mixes each crayon 40 to 45% toward a warm grey and turns the page’s one action navy. What colour means stays exactly as it was: right and wrong, a chart’s series, the jade “here”, focus rings.</p>
+
+        <div class="decs ch-decs">
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/app-board.webp" width="1555" height="956" loading="lazy" alt="A board on why the sky is blue: navy-outlined blocks with crayon tiles, the one chalk is explaining ringed in jade, with chalk's jade cursor on it" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">01</p>
+              <h3>Jade belongs to chalk</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>One jade, <code>#29A383</code>, kept for chalk’s own marks: its cursor, the ring round the block it’s explaining, its card.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Jade as the brand colour on buttons.</s></dd></div>
+                <div><dt>Why</dt><dd>On a board you’re both drawing on, you always know which marks are chalk’s and which are yours.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-type" aria-label="chalk's 4 typefaces">
+              <p class="ch-type-row"><span class="ch-type-k">Headings · PP Neue Montreal 500</span><span class="ch-type-neue">Learn anything, anywhere.</span></p>
+              <p class="ch-type-row"><span class="ch-type-k">Interface · Saans 400 to 600</span><span class="ch-type-saans">Hold <kbd>⌘</kbd><kbd>⌥</kbd> in any app and ask out loud.</span></p>
+              <p class="ch-type-row"><span class="ch-type-k">chalk’s hand · Caveat</span><span class="ch-type-hand">only if <i>·</i> in code <i>·</i> watch out</span></p>
+              <p class="ch-type-row"><span class="ch-type-k">Updates and reels · a crayon face</span><span class="ch-type-crayon u-display">chalk is free.</span></p>
+            </div></div>
+            <div class="dec-text">
+              <p class="dec-n">02</p>
+              <h3>The hand and the interface sound different</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>PP Neue Montreal for headings, up to 96px at weight 500 with tracking pulled in 4.5%. Saans for the interface at 16px. Caveat for the labels chalk writes on a board. A crayon face for updates and reels.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>One neutral sans for everything.</s></dd></div>
+                <div><dt>Why</dt><dd>What chalk writes by hand should never be mistaken for a button.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="u-card dla-mini" id="fig-ramp">
+              <p class="dla-mini-cap"><span class="u-cap-tag"><i></i>Live</span>A board’s type, then and now.</p>
+              <ol class="rp-rows" aria-live="polite"></ol>
+              <div class="u-seg rp-pick" role="radiogroup" aria-label="Which board">
+                <button type="button" role="radio" aria-checked="false" data-rp="sep">September</button>
+                <button type="button" role="radio" aria-checked="true" data-rp="now">At launch</button>
+              </div>
+            </div></div>
+            <div class="dec-text">
+              <p class="dec-n">03</p>
+              <h3>8 sizes for a whole board</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>8 type tokens, each a weight, a size and a line height: 26/32 for a section, 20/26 for a block, 16/25 for body, down to 11/16 for a tick on an axis. Sections went from 30px at 400 to 26px at 600.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Sizes picked block by block.</s></dd></div>
+                <div><dt>Why</dt><dd>Boards are laid out by code, not by hand. Every block takes its type from the same 8, so more than 140 engines still write in one voice.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="u-card dla-mini" id="fig-calt">
+              <p class="dla-mini-cap"><span class="u-cap-tag"><i></i>Live</span>The same line in Saans. Turn the font’s own alternates back on.</p>
+              <p class="ct-line" aria-live="polite">O(1) · f(1) = 3 · step (2) · a -&gt; b</p>
+              <div class="dla-mini-do"><button type="button" class="u-switch" data-ct="calt" aria-pressed="false"><span class="u-switch-k" aria-hidden="true"></span>Font defaults</button></div>
+            </div></div>
+            <div class="dec-text">
+              <p class="dec-n">04</p>
+              <h3>O(1) stays O(1)</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Saans’s contextual alternates off, everywhere chalk shows teaching text. Where a lesson wants an arrow, it writes →.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>The font’s defaults.</s></dd></div>
+                <div><dt>Why</dt><dd>With them on, Saans draws (1) as a circled ① and -&gt; as an arrow. On a sorting lesson O(1) read O①, and f(1) = 3 read f① = 3. In a maths class that’s a wrong answer.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-hair">
+              <div class="ch-hair-card is-shadow"><span class="ch-hair-t">Ruled out</span><span class="ch-hair-bar"></span><span class="ch-hair-bar is-short"></span></div>
+              <div class="ch-hair-card is-line"><span class="ch-hair-t">Chose</span><span class="ch-hair-bar"></span><span class="ch-hair-bar is-short"></span></div>
+            </div></div>
+            <div class="dec-text">
+              <p class="dec-n">05</p>
+              <h3>Hairlines, not shadows</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Navy hairlines at 3 strengths, 10, 17 and 28%, and generous round corners.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Soft drop shadows to lift the cards.</s></dd></div>
+                <div><dt>Why</dt><dd>Everything stays on the same sheet of paper. Depth would make the drawings look stuck on.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="u-card dla-mini" id="fig-nest">
+              <p class="dla-mini-cap"><span class="u-cap-tag"><i></i>Live</span>The hero’s tab bar, drawn large. Switch the corners.</p>
+              <div class="ns-stage"><div class="ns-bar"><span class="ns-tab is-on">Something quick</span><span class="ns-tab">A whole project</span><span class="ns-tab">Learn anything</span></div></div>
+              <p class="ns-read" aria-live="polite"></p>
+              <div class="u-seg ns-pick" role="radiogroup" aria-label="Corners">
+                <button type="button" role="radio" aria-checked="false" data-ns="same">Same radius</button>
+                <button type="button" role="radio" aria-checked="true" data-ns="nest">Nested</button>
+              </div>
+            </div></div>
+            <div class="dec-text">
+              <p class="dec-n">06</p>
+              <h3>Corners nest</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>An inner corner is the outer corner less the gap between them. The tab bar is 20 with 5 of padding, so each tab is 15. Controls are rounded rectangles, 12 on a board and 18 on the landing.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>One radius on everything, and a full pill on every control.</s></dd></div>
+                <div><dt>Why</dt><dd>Equal radii on nested shapes leave the gap fat at the corners. And a pill on every control was the template look.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="u-card dla-mini" id="fig-rough">
+              <p class="dla-mini-cap"><span class="u-cap-tag"><i></i>Live</span>chalk’s own wobble, at 3× so you can see it.</p>
+              <svg class="rg-svg" viewBox="0 0 400 190" role="img" aria-label="A sticky note and a graph of a parabola, drawn with or without a hand-drawn wobble"></svg>
+              <div class="u-seg rg-pick" role="radiogroup" aria-label="Roughness">
+                <button type="button" role="radio" aria-checked="true" data-rg="kind">By kind</button>
+                <button type="button" role="radio" aria-checked="false" data-rg="all">Rough everywhere</button>
+              </div>
+            </div></div>
+            <div class="dec-text">
+              <p class="dec-n">07</p>
+              <h3>Exact where it’s data</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Roughness set by what a block is. Text, stickies, quizzes and dials are drawn by hand. Graphs, charts, tables, matrices and code are exact.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>One sketchy style over the whole board.</s></dd></div>
+                <div><dt>Why</dt><dd>Research on sketchy rendering found it costs nothing on boxes but hurts how well people judge the size of a circle. A wobbled axis is as wrong as a parabola that’s only parabola-shaped.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">One face, every body.</h3>
+          <p class="u-para">chalk has a face and no body. The body is whatever surface it’s on: the jade nib on a board, the black notch on a Mac, the green bubble in the logo. Its expressions are named for what the app is doing, not for feelings: listening, thinking, pointing, waiting, done, sorry.</p>
+          <p class="u-para">There is one face, drawn once. When the Mac app could have grown a cursor of its own, I kept one: a person doesn’t have 2 hands on the board at once, and 2 faces would be 2 slightly different creatures.</p>
+        </div>
+        <figure class="u-demo" id="fig-face">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Pick what chalk is doing. Move your pointer and it looks at you.</span></figcaption>
+          <div class="u-card fc">
+            <div class="fc-bodies">
+              <figure class="fc-body"><svg class="fc-svg" data-body="nib" viewBox="-6 -6 34 38" role="img" aria-label="chalk's nib, its cursor, with the face"></svg><figcaption>The nib</figcaption></figure>
+              <figure class="fc-body"><svg class="fc-svg" data-body="notch" viewBox="0 0 120 44" role="img" aria-label="chalk's notch on a Mac, with the face"></svg><figcaption>The notch</figcaption></figure>
+              <figure class="fc-body"><svg class="fc-svg" data-body="bubble" viewBox="0 0 64 56" role="img" aria-label="chalk's logo bubble, with the face"></svg><figcaption>The logo</figcaption></figure>
+            </div>
+            <div class="u-seg fc-pick" role="radiogroup" aria-label="What chalk is doing">
+              <button type="button" role="radio" aria-checked="true" data-at="idle">Idle</button>
+              <button type="button" role="radio" aria-checked="false" data-at="listening">Listening</button>
+              <button type="button" role="radio" aria-checked="false" data-at="thinking">Thinking</button>
+              <button type="button" role="radio" aria-checked="false" data-at="pointing">Pointing</button>
+              <button type="button" role="radio" aria-checked="false" data-at="held">Waiting</button>
+              <button type="button" role="radio" aria-checked="false" data-at="typed">Done</button>
+              <button type="button" role="radio" aria-checked="false" data-at="failed">Sorry</button>
+            </div>
+            <label class="u-slider fc-size"><span>The nib’s size</span><b class="fc-px">48px</b><input type="range" min="16" max="96" step="1" value="48" aria-label="The nib's size in pixels" /></label>
+            <p class="fc-say" aria-live="polite"></p>
+          </div>
+        </figure>
+        <ul class="ch-small dla-facts">
+          <li><b>They blink together.</b>One blink per 3.4 second slot, at an offset every face works out from the clock, so 2 faces on one screen blink at the same moment. Each blink lasts 120ms.</li>
+          <li><b>A change hides in a blink.</b>When the expression changes, the eyes close for 130ms first, so the face never visibly snaps from one look to the next.</li>
+          <li><b>It never gets too small to read.</b>However small the face is drawn, a line stays at least 1px, a pupil 1.1px, and the quietest mouth 1.6px.</li>
+          <li><b>The eyes lead.</b>Thinking looks up and away. Pointing looks up at what it’s pointing at. Waiting looks down at what you’re doing.</li>
+        </ul>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">Drawn, not generated.</h3>
+          <p class="u-para">chalk’s illustrations are drawn in code, never generated pictures: flat colour, white streaks where the wax skips, and grain over the lot. Every drawing is seeded, so it comes back the same every time. Every drawing on this page is made the same way.</p>
+        </div>
+        <figure class="u-demo" id="fig-crayon">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Tap the paper to lay a shape. Turn the boil off to hold it still.</span></figcaption>
+          <div class="u-card cr">
+            <ol class="cr-steps" aria-label="How a crayon shape is made">
+              <li><svg viewBox="0 0 120 120" data-step="1" aria-hidden="true"></svg><p><span class="cr-n">1</span>Flat colour</p></li>
+              <li><svg viewBox="0 0 120 120" data-step="2" aria-hidden="true"></svg><p><span class="cr-n">2</span>White streaks</p></li>
+              <li><svg viewBox="0 0 120 120" data-step="3" aria-hidden="true"></svg><p><span class="cr-n">3</span>Grain</p></li>
+            </ol>
+            <div class="cr-pad-box">
+              <svg class="cr-pad" role="img" aria-label="Paper to lay crayon shapes on"></svg>
+              <p class="cr-hint" aria-hidden="true">Tap anywhere</p>
+            </div>
+            <div class="cr-do">
+              <div class="u-seg cr-pick" role="radiogroup" aria-label="Shape">
+                <button type="button" role="radio" aria-checked="true" data-shape="star">Star</button>
+                <button type="button" role="radio" aria-checked="false" data-shape="flower">Flower</button>
+                <button type="button" role="radio" aria-checked="false" data-shape="heart">Heart</button>
+                <button type="button" role="radio" aria-checked="false" data-shape="daisy">Daisy</button>
+              </div>
+              <div class="u-btns">
+                <button type="button" class="u-switch" data-cr="boil" aria-pressed="true"><span class="u-switch-k" aria-hidden="true"></span>Boil</button>
+                <button type="button" class="u-btn is-quiet" data-cr="clear">Clear</button>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">One set of icons, 2 hands.</h3>
+          <p class="u-para">The icons are drawn the same way, by hand on a 24 grid: nothing quite straight, nothing quite closed, a line ending a touch past where it began. One set of paths serves 2 hands. As a doodle it’s one marker line with round caps, for navigation and tools. As a crayon tile it’s filled with paper and outlined in navy on a flat crayon, for headers, block tags and empty states.</p>
+        </div>
+        <figure class="u-demo" id="fig-icons">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>The same 12 paths. Switch the hand, then change the size.</span></figcaption>
+          <div class="u-card ic">
+            <ul class="ic-grid" aria-label="12 of chalk's drawings"></ul>
+            <div class="ic-do">
+              <div class="u-seg ic-pick" role="radiogroup" aria-label="Hand">
+                <button type="button" role="radio" aria-checked="false" data-ic="doodle">Doodle</button>
+                <button type="button" role="radio" aria-checked="true" data-ic="tile">Crayon tile</button>
+              </div>
+              <label class="u-slider ic-size"><span>Size</span><b class="ic-px">56px</b><input type="range" min="16" max="110" step="1" value="56" aria-label="Icon size in pixels" /></label>
+            </div>
+            <p class="ic-say" aria-live="polite"></p>
+          </div>
+        </figure>
+
+        <ul class="ch-small">
+          <li><b>Selection is sky.</b>Select words on chalk’s pages and they turn sky, at 80%, with navy text. Never the browser’s blue.</li>
+          <li><b>Focus rings stand clear.</b>A 2px navy ring, 3px off the control, so it never touches what it’s marking.</li>
+          <li><b>⌘ and ⌥ never part.</b>The pair can’t break across a line, so a sentence never ends on a lone ⌘.</li>
+          <li><b>Thin tiles keep their line.</b>Below 28px a tile’s outline goes from 1.35 to 1.7, or it would render under a device pixel.</li>
+          <li><b>Jade as words is darker.</b>The hand is <code>#29A383</code>. Where jade has to be read, it’s <code>#1B6E58</code>, at 6.1:1 on white.</li>
+          <li><b>No wobble on the board.</b>The board’s drawings are hand-drawn paths already, so the roughening filter is off there. It would redraw on every zoom step, once per block.</li>
+          <li><b>Presses give.</b>A button shrinks to 97% while it’s held, and comes back as you let go.</li>
+          <li><b>Reduced motion is respected.</b>No blinking, no fade-ins, and a change of expression without the blink. Nothing has to move to be read.</li>
+        </ul>
+        <div data-garland="gdes" data-flip="1" data-flower="pink"></div>
+      </section>
+
+      <!-- ============================================================ Landing -->
+      <section data-track="landing" data-name="Landing" class="u-ch u-c-gold">
+        <header class="u-ch-words">
+          <svg class="u-ch-art" viewBox="0 0 240 196" data-art="laptop" aria-hidden="true" focusable="false"></svg>
+          <p class="u-kicker"><span class="u-kicker-n">3</span>The landing</p>
+          <h2 class="u-display">The landing runs the app.</h2>
+          <p class="u-para">It doesn’t describe chalk. Its hero is the real notch, and its demos draw and point the way the app does, so the first thing you see is the product working.</p>
+          <p class="u-para">It replaced an earlier dark page, chalk-white type on a black board. The new one is built from the app’s own table, sheets and crayons, so the landing and the product look like one thing.</p>
+        </header>
+
+        <figure class="ch-big">
+          <div class="ch-shot"><img src="chalk/m/land-hero.webp" width="1600" height="1000" loading="lazy" alt="chalk's landing page: Learn anything, anywhere, over a Mac with a budget spreadsheet and a rainbow behind it" /></div>
+        </figure>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">One stage, 3 ways in.</h3>
+          <p class="u-para">The hero is a Mac’s screen with chalk running on it, one tab for each way in. Every demo is laid out once, at 1200 by 750, and shown at whatever width the page gives it, so what you see is exactly the picture I checked.</p>
+          <p class="u-para">On a phone that picture would be 30% of itself, and its 14px labels would be 4px texture. So below 56% the stage stops shrinking and becomes a window onto the screen that follows the action, the way a camera filming a screen would.</p>
+        </div>
+        <figure class="u-demo" id="fig-stage">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Real frames from the hero. Pick a tab, then narrow the screen.</span></figcaption>
+          <div class="u-card sg">
+            <div class="u-seg sg-pick" role="radiogroup" aria-label="Stage tab">
+              <button type="button" role="radio" aria-checked="true" data-sg="0">Something quick</button>
+              <button type="button" role="radio" aria-checked="false" data-sg="1">A whole project</button>
+              <button type="button" role="radio" aria-checked="false" data-sg="2">Learn anything</button>
+            </div>
+            <div class="sg-room">
+              <div class="sg-screen">
+                <div class="sg-stage"><img class="sg-img" src="chalk/m/land-st-quick.webp" width="1200" height="750" alt="The hero's first tab: chalk's notch over a budget spreadsheet, offering to make a column chart" /></div>
+              </div>
+            </div>
+            <p class="sg-hint" aria-live="polite"></p>
+            <label class="u-slider sg-w"><span>Screen width</span><b class="sg-px">1440px</b><input type="range" min="360" max="1440" step="10" value="1440" aria-label="Simulated screen width in pixels" /></label>
+            <p class="sg-read" aria-live="polite"></p>
+          </div>
+        </figure>
+
+        <figure class="u-demo dla-map" id="fig-map">
+          <figcaption class="u-cap"><span>7 of the landing’s sections, top to bottom, as real frames. Pick one.</span></figcaption>
+          <div class="mp-box">
+            <div class="ch-shot mp-shot"><img class="mp-img" src="chalk/m/land-map-hero.webp" width="1440" height="900" loading="lazy" alt="" /></div>
+            <ol class="mp-list" role="listbox" aria-label="The landing's sections"></ol>
+          </div>
+          <p class="mp-say" aria-live="polite"></p>
+        </figure>
+
+        <div class="decs ch-decs">
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/land-notch.webp" width="1600" height="733" loading="lazy" alt="The hero's Mac window with chalk's notch at the top, and 3 tabs under it: Something quick, A whole project, Learn anything" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">01</p>
+              <h3>The hero is the real notch</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>3 tabs, Something quick, A whole project and Learn anything, each playing the actual notch over a real app.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A screenshot of the app with a headline over it.</s></dd></div>
+                <div><dt>Why</dt><dd>Visitors see the real choices and presses before they sign up, so nothing changes when they do.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-says" aria-label="The landing's 3 sentences">
+              <p><span>Ask about anything.</span> chalk draws you a board.</p>
+              <p><span>Ask about anything on your screen.</span> chalk points at it.</p>
+              <p><span>Say what you want to learn.</span> chalk builds the course.</p>
+            </div></div>
+            <div class="dec-text">
+              <p class="dec-n">02</p>
+              <h3>One sentence per section</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Each section opens on one sentence with one verb in it: draws, points, builds.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A grid of features, each with an icon.</s></dd></div>
+                <div><dt>Why</dt><dd>Read the headings alone and you already know the whole product.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/land-cube.webp" width="1560" height="990" loading="lazy" alt="The landing's board section: asked how to round off a cube's edges in Blender, chalk draws a cube with its vertices, edges and faces counted beside it: 8, 12 and 6" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">03</p>
+              <h3>The demos are drawn with the app’s parts</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>The board section draws with chalk’s own tiles, face and sections. Asked how to bevel a cube in Blender, it opens on what a bevel is, then draws a cube that counts its 8 vertices, 12 edges and 6 faces.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A screen recording of a board.</s></dd></div>
+                <div><dt>Why</dt><dd>A recording is sharp at one size. Drawn live, the board is sharp at every width, and its words are page text, so on a phone they read at full size.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/land-course.webp" width="1600" height="1000" loading="lazy" alt="The landing's course section: cards framed in sky, periwinkle, marigold, teal and vermilion around white pages" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">04</p>
+              <h3>Colour cut by area, not strength</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Each card wears its crayon at full strength, as a frame round a white page of words.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Pastel cards, tinted toward the paper.</s></dd></div>
+                <div><dt>Why</dt><dd>The words sit on white, so they’re easy to read, and the crayon stays as loud as it is in the drawings.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="u-card dla-mini" id="fig-btns">
+              <p class="dla-mini-cap"><span class="u-cap-tag"><i></i>Live</span>The landing’s one button, at its real sizes. Press one.</p>
+              <div class="bt-row">
+                <button type="button" class="bt bt-primary">Start free</button>
+                <button type="button" class="bt bt-navy">Download for Mac</button>
+                <button type="button" class="bt">How it works</button>
+                <button type="button" class="bt bt-small">Sign in</button>
+              </div>
+              <ul class="bt-specs">
+                <li><b>54px</b>tall, corners 18</li>
+                <li><b>40px</b>small, corners 13</li>
+                <li><b>52px</b>on a phone</li>
+                <li><b>97%</b>while pressed</li>
+              </ul>
+            </div></div>
+            <div class="dec-text">
+              <p class="dec-n">05</p>
+              <h3>One button, 3 sizes</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>One control: 54px tall with corners of 18, 40px with corners of 13 when small, 52px on a phone. Vermilion for the page’s one action, navy ink for the second, white with a hairline for the rest.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A button styled for each section.</s></dd></div>
+                <div><dt>Why</dt><dd>An earlier pass of the landing had 6 buttons that were never the same button. With one shape you learn it once, and the one vermilion button is always the thing to press.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-says dla-lines" aria-label="The hero's line on a Mac and on a phone">
+              <p><span>On a Mac</span>Blender, Spanish, the guitar or your exams, as a course you do. On your Mac, hold ⌘⌥ in any app and chalk points, shows and draws, step by step.</p>
+              <p><span>On a phone</span>Blender, Spanish, the guitar or your exams, as a course you do. On a Mac, hold ⌘⌥ in any app and chalk points, shows and draws on your screen.</p>
+            </div></div>
+            <div class="dec-text">
+              <p class="dec-n">06</p>
+              <h3>Only what’s live is claimed</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>A short line under the headline: skills first, then exams, then what it does on a Mac. On a phone, what works where you are comes first, and ⌘⌥ becomes something to try on a Mac.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>“Every answer becomes a board”, and a longer line.</s></dd></div>
+                <div><dt>Why</dt><dd>A board is something you keep, made when you ask for one, so the first wasn’t true. And the longer line was, as I put it at the time, “tooo long”.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/land-price.webp" width="1600" height="350" loading="lazy" alt="3 plan cards, each a crayon with a drawing of the plan at work: Board in green, Board plus Spatial in vermilion, Unlimited in navy" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">07</p>
+              <h3>Plans you can picture</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Each plan is a card in its own crayon with a drawing of the plan at work: green for Board, vermilion for Board + Spatial, navy for Unlimited. Monthly or yearly is the only switch.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A thin table of plans and ticks.</s></dd></div>
+                <div><dt>Why</dt><dd>The first version read thin. A plan drawn doing its job is easier to choose than a row of ticks, and it looks like the rest of chalk.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot is-card"><img src="chalk/m/land-share.webp" width="1200" height="630" loading="lazy" alt="An update's share card: chalk is free, in cobalt crayon, with crayon flowers along a green line" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">08</p>
+              <h3>Every update shares its own picture</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>A 1200 × 630 card for each update, drawn in that post’s own crayon.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>The home page’s picture on every link.</s></dd></div>
+                <div><dt>Why</dt><dd>A link to an update on LinkedIn, X or iMessage should show that update, not the home page.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <ul class="ch-small">
+          <li><b>The nib looks at you.</b>The cursor at the end of the headline, resting where it finished writing, follows your pointer with its eyes.</li>
+          <li><b>The notch is never scaled.</b>On a phone it’s the one part of the stage at your own type size, because it’s the part that talks.</li>
+          <li><b>One notch at a time.</b>While a demo’s own notch plays, the page’s navigation notch draws up out of view, and comes back when the demo has gone by.</li>
+          <li><b>Demos only play when you can see them.</b>A stage less than 55% on screen, or in a hidden tab, holds still.</li>
+          <li><b>3 equal tabs on a phone.</b>Side by side, “A whole project” broke onto 3 lines, so on a phone the tabs share the width equally, 76px tall.</li>
+          <li><b>The wordmark steps aside.</b>Below 350px wide, the wordmark drops so the notch never sits on it.</li>
+          <li><b>Reduced motion is respected.</b>The fade-ins and the notch’s slide turn off, and nothing waits on an animation to be read.</li>
+        </ul>
+        <div data-garland="glan" data-flower="gold"></div>
+      </section>
+
+      <!-- ============================================================ App -->
+      <section data-track="app" data-name="App" class="u-ch u-c-jade">
+        <header class="u-ch-words">
+          <svg class="u-ch-art" viewBox="0 0 240 196" data-art="cards" aria-hidden="true" focusable="false"></svg>
+          <p class="u-kicker"><span class="u-kicker-n">4</span>The web app</p>
+          <h2 class="u-display">Courses, boards and pages, in one hand.</h2>
+          <p class="u-para">The app is where the 3 sentences happen: one box that takes any question, boards that draw themselves, courses you do, practice, and pages you write in. It’s drawn in the same hand as the landing, down to the icons.</p>
+          <p class="u-para">The hard part was range. The same screens teach a 5-year-old and a researcher, Spanish and binary search, so nothing could be designed around one subject. Every screen is built from a few parts that wear a colour for what they’re for: green to do, sky for real data, periwinkle to look at, marigold to watch, pink to remember, teal for a worked case.</p>
+        </header>
+
+        <figure class="u-demo dla-tour" id="fig-tour">
+          <figcaption class="u-cap"><span class="u-cap-tag is-played">From the films</span><span>12 real screens, frames from chalk’s how-to films. Pick one.</span></figcaption>
+          <div class="ch-shot tr-shot"><img class="tr-img" src="chalk/m/app-ask.webp" width="1600" height="866" loading="lazy" alt="" /></div>
+          <p class="tr-say" aria-live="polite"></p>
+          <div class="u-seg tr-pick" role="radiogroup" aria-label="Screen"></div>
+        </figure>
+
+        <div class="decs ch-decs">
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/app-home.webp" width="1400" height="1061" loading="lazy" alt="chalk's Home: What do you want to learn, over a crayon rainbow and chalk's face, with today's crayon tiles below" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">01</p>
+              <h3>A drawn home</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Crayon tiles and doodled icons, all cut from one set of hand-drawn paths, with chalk’s face under the rainbow.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A stock icon set.</s></dd></div>
+                <div><dt>Why</dt><dd>One hand across the whole app. The roughness lives in the drawing, so the page itself stays flat.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/app-questions.webp" width="1160" height="1030" loading="lazy" alt="A course's questions, each answered with a tap: who it's for, how well you know it, what you want to be able to do, how long a class can be, and when, with Plan my course at the foot" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">02</p>
+              <h3>A course asks before it plans</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>5 questions, every answer a tap, before anything is planned: who it’s for, how well you know it, what you want to be able to do, how long a class can be, and when.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A plan straight from one sentence.</s></dd></div>
+                <div><dt>Why</dt><dd>“Spanish for my trip” is a different course for a child starting fresh and for a student who’s seen a little. 5 taps tell chalk which.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/app-course.webp" width="1600" height="900" loading="lazy" alt="A course page: Spanish for my trip to Mexico, on a white page in front of a rainbow, with the plan below" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">03</p>
+              <h3>A course wears its crayon</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Each course takes one crayon at full strength, with a rainbow behind a white page of words.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Pale boxes and a row of topic chips.</s></dd></div>
+                <div><dt>Why</dt><dd>You know a course at a glance, and a shared course link looks like the course.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/app-define.webp" width="600" height="440" loading="lazy" alt="A board's first block, Definition: What it is. The sky looks blue because air molecules scatter short-wavelength blue light much more strongly than long-wavelength red light" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">04</p>
+              <h3>What it is, first</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Every board opens on what the thing is, the answer in a sentence and the words you’ll need. Then why, then how, then what it changed.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Opening on the most interesting part.</s></dd></div>
+                <div><dt>Why</dt><dd>You can’t follow why the sky is blue until you know what scattering is. The definition is the floor the rest of the board stands on.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/app-parts.webp" width="1350" height="452" loading="lazy" alt="A board on binary search: its title, then the idea, a watch-out and a fill-the-gap exercise" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">05</p>
+              <h3>Every board has 4 parts</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Something that moves, something to do, 1 fun fact, and a cheat sheet to finish.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Boards of text.</s></dd></div>
+                <div><dt>Why</dt><dd>Reading alone teaches little. Each part gives you something to do with what you just heard.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">A block, taken apart.</h3>
+          <p class="u-para">Prose prints straight onto the sheet. Anything you work with, a figure to turn, an exercise to do, code to run, sits in a crayon panel with one white sheet on it. The panel’s colour is the block’s family, so it means something. Inside the sheet nothing is boxed again: no chips, no badges, navy words on white, and one solid button.</p>
+        </div>
+        <figure class="u-demo" id="fig-block">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Built from chalk’s own measurements. Pick a family, then narrow the block past 440px.</span></figcaption>
+          <div class="u-card bk">
+            <div class="u-seg bk-pick" role="radiogroup" aria-label="Family"></div>
+            <div class="bk-room"><div class="bk-block" aria-live="polite"></div></div>
+            <label class="u-slider bk-w"><span>Block width</span><b class="bk-px">560px</b><input type="range" min="300" max="640" step="2" value="560" aria-label="Block width in pixels" /></label>
+            <p class="bk-say" aria-live="polite"></p>
+          </div>
+        </figure>
+
+        <div class="decs ch-decs">
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/app-cards-ask.webp" width="1425" height="960" loading="lazy" alt="Before I make your flashcards: how many cards, 10, 20, 30 or 40, and what should they test, key words, formulas and rules, ideas and why, or a bit of everything, with Make it and Skip, your call" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">06</p>
+              <h3>Practice asks 2 things</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Before a deck, 2 questions: how many cards, 10 to 40, and what they should test: key words, formulas and rules, ideas and why, or a bit of everything. Or skip, and chalk decides.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A deck made without asking.</s></dd></div>
+                <div><dt>Why</dt><dd>A deck of key words and a deck of ideas are different revision. One tap says which you need, and skipping costs nothing.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/app-pages-score.webp" width="1490" height="956" loading="lazy" alt="Pages: a college essay in the middle, and at the right a Writing panel scoring it 72 with 2 suggestions, a verb tense and a missing apostrophe" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">07</p>
+              <h3>Pages give the words the middle</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>The words in the middle. How the writing is doing, and every suggestion, in a panel at the right. The page’s headings at the left, the formatting in a bar at the foot, everything else in one ⋯ menu.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A toolbar across the top and the word count in a corner.</s></dd></div>
+                <div><dt>Why</dt><dd>Writing needs the middle of the screen to itself. And a corner of its own is where the Mac app’s full-screen controls sit, so the word count never goes there.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">A score you can check.</h3>
+          <p class="u-para">The score is out of 100. Errors weigh most and style ideas a little, both counted per hundred words, so a long page with 2 slips scores high and a short one riddled with them scores low. Under 30 words there’s no score at all.</p>
+        </div>
+        <figure class="u-demo" id="fig-score">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>chalk’s own formula. Start from the essay in the film, then accept a fix.</span></figcaption>
+          <div class="u-card ws">
+            <div class="ws-out">
+              <p class="ws-num"><i class="ws-dot" aria-hidden="true"></i><b aria-live="polite">58</b><span>Score</span></p>
+              <span class="ws-track" aria-hidden="true"><i></i></span>
+              <p class="ws-times" aria-live="polite"></p>
+            </div>
+            <div class="ws-do">
+              <label class="u-slider"><span>Words</span><b class="ws-w">45</b><input type="range" min="0" max="600" step="1" value="45" data-ws="words" aria-label="Words on the page" /></label>
+              <label class="u-slider"><span>Errors to fix</span><b class="ws-f">3</b><input type="range" min="0" max="12" step="1" value="3" data-ws="fixes" aria-label="Errors to fix" /></label>
+              <label class="u-slider"><span>Style ideas</span><b class="ws-i">0</b><input type="range" min="0" max="12" step="1" value="0" data-ws="ideas" aria-label="Style ideas" /></label>
+            </div>
+            <div class="u-btns ws-btns">
+              <button type="button" class="u-btn is-quiet" data-ws="essay">The essay in the film</button>
+              <button type="button" class="u-btn" data-ws="accept">Accept “took”</button>
+            </div>
+            <p class="ws-say" aria-live="polite"></p>
+          </div>
+        </figure>
+
+        <div class="decs ch-decs">
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/app-materials.webp" width="1570" height="960" loading="lazy" alt="Your materials, empty: a teal header with Add files and Build a course from them, then Nothing here yet, with what to add underneath" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">08</p>
+              <h3>Empty pages say what they’re for</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>An empty page says what goes there, what chalk does with it, and offers one button. Add a course’s slides, notes or past papers; chalk reads them page by page, and every class it builds says which pages it teaches from.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>An empty list and an Upload button.</s></dd></div>
+                <div><dt>Why</dt><dd>An empty page is where you meet a feature for the first time. It’s the one moment it has to explain itself.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/app-cursor.webp" width="1400" height="500" loading="lazy" alt="chalk's card by the cursor: Start with a phone book, with the words already said in ink and the rest in grey" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">09</p>
+              <h3>The cursor says one sentence at a time</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>A card by the cursor that shows the sentence being said. Said words turn to ink, the rest wait in grey, and it moves on with the voice.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>The whole narration in a paragraph beside the pointer.</s></dd></div>
+                <div><dt>Why</dt><dd>The board already writes the steps out. A paragraph said everything twice.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <ul class="ch-small">
+          <li><b>Course titles are 44px at 600.</b>Big titles in Saans at 400 with tight tracking read thin.</li>
+          <li><b>No score for half a page.</b>The score waits while paragraphs are still being read, so it’s never a number about half the page.</li>
+          <li><b>2 clocks on every page.</b>Reading time at 230 words a minute, and speaking time at 140, for a page you’ll read out.</li>
+          <li><b>Keys all the way.</b>Space flips a flashcard. Enter moves a quiz on.</li>
+          <li><b>Arrows land on paper.</b>On a board a panel stands 10px clear of its caption, so an arrow’s head lands on open paper instead of hiding behind the crayon.</li>
+          <li><b>A caption, not a divider.</b>A block’s caption rule spans the block, never the sheet.</li>
+          <li><b>The score has 3 colours.</b>Good from 90, fair from 70, low below that. The number always comes with its dot.</li>
+          <li><b>No streaks. Nothing locked.</b>The courses film ends on those 4 words.</li>
+        </ul>
+        <div data-garland="gapp" data-flip="1" data-flower="red"></div>
+      </section>
+
+      <!-- ============================================================ Mobile -->
+      <section data-track="mobile" data-name="Mobile" class="u-ch u-c-red">
+        <header class="u-ch-words">
+          <svg class="u-ch-art" viewBox="0 0 240 196" data-art="phone" aria-hidden="true" focusable="false"></svg>
+          <p class="u-kicker"><span class="u-kicker-n">5</span>On a phone</p>
+          <h2 class="u-display">Phones get their own decisions.</h2>
+          <p class="u-para">chalk on a phone isn’t a shrunken desktop. Every page was laid out again for a 390px screen instead of scaled down to one: a tab bar in place of the side rail, boards that open readable, the web first, a notch that fits, and a landing demo that zooms to what chalk is marking.</p>
+          <p class="u-para">The Mac app shares these pages, so the phone layout is chosen by the device, not only the width. A narrow Mac window keeps its side rail; only a phone gets the tab bar.</p>
+        </header>
+
+        <figure class="ch-phones">
+          <div class="ch-phones-row">
+            <figure><div class="ph" data-reach data-shot="chalk/m/m-landing.webp" data-alt="chalk's landing on a phone: Learn anything, anywhere"></div><figcaption><b>The landing</b>One line of buttons, sized for a thumb.</figcaption></figure>
+            <figure><div class="ph" data-reach data-shot="chalk/m/m-home.webp" data-alt="chalk's Home on a phone, with its tabs along the bottom"></div><figcaption><b>Home</b>4 places as tabs, the rest behind More.</figcaption></figure>
+            <figure><div class="ph" data-reach data-shot="chalk/m/m-download.webp" data-alt="chalk's download page on a phone: Two ways in, with the browser first"></div><figcaption><b>Download</b>The browser comes first.</figcaption></figure>
+          </div>
+          <div class="ch-phones-row">
+            <figure><div class="ph" data-reach data-shot="chalk/m/m-courses.webp" data-alt="chalk's courses page on a phone: A course on anything, made for you, under a top row of logo, notch and Pricing"></div><figcaption><b>Courses</b>The top row is the logo, the notch and Pricing.</figcaption></figure>
+            <figure><div class="ph" data-reach data-shot="chalk/m/m-how.webp" data-alt="chalk's how-to films page on a phone, with the film player and a list of films below it"></div><figcaption><b>How-to films</b>The player first, then one film to a row.</figcaption></figure>
+            <figure><div class="ph" data-reach data-shot="chalk/m/m-land-board.webp" data-alt="chalk's board page on a phone: Say a topic. chalk draws the board."></div><figcaption><b>Boards</b>One column, one button, then the demo.</figcaption></figure>
+          </div>
+          <p class="dec-tool ch-phones-tool"><button type="button" class="link-btn" data-reach-toggle data-on="Show where a thumb reaches" data-off="Hide the thumb map" aria-pressed="false">Show where a thumb reaches</button></p>
+        </figure>
+
+        <div class="decs ch-decs">
+          <article class="dec">
+            <div class="dec-shot"><div class="ch-shot is-phone"><img src="chalk/m/m-more.webp" width="780" height="1150" loading="lazy" alt="The More sheet on a phone: Materials, Library and Settings, with Get the app at the bottom" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">01</p>
+              <h3>A tab bar, with More in a sheet</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>The first 4 places as tabs along the bottom, 52px tall, the rest in a sheet behind More, and Back in Home’s place when you’re deeper in.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>The desktop’s side rail, squeezed onto a phone.</s></dd></div>
+                <div><dt>Why</dt><dd>Everything you switch between sits where a thumb already is, and the page keeps its full height.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec">
+            <div class="dec-shot"><div class="ch-shot is-phone"><img src="chalk/m/m-board.webp" width="780" height="1388" loading="lazy" alt="A board on a phone, open on its first section: What binary search is, with the definition across the full width and the cursor's card below" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">02</p>
+              <h3>Boards open on their first section</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>The first section’s title and block across the full width, where the walkthrough starts, with the pen, circle and eraser waiting behind one pen.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>The whole board, shrunk until every card is unreadable.</s></dd></div>
+                <div><dt>Why</dt><dd>On a phone you follow the board, you don’t survey it. The walkthrough moves you through it a section at a time.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec">
+            <div class="dec-shot"><div class="ph" data-shot="chalk/m/m-courses.webp" data-alt="The top of chalk's courses page on a phone: the logo, a small black notch with a face and a menu, and Pricing"></div></div>
+            <div class="dec-text">
+              <p class="dec-n">03</p>
+              <h3>The notch is the menu</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>On a phone the top row is the logo, chalk’s notch and Pricing. Closed, the notch is only as wide as what’s in it, 124px, and it opens square from the top edge.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>The Mac’s notch, camera housing and curved flares, shrunk onto a phone.</s></dd></div>
+                <div><dt>Why</dt><dd>With the Mac’s housing the notch is about 420px wide, wider than the whole screen. And on a phone the flares read as two nicks cut into the page.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/mob-download-desk.webp" width="1600" height="789" loading="lazy" alt="The download page on a desktop, with the Mac first" /></div><p class="ch-note">On a desktop the Mac comes first. On a phone, above, the browser does.</p></div>
+            <div class="dec-text">
+              <p class="dec-n">04</p>
+              <h3>The web first, on a phone</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>On a phone, the browser card comes first, and the Mac card says to open the page on a Mac.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A Mac download button, offered to a phone.</s></dd></div>
+                <div><dt>Why</dt><dd>The one thing you can do on a phone should be the first thing you see.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec">
+            <div class="dec-shot">
+              <figure class="cmp ch-cmp">
+                <div class="cmp-box">
+                  <img src="chalk/m/m-btn-before.webp" width="780" height="250" loading="lazy" alt="Before: the hero's 3 buttons in a row, with A whole project broken onto 3 lines" />
+                  <div class="cmp-b"><img src="chalk/m/m-btn-after.webp" width="780" height="250" loading="lazy" alt="After: 3 equal columns, picture above words, every label on 1 line" /></div>
+                  <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare the hero buttons before and after" />
+                  <span class="cmp-h" aria-hidden="true"><i></i></span>
+                  <span class="cmp-l cmp-l--a" aria-hidden="true">Before</span><span class="cmp-l cmp-l--b" aria-hidden="true">After</span>
+                </div>
+              </figure>
+              <p class="ch-note">At 390px, drawn at 2x.</p>
+            </div>
+            <div class="dec-text">
+              <p class="dec-n">05</p>
+              <h3>Sized for 390, not scaled to it</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>The hero’s 3 buttons as equal columns, picture above words, every label on 1 line.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A row that wraps, where A whole project broke onto 3 lines.</s></dd></div>
+                <div><dt>Why</dt><dd>A broken label looks unfinished, and the hero is the first thing anyone sees.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec">
+            <div class="dec-shot"><div class="ph" data-shot="chalk/m/m-landing-buttons.webp" data-alt="The landing's demo on a phone, zoomed to the cell chalk is marking"></div></div>
+            <div class="dec-text">
+              <p class="dec-n">06</p>
+              <h3>Demos zoom to what chalk marks</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>On a phone, the demo zooms in to the control chalk rings, then back out.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>The 760px demo scaled down to under half its size.</s></dd></div>
+                <div><dt>Why</dt><dd>Scaled down, the ringed control became a speck, and the ring is the whole point.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">A ring the size of a speck.</h3>
+          <p class="u-para">The landing’s demos are drawn at 760px. The first phone version scaled them down whole: at 390px that’s 0.51 of their size, and the control chalk rings, the one thing the demo is there to show, shrank with everything else.</p>
+          <p class="u-para">So below 0.62 of its size, the demo zooms. It zooms until the marked part is drawn at 0.8 of its real size, never past 1.8x, with 44px of room around it, over 700ms. The notch is pinned: it keeps its place and size while everything under it moves, and the zoomed view fits in the room below it.</p>
+        </div>
+        <figure class="u-demo" id="fig-zoom">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Narrow the screen, or switch the zoom off. It runs the landing’s own numbers.</span></figcaption>
+          <div class="u-card zm">
+            <div class="zm-wrap">
+              <div class="zm-view" data-zm-view>
+                <div class="zm-scene" data-zm-scene>
+                  <div class="zm-win">
+                    <div class="zm-bar"><span class="zm-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="zm-file">Plant growth</span><span class="zm-chip" data-zm-mark="Format">Format</span></div>
+                    <div class="zm-tools">
+                      <span class="zm-tool">Table</span><span class="zm-tool" data-zm-mark="Chart">Chart</span><span class="zm-tool">Text</span><span class="zm-tool">Shape</span><span class="zm-tool">Media</span>
+                    </div>
+                    <div class="zm-grid">
+                      <span class="is-h">Plant</span><span class="is-h">Hours of light</span><span class="is-h">Growth (cm)</span><span class="is-h">Water (ml)</span>
+                      <span>A</span><span>2</span><span>1.2</span><span>40</span>
+                      <span>B</span><span>4</span><span>2.6</span><span>40</span>
+                      <span>C</span><span>6</span><span data-zm-mark="this cell">3.9</span><span>40</span>
+                      <span>D</span><span>8</span><span>4.8</span><span>40</span>
+                    </div>
+                  </div>
+                  <div class="zm-ring" aria-hidden="true"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><rect x="1.5" y="1.5" width="97" height="47" rx="10" pathLength="1"/></svg></div>
+                  <span class="zm-tag" aria-hidden="true"></span>
+                </div>
+                <div class="zm-notch" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="zm-do">
+              <label class="u-slider zm-width"><span>Screen width</span><b data-zm-w>390px</b><input type="range" min="240" max="760" step="1" value="390" data-zm-width /></label>
+              <div class="u-seg" role="radiogroup" aria-label="Below 0.62 of its size">
+                <button type="button" role="radio" aria-checked="true" data-zm-mode="zoom">Zoom to the mark</button>
+                <button type="button" role="radio" aria-checked="false" data-zm-mode="scale">Just scale it down</button>
+              </div>
+              <button type="button" class="u-btn is-quiet" data-zm-next>Next mark</button>
+            </div>
+            <p class="zm-read" data-zm-read aria-live="polite"></p>
+          </div>
+        </figure>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">The small things.</h3>
+        </div>
+        <ul class="ch-small">
+          <li><b>Tabs are 52px tall with 11px labels,</b>and the open tab’s doodle tilts 6 degrees and grows a little.</li>
+          <li><b>Tap the tab you’re on</b>and that place goes back to its start.</li>
+          <li><b>More is a sheet that rises in 240ms</b>over a dimmed page, and closes from More or a tap outside, so you never lose the page you were on. Asked for less motion, it simply appears.</li>
+          <li><b>Settings become a strip of chips</b>along the top, with the open one centred.</li>
+          <li><b>Places stay loaded once opened,</b>so switching tabs never starts one again.</li>
+          <li><b>A crowded top bar drops a link</b>rather than cut a word in half.</li>
+          <li><b>A course’s classes become a strip of numbers,</b>so the lesson starts on the first screen.</li>
+          <li><b>Drawings that need detail are drawn at twice the size</b>on a phone, so they never read as squiggles.</li>
+        </ul>
+        <div data-garland="gmob" data-flower="red"></div>
+      </section>
+
+      <!-- ============================================================ Motion -->
+      <section data-track="motion" data-name="Motion" class="u-ch u-c-sky">
+        <header class="u-ch-words">
+          <svg class="u-ch-art" viewBox="0 0 240 196" data-art="pencil" aria-hidden="true" focusable="false"></svg>
+          <p class="u-kicker"><span class="u-kicker-n">6</span>Motion and film</p>
+          <h2 class="u-display">Nothing drawn ever moves.</h2>
+          <p class="u-para">chalk draws stroke by stroke while it speaks, and the cursor is the hand. Once a line is down it stays put. Room for the working is kept from the start, so nothing drawn has to move to make room later.</p>
+          <p class="u-para">Motion has one job here: to show you where to look, and when. Every duration is set in code against the voice, the only life in a finished line is a slight boil, and anyone who asks for less motion gets the same information, standing still.</p>
+        </header>
+
+        <figure class="u-demo" id="fig-drawn">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Change the givens, then press Play. Each step is drawn while its sentence is said, at chalk’s own pace.</span></figcaption>
+          <div class="u-card db">
+            <div class="ln-split">
+              <div class="ln-side">
+                <p class="ln-title">What the model wrote</p>
+                <pre class="u-code" data-db-code></pre>
+                <p class="ln-count">No coordinates. chalk places every point.</p>
+              </div>
+              <div class="ln-side db-givens">
+                <p class="ln-title">The givens</p>
+                <label class="u-slider"><span>Side AB</span><b data-db-show="ab">5</b><input type="range" min="3" max="10" step="0.5" value="5" data-db="ab" /></label>
+                <label class="u-slider"><span>Side BC</span><b data-db-show="bc">7</b><input type="range" min="3" max="10" step="0.5" value="7" data-db="bc" /></label>
+                <label class="u-slider"><span>Angle B</span><b data-db-show="b">60°</b><input type="range" min="20" max="150" step="1" value="60" data-db="b" /></label>
+              </div>
+            </div>
+            <div class="db-board">
+              <svg class="db-svg" role="img" aria-label="The triangle, drawn to scale, with its working"></svg>
+              <p class="db-say" aria-live="polite"></p>
+            </div>
+            <div class="db-do">
+              <div class="db-dots" role="group" aria-label="Steps"></div>
+              <button type="button" class="u-btn" data-db-play>Play</button>
+            </div>
+            <p class="db-facts" data-db-facts></p>
+          </div>
+        </figure>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">Timed against the voice.</h3>
+          <p class="u-para">A step starts when its sentence begins, and never before the step ahead of it has finished. Strokes go down at 0.7px a millisecond, held between 160 and 900ms, with 40ms between them. Labels fade in over 280ms, 110ms apart. A line of working takes 32ms a character, between 560 and 1800ms, and the answer is boxed 250ms after the explanation ends.</p>
+          <p class="u-para">The schedule is worked out from the steps and the moment each sentence began, nothing else. No animation is left running, so a new step arriving, or the page redrawing, never restarts a line that’s already down. Drag the time below and it lands on exactly the same frame every time.</p>
+        </div>
+        <figure class="u-demo" id="fig-sched">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Speed up the voice and watch the last step wait for the one before it. Drag the time to scrub.</span></figcaption>
+          <div class="u-card sc">
+            <div class="sc-board">
+              <svg class="sc-svg" role="img" aria-label="A triangle and its working, drawn on chalk's schedule"></svg>
+              <p class="sc-say"></p>
+            </div>
+            <div class="sc-tl" role="img" aria-label="The schedule: the voice above, then strokes, labels and working"></div>
+            <div class="sc-do">
+              <button type="button" class="u-btn" data-sc-play>Play</button>
+              <label class="u-slider sc-scrub"><span>Time</span><b data-sc-t>0.0 s</b><input type="range" min="0" max="1000" step="1" value="0" data-sc-scrub /></label>
+              <label class="u-slider sc-pace"><span>Speaking pace</span><b data-sc-wpm>160 words a minute</b><input type="range" min="110" max="230" step="5" value="160" data-sc-pace /></label>
+            </div>
+            <p class="sc-facts" data-sc-facts></p>
+          </div>
+        </figure>
+
+        <div class="decs ch-decs">
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/mac-n-answer.webp" width="1240" height="440" loading="lazy" alt="chalk's notch answering: It's Notes, top right. Press it. Below it, Notes is ringed in a hand-drawn jade line, with the nib beside it" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">01</p>
+              <h3>Hand-drawn, not clean</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Everything chalk draws is drawn by hand: rings, boxes and figures. In a figure, each line wobbles by at most 1.4px, made of 2 slow waves, with nothing at either end.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Clean vector shapes, like a diagram tool’s.</s></dd></div>
+                <div><dt>Why</dt><dd>Side by side, the hand-drawn version read as someone drawing for you. With no wobble at the ends, lines still meet exactly at their corners.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">The line boils. The words don’t.</h3>
+          <p class="u-para">A hand-drawn film redraws every frame, so its lines shiver. chalk keeps that life without moving anything: the grain steps through 4 fixed seeds, 11, 23, 37 and 41, one every 0.15 seconds. It’s discrete, not smooth, so it reads as hand-made rather than as a wobble.</p>
+          <p class="u-para">Anything else that keeps moving steps at the boil’s rate too, rather than gliding at 60 frames a second, so the whole page moves like one drawing.</p>
+        </div>
+        <figure class="u-demo" id="fig-boil">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Watch the edges, not the shapes. Then turn it off.</span></figcaption>
+          <div class="u-card bo">
+            <div class="bo-row">
+              <svg class="bo-art" viewBox="0 0 120 120" data-bo="flower" aria-hidden="true"></svg>
+              <svg class="bo-art" viewBox="0 0 120 120" data-bo="star" aria-hidden="true"></svg>
+              <svg class="bo-art" viewBox="0 0 120 120" data-bo="daisy" aria-hidden="true"></svg>
+              <p class="bo-word"><span class="u-display">Words never boil.</span></p>
+            </div>
+            <div class="bo-do">
+              <button type="button" class="u-switch" data-bo-switch aria-pressed="true"><span class="u-switch-k" aria-hidden="true"></span>Boil</button>
+              <p class="bo-seed" aria-hidden="true">seed <b>11</b></p>
+            </div>
+            <p class="bo-note">Asked for less motion, the boil is off from the start.</p>
+          </div>
+        </figure>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">The cursor is a hand.</h3>
+          <p class="u-para">On a Mac, chalk’s pointer flies to what it’s about to mark. A hand lifts over the gap rather than dragging through everything between 2 points, so it travels in an arc, up to 0.18 of the screen, faces the way it’s going, and swells to 1.28x at the middle. The flight takes 720ms. When it’s carrying something it slides straight and steady instead, the way you’d set a thing down.</p>
+          <p class="u-para">The first version kept whatever angle it stopped at, so it sat beside its target pointing off at nothing. Now it levels out over the last quarter of the flight and arrives upright. Then it draws the ring at a hand’s pace: 2.4ms a pixel, between 200 and 620ms, slowing as it closes.</p>
+        </div>
+        <figure class="u-demo" id="fig-flight">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Press anything in the window. Then try the same trip in a straight line.</span></figcaption>
+          <div class="u-card fl">
+            <div class="fl-screen">
+              <div class="fl-bar"><span class="fl-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="fl-file">Week 6 slides</span><button type="button" class="fl-chip" data-fl-go>Notes</button></div>
+              <div class="fl-tools">
+                <button type="button" class="fl-tool" data-fl-go>Table</button><button type="button" class="fl-tool" data-fl-go>Chart</button><button type="button" class="fl-tool" data-fl-go>Text</button><button type="button" class="fl-tool" data-fl-go>Shape</button>
+              </div>
+              <div class="fl-body">
+                <div class="fl-thumbs"><button type="button" class="fl-thumb" data-fl-go aria-label="Slide 1">1</button><button type="button" class="fl-thumb" data-fl-go aria-label="Slide 2">2</button><button type="button" class="fl-thumb" data-fl-go aria-label="Slide 3">3</button></div>
+                <div class="fl-slide"><p>The problem</p><button type="button" class="fl-play" data-fl-go>Play</button></div>
+              </div>
+              <svg class="fl-trail" aria-hidden="true"></svg>
+              <div class="fl-ring" aria-hidden="true"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><rect x="1.5" y="1.5" width="97" height="47" rx="12" pathLength="1"/></svg></div>
+              <div class="fl-nib" aria-hidden="true"></div>
+            </div>
+            <div class="fl-do">
+              <div class="u-seg" role="radiogroup" aria-label="How it travels">
+                <button type="button" role="radio" aria-checked="true" data-fl-mode="chalk">chalk’s flight</button>
+                <button type="button" role="radio" aria-checked="false" data-fl-mode="straight">A straight line</button>
+              </div>
+            </div>
+            <p class="fl-facts" data-fl-facts aria-live="polite">The dots mark every 40ms of the trip.</p>
+          </div>
+        </figure>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">Films in its own crayon.</h3>
+          <p class="u-para">I made every chalk film and reel. Each how-to film wears one crayon and lasts under a minute. The voice, the music and the captions are separate tracks, so a film works with the sound off, and here they always play silent.</p>
+        </div>
+        <figure class="u-demo ch-play" id="fig-films">
+          <figcaption class="u-cap"><span class="u-cap-tag is-played">Filmed in chalk</span><span>Pick a film. Silent here.</span></figcaption>
+          <div class="ch-play-box">
+            <div class="u-clip ch-play-v"><video src="chalk/media/films/courses.mp4" poster="chalk/media/films/courses.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="chalk's how-to film: Make a course"></video></div>
+            <ol class="ch-play-list" role="listbox" aria-label="chalk's how-to films">
+              <li><button type="button" role="option" aria-selected="true" data-film="courses" style="--k:#F8A81B"><i></i><span>Make a course</span><small>0:56</small></button></li>
+              <li><button type="button" role="option" aria-selected="false" data-film="board" style="--k:#148F48"><i></i><span>Draw a board</span><small>0:54</small></button></li>
+              <li><button type="button" role="option" aria-selected="false" data-film="spatial" style="--k:#E4492A"><i></i><span>Ask about your screen</span><small>0:42</small></button></li>
+              <li><button type="button" role="option" aria-selected="false" data-film="practice" style="--k:#E86FA0"><i></i><span>Flashcards and quizzes</span><small>0:41</small></button></li>
+              <li><button type="button" role="option" aria-selected="false" data-film="pages" style="--k:#DE5C9C"><i></i><span>Write in Pages</span><small>0:40</small></button></li>
+              <li><button type="button" role="option" aria-selected="false" data-film="setup" style="--k:#B6DFE6"><i></i><span>Set up chalk on your Mac</span><small>0:46</small></button></li>
+            </ol>
+          </div>
+        </figure>
+
+        <div class="decs ch-decs">
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/film-push.webp" width="960" height="540" loading="lazy" alt="A frame from the Draw a board film: step 1, Ask on Home, pushed in on chalk's composer, with Explain it now boxed in jade and named by a tag" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">02</p>
+              <h3>Built from the app’s own screens</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Screens captured from the app itself at 2x, set as a window on a crayon stage. The camera pushes in, from 1.12x to 1.9x, on what matters, and a jade box and tag name it.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A screen recording, with a real mouse wandering across it.</s></dd></div>
+                <div><dt>Why</dt><dd>Every box and push-in comes from the capture’s own measurements, nothing placed by eye. When the app changes, the film is rebuilt from new screens and nothing drifts off its button.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/film-title.webp" width="960" height="540" loading="lazy" alt="The title card of the Draw a board film: How to, Draw a board, on green" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">03</p>
+              <h3>One crayon per film</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>A title card in the film’s own crayon: marigold for courses, green for boards, vermilion for the Mac, pink for practice and pages, sky for setup.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>One house colour on every film.</s></dd></div>
+                <div><dt>Why</dt><dd>6 films that look alike are hard to tell apart in a list. A crayon each makes them a set, and the same crayon marks each film’s row above.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/film-quiz.webp" width="960" height="540" loading="lazy" alt="A frame from the Flashcards and quizzes film: step 4, Quiz yourself, with the right answer boxed in jade and the nib pressing it" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">04</p>
+              <h3>Works with the sound off</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Every step numbered on screen and every control named by a box and a tag. Each picture lands 0.45 seconds before the voice reaches it, and stays 0.75 seconds after.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A narrated screen recording that only makes sense with sound.</s></dd></div>
+                <div><dt>Why</dt><dd>Films get watched muted, in a feed or on a page like this one. The picture has to carry the whole lesson on its own.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-loops">
+              <div class="u-clip"><video src="chalk/media/skills/guitar.mp4" poster="chalk/media/skills/guitar.jpg" width="698" height="676" muted loop playsinline preload="none" aria-label="A chord on the guitar's fretboard, fingers placed one by one"></video></div>
+              <div class="u-clip"><video src="chalk/media/skills/poker.mp4" poster="chalk/media/skills/poker.jpg" width="698" height="698" muted loop playsinline preload="none" aria-label="A poker hand with its outs counted"></video></div>
+              <div class="u-clip"><video src="chalk/media/skills/colour.mp4" poster="chalk/media/skills/colour.jpg" width="698" height="518" muted loop playsinline preload="none" aria-label="Colour theory, mixed on a wheel"></video></div>
+              <div class="u-clip"><video src="chalk/media/skills/cooking.mp4" poster="chalk/media/skills/cooking.jpg" width="698" height="642" muted loop playsinline preload="none" aria-label="A recipe, step by step"></video></div>
+              <div class="u-clip"><video src="chalk/media/skills/photography.mp4" poster="chalk/media/skills/photography.jpg" width="698" height="860" muted loop playsinline preload="none" aria-label="Photography: exposure, worked through"></video></div>
+              <div class="u-clip"><video src="chalk/media/skills/modelling.mp4" poster="chalk/media/skills/modelling.jpg" width="698" height="684" muted loop playsinline preload="none" aria-label="3D modelling, a mesh being shaped"></video></div>
+            </div></div>
+            <div class="dec-text">
+              <p class="dec-n">05</p>
+              <h3>Learn anything, shown as the thing itself</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>6 short loops of chalk teaching real skills, 14 to 18 seconds each: guitar, poker, colour, cooking, photography and modelling.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Stock footage of people learning.</s></dd></div>
+                <div><dt>Why</dt><dd>“Anything” is a claim. A fretboard and a poker hand drawn by the same hand prove it.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec">
+            <div class="dec-shot"><div class="ch-reels">
+              <div class="u-clip is-portrait"><video src="chalk/media/reels/clip-ask-for-a-video.mp4" poster="chalk/media/reels/clip-ask-for-a-video.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="A vertical reel: any question, a video in its voice, on where rain comes from"></video></div>
+              <div class="u-clip is-portrait"><video src="chalk/media/reels/clip-your-course.mp4" poster="chalk/media/reels/clip-your-course.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="A vertical reel: a course showing where the marks went in past papers"></video></div>
+            </div></div>
+            <div class="dec-text">
+              <p class="dec-n">06</p>
+              <h3>Reels made for a phone</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Vertical clips at 720 × 1280, in the crayon look, with one line of crayon type at the bottom.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>The how-to films, cropped to fit a phone.</s></dd></div>
+                <div><dt>Why</dt><dd>Cropped, the cursor walks off the edge of the frame. A reel drawn for the phone keeps the hand in view.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">Less motion, same information.</h3>
+        </div>
+        <ul class="ch-small">
+          <li><b>Asked for less motion, a board arrives finished.</b>Every stroke is drawn at once, in the same place it would have ended up.</li>
+          <li><b>The notch keeps its springs,</b>because they are its shape, but drops every movement inside it.</li>
+          <li><b>The loading dots hold still</b>rather than pulse, and the caret stops blinking but stays.</li>
+          <li><b>Put away, a board narrows and falls into the notch,</b>the way a window goes into the Dock. With less motion, it’s simply gone.</li>
+          <li><b>Words lifted off your screen travel to the board</b>in 1 second, so you can see where they came from.</li>
+          <li><b>The degree sign in chalk’s handwriting</b>looked like an apostrophe, so it was replaced.</li>
+          <li><b>Words never boil.</b>Only lines and fills do, so text stays sharp enough to read.</li>
+          <li><b>Room for 7 lines of working is kept</b>from the first stroke, so the figure never shifts to fit them.</li>
+        </ul>
+        <div data-garland="gmot" data-flip="1" data-flower="sky"></div>
+      </section>
+
+      <!-- ============================================================ Engines -->
+      <section data-track="engines" data-name="Engines" class="u-ch u-c-gold">
+        <header class="u-ch-words">
+          <svg class="u-ch-art" viewBox="0 0 240 196" data-art="gear" aria-hidden="true" focusable="false"></svg>
+          <p class="u-kicker"><span class="u-kicker-n">7</span>Engines</p>
           <h2 class="u-display">The model describes. Code computes.</h2>
           <p class="u-para">The model describes the lesson: sections, blocks and how they connect. chalk computes every position itself; no tool the model uses accepts a coordinate.</p>
           <p class="u-para">Where a figure can be calculated (a graph, a matrix, a circuit, an engine), chalk’s own code calculates it, so a graph is the real graph. Every board is fact-checked before it’s taught.</p>
+        </header>
+
+        <figure class="u-demo" id="fig-arch">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Follow one question through chalk. Only the pink step is the model. Everything after it is chalk’s own code.</span></figcaption>
+          <div class="u-card ar">
+            <ol class="ar-flow">
+              <li><button type="button" class="ar-node" data-who="you" aria-pressed="false"><svg class="cb" aria-hidden="true"></svg><h4>You ask</h4><p>Out loud, typed, or by circling something</p></button></li>
+              <li><button type="button" class="ar-node" data-who="model" aria-pressed="false"><svg class="cb" aria-hidden="true"></svg><h4>The model describes</h4><p>Sections, blocks, links, a figure and its givens</p></button></li>
+              <li><button type="button" class="ar-node" data-who="code" aria-pressed="false"><svg class="cb" aria-hidden="true"></svg><h4>chalk computes</h4><p>Every position, figure and number</p></button></li>
+              <li><button type="button" class="ar-node" data-who="code" aria-pressed="false"><svg class="cb" aria-hidden="true"></svg><h4>chalk checks</h4><p>Each line of working, then every sentence</p></button></li>
+              <li><button type="button" class="ar-node" data-who="code" aria-pressed="false"><svg class="cb" aria-hidden="true"></svg><h4>chalk draws</h4><p>Stroke by stroke, while it speaks</p></button></li>
+              <li><button type="button" class="ar-node" data-who="log" aria-pressed="false"><svg class="cb" aria-hidden="true"></svg><h4>The log</h4><p>Every event, in order</p></button></li>
+            </ol>
+            <p class="ar-line"><span>No coordinate ever crosses from the model to chalk.</span></p>
+            <div class="ar-panel" data-ar-panel aria-live="polite"></div>
+            <div class="ar-do"><button type="button" class="u-btn is-quiet" data-ar-prev>Back</button><span class="ar-n" data-ar-n></span><button type="button" class="u-btn" data-ar-next>Next</button></div>
+          </div>
+        </figure>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">The answer is computed.</h3>
+          <p class="u-para">Asked about a mortgage, the model writes down the loan, the rate and the term. chalk works out the payment, the interest and the balance every year, and draws the chart from those numbers. Move either one and both sides change together.</p>
         </div>
         <figure class="u-demo" id="fig-loan">
           <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>A £200,000 mortgage. Move the rate or the years and watch both sides change.</span></figcaption>
@@ -123,22 +1265,68 @@
             </div>
           </div>
         </figure>
-      </section>
 
-      <div data-garland="g1" data-flip="1" data-flower="blue"></div>
-
-      <!-- 2 -->
-      <section id="engines" class="u-ch u-c-gold">
-        <div class="u-ch-words">
-          <svg class="u-ch-art" viewBox="0 0 240 196" data-art="gear" aria-hidden="true" focusable="false"></svg>
-          <p class="u-kicker"><span class="u-kicker-n">2</span>Engines</p>
-          <h2 class="u-display">More than 140 engines.</h2>
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">More than 140 engines.</h3>
           <p class="u-para">Some things can’t be explained in a picture; they have to run. So chalk has more than 140 engines, each a small simulator of one subject. The model only names the engine and sets it up. The engine works out the rest.</p>
+          <p class="u-para">Each one has to pass the same bar before it ships. It computes what it shows. It gives you something to do: step it, drag it, change it, fire it or check it. And it has been looked at by eye on a desktop and on a phone. It’s offered whenever chalk makes anything, and built from the lesson’s own example wherever chalk can check it.</p>
         </div>
         <figure class="u-demo u-film">
           <figcaption class="u-cap"><span class="u-cap-tag is-played">Filmed in chalk</span><span>A 4-cylinder engine in 3D, each piston a stroke apart.</span></figcaption>
           <div class="u-clip"><video src="chalk/media/engine.mp4" poster="chalk/media/engine.jpg" width="1200" height="762" muted loop playsinline preload="none" aria-label="chalk's 3D engine: 4 pistons turning a crankshaft, each cylinder coloured by its stroke"></video></div>
         </figure>
+
+        <div class="decs ch-decs">
+          <article class="dec">
+            <div class="dec-shot"><div class="u-clip en-clip"><video src="chalk/media/engines/machines.mp4" poster="chalk/media/engines/machines.jpg" width="480" height="404" muted loop playsinline preload="none" aria-label="chalk's machine engine: a 4-cylinder engine turning, with Pause, Slow motion, Real speed and See inside"></video></div></div>
+            <div class="dec-text">
+              <p class="dec-n">01</p>
+              <h3>Engines, not paragraphs</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>If something can be shown, it’s shown: an engine you can slow down, turn by hand and see inside.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A paragraph about the 4 strokes, with a still picture.</s></dd></div>
+                <div><dt>Why</dt><dd>Some things only make sense when they run. And an engine that computes what it shows can’t drift from the words.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec">
+            <div class="dec-shot"><div class="u-clip en-clip"><video src="chalk/media/engines/solve.mp4" poster="chalk/media/engines/solve.jpg" width="500" height="562" muted loop playsinline preload="none" aria-label="chalk solving a ladder problem: ladder 5 m, foot to wall 1.5 m, height 4.77 m, angle 72.54 degrees, worked step by step"></video></div></div>
+            <div class="dec-text">
+              <p class="dec-n">02</p>
+              <h3>Built from your own example</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>The figure uses the numbers in the question. A 5 m ladder with its foot 1.5 m out reaches 4.77 m, at 72.54°.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A stock diagram of a ladder, labelled with letters.</s></dd></div>
+                <div><dt>Why</dt><dd>The answer on the board is the answer to your question, worked where you can see every step.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec">
+            <div class="dec-shot"><div class="u-clip en-clip"><video src="chalk/media/engines/guess-first.mp4" poster="chalk/media/engines/guess-first.jpg" width="500" height="492" muted loop playsinline preload="none" aria-label="Draw your guess: a sketch of a ball's velocity, checked against the real line"></video></div></div>
+            <div class="dec-text">
+              <p class="dec-n">03</p>
+              <h3>Something to do in every one</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Every engine gives you a job. Here you sketch a ball’s velocity first, then chalk checks it against the real line, one feature at a time: where it starts, and where it rises and falls.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Animations you only watch.</s></dd></div>
+                <div><dt>Why</dt><dd>A guess gives the real line something to correct. Watching alone gives it nothing.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec">
+            <div class="dec-shot"><div class="u-clip en-clip"><video src="chalk/media/engines/water-cycle.mp4" poster="chalk/media/engines/water-cycle.jpg" width="480" height="312" muted loop playsinline preload="none" aria-label="The water cycle in 3D: a drop of water falling from cloud to ground"></video></div></div>
+            <div class="dec-text">
+              <p class="dec-n">04</p>
+              <h3>Checked by eye, on 2 screens</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Every engine looked at on a desktop and on a phone before it ships.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Passing tests as the whole bar.</s></dd></div>
+                <div><dt>Why</dt><dd>A figure can get every number right and still be unreadable at 390px. Only looking catches that.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
         <ul class="en-list" aria-label="Some of the engines">
           <li><svg viewBox="0 0 40 40" data-mark="0" aria-hidden="true"></svg><div><h3>DC circuits</h3><p>Solved: every current and voltage, with current flowing faster where there’s more.</p></div></li>
           <li><svg viewBox="0 0 40 40" data-mark="1" aria-hidden="true"></svg><div><h3>The heart</h3><p>The whole circulation solved beat by beat, valves opening and shutting.</p></div></li>
@@ -153,58 +1341,54 @@
           <li><svg viewBox="0 0 40 40" data-mark="10" aria-hidden="true"></svg><div><h3>Music theory</h3><p>A key on the keyboard and the staff, with its scale degrees.</p></div></li>
           <li><svg viewBox="0 0 40 40" data-mark="11" aria-hidden="true"></svg><div><h3>Graph search</h3><p>BFS, DFS and Dijkstra stepped through on a real graph.</p></div></li>
         </ul>
-      </section>
 
-      <div data-garland="g2" data-flower="red"></div>
-
-      <!-- 3 -->
-      <section id="drawn-board" class="u-ch u-c-jade">
-        <div class="u-ch-words">
-          <svg class="u-ch-art" viewBox="0 0 240 196" data-art="pencil" aria-hidden="true" focusable="false"></svg>
-          <p class="u-kicker"><span class="u-kicker-n">3</span>The drawn board</p>
-          <h2 class="u-display">It draws while it talks.</h2>
-          <p class="u-para">The model names the figure and its givens, such as a triangle with sides 5 and 7 and a 60° angle. chalk computes the geometry and draws it stroke by stroke, writing each step while its sentence is spoken. Equation lines are checked.</p>
-          <p class="u-para">Research on teaching with drawings finds that watching an explanation being drawn, by a visible hand, helps people learn. chalk’s one cursor is that hand.</p>
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">One engine, running here.</h3>
+          <p class="u-para">This is chalk’s critical path engine, ported line for line. The model gives only what a project is made of: each job, how long it takes, and what it waits for. The engine does the rest: a forward pass for the earliest each job can start, a backward pass for the latest, the slack between them, and every critical path through the network.</p>
+          <p class="u-para">Stretch Build the set to 10 days and there are 2 critical paths. Past that, the set takes over.</p>
         </div>
-        <figure class="u-demo" id="fig-drawn">
-          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Change the givens, then press Play.</span></figcaption>
-          <div class="u-card db">
+        <figure class="u-demo" id="fig-cpm">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>A school play, planned by chalk’s engine. Change how long 2 jobs take.</span></figcaption>
+          <div class="u-card cp">
             <div class="ln-split">
               <div class="ln-side">
                 <p class="ln-title">What the model wrote</p>
-                <pre class="u-code" data-db-code></pre>
-                <p class="ln-count">No coordinates. chalk places every point.</p>
+                <pre class="u-code cp-code" data-cp-code></pre>
+                <p class="ln-count">No dates, no order, no layout.</p>
               </div>
-              <div class="ln-side db-givens">
-                <p class="ln-title">The givens</p>
-                <label class="u-slider"><span>Side AB</span><b data-db-show="ab">5</b><input type="range" min="3" max="10" step="0.5" value="5" data-db="ab" /></label>
-                <label class="u-slider"><span>Side BC</span><b data-db-show="bc">7</b><input type="range" min="3" max="10" step="0.5" value="7" data-db="bc" /></label>
-                <label class="u-slider"><span>Angle B</span><b data-db-show="b">60°</b><input type="range" min="20" max="150" step="1" value="60" data-db="b" /></label>
+              <div class="ln-side cp-fields">
+                <p class="ln-title">Change it</p>
+                <label class="u-slider"><span>Build the set</span><b>6 days</b><input type="range" min="1" max="14" step="1" value="6" data-cp="set" /></label>
+                <label class="u-slider"><span>Rehearse</span><b>8 days</b><input type="range" min="2" max="14" step="1" value="8" data-cp="rehearse" /></label>
               </div>
             </div>
-            <div class="db-board">
-              <svg class="db-svg" role="img" aria-label="The triangle, drawn to scale, with its working"></svg>
-              <p class="db-say" aria-live="polite"></p>
-            </div>
-            <div class="db-do">
-              <div class="db-dots" role="group" aria-label="Steps"></div>
-              <button type="button" class="u-btn" data-db-play>Play</button>
-            </div>
-            <p class="db-facts" data-db-facts></p>
+            <p class="cp-head" data-cp-head aria-live="polite"></p>
+            <div class="cp-net"><svg class="cp-svg" role="img" aria-label="The play as a network of jobs, with the critical path drawn in red"></svg></div>
           </div>
         </figure>
-      </section>
 
-      <div data-garland="g3" data-flip="1" data-flower="gold"></div>
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">A board is a log.</h3>
+          <p class="u-para">A board isn’t stored as shapes with positions. It’s an append-only log of events: a title, a section opened, a block added, 2 blocks connected, a sentence said. The board you see is worked out from the log every time, so replay, the video and “continue where I stopped” all read the same record. Narration is an event too, so a replay speaks and draws in the right order.</p>
+          <p class="u-para">Nothing in the log has an x or a y, except the marks you make yourself. The rule binds the model, which can’t see the board, not you, looking straight at it. And when the fact-check finds a wrong word, the fix is one more event that replaces it in place, so even the correction is on the record.</p>
+        </div>
+        <figure class="u-demo" id="fig-log">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Drag through the log, or replay it. The board is rebuilt from the events every time.</span></figcaption>
+          <div class="u-card lg">
+            <div class="lg-split">
+              <div class="lg-side"><p class="ln-title">The log</p><ol class="lg-list" data-lg-list></ol></div>
+              <div class="lg-side"><p class="ln-title">The board, worked out from it</p><div class="lg-board" data-lg-board></div></div>
+            </div>
+            <div class="lg-do">
+              <button type="button" class="u-btn" data-lg-play>Replay</button>
+              <label class="u-slider lg-range"><span>Events</span><b data-lg-n></b><input type="range" min="0" max="12" step="1" value="12" data-lg-range /></label>
+            </div>
+          </div>
+        </figure>
 
-      <!-- 4 -->
-      <section id="checked" class="u-ch u-c-pink">
-        <div class="u-ch-words">
-          <svg class="u-ch-art" viewBox="0 0 240 196" data-art="slate" aria-hidden="true" focusable="false"></svg>
-          <p class="u-kicker"><span class="u-kicker-n">4</span>Checked</p>
-          <h2 class="u-display">Every line is checked.</h2>
-          <p class="u-para">Before a line of working goes on the board, chalk works out each side of its “=” with the figure’s own values. If they don’t agree, the line is never written.</p>
-          <p class="u-para">A name the figure doesn’t know is left unchecked, never failed. It refuses what is false, not what it cannot read.</p>
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">Every line is checked.</h3>
+          <p class="u-para">Before a line of working goes on the board, chalk works out each side of its “=” with the figure’s own values. If they don’t agree, the line is never written. A name the figure doesn’t know is left unchecked, never failed: it refuses what is false, not what it cannot read.</p>
         </div>
         <figure class="u-demo" id="fig-check">
           <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Pick a line the tutor might write, or type your own.</span></figcaption>
@@ -222,18 +1406,227 @@
             </div>
           </div>
         </figure>
+        <div class="u-ch-words ch-mid ch-mid-s">
+          <p class="u-para">Then the finished board is read the way a subject expert would read it. Only what’s false is listed, and each fix replaces the wrong words in place. It never touches anything chalk computed, a picture, or a simplification that’s true. If the check can’t run, the board is left exactly as it was.</p>
+        </div>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">The small things.</h3>
+        </div>
+        <ul class="ch-small">
+          <li><b>A gap too thin to see at real scale is drawn wider,</b>and the small print owns up to it.</li>
+          <li><b>Less than half a ring is never rounded up.</b>It’s drawn as the dot it is.</li>
+          <li><b>“Why is that 6.24?”</b>is answered from the computed values, not from what the model remembers.</li>
+          <li><b>Given 2 sides and an angle that fit 2 triangles,</b>the drawn figure shows both answers.</li>
+          <li><b>A figure is drawn on your screen or on the board,</b>never both at once.</li>
+          <li><b>Engines aren’t kept for one subject.</b>Any of them can turn up in anything chalk makes.</li>
+        </ul>
+
+        <div data-garland="grest" data-flower="gold"></div>
+        <section class="u-rest">
+          <h2 class="u-display">And the rest.</h2>
+          <ul>
+            <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="0" aria-hidden="true"></svg><div><h3>Circle to ask</h3><p>Circle part of a board and “this” means it.</p></div></li>
+            <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="1" aria-hidden="true"></svg><div><h3>One cursor</h3><p>The same green buddy builds the board, then walks you through it.</p></div></li>
+            <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="2" aria-hidden="true"></svg><div><h3>Boards are logs</h3><p>A board is an append-only log of events, so replay, video and “continue where you stopped” all read the same record.</p></div></li>
+            <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="3" aria-hidden="true"></svg><div><h3>One board, two places</h3><p>The web board and the answer on your Mac produce the same document.</p></div></li>
+            <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="4" aria-hidden="true"></svg><div><h3>It comes back</h3><p>What you learn comes back days later, then weeks later, and a check a week on shows what stuck.</p></div></li>
+            <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="5" aria-hidden="true"></svg><div><h3>Your own course</h3><p>Built from your lectures and past papers, it answers with the pages it used.</p></div></li>
+            <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="6" aria-hidden="true"></svg><div><h3>Guess first</h3><p>Draw the line you expect, then chalk runs the real thing over it.</p></div></li>
+            <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="7" aria-hidden="true"></svg><div><h3>Launched together</h3><p>On the web and the Mac together. Students paid in the first week.</p></div></li>
+          </ul>
+        </section>
+        <div data-garland="glearn" data-flip="1" data-flower="blue"></div>
+        <section class="u-learned">
+          <h2 class="u-display">What I learned.</h2>
+          <ol>
+            <li><span class="u-learned-n">1</span><p>A model can’t be relied on to do less, so the limits live in code.</p></li>
+            <li><span class="u-learned-n">2</span><p>Give the model names, not numbers. It picks the button, the figure, the engine; code finds where.</p></li>
+            <li><span class="u-learned-n">3</span><p>If it can be shown, show it: engines, not paragraphs.</p></li>
+          </ol>
+        </section>
       </section>
 
-      <div data-garland="g4" data-flower="sky"></div>
-
-      <!-- 5 -->
-      <section id="on-a-mac" class="u-ch u-c-sky">
-        <div class="u-ch-words">
+      <!-- ============================================================ Mac -->
+      <section data-track="mac" data-name="Mac" class="u-ch u-c-jade">
+        <header class="u-ch-words">
           <svg class="u-ch-art" viewBox="0 0 240 196" data-art="nib" aria-hidden="true" focusable="false"></svg>
-          <p class="u-kicker"><span class="u-kicker-n">5</span>chalk for Mac</p>
+          <p class="u-kicker"><span class="u-kicker-n">8</span>chalk for Mac</p>
           <h2 class="u-display">On a Mac, it points at the real thing.</h2>
-          <p class="u-para">When you hold ⌘⌥ and ask, chalk lists what’s on screen: the text it reads and the controls the app itself exposes (macOS accessibility). The model answers by picking a control by name from that list, not by guessing a pixel. chalk then draws the pointer on that control’s real bounds.</p>
-          <p class="u-para">Some screens it reads properly: a spreadsheet, a circuit, a LeetCode problem, a chord sheet, a chess or Go game, with real chess and Go engines behind them. And chalk only suggests. It acts only on a ⌘⌥ tap, a click or a spoken “yes”, and never offers to send, pay or delete.</p>
+          <p class="u-para">Hold ⌘⌥ in any app and ask out loud. chalk answers in a voice from the notch at the top of your screen, marks the real button, cell or line, and takes you through it one step at a time. Press what it marked and it moves on, at your pace.</p>
+          <p class="u-para">It only listens while you hold the keys. It only suggests: anything it could do for you, it asks first. And it steps back as you learn, so by the third time you ask how to do something, it marks nothing and just checks your work.</p>
+        </header>
+
+        <figure class="u-demo u-film">
+          <figcaption class="u-cap"><span class="u-cap-tag is-played">Filmed in chalk</span><span>Asked how to turn a table into a chart, it boxes the table, then points at Chart, then Column.</span></figcaption>
+          <div class="u-clip"><video src="chalk/media/mac-pointing.mp4" poster="chalk/media/mac-pointing.jpg" width="1200" height="674" muted loop playsinline preload="none" aria-label="chalk on a Mac, pointing at Chart and then Column in a spreadsheet"></video></div>
+        </figure>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">It lives in the notch.</h3>
+          <p class="u-para">The notch is black, it’s at the top of every screen, and nothing else uses it, so chalk grows out of it. At rest it’s exactly the camera cutout, 209 × 37. Hover the top of the screen and it widens to 425 × 37 to offer the shortcut. Hold ⌘⌥ and it opens to 560 × 147, and it stays that size while it listens, thinks and answers: a whole turn passes with no re-spring.</p>
+          <p class="u-para">It moves on springs. Opening, the width leads and the height waits until the width is 40% of the way there, so it grows out of the cutout instead of dropping like a box. Closing is critically damped, so it never dips inside the cutout and shows a sliver of lit screen.</p>
+        </div>
+        <figure class="u-demo" id="fig-notch">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Press and hold to ask, the way you’d hold ⌘⌥. Sizes, springs and timings are chalk’s own.</span></figcaption>
+          <div class="u-card nt">
+            <div class="nt-stage">
+              <div class="nt-screen">
+                <div class="nt-menu"><b>Slides</b><span>File</span><span>Edit</span><span>Insert</span><span class="nt-clock">Wed 9:41</span></div>
+                <div class="nt-app">
+                  <div class="nt-tools"><span>Table</span><span>Chart</span><span>Text</span><span>Shape</span><button type="button" class="nt-notes" data-nt-notes>Notes</button></div>
+                  <div class="nt-body">
+                    <div class="nt-slide"><p>The problem</p></div>
+                    <div class="nt-box" data-nt-box hidden><span>Speaker notes</span></div>
+                  </div>
+                </div>
+                <svg class="nt-cut" viewBox="0 0 640 150" aria-hidden="true"><path/></svg>
+                <svg class="nt-shape" viewBox="0 0 640 150" aria-hidden="true"><path/></svg>
+                <div class="nt-content" aria-live="polite">
+                  <div class="nt-card"><span class="nt-face"></span><p class="nt-words"></p><span class="nt-num"></span></div>
+                </div>
+                <div class="nt-compact" aria-hidden="true"><span class="nt-cface"><svg viewBox="0 0 56 28" fill="#fff"><circle cx="14" cy="10" r="4.6"/><circle cx="42" cy="10" r="4.6"/><path d="M21 17 Q28 23.5 35 17" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nt-hint">hold ⌘⌥</span></div>
+                <div class="nt-ring" aria-hidden="true"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><rect x="1.5" y="1.5" width="97" height="47" rx="12" pathLength="1"/></svg><span class="nt-tag"></span></div>
+                <div class="nt-nib" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="nt-do">
+              <button type="button" class="u-btn" data-nt-hold aria-pressed="false">Hold to ask</button>
+              <button type="button" class="u-btn is-quiet" data-nt-next disabled>Press Notes</button>
+              <button type="button" class="u-switch" data-nt-bounce aria-pressed="false"><span class="u-switch-k" aria-hidden="true"></span>Close on the opening’s springs</button>
+            </div>
+            <p class="nt-read"><b data-nt-size>209 × 37</b><span data-nt-state>At rest, the size of the camera cutout. Hover the screen, or hold the button.</span></p>
+          </div>
+        </figure>
+
+        <figure class="u-demo nt-real">
+          <figcaption class="u-cap"><span class="u-cap-tag is-played">Filmed in chalk</span><span>The real notch, from the how-to film: listening, thinking, answering and offering.</span></figcaption>
+          <div class="nt-grid">
+            <figure><div class="ch-shot"><img src="chalk/m/mac-n-listen.webp" width="1240" height="440" loading="lazy" alt="chalk's notch listening: How do I add speaker notes?" /></div><figcaption><b>Listening</b>Your words arrive one at a time.</figcaption></figure>
+            <figure><div class="ch-shot"><img src="chalk/m/mac-n-think.webp" width="1240" height="440" loading="lazy" alt="chalk's notch thinking: the question, with three dots below it" /></div><figcaption><b>Thinking</b>Your question stays, quoted.</figcaption></figure>
+            <figure><div class="ch-shot"><img src="chalk/m/mac-n-answer.webp" width="1240" height="440" loading="lazy" alt="chalk's notch answering: It's Notes, top right. Press it. Step 1 of 2, with Notes ringed below" /></div><figcaption><b>Answering</b>One sentence, and the real button marked.</figcaption></figure>
+            <figure><div class="ch-shot"><img src="chalk/m/mac-n-ask.webp" width="1240" height="440" loading="lazy" alt="chalk's notch offering: It's in Displays. Want me to take you there? With tap, click and say yes below" /></div><figcaption><b>Offering</b>It asks first. Tap ⌘⌥, click, or say yes.</figcaption></figure>
+          </div>
+        </figure>
+
+        <div class="decs ch-decs">
+          <article class="dec is-wide">
+            <div class="dec-shot">
+              <div class="nt-ba">
+                <figure><div class="ch-shot"><img src="chalk/m/mac-n-before.webp" width="1240" height="240" loading="lazy" alt="The first version: a small grey pill at the bottom of the screen, with a green 1/2 and click on a lesson under try one of these" /></div><figcaption>Before: a pill at the bottom of the screen.</figcaption></figure>
+                <figure><div class="ch-shot"><img src="chalk/m/mac-n-answer.webp" width="1240" height="440" loading="lazy" alt="Now: chalk's notch at the top of the screen, answering, with the button ringed below it" /></div><figcaption>Now: the notch, with the button marked below it.</figcaption></figure>
+              </div>
+            </div>
+            <div class="dec-text">
+              <p class="dec-n">01</p>
+              <h3>From a pill to the notch</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>The notch. chalk grows out of the camera cutout at the top of the screen, and the words sit right above what they’re about.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A small dark pill at the bottom of the screen, with a lit dot and the step in 13px type.</s></dd></div>
+                <div><dt>Why</dt><dd>The pill read as a tooltip, something to dismiss. The notch is part of the Mac, and it’s already where your eye goes.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/mac-n-listen.webp" width="1240" height="440" loading="lazy" alt="chalk's notch listening, white words on black" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">02</p>
+              <h3>Bigger words, one weight</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Words at 19px on 25px lines, up from 17, all at weight 500, in the Mac’s rounded type.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>400, which thins out on black, and 700, which smears.</s></dd></div>
+                <div><dt>Why</dt><dd>It’s read at a glance, in the middle of a task, against a black panel. One weight that holds up there is enough.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/mac-n-ask.webp" width="1240" height="440" loading="lazy" alt="chalk offering to open Displays, with tap, click and say yes below" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">03</p>
+              <h3>It asks before it acts</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>When chalk could do a step for you, it offers, and acts only on a ⌘⌥ tap, a click or a spoken “yes”.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Doing it first, then telling you.</s></dd></div>
+                <div><dt>Why</dt><dd>It’s your Mac. And some things it never offers at all: it never sends, pays or deletes anything.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/mac-setup.webp" width="1200" height="667" loading="lazy" alt="System Settings, Screen and System Audio Recording, with chalk's switch ringed in jade, a turn this on tag, and the nib beside it" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">04</p>
+              <h3>It shows you its own setup</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Setup takes about 2 minutes. Screen Recording, so chalk can see what you ask about, and Accessibility, so it can point at the exact button. Press Show me and chalk opens System Settings and marks the switch to turn on.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>A page of instructions with screenshots of System Settings.</s></dd></div>
+                <div><dt>Why</dt><dd>Setup is the first thing chalk teaches you, so it teaches it the way it teaches everything else: by pointing.</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/show-circle.webp" width="1600" height="861" loading="lazy" alt="A board's definition circled in jade crayon, with chalk's card beside it" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">05</p>
+              <h3>Circle it to say “this”</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>Circle anything, on a board or on your screen, and “this” means it.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Typing out what you’re looking at.</s></dd></div>
+                <div><dt>Why</dt><dd>Pointing is how people ask about things they can see. The circle is drawn in the same crayon as everything else.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">It steps back as you learn.</h3>
+          <p class="u-para">The first time you ask how to do something, chalk marks every step, waits while you do it, and reads the new screen before the next. The second time, it names the goal and marks only the first step. From the third, it marks nothing, and checks your work when you’re done. A question counts as the same task when at least 60% of its words match.</p>
+          <p class="u-para">This is decided in code, not by asking the model to say less, because a model told to say less doesn’t. And it’s a default, never a refusal: “walk me through it”, “step by step” or “remind me how” always get the whole route.</p>
+        </div>
+        <figure class="u-demo" id="fig-fade">
+          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Choose how often you’ve done this, and what you say. chalk’s own rule decides what gets marked.</span></figcaption>
+          <div class="u-card fd">
+            <div class="fd-do">
+              <div class="fd-q"><p class="ln-title">Times you’ve done this</p>
+                <div class="u-seg" role="radiogroup" aria-label="Times you've done this">
+                  <button type="button" role="radio" aria-checked="true" data-fd-times="0">Never</button>
+                  <button type="button" role="radio" aria-checked="false" data-fd-times="1">Once</button>
+                  <button type="button" role="radio" aria-checked="false" data-fd-times="2">Twice or more</button>
+                </div>
+              </div>
+              <div class="fd-q"><p class="ln-title">What you say</p>
+                <div class="u-seg" role="radiogroup" aria-label="What you say">
+                  <button type="button" role="radio" aria-checked="true" data-fd-say="0">“How do I turn this into a chart?”</button>
+                  <button type="button" role="radio" aria-checked="false" data-fd-say="1">“Walk me through it step by step.”</button>
+                </div>
+              </div>
+            </div>
+            <ol class="fd-steps">
+              <li class="fd-step"><span class="fd-ctl">Table<svg class="fd-ring" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 3 C82 2 98 12 97 26 C96 42 76 48 48 47 C20 46 3 38 4 24 C5 10 26 3 58 5"/></svg></span><b>Select the table</b><span class="fd-what"></span></li>
+              <li class="fd-step"><span class="fd-ctl">Chart<svg class="fd-ring" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M50 4 C80 3 97 13 96 27 C95 41 74 48 47 47 C21 46 4 37 5 23 C6 11 27 4 56 6"/></svg></span><b>Press Chart</b><span class="fd-what"></span></li>
+              <li class="fd-step"><span class="fd-ctl">Column<svg class="fd-ring" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M48 3 C79 2 97 12 96 25 C95 41 75 48 49 47 C21 46 4 38 4 24 C4 11 25 3 55 5"/></svg></span><b>Pick Column</b><span class="fd-what"></span></li>
+            </ol>
+            <p class="fd-out" data-fd-out aria-live="polite"></p>
+            <p class="fd-rule" data-fd-rule></p>
+          </div>
+        </figure>
+        <div class="decs ch-decs">
+          <article class="dec is-wide">
+            <div class="dec-shot"><div class="ch-shot"><img src="chalk/m/mac-notes.webp" width="1600" height="900" loading="lazy" alt="chalk's notch over a slides app, asked how to add speaker notes: now type what you'll say, right here, with a jade tag on the notes box" /></div></div>
+            <div class="dec-text">
+              <p class="dec-n">06</p>
+              <h3>It marks, waits, then steps back</h3>
+              <dl>
+                <div><dt>Chose</dt><dd>On the first steps, chalk marks the control, waits for you, and checks. On later steps it only watches.</dd></div>
+                <div><dt>Ruled out</dt><dd class="cut"><s>Marking every step, every time.</s></dd></div>
+                <div><dt>Why</dt><dd>The help should fade as you learn, the way a teacher lets go of your hand.</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">Name the button. Don’t guess a pixel.</h3>
+          <p class="u-para">chalk lists what’s on screen: the text it reads and the controls the app itself exposes. The model answers by picking a control by name from that list, and chalk draws the pointer on that control’s real bounds. On a test of 182 named buttons across 13 recorded screens, naming the element hit 97%; asking for a pixel position hit 59%.</p>
         </div>
         <figure class="u-demo" id="fig-point">
           <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Pick a button, then point at it both ways.</span></figcaption>
@@ -280,82 +1673,26 @@
               </div>
             </div>
             <p class="pt-what" aria-live="polite">The pointer is waiting. Pick a button, then point.</p>
-            <p class="pt-stat"><span data-m="name"><b>97%</b> <em>naming the control.</em></span> <span data-m="guess"><b>59%</b> <em>guessing a pixel position.</em></span></p>
-            <p class="pt-note">On a test of 182 named controls across 13 recorded screens. On screens it was never tuned on, naming the control hit 95%.</p>
+            <p class="pt-stat"><span data-m="name"><b>97%</b> <em>naming the element.</em></span> <span data-m="guess"><b>59%</b> <em>asking for a pixel position.</em></span></p>
           </div>
         </figure>
-        <figure class="u-demo u-film">
-          <figcaption class="u-cap"><span class="u-cap-tag is-played">Filmed in chalk</span><span>Asked how to turn a table into a chart, it boxes the table, then points at Chart, then Column.</span></figcaption>
-          <div class="u-clip"><video src="chalk/media/mac-pointing.mp4" poster="chalk/media/mac-pointing.jpg" width="1200" height="674" muted loop playsinline preload="none" aria-label="chalk on a Mac, pointing at Chart and then Column in a spreadsheet"></video></div>
-        </figure>
-      </section>
 
-      <div data-garland="g5" data-flip="1" data-flower="pink"></div>
-
-      <!-- 6 -->
-      <section id="crayon" class="u-ch u-c-red">
-        <div class="u-ch-words">
-          <svg class="u-ch-art" viewBox="0 0 240 196" data-art="crayons" aria-hidden="true" focusable="false"></svg>
-          <p class="u-kicker"><span class="u-kicker-n">6</span>The illustrations</p>
-          <h2 class="u-display">Drawn in code, in a crayon hand.</h2>
-          <p class="u-para">chalk’s illustrations are drawn in code, never pictures: flat colour, white streaks where the wax skips, and grain over the lot. Every drawing is seeded, so it comes out the same every time, and every one on this page is drawn that way.</p>
-          <p class="u-para">Then the grain boils, stepping through 4 frames on a loop the way a hand-drawn film redraws its line.</p>
+        <div class="u-ch-words ch-mid">
+          <h3 class="u-display ch-h2">It only suggests.</h3>
         </div>
-        <figure class="u-demo" id="fig-crayon">
-          <figcaption class="u-cap"><span class="u-cap-tag"><i></i>Live</span><span>Tap the paper to lay a shape. Turn the boil off to hold it still.</span></figcaption>
-          <div class="u-card cr">
-            <ol class="cr-steps" aria-label="How a crayon shape is made">
-              <li><svg viewBox="0 0 120 120" data-step="1" aria-hidden="true"></svg><p><span class="cr-n">1</span>Flat colour</p></li>
-              <li><svg viewBox="0 0 120 120" data-step="2" aria-hidden="true"></svg><p><span class="cr-n">2</span>White streaks</p></li>
-              <li><svg viewBox="0 0 120 120" data-step="3" aria-hidden="true"></svg><p><span class="cr-n">3</span>Grain</p></li>
-            </ol>
-            <div class="cr-pad-box">
-              <svg class="cr-pad" role="img" aria-label="Paper to lay crayon shapes on"></svg>
-              <p class="cr-hint" aria-hidden="true">Tap anywhere</p>
-            </div>
-            <div class="cr-do">
-              <div class="u-seg cr-pick" role="radiogroup" aria-label="Shape">
-                <button type="button" role="radio" aria-checked="true" data-shape="star">Star</button>
-                <button type="button" role="radio" aria-checked="false" data-shape="flower">Flower</button>
-                <button type="button" role="radio" aria-checked="false" data-shape="heart">Heart</button>
-                <button type="button" role="radio" aria-checked="false" data-shape="daisy">Daisy</button>
-              </div>
-              <div class="u-btns">
-                <button type="button" class="u-switch" data-cr="boil" aria-pressed="true"><span class="u-switch-k" aria-hidden="true"></span>Boil</button>
-                <button type="button" class="u-btn is-quiet" data-cr="clear">Clear</button>
-              </div>
-            </div>
-          </div>
-        </figure>
-      </section>
-
-      <div data-garland="grest" data-flower="gold"></div>
-
-      <section class="u-rest">
-        <h2 class="u-display">And the rest.</h2>
-        <ul>
-          <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="0" aria-hidden="true"></svg><div><h3>Circle to ask</h3><p>Circle part of a board and “this” means it.</p></div></li>
-          <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="1" aria-hidden="true"></svg><div><h3>One cursor</h3><p>The same green buddy builds the board, then walks you through it.</p></div></li>
-          <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="2" aria-hidden="true"></svg><div><h3>Boards are logs</h3><p>A board is an append-only log of events, so replay, video and “continue where you stopped” all read the same record.</p></div></li>
-          <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="3" aria-hidden="true"></svg><div><h3>One board, two places</h3><p>The web board and the answer on your Mac produce the same document.</p></div></li>
-          <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="4" aria-hidden="true"></svg><div><h3>It comes back</h3><p>What you learn comes back days later, then weeks later, and a check a week on shows what stuck.</p></div></li>
-          <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="5" aria-hidden="true"></svg><div><h3>Your own course</h3><p>Built from your lectures and past papers, it answers with the pages it used.</p></div></li>
-          <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="6" aria-hidden="true"></svg><div><h3>Guess first</h3><p>Draw the line you expect, then chalk runs the real thing over it.</p></div></li>
-          <li><svg class="u-rest-mark" viewBox="0 0 40 40" data-mark="7" aria-hidden="true"></svg><div><h3>Launched together</h3><p>On the web and the Mac on 6 November 2026. Students paid in the first week.</p></div></li>
+        <ul class="ch-small">
+          <li><b>It acts only when you say so:</b>a ⌘⌥ tap, a click, or a spoken “yes”. It never offers to send, pay or delete.</li>
+          <li><b>Only your hand opens the microphone.</b>Dismissing chalk mutes it.</li>
+          <li><b>While it wakes, it says “one moment”,</b>never “listening” into a microphone that isn’t ready.</li>
+          <li><b>Your words arrive one at a time</b>as you say them, each fading in over 120ms.</li>
+          <li><b>It learns your voice.</b>Add the names and words you use, read a sentence out loud, and wherever it mishears you, it learns.</li>
+          <li><b>Near the right edge, the pointer’s label goes on its left,</b>so an answer about the menu bar is never cut off mid-word.</li>
+          <li><b>How often you’ve done a task is kept on your Mac,</b>where you can see it.</li>
+          <li><b>The Mac app opens the real web pages,</b>so the app and the web never drift apart.</li>
         </ul>
+        <p class="ch-more">Some screens it reads properly: a spreadsheet, a circuit, a LeetCode problem, a chord sheet, a chess or Go game, with real chess and Go engines behind them.</p>
       </section>
-
-      <div data-garland="glearn" data-flip="1" data-flower="blue"></div>
-
-      <section class="u-learned">
-        <h2 class="u-display">What I learned.</h2>
-        <ol>
-          <li><span class="u-learned-n">1</span><p>A model can’t be relied on to do less, so the limits live in code.</p></li>
-          <li><span class="u-learned-n">2</span><p>Give the model names, not numbers. It picks the button, the figure, the engine; code finds where.</p></li>
-          <li><span class="u-learned-n">3</span><p>If it can be shown, show it: engines, not paragraphs.</p></li>
-        </ol>
-      </section>
-    </article>
+    </div>
 
     <section class="u-end">
       <div data-garland="gend" data-flower="red"></div>
@@ -366,7 +1703,6 @@
         <div class="u-end-row">
           <a class="u-go" href="https://www.trychalk.tech" target="_blank" rel="noopener">Try chalk free</a>
         </div>
-        <p class="u-end-back"><a href="/work.html">Back to the work</a></p>
       </div>
     </section>
 
@@ -379,9 +1715,22 @@
       </span>
       <span class="cs-next-art" data-art="cohort" aria-hidden="true"></span>
     </a>
+
+    <footer class="ch-foot">
+      <span class="eggs">Designers, hold <kbd>⌥</kbd>. Developers, press <kbd>`</kbd>. Everyone, press <kbd>D</kbd> to draw.</span>
+    </footer>
   </main>
 
   <script src="/assets/crayon.js?v=3" defer></script>
-  <script src="chalk/page.js" defer></script>
+  <script src="/case-studies/kit.js?v=4" defer></script>
+  <script src="chalk/page.js?v=5" defer></script>
+  <script src="chalk/mobile.js?v=1" defer></script>
+  <script src="chalk/motion.js?v=1" defer></script>
+  <script src="chalk/engines.js?v=1" defer></script>
+  <script src="chalk/mac.js?v=1" defer></script>
+  <script src="chalk/design.js?v=1" defer></script>
+  <script src="chalk/landing.js?v=1" defer></script>
+  <script src="chalk/app.js?v=1" defer></script>
+  <script src="/assets/island.js?v=4" defer></script>
 </body>
 </html>

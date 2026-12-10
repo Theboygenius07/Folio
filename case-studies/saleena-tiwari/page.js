@@ -22,3 +22,17 @@ lazy(document.getElementById("lightFig"), () => import("./light.js").then((m) =>
 lazy(document.getElementById("flexFig"), () => import("./flex.js").then((m) => m.mountFlex(document.getElementById("flexFig"))));
 lazy(document.getElementById("mediaFig"), () => import("./media.js").then((m) => m.mountMedia(document.getElementById("mediaFig"))));
 
+
+const wire = (id, file, fn, margin) => {
+  const el = document.getElementById(id);
+  lazy(el, () => import(file).then((m) => m[fn](el)), margin);
+};
+wire("tlFig", "./timeline.js", "mountTimeline");
+wire("momentFig", "./moment.js", "mountMoment");
+wire("phoneFig", "./phone.js", "mountPhone");
+wire("specFig", "./spec.js", "mountSpec");
+wire("pickFig", "./pick.js", "mountPick");
+wire("skyFig", "./sky.js", "mountSky");
+wire("marbleFig", "./marble.js", "mountMarble");
+wire("typeFig", "./type.js", "mountType");
+wire("captionFig", "./type.js", "mountCaption");

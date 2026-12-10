@@ -1,14 +1,6 @@
 /* Wire case study: wires up the live figures. Each one builds the first time it comes
    near the screen and pauses when it leaves (Study.onVisible), and each one is a port of
-   the file named at the top of its module, with the original constants.
-
-   Fig. 1  hero.js        app/page.tsx + RepelDotGrid.tsx
-   Fig. 2  engine.js      lib/gateway/types.ts, compile.ts, lib/openai/agent.ts, lib/mcp/server.ts
-   Fig. 3  typewriter.js  components/customer/FlowCreator.tsx
-   Fig. 4  shapes.js      lib/flow/create.ts
-   Fig. 5  dashboard.js   app/dashboard/[slug]/page.tsx
-   Fig. 7  compiler.js    lib/gateway/parseCurl.ts, parseOpenApi.ts, index.ts (via parse.js)
-   Fig. 8  dotsfig.js     HeroParticles.tsx + RepelDotGrid.tsx (via dots.js) */
+   Wire's own logic, with the original constants. */
 import { initHero } from "./hero.js";
 import { initEngine } from "./engine.js";
 import { initTypewriter } from "./typewriter.js";
@@ -16,6 +8,12 @@ import { initShapes } from "./shapes.js";
 import { initDashboard } from "./dashboard.js";
 import { initCompiler } from "./compiler.js";
 import { initDots } from "./dotsfig.js";
+import { initEditGuard } from "./editguard.js";
+import { initWhatsApp } from "./whatsapp.js";
+import { initWebhook } from "./webhook.js";
+import { initBilling } from "./billing.js";
+import { initHover } from "./hover.js";
+import { initContrast, initComponents } from "./design.js";
 
 const ready = () => new Promise((res) => {
   if (window.Study) return res();
@@ -30,10 +28,16 @@ const run = (name, fn, ...args) => {
 };
 const q = (s) => document.querySelector(s);
 run("hero", initHero, q("#hero"));
-run("engine", initEngine, q("#fe"));
 run("typewriter", initTypewriter, q("#ft"));
 run("shapes", initShapes, q("#fs"));
 run("dashboard", initDashboard, q("#fd"));
+run("edits", initEditGuard, q("#fx"));
+run("whatsapp", initWhatsApp, q("#fw"));
+run("engine", initEngine, q("#fe"));
 run("compiler", initCompiler, q("#fc"));
+run("webhook", initWebhook, q("#fm"));
+run("billing", initBilling, q("#fb"));
+run("contrast", initContrast, q("[data-contrast]"));
 run("dots", initDots, q("#fg"));
-
+run("hover", initHover, q("#fh"));
+run("components", initComponents, q("#fk"));

@@ -1,12 +1,11 @@
-/* Fig. 3: Flow's prompt box and its timing.
-   Port of components/customer/FlowCreator.tsx:9-61 (useTypewriterPlaceholder) and the
-   textarea's Enter handling (FlowCreator.tsx:157-169). The original chains setTimeouts;
+/* Flow's prompt box and its timing.
+   A port of the box's typing placeholder and its Enter handling. The original chains setTimeouts;
    here the same tick() runs off a virtual clock so the diagram's playhead can never
    drift from the text. Every delay is the original's: 35, 1800, 18, 400. */
 import { S, $, svgEl, clamp, fmt, playGate } from "./util.js";
 
-export const EXAMPLE_PROMPTS = [ // FlowCreator.tsx:9-15
-  "Sell tickets to my Saturday event — VIP ₦10,000 (cap 20), Regular ₦4,000 (cap 100)",
+export const EXAMPLE_PROMPTS = [ // the 5 examples, in order (the first one's dash is set as a spaced en dash here, same length)
+  "Sell tickets to my Saturday event – VIP ₦10,000 (cap 20), Regular ₦4,000 (cap 100)",
   "Create a payment page for hackathon tickets, ₦5,000, cap 100",
   "Sell my ebook for ₦2,500",
   "Workshop seats at ₦7,500 each, 40 spots",
@@ -27,7 +26,7 @@ export function initTypewriter(fig) {
   let cycleStart = null, cycleEx = 0;
   const setText = (t) => { ta.placeholder = t; };
   const schedule = (ms) => { nextAt = firedAt + ms; };
-  function tick() { // FlowCreator.tsx:36-54, line for line
+  function tick() { // line for line
     const current = examples[exampleIndex];
     if (!deleting) {
       charIndex++;
@@ -47,7 +46,7 @@ export function initTypewriter(fig) {
       }
     }
   }
-  const restart = (k = 0) => { // the effect re-running: FlowCreator.tsx:28-58
+  const restart = (k = 0) => { // the effect re-running
     exampleIndex = k; charIndex = 0; deleting = false; cycleStart = null; cycleEx = k;
     firedAt = clock; schedule(35); // timeoutId = setTimeout(tick, 35)
   };
@@ -57,9 +56,9 @@ export function initTypewriter(fig) {
   };
 
   // ---- the box ----
-  const create = () => { // FlowCreator.tsx:92-93
+  const create = () => {
     if (!ta.value.trim()) return;
-    said.textContent = "In Wire, this sends your sentence to /api/flow. The copy on this page stops here: it doesn't call the model.";
+    said.textContent = "In Wire, this sends your sentence to the server and the agent builds the page. The copy on this page stops here: it doesn't call the model.";
   };
   ta.addEventListener("input", () => {
     const has = ta.value.length > 0;

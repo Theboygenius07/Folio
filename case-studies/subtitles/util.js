@@ -10,22 +10,26 @@ export function cloudinaryUrl(baseUrl, width, quality = "auto:best", dpr = DPR) 
   return baseUrl.replace("/upload/", `/upload/w_${w},q_${quality},f_auto,c_limit/`);
 }
 
-/* Subtitles/utils.js:18-34, unchanged: a line that starts with an em dash is a
-   conversation, one row per line; anything else is one paragraph. */
+/* Subtitles/utils.js:18-34: a line that starts with a dash is a conversation, one row
+   per line; anything else is one paragraph. The data marks each speaker with an em dash;
+   on this page it prints as a hyphen, the way film subtitles mark a second speaker. */
+const DASH = "\u2014";
+export const unDash = (text) =>
+  text.replace(new RegExp(`^\\s*${DASH}\\s*`, "gm"), "- ").replace(new RegExp(`\\s*${DASH}\\s*`, "g"), ", ");
 export function formatSubtitle(text) {
   const el = document.createElement("div");
   el.className = "subtitle";
-  const isDialogue = text.trim().startsWith("—");
+  const isDialogue = text.trim().startsWith(DASH);
   if (isDialogue) {
     el.classList.add("dialogue");
     text.split(/\n/).filter(Boolean).forEach((line) => {
       const span = document.createElement("span");
       span.className = "subtitle-line";
-      span.textContent = line.trim();
+      span.textContent = unDash(line.trim());
       el.appendChild(span);
     });
   } else {
-    el.textContent = text;
+    el.textContent = unDash(text);
   }
   return el;
 }

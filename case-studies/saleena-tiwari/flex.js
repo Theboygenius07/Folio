@@ -1,4 +1,4 @@
-/* Fig. 8: one card, the shipped bow (cards.js:197-219) and the flex vertex
+/* Fig. 7: one card, the shipped bow (cards.js:197-219) and the flex vertex
    shader verbatim (materials.js:192-210). Speed comes from this page's own
    scroll, converted into the showcase's scroll units, then damped exactly as
    main.js:798-803 does; or from the slider. */
@@ -107,7 +107,7 @@ export function mountFlex(fig) {
     drawTrace(tm);
     out.textContent = (vel < 0 ? "−" : "") + Math.abs(vel).toFixed(3) + "/s";
     const bow = (0.2 * Math.abs(flex)) / K.W * 100, twist = (0.085 * Math.abs(flex)) / K.W * 100;
-    read.innerHTML = `<li>uFlex <b>${(flex < 0 ? "−" : "") + Math.abs(flex).toFixed(2)}</b></li><li>bow <b>${bow.toFixed(1)}%</b> of width</li><li>corner twist <b>±${twist.toFixed(1)}%</b></li><li>ripple <b>${(0.014 * (0.25 + Math.abs(flex)) / K.W * 100).toFixed(1)}%</b></li>`;
+    read.innerHTML = `<li>bend <b>${(flex < 0 ? "−" : "") + Math.abs(flex).toFixed(2)}</b></li><li>bow <b>${bow.toFixed(1)}%</b> of width</li><li>corner twist <b>±${twist.toFixed(1)}%</b></li><li>ripple <b>${(0.014 * (0.25 + Math.abs(flex)) / K.W * 100).toFixed(1)}%</b></li>`;
     return true;
   }
   return {

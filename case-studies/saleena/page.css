@@ -1,10 +1,17 @@
 /* Saleena case study: page styles for the live figures.
-   The project's own faces are used only inside the figures that rebuild its UI:
-   PP NeueBit Bold (headlines, pills, the phone note) and PP Neue Montreal Book
-   (the card text), both served by the live site and copied here. */
+   The project's own 3 faces are used only where the page shows its type or
+   rebuilds its UI: PP NeueBit Bold (headlines, pills, the phone note),
+   PP Neue Montreal Medium (the long read) and Book (the card text), all served
+   by the live site and copied here. */
 
 @font-face { font-family: "SL NeueBit"; src: url("neuebit-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "SL Montreal"; src: url("neue-montreal-book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "SL Montreal Medium"; src: url("neue-montreal-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+/* the 3 faces, set as the page sets them */
+.sl-f-bit { font-family: "SL NeueBit", var(--font); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.sl-f-med { font-family: "SL Montreal Medium", var(--font); font-weight: 500; line-height: 1.2; }
+.sl-f-book { font-family: "SL Montreal", var(--font); font-weight: 600; letter-spacing: -0.02em; }
 
 /* the project's colours, from the live site */
 :root {
@@ -28,7 +35,7 @@
 .sl-plot .tick { font: 500 11px/1 var(--mono); fill: var(--ink-3); font-variant-numeric: tabular-nums; }
 .sl-plot .ttl { font: 600 12.5px/1.3 var(--font); fill: var(--ink); }
 
-/* ---------- the reveal, shared by Fig. 1 and Fig. 4 ---------- */
+/* ---------- the reveal, shared by Fig. 1 and Fig. 8 ---------- */
 .sl-item { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; }
 .sl-item.is-open { z-index: 20; }
 .sl-thing {
@@ -88,7 +95,7 @@
   .sl-field .sl-item { left: calc(var(--xm) * 1%); top: calc(var(--ym) * 1%); width: calc(var(--wm) * 1px); }
 }
 
-/* ---------- Fig. 3: the language map ---------- */
+/* ---------- Fig. 5: the language map ---------- */
 .sl-map-video { width: min(100%, 760px); margin: 0 auto; aspect-ratio: 1280 / 718; }
 .sl-map-video img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
 .sl-map-canvas { min-height: 0; margin-top: 22px; touch-action: pan-y; }
@@ -106,7 +113,7 @@
 .sl-map-svg .hl-de { font: 700 18px/1 "SL NeueBit", var(--font); fill: var(--ink); }
 .sl-map .stage-bar { margin-top: 12px; }
 
-/* ---------- Fig. 4: one reveal, taken apart ---------- */
+/* ---------- Fig. 8: one reveal, taken apart ---------- */
 .sl-anat-canvas {
   display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 32px 56px; align-items: center;
   min-height: 0;
@@ -133,7 +140,7 @@
 }
 
 
-/* ---------- Fig. 5: the phone note ---------- */
+/* ---------- Fig. 7: the phone note ---------- */
 .sl-gate-canvas {
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px 56px; align-items: center;
   min-height: 0; width: min(100%, 1000px); margin: 0 auto;
@@ -180,7 +187,7 @@
   .sl-gate-canvas { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* ---------- Fig. 6: the image effect ---------- */
+/* ---------- Fig. 11: the image effect ---------- */
 .sl-fx-canvas { display: flex; align-items: center; justify-content: center; height: clamp(300px, 40vw, 470px); min-height: 0; }
 .sl-fx-obj {
   position: relative; width: min(460px, 86%); aspect-ratio: 640 / 442;
@@ -212,4 +219,189 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sl-gate .sl-phones { animation: none; }
+}
+
+/* ---------- shared bits for the newer figures ---------- */
+.sl-plot .lane { font: 500 12px/1 var(--font); fill: var(--ink-2); }
+.sl-plot .bar-bg { fill: var(--paper-2); }
+
+/* a number big enough to carry the line, in the project's own pixel face */
+.s > .sl-big {
+  grid-column: 3 / span 8; margin: var(--gap-f) 0 0;
+  text-align: center; text-wrap: balance; color: var(--ink-2);
+  font: 400 clamp(20px, 1.8vw, 24px)/1.45 var(--font); letter-spacing: -0.006em;
+}
+.sl-big span { display: block; margin-bottom: 14px; color: var(--ink); font: 700 clamp(112px, 15vw, 200px)/0.8 "SL NeueBit", var(--font); letter-spacing: -0.02em; }
+.s > .sl-big + .col { margin-top: var(--gap-f); }
+
+/* the headline, quoted in its own face */
+.quote.sl-quote { font: 700 clamp(34px, 4.2vw, 58px)/1.15 "SL NeueBit", var(--font); letter-spacing: -0.02em; }
+
+/* ---------- Fig. 3: the type scale ---------- */
+.sl-ts-canvas { min-height: 0; }
+.sl-ts-map { margin-bottom: 22px; }
+.sl-ts-map .ts-page { fill: none; stroke: var(--rule); stroke-width: 1; }
+.sl-ts-map .ts-all { fill: var(--ink-3); fill-opacity: 0.4; }
+.sl-ts-map .ts-all-h { fill: none; stroke: var(--ink-3); stroke-opacity: 0.6; stroke-width: 1; }
+.sl-ts-map .ts-on { fill: var(--tint-ink); }
+.sl-ts-map .ts-on-h { fill: var(--paper); stroke: var(--tint-ink); stroke-width: 1.5; }
+.sl-ts-rows { border-top: 1px solid var(--rule); }
+.sl-ts-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); column-gap: 28px; align-items: center;
+  width: 100%; padding: 14px 0 14px 18px; border: 0; border-bottom: 1px solid var(--rule); background: none;
+  color: var(--ink-2); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.sl-ts-row:hover { color: var(--ink); }
+.sl-ts-row[aria-selected="true"] { color: #000; box-shadow: inset 2px 0 0 var(--tint-ink); }
+.sl-ts-row:focus-visible { outline: 2px solid var(--tint-ink); outline-offset: -2px; }
+.sl-ts-eg { display: block; min-width: 0; white-space: nowrap; font-size: calc(var(--fs) * var(--k, 1) * 1px); }
+.sl-ts-m { color: var(--ink-2); font: 500 12.5px/1.45 var(--mono); }
+.sl-ts-m b { color: var(--ink); font-weight: 600; }
+.sl-ts-row[aria-selected="true"] .sl-ts-m b { color: var(--tint-ink); }
+.sl-ts .readout { display: flex; margin-top: 16px; }
+
+/* ---------- Fig. 4: the colours ---------- */
+.sl-col-canvas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 44px 64px; align-items: start; min-height: 0; }
+.sl-col-k { margin: 0 0 14px; color: var(--tint-ink); font: 700 15px/1.3 var(--hand); }
+.sl-sws { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.sl-sws li { display: grid; grid-template-columns: 36px 84px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.sl-sws i { display: block; width: 36px; height: 24px; border-radius: 4px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(18, 18, 16, 0.14); }
+.sl-sws b { font: 600 12.5px/1 var(--mono); }
+.sl-sws span { color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+.sl-pairs { display: grid; row-gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+.sl-pairs li { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; column-gap: 14px; align-items: center; }
+.sl-pair-eg { display: grid; place-items: center; height: 38px; border-radius: 6px; font-size: 26px; box-shadow: inset 0 0 0 1px rgba(18, 18, 16, 0.12); }
+.sl-pairs li > span:nth-child(2) { color: var(--ink-2); font-size: 14px; line-height: 1.35; }
+.sl-pairs b { font: 600 12.5px/1 var(--mono); white-space: nowrap; }
+.sl-ink-tabs { justify-content: flex-start; gap: 2px 16px; }
+.sl-ink-tabs button { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 12.5px; }
+.sl-ink-tabs i { display: block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(18, 18, 16, 0.18); }
+.sl-inks { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.sl-inks li { display: grid; place-items: center; aspect-ratio: 1; transition: opacity 0.25s; }
+.sl-inks img { width: 100%; height: 100%; object-fit: contain; }
+.sl-inks li.is-dim { opacity: 0.14; }
+.sl-col .readout { display: flex; margin-top: 18px; }
+
+/* ---------- decisions: the screens and small figures beside them ---------- */
+.sl-shot { margin: 0; }
+.sl-shot img { display: block; width: 100%; height: auto; }
+.dec.dec--solo .dec-text, .dec.dec--solo:nth-child(even) .dec-text { grid-column: 4 / span 6; }
+
+/* the same sentence in the 2 faces, each with its label under it */
+.sl-faces { display: grid; grid-template-columns: minmax(0, 1fr); }
+.sl-faces p { margin: 0; color: #000; font-size: 25px; line-height: 30px; }
+.sl-faces p:nth-of-type(1) { grid-row: 1; }
+.sl-faces span:nth-of-type(1) { grid-row: 2; }
+.sl-faces p:nth-of-type(2) { grid-row: 3; margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.sl-faces span:nth-of-type(2) { grid-row: 4; }
+.sl-faces span { margin-top: 8px; color: var(--ink-2); font: 500 12px/1.4 var(--mono); }
+
+.sl-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.sl-btns--one { grid-template-columns: minmax(0, 260px); justify-content: center; }
+.sl-btns div { display: flex; flex-direction: column; gap: 9px; }
+.sl-btns img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--rule); }
+.sl-btns span { color: var(--ink-2); font: 500 12px/1.4 var(--mono); text-align: center; }
+
+/* the card, open and still, with its measurements drawn on */
+.sl-card-demo { position: relative; display: flex; justify-content: center; padding: 6px 0 46px; }
+.sl-item--still { position: relative; width: 176px; }
+.sl-item--still .sl-thing { cursor: default; }
+.sl-item--still .sl-card, .sl-item--still.is-open .sl-card { transition: none; }
+.sl-item--still .sl-pill { cursor: default; }
+.sl-card-red { position: absolute; left: 0; top: 0; z-index: 30; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sl-card-red .red { stroke: var(--redline); stroke-width: 1; fill: none; }
+.sl-card-red .red-d { stroke: var(--redline); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+.sl-card-red .red-t { fill: var(--redline); font: 500 11px/1 var(--mono); }
+
+.sl-bps, .sl-lens, .sl-mini { margin: 0; }
+.sl-bp-svg .bp-on { fill: var(--ink); }
+.sl-bp-svg .bp-note { fill: var(--sl-pill); stroke: var(--tint-ink); stroke-width: 1; }
+.sl-lens-svg .lens-tick { stroke: var(--tint-ink); stroke-width: 1.2; }
+
+/* one word at 3 moments: clipped by its box, as on the phone note */
+.sl-clip { --s: 1; display: grid; justify-content: center; row-gap: 16px; margin: 0; }
+.sl-clip > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: center; }
+.sl-clip-box { display: block; height: calc(60px * var(--s)); padding: 0 8px; overflow: hidden; outline: 1px dashed var(--ink-3); background: #fff; }
+.sl-clip-box > span { display: inline-block; color: #000; font-size: calc(50px * var(--s)); line-height: calc(60px * var(--s)); transform: translateY(calc(var(--y) * var(--s))); opacity: var(--o); }
+.sl-clip b { color: var(--ink-2); font: 500 12px/1.4 var(--mono); }
+
+.sl-rec-shot { margin: 0; }
+.sl-rec-shot img { display: block; width: min(240px, 70%); height: auto; margin: 0 auto; }
+.sl-land-shot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; justify-items: center; align-items: center; margin: 0; }
+.sl-land-shot img { width: min(130px, 100%); height: auto; transform: rotate(var(--r)); }
+.sl-land-shot span { color: var(--ink-2); font: 500 12px/1.4 var(--mono); }
+
+/* ---------- Fig. 6: which face draws which character ---------- */
+.sl-glyph-canvas { display: grid; row-gap: 28px; width: min(100%, 900px); min-height: 0; margin: 0 auto; }
+.sl-glyph-l { margin: 0; color: #000; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.35; text-wrap: pretty; }
+.sl-glyph-l::before { content: attr(data-k); display: block; margin-bottom: 6px; color: var(--ink-2); font: 500 12px/1.3 var(--mono); letter-spacing: 0; }
+.sl-miss { text-decoration: underline; text-decoration-color: var(--tint); text-decoration-thickness: 3px; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
+.sl-glyph.is-plain .sl-miss { text-decoration: none; }
+.sl-glyph .readout { display: flex; margin-top: 14px; }
+
+/* ---------- Fig. 9: the springs ---------- */
+.sl-spr-canvas { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 28px 56px; align-items: center; min-height: 0; }
+.sl-spr-obj { position: relative; height: 300px; overflow: hidden; background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px var(--rule); }
+.sl-spr-scene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.sl-spr-scene[hidden] { display: none; }
+.sl-spr-env { width: 130px; height: auto; }
+.sl-spr-daisy { width: 120px; height: auto; margin-left: 36px; }
+.sl-spr-words { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.28em; margin: 0; padding: 0 16px; color: #000; font-size: clamp(36px, 4vw, 50px); text-align: center; }
+.sl-spr-words > span { display: inline-block; }
+.sl-spr-words > span > span { display: inline-block; }
+.sl-spr-heart { width: 150px; height: auto; }
+/* the live button: 22 px NeueBit, padding 5 by 10, a 4 px gap, radius 22, and its 10 by 13 pixel arrow turned to point right; drawn at 1.5 times */
+.sl-spr-btn { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 22px; background: var(--sl-cta); color: #fff; font-size: 22px; line-height: 1.2; transform: scale(1.5); }
+.sl-spr-btn svg { flex: none; width: 10px; height: 13px; fill: currentColor; transform: rotate(90deg); }
+.sl-spr-house { position: absolute; right: 7%; bottom: 58px; width: 150px; height: auto; }
+.sl-spr-car { position: absolute; right: calc(7% + 146px); bottom: 58px; width: 110px; height: auto; }
+.sl-spr-sign { width: 150px; height: auto; }
+.sl-spr .readout { display: flex; margin-top: 14px; }
+.sl-spr-bar2 .scrub { width: min(100%, 420px); margin: 0; }
+/* the shared .scrub and .link-btn styles set a display, which would beat the hidden attribute */
+.stage-bar [hidden] { display: none !important; }
+
+/* ---------- Fig. 10: the loops ---------- */
+.sl-loops-canvas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 30px 24px; min-height: 0; }
+.sl-loop { display: flex; flex-direction: column; min-width: 0; }
+.sl-loop-box { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; height: 170px; }
+.sl-loop-box img { width: 96px; height: auto; }
+.sl-loop[data-l="phones"] img { width: 104px; }
+.sl-loop[data-l="float"] img { width: 70px; }
+.sl-loop[data-l="record"] img { width: 120px; }
+.sl-loop-sky { align-items: flex-end; justify-content: flex-end; padding: 0 2px 6px 0; overflow: hidden; }
+.sl-loop-sky img { width: 36px; }
+.sl-loop-svg { margin-top: 10px; }
+.sl-loop p { margin: 8px 0 0; color: var(--ink-2); font: 500 11.5px/1.5 var(--mono); }
+.sl-loop p b { display: block; margin-bottom: 2px; color: var(--ink); font: 600 13.5px/1.3 var(--font); }
+.sl-loops .readout { display: flex; margin-top: 12px; }
+
+/* ---------- Fig. 11: the gooey mode's 3 blobs (42%, 32% and 24% of the box, as on the live site) ---------- */
+.sl-fx-goo { position: absolute; inset: 0; pointer-events: none; filter: url(#sl-fx-gooey); mix-blend-mode: screen; }
+.sl-fx-goo i { position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0; }
+.sl-fx-goo i:nth-child(1) { width: 42%; height: 42%; background: rgba(255, 255, 255, 0.9); }
+.sl-fx-goo i:nth-child(2) { width: 32%; height: 32%; background: rgba(255, 255, 255, 0.75); }
+.sl-fx-goo i:nth-child(3) { width: 24%; height: 24%; background: rgba(255, 255, 255, 0.65); }
+
+@media (max-width: 860px) {
+  .sl-col-canvas, .sl-spr-canvas { grid-template-columns: minmax(0, 1fr); }
+  .dec.dec--solo .dec-text, .dec.dec--solo:nth-child(even) .dec-text { grid-column: 1 / -1; }
+  .sl-loops-canvas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sl-loop[data-l="plane"] { grid-column: span 2; }
+}
+@media (max-width: 640px) {
+  .sl-ts-row { grid-template-columns: minmax(0, 1fr); row-gap: 6px; padding-left: 14px; }
+  .sl-inks { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .sl-sws li { grid-template-columns: 30px 76px minmax(0, 1fr); column-gap: 12px; }
+  .sl-pairs li { grid-template-columns: 50px minmax(0, 1fr); row-gap: 2px; }
+  .sl-pairs b { grid-column: 2; }
+  .sl-clip { --s: 0.8; }
+  .sl-spr-obj { height: 260px; }
+  .sl-loops-canvas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-loop[data-l="plane"] { grid-column: 1 / -1; order: 1; }
+  .sl-loop-box { height: 150px; }
+  .s > .sl-big { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl-inks li { transition: none; }
 }

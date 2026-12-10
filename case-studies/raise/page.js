@@ -1,7 +1,7 @@
 /* Cohort / Raise case study: the live figures.
 
-   Every figure ports code from the investor page, Cohort/raise/js/raise.js,
-   with its constants unchanged. Line references sit next to each port.
+   Every figure ports code from the investor page with its constants
+   unchanged.
    GSAP isn't loaded here: the eases and quickTo are written out below with
    GSAP 3's own formulas, so the plots and the motion use the same maths.
 */
@@ -109,25 +109,24 @@ const pathFrom = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + 
    Shared copy, from the two pages
    ------------------------------------------------------------------ */
 const HOUR = new Date().getHours();
-// raise.js:39-44, picked by the reader's clock
+// picked by the reader's clock
 const INV_MORNING = ["Good morning", "Buenos días", "Bonjour", "Guten Morgen", "Buon giorno", "Bom dia", "おはようございます", "좋은 아침", "صباح الخير", "Доброе утро", "Habari za asubuhi", "Günaydın"];
 const INV_AFTERNOON = ["Good afternoon", "Buenas tardes", "Bon après-midi", "Guten Tag", "Buon pomeriggio", "Boa tarde", "こんにちは", "안녕하세요", "مرحبا", "Добрый день", "Haujambo", "İyi günler"];
 const INV_EVENING = ["Good evening", "Buenas noches", "Bonsoir", "Guten Abend", "Buona sera", "Boa noite", "こんばんは", "좋은 저녁", "مساء الخير", "Добрый вечер", "Habari za jioni", "İyi akşamlar"];
 const INV_HELLO = HOUR >= 5 && HOUR < 12 ? INV_MORNING : HOUR >= 12 && HOUR < 17 ? INV_AFTERNOON : INV_EVENING;
-// Cohort/js/main.js:166-169, the student page, any hour
+// the student page, any hour
 const STU_HELLO = ["Hello", "¡Hola!", "Bonjour", "Ciao", "Hallo", "Olá", "Привет", "مرحبا", "こんにちは", "안녕하세요", "नमस्ते", "नमस्कार", "Merhaba", "你好", "Sawubona", "Salut"];
-// raise.js:72
+// the corner's proof points
 const STATS = ["2,083 STUDENTS WAITING", "ZERO PAID ACQUISITION", "FALL '26 LAUNCH"];
-// Cohort/js/main.js:1083-1086
+// the corner's greeting
 const VIBE_LABEL = HOUR >= 5 && HOUR < 10 ? "GOOD MORNING" : HOUR >= 10 && HOUR < 17 ? "GOOD DAY" : HOUR >= 17 && HOUR < 21 ? "GOOD EVENING" : "GOOD NIGHT";
-// raise.js:76
 const clockText = () => {
   const d = new Date(), h = d.getHours(), m = d.getMinutes();
   return `${String(h % 12 || 12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`;
 };
 
-/* One rotating label, the way raise.js does it (49-58 for the greeting,
-   86 for the corner): tween out on power2.in, change the words, tween in
+/* One rotating label, the way the investor page does it for the greeting
+   and the corner: tween out on power2.in, change the words, tween in
    on power2.out. Driven by a clock you pass in, so a figure can pause. */
 class Swap {
   constructor(el, { list, out, inn, dy, max }) {
@@ -158,9 +157,9 @@ class Swap {
     return this.max;
   }
 }
-const CORNER = { out: 0.2, inn: 0.3, dy: 4, max: 0.7 }; // raise.js:86
-const GREET_INV = { out: 0.13, inn: 0.18, dy: 5, max: 1 }; // raise.js:52-56
-const GREET_STU = { out: 0.14, inn: 0.2, dy: 6, max: 1 }; // main.js:181-185
+const CORNER = { out: 0.2, inn: 0.3, dy: 4, max: 0.7 };
+const GREET_INV = { out: 0.13, inn: 0.18, dy: 5, max: 1 };
+const GREET_STU = { out: 0.14, inn: 0.2, dy: 6, max: 1 };
 
 /* ==================================================================
    Fig. 1: both letters, live
@@ -202,7 +201,7 @@ function letterFig() {
     play.addEventListener("click", () => { playing = !playing; play.textContent = playing ? "Pause" : "Play"; nextStat = T + 4; nextHello = T + 5; });
   }
 
-  // tap the greeting to change it (raise.js:61-62)
+  // tap the greeting to change it
   const cycleHello = () => { if (REDUCE && !playing) hello.jump(); else hello.go(T); };
   helloEl.addEventListener("click", cycleHello);
   helloEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cycleHello(); } });
@@ -225,7 +224,7 @@ function letterFig() {
   };
   tabs.forEach((b) => b.addEventListener("click", () => setReader(b.dataset.reader)));
 
-  /* --- chips that open text in place (raise.js:280-305) --- */
+  /* --- chips that open text in place --- */
   root.querySelectorAll(".rz-chip[data-ix]").forEach((chip) => {
     const ix = chip.nextElementSibling && chip.nextElementSibling.classList.contains("rz-ix") ? chip.nextElementSibling : null;
     if (!ix) return;
@@ -243,7 +242,7 @@ function letterFig() {
     });
   });
 
-  /* --- fans: "six apps" and "right people" (raise.js:135-178) --- */
+  /* --- fans: "six apps" and "right people" --- */
   const FANS = {
     apps: { S: 52, R: 120, BASE: [-75, -45, -15, 15, 45, 75], stagger: 0.055, ease: E.backOut(1.8), rot: true, cls: "rz-app",
       src: ["app-canvas.webp", "app-mail.webp", "app-calendar.webp", "app-messages.webp", "app-notion.webp", "app-discord.svg"] },
@@ -264,10 +263,10 @@ function letterFig() {
   const fanPos = (F, a, cx, cy) => { const r = ((a - 90) * Math.PI) / 180; return { x: cx + Math.cos(r) * F.R - F.S / 2, y: cy + Math.sin(r) * F.R - F.S / 2 }; };
   const openFans = new Map();
   function openFan(chip, kind) {
-    if (REDUCE && kind === "people") return; // raise.js:168 skips the faces with reduced motion
+    if (REDUCE && kind === "people") return; // the faces are skipped with reduced motion
     const F = FANS[kind], its = items(kind);
     const { cx, cy, vx } = centre(chip);
-    const off = window.innerWidth < 768 ? (vx < window.innerWidth / 2 ? 90 : -90) : 0; // raise.js:142
+    const off = window.innerWidth < 768 ? (vx < window.innerWidth / 2 ? 90 : -90) : 0;
     const st = { off, active: false, chip, kind };
     openFans.set(chip, st);
     its.forEach((it, i) => {
@@ -307,7 +306,7 @@ function letterFig() {
     });
   });
 
-  /* --- the Cohort chip: the logo lifts out of the pill (raise.js:251-269) --- */
+  /* --- the Cohort chip: the logo lifts out of the pill --- */
   let logoSp = null;
   const logo = () => {
     if (logoSp) return logoSp;
@@ -366,17 +365,25 @@ function letterFig() {
     root.querySelectorAll(".rz-chip.open").forEach((c) => c.click());
   }
 
-  /* --- "shared network" and "the network compounds" open Fig. 4 --- */
+  /* --- "shared network" and "the network compounds" open Fig. 8 --- */
   root.querySelectorAll(".rz-chip[data-goto]").forEach((chip) => chip.addEventListener("click", () => {
     const fig = document.getElementById("netfig");
     if (!fig) return;
-    fig.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" });
-    document.dispatchEvent(new CustomEvent("rz:net", { detail: chip.dataset.goto }));
+    const go = () => {
+      fig.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" });
+      document.dispatchEvent(new CustomEvent("rz:net", { detail: chip.dataset.goto }));
+    };
+    // Fig. 8 lives in its own section: ask the island (/assets/island.js) to open it, then go to the graph
+    const track = fig.closest("[data-track]");
+    if (track && track.hidden) {
+      document.addEventListener("track:show", () => requestAnimationFrame(go), { once: true });
+      location.hash = "#" + track.dataset.track;
+    } else go();
   }));
 }
 
 /* ==================================================================
-   Fig. 3: the corner and the greeting on one 20 second timeline
+   Fig. 4: the corner and the greeting on one 20 second timeline
    ================================================================== */
 function clockFig() {
   const root = document.getElementById("clockfig");
@@ -510,7 +517,7 @@ function clockFig() {
 }
 
 /* ==================================================================
-   Fig. 4: the network overlay, as a floating figure (raise.js:497-752)
+   Fig. 8: the network overlay, as a floating figure
    ================================================================== */
 function netFig() {
   const root = document.getElementById("netfig");
@@ -529,12 +536,11 @@ function netFig() {
   root.querySelectorAll("#net-read [data-k]").forEach((b) => { read[b.dataset.k] = b; });
   const hoverRow = root.querySelector("[data-k-hover]");
 
-  const MAX = 32; // raise.js:694
-  const RGB = "45,91,227"; // the day colour, raise.js:513
+  const MAX = 32;
+  const RGB = "45,91,227"; // the day colour
   const LINES = {
-    // raise.js:695-699
     compounds: [["12%", "More students join - the graph gets denser."], ["42%", "Denser graph - every intro faster, every match sharper."], ["75%", "Better matching - harder to leave, impossible to copy."]],
-    // raise.js:541, shown at 0.8 + i × 0.75 s (raise.js:546)
+    // shown at 0.8 + i × 0.75 s
     shared: [["0.8 s", "Every student has an assistant."], ["1.55 s", "Every assistant talks to every other."], ["2.3 s", "That's the network."]],
   };
   let W = 0, H = 0, maxD = 0, BX = 0, BY = 0, dpr = 1;
@@ -565,25 +571,25 @@ function netFig() {
     W = nW; H = nH; dpr = dprOf();
     cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
     cvs.style.width = W + "px"; cvs.style.height = H + "px";
-    maxD = Math.min(W, H) * 0.34; // raise.js:675
-    BX = W * 0.17; BY = H * 0.14; // raise.js:582
+    maxD = Math.min(W, H) * 0.34;
+    BX = W * 0.17; BY = H * 0.14;
     draw();
   }
 
   /* --- the compounding graph --- */
   function seed() {
     nodes = []; edges = []; hovered = null;
-    const n0 = { x: W / 2, y: H / 2, vx: 0, vy: 0, r: 9, rT: 9, alpha: 0, phase: 0 }; // raise.js:703
+    const n0 = { x: W / 2, y: H / 2, vx: 0, vy: 0, r: 9, rT: 9, alpha: 0, phase: 0 };
     anim(n0, "alpha", 1, 0.7, E.p2out);
     nodes.push(n0);
   }
-  function addNode() { // raise.js:707-731, each step recorded so the slider can replay it
+  function addNode() { // each step recorded so the slider can replay it
     const i = nodes.length;
     let ev = seq[i];
     if (!ev) {
       const R = Math.random;
       ev = seq[i] = {
-        pidx: Math.floor(R() * R() * nodes.length), // raise.js:710, leans towards the oldest nodes
+        pidx: Math.floor(R() * R() * nodes.length), // leans towards the oldest nodes
         ang: R() * Math.PI * 2, dist: 40 + R() * 55,
         vx: (R() - 0.5) * 1.5, vy: (R() - 0.5) * 1.5, r: 5 + R() * 5, phase: R() * Math.PI * 2, jit: R() * 80, links: null,
       };
@@ -600,7 +606,7 @@ function netFig() {
       const e = { a: j, b: i, alpha: 0 };
       anim(e, "alpha", 0.85, 0.35, E.p1out, 0.06);
       edges.push(e);
-      const n = nodes[j], newR = Math.min(n.rT + 1.4, 22); // raise.js:728
+      const n = nodes[j], newR = Math.min(n.rT + 1.4, 22);
       nn.grew.push([j, newR - n.rT]);
       n.rT = newR;
       anim(n, "r", newR, 0.45, E.backOut(1.8));
@@ -628,9 +634,9 @@ function netFig() {
     }
     sync();
   }
-  const spawnDelay = (n) => (n < 5 ? 500 : n < 14 ? 280 : n < 24 ? 160 : 100); // raise.js:738
+  const spawnDelay = (n) => (n < 5 ? 500 : n < 14 ? 280 : n < 24 ? 160 : 100);
 
-  /* --- the shared network (raise.js:678-688) --- */
+  /* --- the shared network --- */
   function buildShared() {
     nodes = []; edges = []; hovered = null; seq = [];
     const N = 18;
@@ -647,7 +653,7 @@ function netFig() {
     modeT0 = simT;
   }
 
-  /* --- physics, one step = one frame of the original at 60 Hz (raise.js:591-617) --- */
+  /* --- physics, one step = one frame of the original at 60 Hz --- */
   function step() {
     const fShow = showF;
     if (fShow) nodes.forEach((n) => { n.fr = [0, 0]; n.fs = [0, 0]; n.fc = [0, 0]; });
@@ -683,7 +689,7 @@ function netFig() {
   }
   const pinned = (n) => n.x <= BX + 0.5 || n.x >= W - BX - 0.5 || n.y <= BY + 0.5 || n.y >= H - BY - 0.5;
 
-  /* --- drawing (raise.js:618-651), on paper, without the glow --- */
+  /* --- drawing, on paper, without the glow --- */
   function arrow(x, y, vx, vy, col) {
     const m = Math.hypot(vx, vy);
     if (m < 0.02) return;
@@ -718,7 +724,7 @@ function netFig() {
     nodes.forEach((n, i) => {
       if (n.alpha < 0.01) return;
       const al = clamp(n.alpha, 0, 1);
-      const pr = Math.max(0.5, n.r + (pulse ? Math.sin(simT * 2 + n.phase) * 1.4 : 0)); // raise.js:634
+      const pr = Math.max(0.5, n.r + (pulse ? Math.sin(simT * 2 + n.phase) * 1.4 : 0));
       const inH = hs.has(i);
       let op = hovered !== null ? (inH ? al : al * 0.05) : al * 0.88;
       if (showF) op *= 0.55;
@@ -743,14 +749,16 @@ function netFig() {
     read.n.textContent = N;
     read.e.textContent = Ecount;
     read.d.textContent = N ? ((2 * Ecount) / N).toFixed(1) : "0.0";
-    read.w.textContent = nodes.filter(pinned).length;
+    const onWall = nodes.filter(pinned).length;
+    read.w.textContent = onWall;
+    root.dispatchEvent(new CustomEvent("rz:netcount", { bubbles: true, detail: { n: N, e: Ecount, w: onWall } }));
     if (mode === "compounds") {
-      const pct = N / MAX; // raise.js:734
+      const pct = N / MAX;
       read.p.textContent = Math.round(pct * 100) + "%";
       range.value = String(Math.round(pct * 100));
       range.setAttribute("aria-valuetext", `${N} nodes`);
       outEl.textContent = Math.round(pct * 100) + "%";
-      const th = [0.12, 0.42, 0.75]; // raise.js:735-737
+      const th = [0.12, 0.42, 0.75];
       lineEls.forEach((li, i) => li.classList.toggle("is-on", pct > th[i]));
     } else {
       read.p.textContent = "all at once";
@@ -781,7 +789,7 @@ function netFig() {
       acc -= 1 / 60; steps++;
       simT += 1 / 60;
       if (growing && simT >= nextSpawn) {
-        const ev = addNode(); // raise.js:707-739
+        const ev = addNode();
         if (nodes.length >= MAX) growing = false;
         else nextSpawn = simT + (spawnDelay(nodes.length) + ev.jit) / 1000;
       }
@@ -796,7 +804,7 @@ function netFig() {
 
   function grow() {
     if (mode !== "compounds") setMode("compounds");
-    if (nodes.length >= MAX || nodes.length === 0) { seq = []; seed(); nextSpawn = simT + 0.4; } // raise.js:750
+    if (nodes.length >= MAX || nodes.length === 0) { seq = []; seed(); nextSpawn = simT + 0.4; }
     else nextSpawn = simT + 0.3;
     growing = true; pulse = true;
     sync(); start();
@@ -811,7 +819,7 @@ function netFig() {
     sync(); draw();
   }
 
-  /* --- input: hover within r + 14, tap within r + 22 (raise.js:660-667) --- */
+  /* --- input: hover within r + 14, tap within r + 22 --- */
   const hit = (x, y, pad) => { let f = null; nodes.forEach((n, i) => { if (Math.hypot(x - n.x, y - n.y) < n.r + pad) f = i; }); return f; };
   const local = (e) => { const r = cvs.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   cvs.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const [x, y] = local(e); hovered = hit(x, y, 14); if (REDUCE || !running) draw(); sync(); });
@@ -860,7 +868,7 @@ function netFig() {
 }
 
 /* ==================================================================
-   Fig. 5: the sticky-note wall (raise.js:180-249, countUp at 367-372)
+   Fig. 13: the sticky-note wall
    ================================================================== */
 function wallFig() {
   const root = document.getElementById("wallfig");
@@ -876,7 +884,7 @@ function wallFig() {
   const axis = sched.querySelector(".rz-sched-axis");
   const read = {};
   root.querySelectorAll(".rz-wall-read [data-k]").forEach((b) => { read[b.dataset.k] = b; });
-  const COLORS = ["#F2A0C2", "#7DC77F", "#7FA8E6", "#B488E2", "#F4D34E", "#F08A6E"]; // raise.js:187
+  const COLORS = ["#F2A0C2", "#7DC77F", "#7FA8E6", "#B488E2", "#F4D34E", "#F08A6E"];
   const SPAN = 4.5;
   const pop = E.backOut(1.7);
 
@@ -887,13 +895,13 @@ function wallFig() {
   let plan = null;
   function makePlan() {
     const w = stage.clientWidth, h = stage.clientHeight;
-    const N = Math.min(window.innerWidth < 640 ? 12 : 24, 24); // raise.js:215
+    const N = Math.min(window.innerWidth < 640 ? 12 : 24, 24);
     const notes = [];
     for (let i = 0; i < N; i++) {
       notes.push({
-        x: Math.random() * Math.max(40, w - 170), y: Math.random() * Math.max(40, h - 140), // raise.js:226-227
-        rot: Math.random() * 40 - 20, dur: 0.32 + Math.random() * 0.2, delay: Math.random() * 0.7, // raise.js:228-229
-        fRot: Math.random() * 120 - 60, fDur: 0.9 + Math.random() * 0.7, fDelay: Math.random() * 0.5, // raise.js:245
+        x: Math.random() * Math.max(40, w - 170), y: Math.random() * Math.max(40, h - 140),
+        rot: Math.random() * 40 - 20, dur: 0.32 + Math.random() * 0.2, delay: Math.random() * 0.7,
+        fRot: Math.random() * 120 - 60, fDur: 0.9 + Math.random() * 0.7, fDelay: Math.random() * 0.5,
         color: COLORS[i % COLORS.length], lines: [0.42 + Math.random() * 0.3, 0.7 + Math.random() * 0.3, 0.55 + Math.random() * 0.4, 0.3 + Math.random() * 0.4],
       });
     }
@@ -973,15 +981,15 @@ function wallFig() {
       plan.notes.forEach((n, i) => {
         const el = els[i];
         const fs = 2.2 + n.fDelay;
-        if (t >= fs) { // the fall, raise.js:245
+        if (t >= fs) { // the fall
           const e = E.p2in(clamp((t - fs) / n.fDur, 0, 1));
           place(el, n.x, lerp(n.y, h + 280, e), n.rot + n.fRot * e, 1, 1 - e);
-        } else if (t >= n.delay) { // the pop, raise.js:228-229
+        } else if (t >= n.delay) { // the pop
           const e = pop(clamp((t - n.delay) / n.dur, 0, 1));
           place(el, n.x, n.y, n.rot, lerp(0.5, 1, e), e);
         } else place(el, n.x, n.y, n.rot, 0.5, 0);
       });
-      if (t >= 1.1 && shown) { // raise.js:232-240
+      if (t >= 1.1 && shown) {
         if (ix.hidden) ix.hidden = false;
         ix.style.opacity = E.p2out(clamp((t - 1.1) / 0.5, 0, 1)).toFixed(3);
         nEl.textContent = Math.round(plan.N * E.p2out(clamp((t - 1.1) / 1.0, 0, 1))).toLocaleString();
@@ -1014,7 +1022,7 @@ function wallFig() {
 }
 
 /* ==================================================================
-   Fig. 6: the pen strike (raise.js:754-763)
+   Fig. 14: the pen strike
    ================================================================== */
 function strikeFig() {
   const root = document.getElementById("strikefig");
@@ -1024,7 +1032,7 @@ function strikeFig() {
   const outEl = root.querySelector(".scrub output");
   const read = {};
   root.querySelectorAll(".rz-strike-read [data-k]").forEach((b) => { read[b.dataset.k] = b; });
-  const DUR = 0.65, DASH = 300; // raise.js:760, index.html:227
+  const DUR = 0.65, DASH = 300;
   const Lp = path.getTotalLength();
   let T = 0;
   // when is the line fully drawn? solve 300 × ease(p) = L
@@ -1109,16 +1117,16 @@ function strikeFig() {
   }
   range.addEventListener("input", () => { playing = null; setT(+range.value / 1000); });
   root.querySelector('[data-act="replay"]').addEventListener("click", strike);
-  if (REDUCE) setT(DUR); // raise.js:759
+  if (REDUCE) setT(DUR);
   else {
     setT(0);
-    const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { strike(); io.disconnect(); } }, { threshold: 0.5 }); // raise.js:761
+    const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { strike(); io.disconnect(); } }, { threshold: 0.5 });
     io.observe(root.querySelector(".rz-strike-line"));
   }
 }
 
 /* ==================================================================
-   Fig. 7: the phones, with the burn-in shader (raise.js:853-906)
+   Fig. 15: the phones, with the burn-in shader
    ================================================================== */
 function phoneFig() {
   const root = document.getElementById("phonefig");
@@ -1132,7 +1140,6 @@ function phoneFig() {
   const ph = {};
 
   const VS = "attribute vec2 aPos;varying vec2 vUv;void main(){vUv=vec2(aPos.x*0.5+0.5,1.0-(aPos.y*0.5+0.5));gl_Position=vec4(aPos,0.0,1.0);}";
-  // raise.js:864-870, unchanged
   const FS = `precision mediump float;uniform sampler2D uTex;uniform float uProg;varying vec2 vUv;
     float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -1172,7 +1179,7 @@ function phoneFig() {
       img.src = SRC[key];
     });
   }
-  // raise.js:879: current += d * 0.016 every frame until |d| < 0.0004
+  // current += d * 0.016 every frame until |d| < 0.0004
   function tick(key) {
     const p = ph[key];
     if (!p || p.ticking) return;
@@ -1238,7 +1245,7 @@ function phoneFig() {
     dot.setAttribute("cx", bx(f).toFixed(1)); dot.setAttribute("cy", by(cur).toFixed(1));
   }
 
-  // the toggle (raise.js:898-905)
+  // the toggle
   function setSide(s) {
     if (s === side) return;
     side = s;
@@ -1260,14 +1267,14 @@ function phoneFig() {
       ph.b2c.draw(); ph.b2b.draw();
       const inView = () => { const r = cvs.b2c.getBoundingClientRect(), vis = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); return r.height > 0 && vis / r.height >= 0.12; };
       if (inView()) { reveal(side); return; }
-      const io = new IntersectionObserver((en) => { if (inView()) { reveal(side); io.disconnect(); } }, { threshold: [0, 0.12, 0.5] }); // raise.js:883
+      const io = new IntersectionObserver((en) => { if (inView()) { reveal(side); io.disconnect(); } }, { threshold: [0, 0.12, 0.5] });
       io.observe(cvs.b2c);
     });
   }, null, "400px 0px");
 }
 
 /* ==================================================================
-   Fig. 8: the email button (raise.js:929-962)
+   Fig. 16: the email button
    ================================================================== */
 function askFig() {
   const root = document.getElementById("askfig");
@@ -1309,6 +1316,7 @@ function askFig() {
   const xTo = quickTo(() => pos.x, (v) => { pos.x = v; paintBtn(); }, 0.5, E.p3out);
   const yTo = quickTo(() => pos.y, (v) => { pos.y = v; paintBtn(); }, 0.5, E.p3out);
   const placeRest = () => {
+    if (!btn.offsetWidth) return; // hidden with its section: nothing to measure yet
     const rx = btn.offsetLeft + btn.offsetWidth / 2, ry = btn.offsetTop + btn.offsetHeight / 2;
     rest.setAttribute("cx", rx); rest.setAttribute("cy", ry);
     ghost.setAttribute("x", btn.offsetLeft + 0.5); ghost.setAttribute("y", btn.offsetTop + 0.5);
@@ -1317,7 +1325,7 @@ function askFig() {
     paintBtn();
   };
   // hold the button at the email's width, so a shorter label never pulls the edge out from under the cursor
-  const holdWidth = () => { if (label.textContent !== EMAIL) return; label.style.minWidth = ""; label.style.minWidth = Math.ceil(label.getBoundingClientRect().width) + "px"; };
+  const holdWidth = () => { if (label.textContent !== EMAIL || !stage.clientWidth) return; label.style.minWidth = ""; label.style.minWidth = Math.ceil(label.getBoundingClientRect().width) + "px"; };
   holdWidth();
   if (document.fonts) document.fonts.ready.then(() => { holdWidth(); placeRest(); });
   new ResizeObserver(() => { holdWidth(); placeRest(); }).observe(stage);
@@ -1338,7 +1346,7 @@ function askFig() {
     reachD = Math.hypot(e.clientX - s.left - (btn.offsetLeft + btn.offsetWidth / 2), e.clientY - s.top - (btn.offsetTop + btn.offsetHeight / 2));
     reach.setAttribute("x2", e.clientX - s.left); reach.setAttribute("y2", e.clientY - s.top);
     lines.classList.remove("is-off");
-    if (REDUCE) return; // raise.js:957
+    if (REDUCE) return;
     const r = btn.getBoundingClientRect(); // includes the pull so far, as in the original
     xTo((e.clientX - (r.left + r.width / 2)) * 0.32);
     yTo((e.clientY - (r.top + r.height / 2)) * 0.32);

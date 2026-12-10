@@ -1,15 +1,15 @@
 /* Fig. 7: Connect 4 in the garden.
 
-     gameplay/ConnectFourGame.ts:15-178   the rules: column-major grid, row 0 at the bottom
-     gameplay/ConnectFourAI.ts:57-398     negamax, alpha-beta, iterative deepening, a time budget
-     gameplay/ConnectFour.ts:97-101,444   the board's colours, and the seed its opponent rolls from
+     the rules: column-major grid, row 0 at the bottom
+     negamax, alpha-beta, iterative deepening, a time budget
+     the board's colours, and the seed its opponent rolls from
 
    Ported whole. The only addition is that bestMove also hands back each root move's score,
    so the figure can draw what the engine thinks of each column. */
 import { makeRng, WORLD_SEED } from "./world.js";
 import { Study, s, txt, tabs, readout, comma } from "./util.js";
 
-/* ---------------- ConnectFourGame.ts ---------------- */
+/* ---------------- Connect Four, the rules ---------------- */
 const COLS = 7, ROWS = 6;
 const other = (side) => (side === 1 ? 2 : 1);
 function landingRow(g, col) {
@@ -53,7 +53,7 @@ class ConnectFourGame {
   reset() { this.cells = new Int8Array(COLS * ROWS); this.placed = 0; this.side = 1; this.won = null; this.run = null; }
 }
 
-/* ---------------- ConnectFourAI.ts ---------------- */
+/* ---------------- Connect Four, the computer player ---------------- */
 const LEVELS = {
   easy: { maxDepth: 2, budgetMs: 12, slip: 0.35 },
   medium: { maxDepth: 6, budgetMs: 45, slip: 0.12 },
@@ -165,7 +165,7 @@ function bestMove(game, me, rng, difficulty = "hard") {
       let score;
       if (wins(col, row, me)) score = WIN_SCORE - placed;
       else if (placed === COLS * ROWS) score = 0;
-      else score = -search(depth, -Infinity, Infinity, other(me)); // full window at the root, ConnectFourAI.ts:322-333
+      else score = -search(depth, -Infinity, Infinity, other(me)); // full window at the root
       cells[idx(col, row)] = 0; heights[col]--; placed--;
       if (aborted) break;
       scores.set(col, score);
@@ -187,7 +187,7 @@ function bestMove(game, me, rng, difficulty = "hard") {
 }
 
 /* ---------------- the board, floating on the paper ---------------- */
-const COLOURS = { frame: "#2c58bd", stand: "#8a6a45", red: "#d23b30", yellow: "#f0c02e" }; // ConnectFour.ts:97-101
+const COLOURS = { frame: "#2c58bd", stand: "#8a6a45", red: "#d23b30", yellow: "#f0c02e" };
 const X0 = 20, CELL = 68, Y0 = 178, W = COLS * CELL, H = ROWS * CELL; // board 476 by 408
 const GHOST_Y = 146;
 const cx = (c) => X0 + c * CELL + CELL / 2;

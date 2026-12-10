@@ -48,7 +48,7 @@ body.ck svg:has(> use) {
 .ck-play[hidden] { display: none; }
 .ck-head .eyebrow { margin-top: clamp(56px, 7vw, 92px); }
 
-/* ---------- Fig. 2: the home screen, keyed ---------- */
+/* ---------- the home screen, keyed ---------- */
 .ck-home { position: relative; }
 .ck-pins { position: absolute; inset: 0; pointer-events: none; }
 .ck-pin {
@@ -76,7 +76,7 @@ body.ck svg:has(> use) {
 .ck-legend li.is-on { color: var(--ink); }
 .ck-legend li.is-on::before { color: var(--tint-ink); font-weight: 600; }
 
-/* ---------- Fig. 3: the composer ---------- */
+/* ---------- the composer ---------- */
 .ck-comp { width: min(100%, 760px); }
 .ck-convo {
   display: flex; flex-direction: column; justify-content: flex-end; gap: 14px;
@@ -214,7 +214,7 @@ button.ck-tool:hover { background: #363636; }
 .ck-quick button { font-family: var(--mono); font-size: 13px; }
 .ck-comp-read { display: flex; margin: 4px auto 0; }
 
-/* ---------- Fig. 4: onboarding ---------- */
+/* ---------- onboarding ---------- */
 .ck-onb { width: min(100%, 1000px); }
 .ck-modal {
   display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); gap: 10px;
@@ -280,7 +280,7 @@ button.ck-tool:hover { background: #363636; }
 .ck-steps button[aria-current="step"] .wire { background: var(--ink); }
 .ck-steps button[aria-current="step"] .sw { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-/* ---------- Fig. 5: flashcards ---------- */
+/* ---------- flashcards ---------- */
 .ck-fc { width: min(100%, 1060px); }
 .ck-fc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 .ck-card3d { perspective: 1100px; }
@@ -341,7 +341,7 @@ button.ck-tool:hover { background: #363636; }
 .ck-curve text.o { fill: var(--tint-ink); }
 .ck-fc-bez { margin: 6px 0 0; text-align: center; color: var(--ink-2); font: 500 12.5px/1.4 var(--mono); }
 
-/* ---------- Fig. 6: empty and full ---------- */
+/* ---------- empty and full ---------- */
 .ck-ef { width: min(100%, 1060px); }
 .ck-ef-stage { display: flex; flex-direction: column; justify-content: center; min-height: 540px; }
 .ck-ef-pane { display: flex; flex-direction: column; align-items: center; }
@@ -397,7 +397,7 @@ button.ck-tool:hover { background: #363636; }
 .ck-drop { opacity: 0; transform: translateY(-10px); }
 .ck-drop.is-in { opacity: 1; transform: none; transition: opacity 0.2s ease, transform 0.34s cubic-bezier(0.2, 0.9, 0.25, 1.1); }
 
-/* ---------- Fig. 8: the streak ---------- */
+/* ---------- the streak ---------- */
 .ck-streak { width: min(100%, 1060px); }
 .ck-st-wrap { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
 .ck-st-card {
@@ -435,7 +435,7 @@ button.ck-tool:hover { background: #363636; }
 .ck-st-lsmall { margin: 4px 0 0; font-size: 13px; color: #e6e6e6; min-height: 1.5em; }
 .ck-links { display: inline-flex; gap: 18px; }
 
-/* ---------- Fig. 9: the badge, x-rayed ---------- */
+/* ---------- the badge, x-rayed ---------- */
 .ck-xray { width: min(100%, 1120px); }
 .ck-xray-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center; }
 .ck-xray-canvas { height: clamp(340px, 34vw, 440px); cursor: grab; }
@@ -500,4 +500,73 @@ button.ck-tool:hover { background: #363636; }
 /* phones: the numbered pins keep their size, but take a thumb */
 @media (pointer: coarse), (max-width: 560px) {
   .ck-pin::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+}
+
+/* ---------- the waitlist, drawn as streak cards ---------- */
+.ck-wl { width: min(100%, 1120px); }
+.ck-wl-box { width: 100%; }
+.ck-wl-box canvas { display: block; }
+
+/* ---------- where the 10 features went ---------- */
+.ck-map { width: min(100%, 960px); }
+.ck-map-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(52px, 14vw, 200px) minmax(0, 0.85fr); }
+.ck-map-col { display: flex; flex-direction: column; min-width: 0; }
+.ck-map-h { margin: 0 0 14px; color: var(--ink-2); font: 700 14.5px/1.3 var(--hand); }
+.ck-map-col:first-child .ck-map-h { text-align: right; }
+.ck-map-l, .ck-map-r { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.ck-map-l { justify-content: space-between; align-items: flex-end; }
+.ck-map-r { justify-content: space-around; align-items: flex-start; }
+.ck-map-l button, .ck-map-r button {
+  padding: 5px 0; border: 0; background: none; cursor: pointer;
+  color: var(--ink); font: 400 16px/1.3 var(--font); text-align: right; transition: color 0.15s ease;
+}
+.ck-map-r button { text-align: left; }
+.ck-map-l button.is-cut { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--tint-ink); text-decoration-thickness: 1.5px; }
+.ck-map-l button.is-on, .ck-map-r button.is-on { color: var(--tint-ink); }
+.ck-map-r .ck-chip { font-size: 15px; }
+.ck-map-r button.is-on .ck-chip { outline: 2px solid var(--ck-o); outline-offset: 1px; }
+.ck-map-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ck-map-wires path { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-linecap: round; transition: stroke 0.15s ease, opacity 0.15s ease; }
+.ck-map-wires path.on { stroke: var(--ck-o); stroke-width: 2; }
+.ck-map-wires path.dim { opacity: 0.22; }
+.ck-map-wires path.cut { stroke-dasharray: 3 4; }
+.ck-map-wires path.cut.x { stroke-dasharray: none; }
+.ck-map-say { min-height: 4.8em; max-width: 62ch; margin: 26px auto 0; text-align: center; color: var(--ink-2); font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+.ck-map-say b { color: var(--ink); font-weight: 600; }
+.ck-map-say span:not(.ck-chip) { color: var(--ink-3); }
+
+/* ---------- only the orange ---------- */
+.ck-or { width: min(100%, 1060px); }
+.ck-or-view { aspect-ratio: 1600 / 1138; background: #1b1b1b; }
+.ck-or-view canvas { display: block; width: 100%; height: 100%; }
+.ck-or-read { display: flex; flex-wrap: wrap; justify-content: center; margin: 10px auto 0; text-align: center; }
+
+/* ---------- materials, empty and full ---------- */
+.ck-mats { display: grid; grid-template-columns: repeat(4, minmax(0, 110px)); justify-content: center; gap: 22px clamp(14px, 3vw, 36px); width: 100%; }
+.ck-mats.is-one { grid-template-columns: minmax(0, 130px); }
+.ck-mat { display: flex; flex-direction: column; align-items: center; }
+.ck-doc { position: relative; width: 80%; aspect-ratio: 58 / 72; border-radius: 12% 32% 12% 12% / 10% 26% 10% 10%; background: #d4d4d4; }
+.ck-doc .ck-star { left: 3%; right: auto; top: auto; bottom: 3%; width: 28px; height: 28px; color: #262626; font-size: 15px; }
+.ck-doc .ck-star:hover { background: rgba(0, 0, 0, 0.08); }
+.ck-doc .ck-star svg { fill: none; }
+.ck-doc .ck-star[aria-pressed="true"] { color: var(--ck-o); }
+.ck-doc .ck-star[aria-pressed="true"] svg { fill: var(--ck-o); }
+.ck-mat .nm { margin: 10px 0 0; font-size: 14px; color: var(--ink); text-align: center; line-height: 1.3; }
+.ck-mat.ck-ghost .ck-doc { background: none; border: 1.2px dashed var(--ink-3); }
+.ck-mat.ck-ghost .ck-star { color: var(--ink-3); }
+.ck-mat.ck-ghost .ck-star svg { fill: none; }
+.ck-mat.ck-ghost .nm { color: var(--ink-3); }
+
+/* ---------- decisions: a narrow screen stays narrow ---------- */
+.ck-shot--n { width: min(100%, 260px); margin: 0 auto; }
+
+@media (max-width: 640px) {
+  .ck-map-h { font-size: 13px; }
+  .ck-map-l button, .ck-map-r button { font-size: 14px; }
+  .ck-map-r .ck-chip { font-size: 13px; }
+  .ck-map-say { font-size: 14px; }
+  .ck-mats { gap: 18px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-map-wires path, .ck-map-l button, .ck-map-r button { transition: none; }
 }

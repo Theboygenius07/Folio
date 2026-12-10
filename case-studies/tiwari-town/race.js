@@ -1,14 +1,16 @@
-/* Fig. 8: racing a friend, live.
+/* Fig. 12: racing a friend, live.
 
-     net/RaceProtocol.ts:597-616, 687    note 7 (ready is a pre-arm handshake), LOBBY_MS = 10 000
-     worker/src/race.ts:369-478          onArm, onReady (everyone ready?), fireStart (startAt = now + LOBBY_MS)
-     gameplay/BoatRace.ts:84-111         COUNTDOWN 6, SHARED_COUNTDOWN 10, READY_TIMEOUT 15
-     gameplay/BoatRace.ts:201-226        the fleet's names and start grid
-     world/vistas/KielOffshore.ts:69-120 START, CHECKPOINTS, the 660 m course
+     note 7 (ready is a pre-arm handshake), LOBBY_MS = 10 000
+     onArm, onReady (everyone ready?), fireStart (startAt = now + LOBBY_MS)
+     COUNTDOWN 6, SHARED_COUNTDOWN 10, READY_TIMEOUT 15
+     the fleet's names and start grid
+     START, CHECKPOINTS, the 660 m course
 
    The handshake is rebuilt as a small state machine with those numbers; messages take
    280 ms a hop, inside the 211 to 336 ms median the protocol notes measured. The boats
-   only follow the gates on a smooth path. They are not the game's physics. */
+   only follow the gates on a smooth path. They are not the game's physics.
+   The messages are labelled by what they say, not by their names in the protocol:
+   "start now" is arm, "I'm ready" is ready, "who's ready" is peers, "gun in 10 s" is start. */
 import { makeRng, WORLD_SEED } from "./world.js";
 import { Study, s, txt, fitSvg, tabs, readout } from "./util.js";
 
@@ -80,40 +82,37 @@ export function mountRace(fig) {
     (k === "her" ? btnHer : btnFriend).disabled = true;
     if (room.phase === "racing") { c.state = "racing, late"; boats[k].go = raceT; return; }
     if (mode === "arm") {
-      // start on pick: picking a boat called a start, unconditionally (RaceProtocol.ts note 7)
-      c.state = room.phase === "countdown" ? "in the countdown" : "armed";
-      send(k, "relay", "arm", () => relayArm());
+      // start on pick: picking a boat called a start, unconditionally
+      c.state = room.phase === "countdown" ? "in the countdown" : "asked to start";
+      send(k, "relay", "start now", () => relayArm());
       return;
     }
-    // wait for everyone: picking a boat says ready, and waits for the others (BoatRace.ts:97-111)
+    // wait for everyone: picking a boat says ready, and waits for the others
     if (room.phase === "countdown") { c.state = "in the countdown"; return; }
     c.state = "ready";
-    send(k, "relay", "ready {on: true}", () => relayReady(k));
+    send(k, "relay", "I'm ready", () => relayReady(k));
     // only spent when someone else is already on the water, which here they always are
     c.waitUntil = T + READY_TIMEOUT;
   }
-  /* worker/src/race.ts:382-397 */
   function relayArm() {
-    if (room.phase !== "open") { note("relay", "already counting: resends start"); return; }
-    fireStart("arm: go now, ready or not");
+    if (room.phase !== "open") { note("relay", "already counting: sends the time again"); return; }
+    fireStart("start now, ready or not");
   }
-  /* worker/src/race.ts:411-441 */
   function relayReady(k) {
     room.ready[k] = true;
-    send("relay", "her", "peers", null); send("relay", "friend", "peers", null);
+    send("relay", "her", "who's ready", null); send("relay", "friend", "who's ready", null);
     if (room.phase !== "open") return;
     const everyoneReady = room.ready.her && room.ready.friend;
-    if (everyoneReady) fireStart("everyone ready: start");
+    if (everyoneReady) fireStart("everyone's ready: start");
     else note("relay", `waiting on ${k === "her" ? "her friend" : "her"}`);
   }
-  /* worker/src/race.ts:449-478 */
   function fireStart(why) {
     room.phase = "countdown";
     room.startAt = T + LOBBY_MS / 1000;
     room.entered = { her: true, friend: true };
     room.ready = { her: false, friend: false }; // readiness is spent the moment it is used
     note("relay", why);
-    for (const k of ["her", "friend"]) send("relay", k, "start {startAt}", () => {
+    for (const k of ["her", "friend"]) send("relay", k, "gun in 10 s", () => {
       const c = who(k);
       c.startAt = room.startAt; c.waitUntil = null;
       c.state = c.picked ? "in the countdown" : "counting, still choosing";
@@ -124,12 +123,12 @@ export function mountRace(fig) {
     T += dt;
     // deliver what has landed
     for (const m of flights) if (!m.done && T >= m.t1) { m.done = true; m.onArrive && m.onArrive(); }
-    // a friend who never readies up: give up waiting and call the start (BoatRace.ts:97-111)
+    // a friend who never readies up: give up waiting and call the start
     for (const k of ["her", "friend"]) {
       const c = who(k);
       if (c.waitUntil !== null && T >= c.waitUntil && room.phase === "open") {
-        c.waitUntil = null; c.state = "armed";
-        send(k, "relay", "arm (gave up waiting)", () => relayArm());
+        c.waitUntil = null; c.state = "asked to start";
+        send(k, "relay", "start now, done waiting", () => relayArm());
       }
     }
     // the gun, on the server's clock, for everyone at once
@@ -203,7 +202,7 @@ export function mountRace(fig) {
     seqSvg.textContent = "";
     const narrow = w < 560;
     const lanes = { her: w * (narrow ? 0.13 : 0.1), relay: w * 0.5, friend: w * (narrow ? 0.87 : 0.9) };
-    const names = { her: "Her", relay: narrow ? "The relay" : "The relay, a Durable Object", friend: narrow ? "Her friend" : "Her friend" };
+    const names = { her: "Her", relay: narrow ? "The relay" : "The relay, on a server", friend: "Her friend" };
     for (const k of ["her", "relay", "friend"]) {
       txt(seqSvg, lanes[k], 14, names[k], { "text-anchor": "middle", fill: ink, "font-size": 13, "font-weight": 600, style: "font-family: var(--font)" });
       s("line", { x1: lanes[k], x2: lanes[k], y1: 58, y2: h - 4, stroke: k === "relay" ? ink3 : rule, "stroke-width": k === "relay" ? 1.5 : 1, "stroke-dasharray": "3 4" }, seqSvg);
@@ -213,6 +212,9 @@ export function mountRace(fig) {
       txt(seqSvg, lanes[k], 33, "", { "text-anchor": "middle", fill: tintInk, "font-size": narrow ? 11 : 12, "font-weight": 600, style: "font-family: var(--mono)" }),
       txt(seqSvg, lanes[k], 48, "", { "text-anchor": "middle", fill: ink2, "font-size": narrow ? 11 : 12, style: "font-family: var(--mono)" }),
     ];
+    // on a phone the outer lanes sit near the edges: a state too wide to centre there hangs inward from the edge
+    st.her.edge = [0, "start"]; st.friend.edge = [w, "end"]; st.her.lane = st.friend.lane = Math.min(lanes.her, w - lanes.friend);
+    st.her.x = lanes.her; st.friend.x = lanes.friend;
     const rows = s("g", {}, seqSvg);
     SQ = { w, h, lanes, st, rows, narrow, rowH: 29, top: 80 };
     drawSeq();
@@ -227,7 +229,17 @@ export function mountRace(fig) {
   function drawSeq() {
     if (!SQ || !room) return;
     const { lanes, st, rows, rowH, top, h, narrow } = SQ;
-    const put = (pair, v) => { if (pair[0].textContent !== v[0]) pair[0].textContent = v[0]; if (pair[1].textContent !== v[1]) pair[1].textContent = v[1]; };
+    const short = (t) => (narrow ? t.replace(", still choosing", ", choosing") : t);
+    const fit = (pair, el) => {
+      if (!pair.edge) return;
+      const wide = el.getComputedTextLength() / 2 > pair.lane - 2;
+      el.setAttribute("x", wide ? pair.edge[0] : pair.x); el.setAttribute("text-anchor", wide ? pair.edge[1] : "middle");
+    };
+    const put = (pair, v) => {
+      const a = short(v[0]);
+      if (pair[0].textContent !== a) { pair[0].textContent = a; fit(pair, pair[0]); }
+      if (pair[1].textContent !== v[1]) { pair[1].textContent = v[1]; fit(pair, pair[1]); }
+    };
     put(st.her, laneState(her)); put(st.friend, laneState(friend)); put(st.relay, roomState());
     rows.textContent = "";
     const maxRows = Math.floor((h - top) / rowH);
@@ -240,7 +252,7 @@ export function mountRace(fig) {
       if (item.row < first) continue;
       const y = top + (item.row - first) * rowH;
       if (item.note) {
-        txt(rows, lanes[item.lane], y + 4, item.note, { "text-anchor": "middle", fill: ink2, "font-size": narrow ? 11 : 12, style: "font-family: var(--mono)", "paint-order": "stroke", stroke: "#f3f1ea", "stroke-width": 5 });
+        txt(rows, lanes[item.lane], y + 4, item.note, { "text-anchor": "middle", fill: ink2, "font-size": narrow ? 11 : 12, style: "font-family: var(--font)", "paint-order": "stroke", stroke: "#f3f1ea", "stroke-width": 5 });
         continue;
       }
       for (const m of item.twin ? [item, item.twin] : [item]) {
@@ -251,8 +263,8 @@ export function mountRace(fig) {
         s("path", { d: `M${xe} ${y} l${-dir * 7} -4 l0 8 z`, fill: m.from === "relay" ? ink2 : tintInk }, rows);
         if (!item.twin || m === item) {
           const lx = item.twin ? lanes.relay + (lanes.friend - lanes.relay) / 2 : (x0 + x1) / 2;
-          txt(rows, lx, y - 6, m.label, { "text-anchor": "middle", fill: ink, "font-size": narrow ? 11 : 12, style: "font-family: var(--mono)" });
-          if (item.twin) txt(rows, lanes.relay - (lanes.friend - lanes.relay) / 2, y - 6, m.label, { "text-anchor": "middle", fill: ink, "font-size": narrow ? 11 : 12, style: "font-family: var(--mono)" });
+          txt(rows, lx, y - 6, m.label, { "text-anchor": "middle", fill: ink, "font-size": narrow ? 11 : 12.5, style: "font-family: var(--font)" });
+          if (item.twin) txt(rows, lanes.relay - (lanes.friend - lanes.relay) / 2, y - 6, m.label, { "text-anchor": "middle", fill: ink, "font-size": narrow ? 11 : 12.5, style: "font-family: var(--font)" });
         }
       }
     }
@@ -285,13 +297,14 @@ export function mountRace(fig) {
     const boatG = s("g", {}, courseSvg);
     const marks = allBoats().map((b) => {
       const g = s("g", {}, boatG);
-      s("path", { d: "M7 0 L-5 -4 L-5 4 Z", fill: b.c, stroke: "#f3f1ea", "stroke-width": 1 }, g);
+      // the fleet stays grey so her and her friend are the only blues on the water
+      s("path", { d: "M7 0 L-5 -4 L-5 4 Z", fill: b.key ? b.c : ink3, stroke: "#f3f1ea", "stroke-width": 1 }, g);
       return { b, g };
     });
     // a key, under the water
     const narrow = w < 560, ky = narrow ? h - 26 : h - 6;
     let kx = 0;
-    for (const [c, label] of [[tintInk, "her"], [tint, "her friend"], ["#e4553f", narrow ? "the other 5" : "the 5 boats already in the harbour"]]) {
+    for (const [c, label] of [[tintInk, "her"], [tint, "her friend"], [ink3, narrow ? "the other 5" : "the 5 boats already in the harbour"]]) {
       s("path", { d: `M${kx + 10} ${ky - 4} L${kx} ${ky - 8} L${kx} ${ky} Z`, fill: c }, courseSvg);
       txt(courseSvg, kx + 15, ky, label, { class: "ann", "font-size": 11.5 });
       kx += 15 + label.length * 6.4 + 16;

@@ -4,8 +4,8 @@
    when you drift into an outer copy, and momentum that keeps 93% a frame.
    Pointer events stand in for the site's separate mouse and touch handlers. */
 import { WEEKS } from "./data.js";
-import { cloudinaryUrl, shuffle, fmt, tween } from "./util.js";
-import { openFocus, isOpen } from "./focus.js";
+import { cloudinaryUrl, shuffle, fmt, tween } from "./util.js?v=2";
+import { openFocus, isOpen } from "./focus.js?v=2";
 
 const TILES = 3;        // freeform.js:4
 const COLS = 7;         // freeform.js:14

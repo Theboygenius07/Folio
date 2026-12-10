@@ -1,20 +1,18 @@
 /* Relay's compiler front end, ported for the browser.
 
-   parseCurl     lib/gateway/parseCurl.ts:9-168
-   parseOpenApi  lib/gateway/parseOpenApi.ts:9-149
-   parseInput    lib/gateway/index.ts:11-25
-   zodLine       lib/gateway/compile.ts:9-14
+   the curl reader, the OpenAPI reader, the one box that picks between them, and the
+   line of Zod each input becomes
 
    The logic, its order and its error messages are the originals'. Two changes:
-   1. Buffer.from(user).toString("base64") (parseCurl.ts:121) becomes btoa, since there
+   1. Node's base64 for the basic-auth user becomes btoa, since there
       is no Buffer in a browser.
-   2. Every token remembers where it sat in the text you pasted, and parseCurl returns a
+   2. Every token remembers where it sat in the text you pasted, and the curl reader returns a
       `src` list saying which characters produced which field. That's what the figure
       highlights. It changes nothing about the result. */
 
-const CONT = /\\\s*\n/g; // parseCurl.ts:38
+const CONT = /\\\s*\n/g;
 
-/* parseCurl.ts:9-17, plus positions. The continuation-stripped text is tokenized with the
+/* Tokenizing, plus positions. The continuation-stripped text is tokenized with the
    same regex; `map` takes each stripped index back to the original text. */
 function tokenize(input) {
   let clean = "", map = [], last = 0, m;
@@ -38,15 +36,15 @@ function tokenize(input) {
   return tokens;
 }
 
-function sanitizeSegment(s) { // parseCurl.ts:19-21
+function sanitizeSegment(s) {
   return s.replace(/[{}]/g, "").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_+|_+$/g, "").toLowerCase();
 }
-function inferJsonType(value) { // parseCurl.ts:23-27
+function inferJsonType(value) {
   if (typeof value === "number") return "number";
   if (typeof value === "boolean") return "boolean";
   return "string";
 }
-const isNested = (v) => Array.isArray(v) || (typeof v === "object" && v !== null); // parseCurl.ts:30
+const isNested = (v) => Array.isArray(v) || (typeof v === "object" && v !== null);
 
 /* find `needle` inside a token's content and return its absolute range */
 function within(tok, needle, from = 0) {
@@ -54,7 +52,7 @@ function within(tok, needle, from = 0) {
   return i < 0 ? null : [tok.cs + i, tok.cs + i + needle.length];
 }
 
-export function parseCurl(input) {
+export function readCurl(input) {
   const tokens = tokenize(input);
   const src = {};                 // field id -> [[start, end], ...] in the original text
   const add = (id, ...ranges) => { (src[id] ||= []).push(...ranges.filter(Boolean)); };
@@ -63,7 +61,7 @@ export function parseCurl(input) {
   let methodTok = null, urlTok = null, dataTok = null, userTok = null;
   const headers = {}, headerTok = {};
 
-  for (let i = 0; i < tokens.length; i++) { // parseCurl.ts:47-65
+  for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i].text;
     if (t === "curl") continue;
     if (t === "-X" || t === "--request") {
@@ -95,14 +93,14 @@ export function parseCurl(input) {
 
   if (!url) throw new Error("Couldn't find a URL in that curl command.");
   let implied = false;
-  if (!method) { method = data ? "POST" : "GET"; implied = true; } // parseCurl.ts:68
+  if (!method) { method = data ? "POST" : "GET"; implied = true; }
 
   let parsedUrl;
   try { parsedUrl = new URL(url); } catch { throw new Error(`"${url}" isn't a valid URL.`); }
 
   const params = [];
   const pathSegments = parsedUrl.pathname.split("/").filter(Boolean);
-  const name = `${method.toLowerCase()}_${pathSegments.map(sanitizeSegment).filter(Boolean).join("_") || "root"}`; // parseCurl.ts:80
+  const name = `${method.toLowerCase()}_${pathSegments.map(sanitizeSegment).filter(Boolean).join("_") || "root"}`;
 
   // where things came from
   const tokRange = (t) => t && [t.s, t.e];
@@ -114,14 +112,14 @@ export function parseCurl(input) {
   add("baseUrl", (urlTok && hostAt > -1 && within(urlTok, url.slice(0, hostAt + parsedUrl.host.length))) || tokRange(urlTok));
   add("path", pathRange);
 
-  for (const [key, value] of parsedUrl.searchParams.entries()) { // parseCurl.ts:82-90
+  for (const [key, value] of parsedUrl.searchParams.entries()) {
     params.push({ name: key, location: "query", type: "string", required: false, description: `From the example curl command (was "${value}")` });
     add("p:" + key, urlTok && within(urlTok, key + "=", url.indexOf("?")));
   }
 
   let auth = { type: "none" };
   let authValue;
-  for (const [key, value] of Object.entries(headers)) { // parseCurl.ts:95-117
+  for (const [key, value] of Object.entries(headers)) {
     if (key.toLowerCase() === "content-type") continue;
     if (key.toLowerCase() === "authorization") {
       if (/^bearer\s+/i.test(value)) { auth = { type: "bearer" }; authValue = value.replace(/^bearer\s+/i, ""); }
@@ -135,7 +133,7 @@ export function parseCurl(input) {
     add("p:" + key, ...headerTok[key].filter(Boolean).map(tokRange));
   }
 
-  if (basicUser) { // parseCurl.ts:119-122
+  if (basicUser) {
     auth = { type: "basic" };
     authValue = btoa(unescape(encodeURIComponent(basicUser)));
     src.auth = []; src.authValue = [];
@@ -143,15 +141,15 @@ export function parseCurl(input) {
     add("authValue", userTok[1] && [userTok[1].cs, userTok[1].ce]);
   }
 
-  if (data) { // parseCurl.ts:124-149
+  if (data) {
     try {
       const json = JSON.parse(data);
       if (json && typeof json === "object" && !Array.isArray(json)) {
         for (const [key, value] of Object.entries(json)) {
           params.push({
             name: key, location: "body", type: inferJsonType(value), required: true,
-            description: isNested(value) // parseCurl.ts:29-35, verbatim
-              ? `From the example curl command's JSON body — this is a nested array/object; pass it as a JSON-encoded string, e.g. "${JSON.stringify(value).slice(0, 200)}"`
+            description: isNested(value) // verbatim, apart from the dash
+              ? `From the example curl command's JSON body – this is a nested array/object; pass it as a JSON-encoded string, e.g. "${JSON.stringify(value).slice(0, 200)}"`
               : "From the example curl command's JSON body",
             nested: isNested(value),
           });
@@ -170,7 +168,7 @@ export function parseCurl(input) {
   return { kind: "curl", spec: { sourceLabel: `curl: ${parsedUrl.hostname}`, baseUrl: parsedUrl.origin, auth, operations: [operation] }, authValue, src };
 }
 
-/* ---------- parseOpenApi.ts ---------- */
+/* ---------- OpenAPI ---------- */
 const METHODS = ["get", "post", "put", "patch", "delete"];
 function resolveRef(doc, ref) {
   const match = /^#\/components\/schemas\/(.+)$/.exec(ref);
@@ -194,13 +192,13 @@ function resolveAuth(doc) {
   return { type: "none" };
 }
 
-export function parseOpenApi(input) {
+export function readOpenApi(input) {
   let doc;
-  try { doc = JSON.parse(input); } catch { throw new Error("That's not valid JSON — paste the OpenAPI spec as JSON, not YAML."); }
+  try { doc = JSON.parse(input); } catch { throw new Error("That's not valid JSON – paste the OpenAPI spec as JSON, not YAML."); }
   const paths = doc.paths;
-  if (!paths || typeof paths !== "object") throw new Error('This doesn\'t look like an OpenAPI spec — no top-level "paths" object.');
+  if (!paths || typeof paths !== "object") throw new Error('This doesn\'t look like an OpenAPI spec – no top-level "paths" object.');
   const baseUrl = doc.servers?.[0]?.url;
-  if (!baseUrl) throw new Error('OpenAPI spec has no "servers[0].url" — add one so Wire knows where to send requests.');
+  if (!baseUrl) throw new Error('OpenAPI spec has no "servers[0].url" – add one so Wire knows where to send requests.');
   const auth = resolveAuth(doc);
   const operations = [];
   for (const [path, methods] of Object.entries(paths)) {
@@ -228,20 +226,20 @@ export function parseOpenApi(input) {
   return { sourceLabel: doc.info?.title ?? "OpenAPI spec", baseUrl, auth, operations };
 }
 
-/* ---------- index.ts: one box, no toggle ---------- */
-export function parseInput(input) {
+/* ---------- one box, no toggle ---------- */
+export function readInput(input) {
   const trimmed = input.trim();
   if (!trimmed) throw new Error("Paste an OpenAPI spec (JSON) or a curl command first.");
   if (/^curl\s/i.test(trimmed)) {
-    // parseCurl gets the trimmed text; shift its ranges back onto what was pasted
+    // the curl reader gets the trimmed text; shift its ranges back onto what was pasted
     const lead = input.length - input.trimStart().length;
-    const r = parseCurl(trimmed);
+    const r = readCurl(trimmed);
     for (const k in r.src) r.src[k] = r.src[k].map(([a, b]) => [a + lead, b + lead]);
     return r;
   }
   try { JSON.parse(trimmed); } catch { throw new Error('Input isn\'t a curl command (must start with "curl") or valid JSON OpenAPI spec.'); }
-  return { kind: "openapi", spec: parseOpenApi(trimmed), src: {} };
+  return { kind: "openapi", spec: readOpenApi(trimmed), src: {} };
 }
 
-/* compile.ts:9-14, as the line of Zod it builds */
+/* the line of Zod each input becomes */
 export const zodLine = (p) => `z.${p.type}()${p.required ? "" : ".optional()"}`;

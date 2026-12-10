@@ -4,14 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Building Seyi's Park · Seyi Ogundipe</title>
-  <meta name="description" content="How Seyi's Park works: a park in the browser, built from one Blender file, where you hop a character between billboards to find the work." />
+  <meta name="description" content="How Seyi's Park works: a park in the browser, built from one Blender file, where you hop a character between billboards to find the work. The scene, the hop and the sound, with the park's own numbers." />
   <meta name="author" content="Seyi Ogundipe" />
   <meta name="theme-color" content="#f3f1ea" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Building Seyi's Park: a portfolio you can walk around" />
   <link rel="icon" href="../images/seyispark-icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="study.css?v=20261124" />
-  <link rel="stylesheet" href="seyis-park/page.css?v=20261124" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" />
+  <link rel="stylesheet" href="study.css?v=20261209" />
+  <link rel="stylesheet" href="/case-studies/kit.css?v=3" />
+  <link rel="stylesheet" href="/assets/island.css?v=5" />
+  <link rel="stylesheet" href="seyis-park/page.css?v=20261210a" />
   <script type="importmap">
     {
       "imports": {
@@ -25,23 +30,9 @@
   <div class="page">
     <header class="bar">
       <a class="bar-home" href="/" data-seyi>Seyi Ogundipe</a>
-      <nav class="bar-nav" aria-label="Site"><a href="/work.html">Work</a><a href="/skills.html">Skills</a><a class="bar-open" href="https://seyi3d-park.vercel.app/" target="_blank" rel="noopener">Open the park ↗</a></nav>
+      <nav class="bar-nav" aria-label="This project"><a class="bar-open" href="https://seyi3d-park.vercel.app/" target="_blank" rel="noopener">Open the park ↗</a></nav>
     </header>
   </div>
-
-  <nav class="toc" aria-label="Contents">
-    <p class="label">Contents</p>
-    <ol>
-      <li><a href="#intro"><span>01</span> Intro</a></li>
-      <li><a href="#file"><span>02</span> Found by name</a></li>
-      <li><a href="#hop"><span>03</span> Every step a hop</a></li>
-      <li><a href="#floor"><span>04</span> The hidden floor</a></li>
-      <li><a href="#sound"><span>05</span> Four sounds</a></li>
-      <li><a href="#night"><span>06</span> Night</a></li>
-      <li><a href="#use"><span>07</span> Using it</a></li>
-      <li><a href="#end"><span>08</span> Conclusion</a></li>
-    </ol>
-  </nav>
 
   <main>
     <article>
@@ -50,14 +41,20 @@
           <p class="eyebrow"><i></i> Case study / 010</p>
           <h1>Building Seyi's Park: a portfolio you can walk around</h1>
           <p class="stand">A park in the browser, seen from above like a model on a table. You hop a small character along the paths, and the work is on billboards you walk up to and click.</p>
-          <p class="meta"><b>2026</b><span></span>3D, sound and code</p>
+          <p class="meta"><b>2026</b><span></span>3D, interface, sound and code</p>
         </header>
 
+        <div class="tracks-host">
+
+        <!-- ============================== TL;DR ============================== -->
+        <section data-track="tldr" data-name="TL;DR">
         <dl class="brief" aria-label="The short version">
-          <div><dt>The problem</dt><dd>Show my projects as a place you walk through, not a list you scroll.</dd></div>
-          <div><dt>How I framed it</dt><dd>Seyi&rsquo;s Park trades efficiency for memory. The whole park is one Blender file, and the code finds everything in it by name.</dd></div>
-          <div><dt>The call</dt><dd>What you see and what you bump into are different meshes. The park you see has <span class="n">63,470</span> triangles; the one you walk against has <span class="n">8,196</span>, sorted into an octree, so moving around stays cheap however detailed the scenery gets.</dd></div>
-          <div><dt>The numbers</dt><dd>Gravity 30, a jump of 11 and a walking speed of 7, stepped at a fixed rate so it feels the same on every screen. A 4,096 px sun shadow, the pixel ratio capped at 2, and the whole park in a <span class="n">4.2</span> MB model.</dd></div>
+          <div><dt>What it is</dt><dd>Seyi&rsquo;s Park is my portfolio as a place: a square of park in the browser, seen from above like a model on a table. You hop a small character along the paths, and my work is on 3 billboards you walk up to and click. It has been live since April 2026.</dd></div>
+          <div><dt>Who it&rsquo;s for</dt><dd>People deciding whether to work with me, in the minute they give a portfolio. Recruiters, founders and designers, on a laptop with the arrow keys or on a phone with arrows drawn on the screen.</dd></div>
+          <div><dt>The problem</dt><dd>A list of projects is quick to scan and quick to forget. I wanted the work to be found, so that finding it is the part you remember.</dd></div>
+          <div><dt>The idea</dt><dd>Trade efficiency for memory. It&rsquo;s slower to reach a project here than on a list, but you hop to it, you hear it, and you poke the creatures beside it. The whole park is one Blender file, and the code finds everything in it by name, so the scene stays a Blender job.</dd></div>
+          <div><dt>What it covers</dt><dd>3D modelling in Blender: <span class="n">15</span> objects and <span class="n">79,599</span> triangles in flat colour. The scene in three.js: an orthographic camera, one sun and a 1-second switch to night. The interaction: a hop with its own physics, a hidden floor to stand on, and 11 things that answer a click. The interface: a loading screen, cards and buttons in a pixel typeface. The sound: 4 sounds, mixed, behind one switch.</dd></div>
+          <div><dt>The result</dt><dd>One page, one script, one stylesheet and one model, with no build step. The model is <span class="n">4.2 MB</span> on disk and arrives as <span class="n">1.2 MB</span>. At the start, a frame is <span class="n">121</span> draw calls with the shadows included. It works the same on a phone, with pixel arrows in place of keys, and the billboards lead to Bybull, Clark AI and Linnked.</dd></div>
         </dl>
 
         <figure class="live" data-src="https://seyi3d-park.vercel.app/" data-title="Seyi's Park, live">
@@ -74,25 +71,43 @@
           <h2 id="intro-h">Intro</h2>
           <div class="col">
             <p>A list is the usual way to show projects. This one is a place instead.</p>
-            <p>Seyi's Park is a square of grass, hedges and paths. You start beside a fountain. Up the paths are trees, a picnic blanket, three billboards, a chest, and six creatures who hop when you poke them.</p>
-            <p>This page takes the park apart: the one file it's made from, the hop, the floor you never see, the four sounds and the switch to night. Every number on it comes from the park's own code.</p>
+            <p>Seyi's Park is a square of grass, hedges and paths, about 310 units across. You start beside a fountain. Up the paths are trees, a picnic blanket, 3 billboards, a chest, my name in white letters on the lawn, and 6 creatures who hop when you poke them.</p>
+            <p>This page takes the park apart in 3 parts: what you see, what you do and what you hear. Every number on it comes from the park's own code, its model or its sound files.</p>
           </div>
           <p class="note"><b>The stack.</b> three.js 0.149 through an import map, GSAP 3.12.5 for the hops and the switch to night, Howler 2.2.4 for sound. No build step: one page, one script, one stylesheet and one model.</p>
         </section>
 
+        <div class="reel reel--band" id="reel" style="--ar: 1280 / 718" data-chapters='[{"title":"Enter Park!","at":0},{"title":"By the fountain","at":1.4},{"title":"Up the path","at":5},{"title":"The billboards","at":13},{"title":"Pulled back","at":19.2},{"title":"Night","at":25}]'>
+          <video data-src="../videos/seyispark.mp4" muted loop playsinline preload="none" poster="media/park/reel-poster.webp" aria-label="A screen recording of a walk through the park, from the start screen to night"></video>
+          <div class="reel-cap"><b>A walk through the park</b>From Enter Park! to night, in 30 seconds.<ol class="reel-chapters"></ol></div>
+        </div>
+
+        <div class="g s s--doors">
+          <p class="kick">Where to next</p>
+          <h2>Pick the part you came for</h2>
+          <ul class="doors">
+            <li><a class="door" href="#scene"><span class="k">For 3D and design</span><span class="t">The scene<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">One Blender file the code reads by name, its palette, a camera that makes it a diorama, one sun, the second it takes to turn to night, and the cards on top.</span></a></li>
+            <li><a class="door" href="#hop"><span class="k">For engineers</span><span class="t">The hop<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">Every step a hop on a fixed step per frame, the hidden floor you actually stand on, the creatures, and the controls on a laptop and a phone.</span></a></li>
+            <li><a class="door" href="#sound"><span class="k">For your ears</span><span class="t">Sound<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8.7 C9 7.9 16 8.5 25.2 7.7 M19 2.4 C21.2 4.7 23.2 6.4 25.6 7.7 C23.3 9.1 21.4 11 19.3 13.7"/></svg></span><span class="d">The park&rsquo;s 4 sounds, what sets each one off, how they&rsquo;re mixed, and the one switch in front of them all.</span></a></li>
+          </ul>
+        </div>
+        </section>
+
+        <!-- ============================== THE SCENE ============================== -->
+        <section data-track="scene" data-name="The scene">
         <!-- 02 -->
         <section class="g s" id="file" aria-labelledby="file-h">
           <p class="num">02</p>
           <h2 id="file-h">Everything is found by name</h2>
           <div class="col">
-            <p>The whole park is one file exported from Blender, <code>Portfolio-test2.glb</code>. The code doesn't place anything. When the file loads, it walks through every object in it and checks the name.</p>
-            <p><b>Character</b> becomes the player. <b>Ground_Collider</b> becomes the floor, then hides. <b>Project_1</b>, <b>Project_2</b> and <b>Project_3</b> open the Bybull, Clark AI and Linnked cards, <b>Chest</b> opens About Me and <b>Picnic</b> opens My Mind. Six creature names hop when clicked. The hedges, paths, trees and fountain are one object called <b>Level</b>, the lettering is another called <b>Text</b>, and the code only draws those two.</p>
-            <p>So moving a billboard is a Blender job. Move it, export again, and the code finds it in its new place.</p>
+            <p>The whole park is one file exported from Blender. The code doesn't place anything. When the file loads, it walks through every object in it and checks the name.</p>
+            <p><b>Character</b> becomes the player. <b>Ground_Collider</b> becomes the floor, then hides. <b>Project_1</b>, <b>Project_2</b> and <b>Project_3</b> open the Bybull, Clark AI and Linnked cards, <b>Chest</b> opens About Me and <b>Picnic</b> opens My Mind. 6 creatures, each found by its own name, hop when clicked. The hedges, paths, trees and fountain are one object called <b>Level</b>, the lettering is another called <b>Text</b>, and the code only draws those 2.</p>
+            <p>So the scene is a Blender job. Move a billboard, export again, and the code finds it in its new place. The start works the same way: wherever the character stands in Blender is where you begin.</p>
           </div>
 
           <figure class="stage park-stage" id="fig-file">
             <div class="stage-canvas park-canvas" tabindex="0" role="application" aria-label="A 3D model of the whole park. Point at or tap any object to see its name and what the code does with it. Drag sideways, or use the left and right arrow keys, to turn it.">
-              <img class="park-poster" src="seyis-park/poster-file.webp" width="1120" height="630" alt="" />
+              <img class="park-poster" src="seyis-park/poster-file.webp" width="1400" height="789" alt="" />
               <p class="park-wait">Loading the park, 4.2 MB…</p>
               <div class="park-pins" data-overlay></div>
               <div class="park-tip" data-overlay hidden></div>
@@ -104,34 +119,408 @@
                 <button type="button" role="tab" aria-selected="false" data-cam="persp">Perspective</button>
               </div>
             </div>
-            <ul class="readout park-readout" aria-live="polite"><li data-r="cam"><b>OrthographicCamera</b></li><li data-r="info">fitted to the whole park</li></ul>
-            <figcaption><b>Fig. 2</b> The park&rsquo;s model, loaded here with three.js and lit with the park's own sun. The green squares mark the 11 things that answer a click. <span class="hover-only">Point at anything to see its name and what the code does with it, click a creature to make it hop, and drag to turn the park.</span><span class="touch-only">Tap anything to see its name and what the code does with it. Tap a creature to make it hop. Drag sideways to turn the park.</span></figcaption>
+            <ul class="readout park-readout" aria-live="polite"><li data-r="cam"><b>Orthographic camera</b></li><li data-r="info">fitted to the whole park</li></ul>
+            <figcaption><b>Fig. 2</b> The park&rsquo;s model, loaded here with three.js and lit with the park's own sun. The green squares mark the 11 things that answer a click. The 2 ink outlines are what the park&rsquo;s camera sees from the start: the wide one on a 1440 × 900 laptop, the narrow one on a 390 × 844 phone. <span class="hover-only">Point at anything to see what it is and what the code does with it, click a creature to make it hop, and drag to turn the park.</span><span class="touch-only">Tap anything to see what it is and what the code does with it. Tap a creature to make it hop. Drag sideways to turn the park.</span></figcaption>
+          </figure>
+          <p class="note"><b>The creatures.</b> Apart from the chicken, they&rsquo;re a fan&rsquo;s nod to characters from a game, not original designs. The big one hops from its own size.</p>
+
+          <h3 class="sub">What the file is made of</h3>
+          <div class="col">
+            <p>The file is 4,244,772 bytes, and most of it is one object. <b>Level</b>, the scenery, is 63,470 triangles and 3.29 MB. The floor you stand on comes next at 298 KB. The 3 billboard pictures are 146 KB between them, and the 11 things you can click add up to 261 KB.</p>
+          </div>
+          <p class="quote pk-big"><span class="n">77.5%</span> of the file is scenery you can&rsquo;t click.</p>
+
+          <figure class="stage bytes" id="fig-bytes">
+            <div class="bytes-body" aria-live="polite"></div>
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="Measure">
+                <button type="button" role="tab" aria-selected="true" data-m="bytes">Bytes</button>
+                <button type="button" role="tab" aria-selected="false" data-m="tris">Triangles</button>
+                <button type="button" role="tab" aria-selected="false" data-m="wire">Over the wire</button>
+              </div>
+            </div>
+            <figcaption><b>Fig. 3</b> The model, measured from the file itself: every object&rsquo;s share of the bytes and of the triangles, and what the park weighs on the way to your browser, measured on the live site. Pick a measure.</figcaption>
           </figure>
 
-          <dl class="facts">
-            <div><dt>Triangles</dt><dd>79,599</dd></div>
-            <div><dt>Meshes</dt><dd>15</dd></div>
-            <div><dt>Read by name</dt><dd>13 of 15</dd></div>
-            <div><dt>The file</dt><dd>4.2 MB</dd></div>
-          </dl>
-          <p class="note"><b>The creatures.</b> Five of the six are Pokémon, Nintendo's characters, there as a fan's nod and not as original designs. The sixth is a chicken. Snorlax, the biggest, hops from its own size.</p>
-
-          <h3 class="sub">Why it looks like a model on a table</h3>
           <div class="col">
-            <p>The camera is orthographic. Things stay the same size however far away they are, so the hedges at the back are as big as the ones at the front, and the park reads as a diorama. Switch Fig. 2 to Perspective and the same park turns into a photograph.</p>
-            <p>It never turns, either. Every frame, the camera sits at the same offset from the character, 33 units along one axis and 37 along the other, at a height of 39, looking at a spot 10 units ahead of it on both. At zoom 2.2 the view is 45 units tall. The park is about 310 units across, so you walk to see the rest.</p>
+            <p>Over the wire it&rsquo;s smaller still. The host compresses the model with Brotli on the way out, and 4.2 MB arrives as 1.2 MB, 28% of its size. Music doesn&rsquo;t shrink like that, because Ogg is compressed already. So the 2-minute loop arrives at 1.19 MB, about as heavy as the whole park.</p>
           </div>
-          <p class="note"><b>Zoom.</b> The scroll wheel pulls the camera back to show more of the park. The reel below does it at 19 seconds.</p>
         </section>
 
         <!-- 03 -->
-        <section class="g s" id="hop" aria-labelledby="hop-h">
+        <section class="g s" id="blocks" aria-labelledby="blocks-h">
           <p class="num">03</p>
+          <h2 id="blocks-h">Blocks, flat colour and 3 pictures</h2>
+          <div class="col">
+            <p>Everything in the park is built from blocks. Hedges are stacks of cubes, and the trees, benches, fences and flower beds are made the same way. The look comes from the shapes and the light, not from painted surfaces.</p>
+            <p>So the file has 73 materials, and 70 of them are a single flat colour. None is metallic, every one is double-sided, and the only see-through one is the fountain&rsquo;s water, at 50%. Some do more than one job: the character and 5 of the creatures share one material for their eyes.</p>
+          </div>
+
+          <figure class="wide pal" id="fig-palette">
+            <div class="pal-groups">
+              <div class="pal-g"><p class="pal-k">The ground</p><ul>
+                <li><i style="--c:#8BB55A"></i><b>Ground grass</b><code>#8BB55A</code><span>The lawn</span></li>
+                <li><i style="--c:#90BB5D"></i><b>Ground grass light</b><code>#90BB5D</code><span>The paler squares in it</span></li>
+                <li><i style="--c:#E7B958"></i><b>Ground dirt</b><code>#E7B958</code><span>The paths</span></li>
+                <li><i style="--c:#E4DFD9"></i><b>Path walls</b><code>#E4DFD9</code><span>The kerbs along them</span></li>
+              </ul></div>
+              <div class="pal-g"><p class="pal-k">What grows</p><ul>
+                <li><i style="--c:#AACB00"></i><b>Tree leaves</b><code>#AACB00</code><span>Hedges, treetops and bushes</span></li>
+                <li><i style="--c:#80B40F"></i><b>Tree leaves, dark</b><code>#80B40F</code><span>The band under each layer</span></li>
+                <li><i style="--c:#559B00"></i><b>Grass</b><code>#559B00</code><span>The small tufts</span></li>
+                <li><i style="--c:#70462F"></i><b>Dark trunk</b><code>#70462F</code><span>Tree trunks</span></li>
+              </ul></div>
+              <div class="pal-g"><p class="pal-k">The small colour</p><ul>
+                <li><i style="--c:#E73A4F"></i><b>Petal</b><code>#E73A4F</code><span>Red flowers</span></li>
+                <li><i style="--c:#5459E7"></i><b>Blue petal</b><code>#5459E7</code><span>Blue flowers</span></li>
+                <li><i style="--c:#E7636B"></i><b>Berry</b><code>#E7636B</code><span>The berries in the beds</span></li>
+                <li><i style="--c:#5586E7" class="half"></i><b>Water</b><code>#5586E7</code><span>The fountain, at 50%</span></li>
+              </ul></div>
+              <div class="pal-g"><p class="pal-k">Wood and stone</p><ul>
+                <li><i style="--c:#A1753D"></i><b>Bench</b><code>#A1753D</code><span>Fences and bench seats</span></li>
+                <li><i style="--c:#A07443"></i><b>Frame</b><code>#A07443</code><span>Round the billboards</span></li>
+                <li><i style="--c:#E7E7E7"></i><b>Fountain</b><code>#E7E7E7</code><span>The fountain and my name</span></li>
+                <li><i style="--c:#6C6C6C"></i><b>Rock</b><code>#6C6C6C</code><span>The rocks</span></li>
+              </ul></div>
+              <div class="pal-g"><p class="pal-k">The character</p><ul>
+                <li><i style="--c:#E55196"></i><b>Dress pink</b><code>#E55196</code><span>The dress</span></li>
+                <li><i style="--c:#FFBF95"></i><b>Skin</b><code>#FFBF95</code><span>Face, arms and legs</span></li>
+                <li><i style="--c:#5A4B24"></i><b>Hair</b><code>#5A4B24</code><span>Hair</span></li>
+                <li><i style="--c:#2D2D2D"></i><b>Eye</b><code>#2D2D2D</code><span>Shared with 5 creatures</span></li>
+              </ul></div>
+            </div>
+            <figcaption><b>Fig. 4</b> 20 of the park&rsquo;s 70 flat colours, as set in Blender, grouped by what they paint. The rest colour the creatures, the picnic and the small parts. On screen each one is lit by the sun and tone mapped, so it reads brighter and warmer than the chip.</figcaption>
+          </figure>
+
+          <div class="col">
+            <p>The 3 billboard faces are the only surfaces with a picture on them. Each is a screenshot of a project, 2,440 by 1,680 pixels, stored as WebP inside the model and stretched over 2 triangles.</p>
+          </div>
+
+          <figure class="trio boards" id="fig-boards">
+            <figure><div class="frame"><img src="media/park/board-0.webp" width="1000" height="689" loading="lazy" alt="The Bybull billboard picture: a dark landing page for a crypto portfolio tracker" /></div><figcaption><b>Project_1</b>Bybull, 50 KB</figcaption></figure>
+            <figure><div class="frame"><img src="media/park/board-1.webp" width="1000" height="689" loading="lazy" alt="The Clark billboard picture: a dark workspace home screen with a sidebar and a streaks panel" /></div><figcaption><b>Project_2</b>Clark, 37 KB</figcaption></figure>
+            <figure><div class="frame"><img src="media/park/board-2.webp" width="1000" height="689" loading="lazy" alt="The Linnked billboard picture: a white landing page that reads Send a message they'll never forget" /></div><figcaption><b>Project_3</b>Linnked, 60 KB</figcaption></figure>
+            <figcaption class="boards-cap"><b>Fig. 5</b> The 3 billboard pictures, taken out of the model. 146 KB together, less than half the weight of the floor you never see, and one request brings them with the rest of the scene.</figcaption>
+          </figure>
+        </section>
+
+        <!-- 04 -->
+        <section class="g s" id="camera" aria-labelledby="camera-h">
+          <p class="num">04</p>
+          <h2 id="camera-h">A model on a table</h2>
+          <div class="col">
+            <p>The camera is orthographic. Things stay the same size however far away they are, so the hedges at the back are as big as the ones at the front, and the park reads as a diorama. Switch Fig. 2 to Perspective and the same park turns into a photograph.</p>
+            <p>It never turns, either. Every frame, the camera sits at the same offset from the character, 33 units along one axis and 37 along the other, at a height of 39, looking at a spot 10 units ahead of it on both. There&rsquo;s no easing and no lag. It copies the character&rsquo;s position on the same frame, so the character holds still on screen and the park slides under it.</p>
+            <p>The view is 100 units tall at zoom 1, and the park sets 2.2, so you see 45.5 units top to bottom. The width follows the screen. A 1440 × 900 laptop sees 72.7 units across; a 390 × 844 phone held upright sees 21.0, 29% as much, at the same height. Fig. 2 draws both.</p>
+            <p>Because the camera never turns, an arrow always means the same direction on screen. The park is seen corner on, so up hops up and to the right.</p>
+          </div>
+          <p class="note"><b>Zoom.</b> The scroll wheel pulls the camera back to show more of the park. The <a href="#reel">reel</a> does it at 19 seconds.</p>
+        </section>
+
+        <!-- 05 -->
+        <section class="g s" id="light" aria-labelledby="light-h">
+          <p class="num">05</p>
+          <h2 id="light-h">One sun</h2>
+          <div class="col">
+            <p>The park has 2 lights. An ambient light, grey at an intensity of 2.7, lifts everything evenly. A sun, white at 1, sits 280 units along, 200 up and 80 back, aimed down at a point on the ground 100 units along. Every mesh casts a shadow and receives one.</p>
+            <p>The sun&rsquo;s shadow covers a box 450 units wide and 250 deep, and the park draws it into a 4,096 × 4,096 map: 16.8 million texels. Spread over that box, each texel is 0.11 by 0.06 units, small enough that a hedge throws a clean block of shadow. A normal bias of 0.2 keeps the cubes from shadowing their own faces.</p>
+            <p>Then the whole picture goes through ACES Filmic tone mapping at an exposure of 1.7. The flat colours come out lighter and paler, and the greens lean towards yellow. That&rsquo;s what makes the park look like a sunny afternoon instead of a lit diagram.</p>
+            <p>The pixel ratio is capped at 2, so a phone with a 3× screen fills (2 ÷ 3)², 44%, of its pixels each frame.</p>
+          </div>
+
+          <figure class="stage park-stage light-stage" id="fig-light">
+            <div class="stage-canvas park-canvas light-canvas" tabindex="0" role="application" aria-label="The start of the park through the park's own camera, lit by its sun. Use the buttons below to change the shadow map and the tone mapping.">
+              <p class="park-wait">Loading the park, 4.2 MB…</p>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="Shadow map">
+                <button type="button" role="tab" aria-selected="false" data-shadow="0">No shadows</button>
+                <button type="button" role="tab" aria-selected="false" data-shadow="1024">1,024</button>
+                <button type="button" role="tab" aria-selected="true" data-shadow="4096">4,096</button>
+              </div>
+              <div class="tabs tabs--small" role="tablist" aria-label="Tone mapping">
+                <button type="button" role="tab" aria-selected="false" data-tone="none">No tone mapping</button>
+                <button type="button" role="tab" aria-selected="true" data-tone="aces">ACES, 1.7</button>
+              </div>
+            </div>
+            <ul class="readout light-readout" aria-live="polite"><li>texel <b data-o="texel">0.11 × 0.06</b></li><li><b data-o="calls">…</b> draw calls</li><li><b data-o="tris">…</b> triangles a frame</li></ul>
+            <figcaption><b>Fig. 6</b> The start of the park through its own camera, with its own sun and its own exposure, cut to a square of ground. Switch the shadow map and the tone mapping to see what each one does. The readout counts what this frame draws, shadow pass included. On the live site at the start, one frame is 121 draw calls and 137,944 triangles.</figcaption>
+          </figure>
+        </section>
+
+        <!-- 06 -->
+        <section class="g s" id="night" aria-labelledby="night-h">
+          <p class="num">06</p>
+          <h2 id="night-h">Night takes a second</h2>
+          <div class="col">
+            <p>The sun button turns the park to night. Nothing in the model changes. GSAP tweens the 2 lights, the ambient light and the sun, towards blue over 1 second, easing in and out.</p>
+          </div>
+
+          <figure class="cmp frame-ed pk-cmp" id="fig-daynight">
+            <div class="cmp-box">
+              <img src="media/park/park-day.webp" width="1600" height="1000" loading="lazy" alt="The billboards by day: green lawn, yellow hedges, white light" />
+              <div class="cmp-b"><img src="media/park/park-night.webp" width="1600" height="1000" loading="lazy" alt="The same frame at night: the lawn darker, the paving tinted blue, the buttons purple" /></div>
+              <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare the park by day and at night" />
+              <span class="cmp-h" aria-hidden="true"><i></i></span>
+              <span class="cmp-l cmp-l--a" aria-hidden="true">Day</span><span class="cmp-l cmp-l--b" aria-hidden="true">Night</span>
+            </div>
+            <figcaption><b>Fig. 7</b> The same frame on the live site, by day and at night. Drag to compare. The model, the camera and the character are untouched; the light and the button colour are all that moved.</figcaption>
+          </figure>
+
+          <div class="col">
+            <p>The ambient light goes from grey at an intensity of 2.7 to a blue of 0.25, 0.31 and 0.78 at 0.9. The sun goes from white at 1 to 0.25, 0.41 and 0.88 at 0.8. The cards and buttons change too, from green to purple, but through CSS on its own clock: 0.4 seconds, easing in, after a 0.1 second wait.</p>
+            <p>Switching back runs the same 1 second the other way, and the park ends on white light again.</p>
+          </div>
+
+          <figure class="stage night-stage" id="fig-night">
+            <div class="stage-canvas night-canvas">
+              <svg class="night-svg" role="img" aria-label="A timing diagram of the theme switch. 2 strips of 60 frames show the ambient light and the sun changing colour over one second. A third strip shows the cards and buttons changing from green to purple between 0.1 and 0.5 seconds. Below, the 2 easing curves."></svg>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="Theme">
+                <button type="button" role="tab" aria-selected="true" data-theme="day">Day</button>
+                <button type="button" role="tab" aria-selected="false" data-theme="night">Night</button>
+              </div>
+              <button type="button" class="link-btn" data-replay>Run it again</button>
+            </div>
+            <ul class="readout night-readout" aria-live="off">
+              <li>t <b data-o="t">0.00</b> s</li>
+              <li>ease <b data-o="e">0.00</b></li>
+              <li>ambient <b data-o="amb">0.25 0.25 0.25 × 2.70</b></li>
+              <li>sun <b data-o="sun">1.00 1.00 1.00 × 1.00</b></li>
+            </ul>
+            <figcaption><b>Fig. 8</b> The theme switch, frame by frame at 60 Hz, rebuilt here with the original&rsquo;s numbers. Each cell is one frame. The light strips are colour times intensity, and the curves are GSAP&rsquo;s power2 in-out and CSS&rsquo;s ease-in. Press Night or Day to run the second in real time.</figcaption>
+          </figure>
+          <p class="note"><b>In the reel.</b> Night falls at 25 seconds. Measured from the video's brightness, the picture takes about 0.9 seconds to settle.</p>
+        </section>
+
+        <!-- 07 -->
+        <section class="g s" id="layer" aria-labelledby="layer-h">
+          <p class="num">07</p>
+          <h2 id="layer-h">The layer on top</h2>
+          <div class="col">
+            <p>Over the 3D sits a thin layer of HTML: a loading screen, 2 square buttons, the cards and, on a phone, 4 arrows. All of it is one typeface, Pixelify Sans, set in white on the theme colour inside square white borders. There are no rounded corners and no shadows, so the layer looks drawn on the same grid the park is built on.</p>
+            <p>The cards are the only place with words. Each has a title with an emoji, an exit button, a short paragraph and, for the 3 projects, a full-width View Project button that opens the project in a new tab. The chest and the picnic hold About Me and My Mind, and their cards have no button. The copy is short and in my voice: the chest opens with &ldquo;Hey, you found this&rdquo;, and the loading screen says &ldquo;~ use arrow keys to move ~&rdquo;.</p>
+          </div>
+
+          <figure class="stage ui-stage" id="fig-ui">
+            <div class="ui-screen frame" data-layout="desk">
+              <img class="ui-bg ui-bg--day" src="media/park/ui-day.webp" width="1600" height="1000" loading="lazy" alt="" />
+              <img class="ui-bg ui-bg--night" src="media/park/ui-night.webp" width="1600" height="1000" loading="lazy" alt="" />
+              <div class="pk-ui" aria-hidden="true">
+                <div class="pk-btn pk-audio"><svg viewBox="0 0 102 69" width="102" height="69"><rect y="17" width="24" height="37" fill="white"/><rect x="39" width="24" height="69" fill="white"/><rect x="78" y="12" width="24" height="42" fill="white"/></svg></div>
+                <div class="pk-btn pk-theme"><svg class="pk-sun" viewBox="0 0 80 80" width="80" height="80"><rect x="25" y="25" width="30" height="30" fill="white"/><rect width="4" height="19" transform="matrix(-1 0 0 1 42 0)" fill="white"/><rect width="4" height="19" transform="matrix(-1 0 0 1 42 61)" fill="white"/><rect width="4" height="19" transform="matrix(0 -1 -1 0 80 42)" fill="white"/><rect width="4" height="14" transform="matrix(0.707107 -0.707107 -0.707107 -0.707107 18.8994 22.728)" fill="white"/><rect width="4" height="14" transform="matrix(0.719888 0.69409 -0.719888 0.69409 19.0786 59.0491)" fill="white"/><rect width="4" height="14" transform="matrix(0.707107 0.707107 0.707107 -0.707107 58 19.8994)" fill="white"/><rect width="4" height="14" transform="matrix(0.719888 -0.69409 0.719888 0.69409 58.1792 61.7764)" fill="white"/><rect width="4" height="19" transform="matrix(0 -1 -1 0 19 42)" fill="white"/></svg><svg class="pk-moon" viewBox="0 0 46 46" width="46" height="46"><path fill-rule="evenodd" clip-rule="evenodd" d="M26.8333 0H46V46H0V26.8333H26.8333V0ZM34 12H41.6667V19.6667H34V12ZM33.2222 26.8333H40.8889V34.5H33.2222V26.8333ZM23 33.2222H15.3333V40.8889H23V33.2222Z" fill="white"/></svg></div>
+                <div class="pk-arrows"><span class="pk-arrow up"></span><span class="pk-arrow left"></span><span class="pk-arrow right"></span><span class="pk-arrow down"></span></div>
+                <div class="pk-veil"></div>
+                <div class="pk-card">
+                  <div class="pk-card-head"><p class="pk-card-title">💌 Linnked</p><span class="pk-exit">exit</span></div>
+                  <p class="pk-card-text">Linnked is a platform for sending meaningful, beautifully designed messages through a simple link. Built for moments like appreciation, love, and connection. I focused on emotional UX, virality loops, and rapid interaction design to make sending messages feel instant and special.</p>
+                  <span class="pk-visit">View Project</span>
+                </div>
+              </div>
+            </div>
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="Colours">
+                <button type="button" role="tab" aria-selected="true" data-pal="now">Green and purple</button>
+                <button type="button" role="tab" aria-selected="false" data-pal="first">The first pair</button>
+              </div>
+              <div class="tabs tabs--small" role="tablist" aria-label="Theme">
+                <button type="button" role="tab" aria-selected="true" data-th="day">Day</button>
+                <button type="button" role="tab" aria-selected="false" data-th="night">Night</button>
+              </div>
+            </div>
+            <ul class="readout ui-readout" aria-live="polite"><li>colour <b data-o="hex">#1E9A64</b></li><li>white on it <b data-o="cr">3.58</b> : 1</li></ul>
+            <figcaption><b>Fig. 9</b> The park&rsquo;s HTML layer rebuilt here from its own stylesheet, icons and card copy, over frames of the live park taken with the layer hidden. Swap the colours to see the pair it started with, and switch between day and night to watch the card fade on the park&rsquo;s own timing. <span class="hover-only">Narrow your window and it turns into the phone layout, arrows and all.</span><span class="touch-only">On a phone it shows the phone layout, arrows and all.</span></figcaption>
+          </figure>
+
+          <div class="col">
+            <p>The first version used a dusty pink, #AD8671, by day and a slate blue, #717DAD, at night. I changed them to a green, #1E9A64, and a purple, #755DCB. The green sits with the grass under it and the purple with the blue of the night light, and both read better: white on the green is 3.58 to 1, up from 3.27, and white on the purple is 5.02, up from 4.01.</p>
+          </div>
+
+          <h3 class="sub">Every size in the layer</h3>
+          <ul class="rows">
+            <li><div><b>Enter Park!</b><p>36 px type in a 3 px white border. Under it, &ldquo;~ use arrow keys to move ~&rdquo; at 26 px; both drop to 24 px on screens 519 px wide or less. Round the whole screen runs a 12 px white border, like a frame.</p></div></li>
+            <li><div><b>The card</b><p>Up to 500 px wide, with a 4 px white border and 12 px of padding. A 32 px title, 26 px on screens 396 px wide or less, 18 px text, and a dark veil behind it, #313131 at 35%, that closes the card when you click it.</p></div></li>
+            <li><div><b>The buttons</b><p>48 px squares with 3 px borders, 32 px from the top and the edge, 16 px apart. Sound on is 3 white bars of different heights and sound off is 3 squares; day is a pixel sun and night a pixel moon.</p></div></li>
+            <li><div><b>The arrows</b><p>64 px squares with 3 px borders, in a cross centred 85% of the way down the screen, from 1,100 px wide down. Each arrow is a stepped pixel triangle, drawn from 6 rectangles.</p></div></li>
+            <li><div><b>The change of colour</b><p>Cards, buttons and arrows all fade to the new colour over 0.4 seconds, easing in, after a 0.1 second wait, while the light behind them takes its full second.</p></div></li>
+          </ul>
+
+          <figure class="wide phones" id="fig-phones">
+            <ul class="phones-row">
+              <li><div class="frame phone-shot"><img src="media/park/phone-start.webp" width="600" height="1299" loading="lazy" alt="The park on a phone at the start: the fountain, a bench, and 4 green pixel arrows low on the screen" /></div><p><b>The start</b>By the fountain, 21 units across.</p></li>
+              <li><div class="frame phone-shot"><img src="media/park/phone-billboards.webp" width="600" height="1299" loading="lazy" alt="The character on the path below 2 billboards" /></div><p><b>The billboards</b>Close enough to click.</p></li>
+              <li><div class="frame phone-shot"><img src="media/park/phone-card.webp" width="600" height="1299" loading="lazy" alt="The Linnked card open, edge to edge across the phone, with the park dimmed behind it" /></div><p><b>A card</b>Edge to edge at 390 px.</p></li>
+              <li><div class="frame phone-shot"><img src="media/park/phone-night.webp" width="600" height="1299" loading="lazy" alt="The same view at night, with purple buttons and arrows" /></div><p><b>Night</b>The arrows turn purple too.</p></li>
+            </ul>
+            <figcaption><b>Fig. 10</b> The live park on a 390 × 844 phone. Nothing is rearranged: the card is 500 px at most, so it runs edge to edge, the buttons keep their corner, and the arrows sit low on the screen, where a thumb rests, with the park still in view round them.</figcaption>
+          </figure>
+        </section>
+
+        <!-- 08 -->
+        <section class="g s" id="scene-calls" aria-labelledby="scene-calls-h">
+          <p class="num">08</p>
+          <h2 id="scene-calls-h">10 decisions in the scene</h2>
+          <div class="col">
+            <p>Each one is what I chose, what I ruled out, and why.</p>
+          </div>
+          <div class="decs pk-decs">
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/park/dec-start.webp" width="900" height="600" loading="lazy" alt="The character beside the fountain, where it stands in Blender" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>Build in Blender, find it by name</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>One file from Blender. The code looks for 13 names and leaves everything else to be drawn.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Positions typed into the code, object by object.</s></dd></div>
+                  <div><dt>Why</dt><dd>The scene stays a Blender job. A billboard moves when I move it there, and you start wherever the character stands in the file.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/park/dec-flat.webp" width="900" height="600" loading="lazy" alt="A flower bed of cube bushes with red berries, inside a wooden fence" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Flat colour on blocks</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>70 flat colours on shapes built from cubes. Nothing metallic, nothing painted.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Textured surfaces, like grain on the fences or bark on the trees.</s></dd></div>
+                  <div><dt>Why</dt><dd>At the park&rsquo;s distance a texture turns to noise, while a flat colour keeps every hedge readable. And a colour costs a few bytes where a texture costs kilobytes.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/park/dec-boards.webp" width="900" height="554" loading="lazy" alt="The 3 billboards by the path, each showing a screenshot of a project" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>The pictures live inside the model</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The 3 billboard screenshots packed into the model as WebP, 146 KB together.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Separate image files the page loads on its own.</s></dd></div>
+                  <div><dt>Why</dt><dd>One request brings the whole scene, so a billboard is never blank while its picture catches up.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/park/dec-ortho.webp" width="1000" height="625" loading="lazy" alt="The park pulled back: every hedge the same size from the top of the frame to the bottom" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>Orthographic, at zoom 2.2</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>An orthographic camera, 45.5 units tall.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A perspective camera, like a game&rsquo;s view over the shoulder.</s></dd></div>
+                  <div><dt>Why</dt><dd>Without perspective the park reads as a model on a table, and a hedge at the back is as clear as one at the front. Fig. 2 shows both.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="camera" role="img" aria-label="Plan view: the camera 33 units back on one axis and 37 on the other, at a height of 39, looking at a point 10 ahead of the character on both. The offset never changes."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>A camera that copies, not chases</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The camera takes the character&rsquo;s position every frame, at a fixed offset, and never turns.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A camera that eases after the character, or one you can turn.</s></dd></div>
+                  <div><dt>Why</dt><dd>The character stays put on screen and the park slides under it. With the angle fixed, each arrow always points the same way.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/park/dec-shadow.webp" width="900" height="600" loading="lazy" alt="Stacked hedge cubes throwing crisp block shadows on the lawn" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>One sun, one big shadow map</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A single sun with a 4,096 px shadow map over a 450 × 250 box.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A smaller map, or a light for each part of the park.</s></dd></div>
+                  <div><dt>Why</dt><dd>One light means one shadow pass. At 4,096 a texel is 0.11 units, so a hedge throws a clean block, not a smudge. Fig. 6 switches between sizes.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot">
+                <figure class="cmp frame-ed pk-cmp">
+                  <div class="cmp-box">
+                    <img src="media/park/dec-tone-none.webp" width="900" height="600" loading="lazy" alt="The fountain at the start of the park with no tone mapping: a deep green lawn, an orange path and a navy pool" />
+                    <div class="cmp-b"><img src="media/park/dec-tone-aces.webp" width="900" height="600" loading="lazy" alt="The same view through ACES at an exposure of 1.7: a paler, yellower lawn, a sand path and a grey-green pool" /></div>
+                    <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare no tone mapping with ACES at 1.7" />
+                    <span class="cmp-h" aria-hidden="true"><i></i></span>
+                    <span class="cmp-l cmp-l--a" aria-hidden="true">None</span><span class="cmp-l cmp-l--b" aria-hidden="true">ACES 1.7</span>
+                  </div>
+                </figure>
+              </div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>ACES, pushed to 1.7</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>ACES Filmic tone mapping at an exposure of 1.7.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>No tone mapping, with the lit colours sent straight to the screen.</s></dd></div>
+                  <div><dt>Why</dt><dd>With nothing in between, the park comes out dark and loud: a deep green lawn, an orange path, a navy pool. Through ACES at 1.7 the same colours come out lighter and paler, and the greens lean towards yellow, like afternoon sun. Drag to compare the start of the park both ways.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/park/dec-nightbed.webp" width="900" height="600" loading="lazy" alt="A flower bed at night: the same model, lit blue" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>Night is a change of light</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Tween the 2 lights towards blue over 1 second. The model stays as it is.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A second, night version of the model or its colours.</s></dd></div>
+                  <div><dt>Why</dt><dd>It costs no bytes and no loading, it runs backwards as easily as forwards, and the whole park changes together because the 2 lights touch everything.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="contrast" role="img" aria-label="4 swatches with white text: the first pink at 3.27 to 1 and slate at 4.01, the shipped green at 3.58 and purple at 5.02"></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">09</p>
+                <h3>Green by day, purple by night</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>#1E9A64 and #755DCB for every card, button and arrow.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The first pair, #AD8671 and #717DAD.</s></dd></div>
+                  <div><dt>Why</dt><dd>White reads better on both: 3.58 to 1 on the green and 5.02 on the purple, up from 3.27 and 4.01. And the green belongs to the grass, the purple to the blue night.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/park/dec-card.webp" width="900" height="553" loading="lazy" alt="The About Me card in the pixel typeface: white type on the green, a square exit button, and a line under the title" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">10</p>
+                <h3>One pixel typeface for every word</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Pixelify Sans for the loading screen, the cards and the buttons, inside square white borders.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A clean system font floating over the 3D.</s></dd></div>
+                  <div><dt>Why</dt><dd>The type is drawn on a grid the way the park is built from blocks, so the layer on top looks like part of the same world.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="sub">The small things</h3>
+          <ul class="rows">
+            <li><div><b>A pointer where it counts</b><p>Every frame, the park casts a ray from the mouse into the scene, and the cursor turns into a pointer only over the 11 things that answer a click.</p></div></li>
+            <li><div><b>One card at a time</b><p>While a card is open, a click on the park does nothing. The veil round the card, or its exit button, closes it.</p></div></li>
+            <li><div><b>Loading, then Enter</b><p>&ldquo;Loading...&rdquo; holds the screen until the model has arrived, then Enter Park! takes its place, so the first thing you press is a park that&rsquo;s ready.</p></div></li>
+            <li><div><b>My name on the lawn</b><p>The lettering is its own object, 1,488 triangles, scaled up 3.117 times in Blender and set in the fountain&rsquo;s white.</p></div></li>
+            <li><div><b>A pixel S in the tab</b><p>The tab icon is an S drawn on a pixel grid, white on #262626, so even the browser tab matches the type.</p></div></li>
+            <li><div><b>One draw per colour</b><p>Each material in an object is drawn on its own, so Level&rsquo;s 27 colours are 27 draws, and everything you can see is 86.</p></div></li>
+          </ul>
+        </section>
+        </section>
+
+        <!-- ============================== THE HOP ============================== -->
+        <section data-track="hop" data-name="The hop">
+        <!-- 09 -->
+        <section class="g s" id="hop" aria-labelledby="hop-h">
+          <p class="num">09</p>
           <h2 id="hop-h">Every step is a hop</h2>
           <div class="col">
             <p>The character doesn't walk. Press an arrow and it jumps: the code sets its upward speed to 11, pushes it sideways at 7, and lets a gravity of 30 bring it down. Hold the arrow and the next hop starts on the frame it lands.</p>
             <p>On take-off, GSAP squashes it to 90% of its height, stretches it to 110%, then settles it, half a second in all. A short sound plays with every hop.</p>
-            <p>The physics counts in frames. Each frame moves everything by a fixed step of 0.035, so a hop is 22 frames long, about a third of a second on a 60 Hz screen. Hold an arrow and you get a run of quick, even bounces.</p>
+            <p>The physics counts in frames. Each frame moves everything by a fixed step of 0.035, so a hop is 22 frames long, about a third of a second on a 60 Hz screen. Hold an arrow and you get a run of quick, even bounces, 2.7 a second.</p>
+            <p>Each hop lifts the character 2.21 units and carries it 5.39 along the ground. Press 2 arrows at once and both speeds add up, so a diagonal hop carries it 7.62.</p>
+            <p>It turns as it goes. Each arrow has a direction to face, and every frame the character turns 40% of the way there, the short way round. A quarter turn is within 1° after 9 frames, 0.15 seconds, so it&rsquo;s facing the right way before the hop has peaked.</p>
           </div>
 
           <figure class="stage hop-stage" id="fig-hop">
@@ -156,24 +545,25 @@
                 <p class="hop-links"><button type="button" class="link-btn" data-reset>Reset to the park's numbers</button> <button type="button" class="link-btn" data-play hidden>Play</button></p>
               </div>
             </div>
-            <figcaption><b>Fig. 3</b> The hop, rebuilt here in 2D with the park's numbers and its fixed step per frame. Each dot is one frame. <span class="hover-only">Press → or space to hop, ← to hop back, and hold to keep going.</span><span class="touch-only">Tap either side of the character to hop, and hold to keep going.</span> Drag the sliders to change the physics. The readouts are worked out frame by frame, the way the park does it, and the curve is the squash from <code>main.js</code>, with its dot following the real GSAP timeline.</figcaption>
+            <figcaption><b>Fig. 11</b> The hop, rebuilt here in 2D with the park&rsquo;s numbers and its fixed step per frame. Each dot is one frame. <span class="hover-only">Press → or space to hop, ← to hop back, and hold to keep going.</span><span class="touch-only">Tap either side of the character to hop, and hold to keep going.</span> Drag the sliders to change the physics. The readouts are worked out frame by frame, the way the park does it, and the curve is the park&rsquo;s own squash, with its dot following the real GSAP timeline.</figcaption>
           </figure>
           <p class="note"><b>Scale.</b> The character is 7.57 units tall. A hop lifts it 2.21, under a third of its height, and carries it 5.39 along.</p>
         </section>
 
-        <!-- 04 -->
+        <!-- 10 -->
         <section class="g s" id="floor" aria-labelledby="floor-h">
-          <p class="num">04</p>
+          <p class="num">10</p>
           <h2 id="floor-h">The floor you never see</h2>
           <div class="col">
-            <p>You never stand on the park you see. <b>Ground_Collider</b> is a second, plainer copy of it: a floor that stops at the hedges, walls where the hedges stand, and a plain box for every flower bed, tree, bench, billboard and the fountain. It's 8,196 triangles against the park's 63,470. The code turns it into an octree, a tree of boxes that makes "what am I touching?" cheap to ask, and then hides it.</p>
+            <p>You never stand on the park you see. <b>Ground_Collider</b> is a second, plainer copy of it: a floor that stops at the hedges, walls where the hedges stand, and a plain box for every flower bed, tree, bench, billboard and the fountain. It's 8,196 triangles against the park's 63,470. The code turns it into an octree, a tree of boxes that makes &ldquo;what am I touching?&rdquo; cheap to ask, and then hides it.</p>
+            <p>It only covers the part you can reach. The scenery spreads over 310 by 259 units; the collider is 186 by 121, and everything outside it is to look at.</p>
             <p>The character is a capsule, 0.35 units in radius and 1.35 tall, at its feet. Each frame the capsule moves, the octree reports any overlap, and the capsule is pushed back out. If the surface it hit faces up, the character is on the floor and its sideways speed drops to zero. That's what ends a hop.</p>
             <p>Fall below −20 and it goes back to where it started. So does pressing R.</p>
           </div>
 
           <figure class="stage park-stage floor-stage" id="fig-floor">
             <div class="stage-canvas park-canvas floor-canvas" tabindex="0" role="application" aria-label="The park with its hidden floor showing. Focus here, then hop with the arrow keys or W, A, S and D. R goes back to the start.">
-              <img class="park-poster" src="seyis-park/poster-floor.webp" width="1120" height="630" alt="" />
+              <img class="park-poster" src="seyis-park/poster-floor.webp" width="1400" height="789" alt="" />
               <p class="park-wait">Loading the park, 4.2 MB…</p>
               <p class="floor-hint" data-overlay><span class="hover-only">Click here, then hop with the arrow keys</span><span class="touch-only">Hop with the arrows below</span></p>
               <p class="cap-label" data-overlay hidden>capsule, r 0.35</p>
@@ -197,104 +587,369 @@
               <button type="button" class="link-btn" data-respawn>Back to the start</button>
             </div>
             <ul class="readout floor-readout"><li>x <b data-o="x">−9.66</b></li><li>y <b data-o="y">9.60</b></li><li>z <b data-o="z">−28.55</b></li><li>vy <b data-o="vy">0.00</b></li><li>on floor <b data-o="floor">yes</b></li></ul>
-            <figcaption><b>Fig. 4</b> The park with its floor showing, running the park&rsquo;s movement code against the real collider, through the park's own camera. <span class="hover-only">Click the picture, then hop with the arrow keys or WASD. R takes you back to the start.</span><span class="touch-only">Hop with the arrows under the picture.</span> The view is cut to a square of ground round the character so it sits on the page. The green pill at the character's feet is the capsule, and nothing else touches anything.</figcaption>
+            <figcaption><b>Fig. 12</b> The park with its floor showing, running the park&rsquo;s movement code against the real collider, through the park's own camera. <span class="hover-only">Click the picture, then hop with the arrow keys or WASD. R takes you back to the start.</span><span class="touch-only">Hop with the arrows under the picture.</span> The view is cut to a square of ground round the character so it sits on the page. The green pill at the character's feet is the capsule, and nothing else touches anything.</figcaption>
           </figure>
           <p class="note"><b>Capsule against character.</b> The capsule is 1.35 units tall. The character drawn around it is 7.57. Only the capsule touches anything; the rest of the character is just drawn.</p>
         </section>
 
-        <div class="reel" data-chapters='[{"title":"Enter Park!","at":0},{"title":"By the fountain","at":1.4},{"title":"Up the path","at":5},{"title":"The billboards","at":13},{"title":"Pulled back","at":19.2},{"title":"Night","at":25}]'>
-          <video data-src="../videos/seyispark.mp4" muted loop playsinline preload="none" poster="media/park/reel-poster.webp" aria-label="A screen recording of a walk through the park, from the start screen to night"></video>
-          <div class="reel-cap"><b>A walk through the park</b>From Enter Park! to night, in 30 seconds.<ol class="reel-chapters"></ol></div>
-        </div>
-
-        <!-- 05 -->
-        <section class="g s" id="sound" aria-labelledby="sound-h">
-          <p class="num">05</p>
-          <h2 id="sound-h">Four sounds</h2>
+        <!-- 11 -->
+        <section class="g s" id="creatures" aria-labelledby="creatures-h">
+          <p class="num">11</p>
+          <h2 id="creatures-h">6 creatures, one at a time</h2>
           <div class="col">
-            <p>Sound is what makes it feel like a game and not a 3D web page. There are four, played through Howler: music that loops once you press Enter Park!, a sound for every hop, one for the cards and one for the creatures.</p>
-            <p>The card sound does the most work. It plays when a card opens and when it closes, when you press Enter Park!, when you switch between day and night, and when you turn the sound off. The hop plays at full volume, the card and creature sounds at half, the music at 0.3.</p>
-            <p>One flag, <code>isMuted</code>, sits in front of every one of them. The sound button flips it and pauses the music.</p>
+            <p>The park has 6 things that are only there to be poked: a chicken, 4 small creatures and 1 big one. Click one and it plays the creature sound and does a hop of its own. This hop isn&rsquo;t physics. It&rsquo;s a GSAP timeline, the same shape every time.</p>
+            <p>In the first 0.1 seconds the creature squashes to 80% of its height and 120% of its width. Over the next 0.15 it stretches the other way, to 130% tall and 80% wide, while it rises 2 units. It settles back to its own shape at the top, then drops for 0.25 seconds on a bounce, so it lands, bounces and lands again.</p>
+            <p>Only one creature hops at a time. Poke another while one is in the air and nothing happens, sound included, until the first has landed, 0.75 seconds in. A flurry of clicks gives you one clean hop and one sound.</p>
           </div>
 
-          <figure class="wide sb" id="fig-sound">
-            <p class="sb-gate"><button type="button" class="link-btn" data-mute aria-pressed="false">isMuted = false</button></p>
-            <div class="sb-rows">
-              <div class="sb-row" data-row="music">
-                <ul class="sb-trig" aria-label="Plays on"><li><button type="button" data-trig="enter">Enter Park!</button></li><li><button type="button" data-trig="soundon">Sound switched back on</button></li></ul>
-                <svg class="sb-wire" data-overlay aria-hidden="true"></svg>
-                <div class="sb-sound"><button type="button" class="sb-play" data-play="music" aria-pressed="false">Music</button><p class="sb-meta">music.ogg · loops · volume 0.3 · <span data-time="music">2:04</span></p><canvas class="sb-wave" data-wave="music" aria-hidden="true"></canvas></div>
-              </div>
-              <div class="sb-row" data-row="hop">
-                <ul class="sb-trig" aria-label="Plays on"><li><button type="button" data-trig="hop">Every hop</button></li></ul>
-                <svg class="sb-wire" data-overlay aria-hidden="true"></svg>
-                <div class="sb-sound"><button type="button" class="sb-play" data-play="hop">Hop</button><p class="sb-meta">jumpsfx.ogg · volume 1.0 · 0.16 s</p><canvas class="sb-wave" data-wave="hop" aria-hidden="true"></canvas></div>
-              </div>
-              <div class="sb-row" data-row="card">
-                <ul class="sb-trig" aria-label="Plays on"><li><button type="button" data-trig="enter">Enter Park!</button></li><li><button type="button" data-trig="open">Opening a card</button></li><li><button type="button" data-trig="close">Closing a card</button></li><li><button type="button" data-trig="theme">Day or night</button></li><li><button type="button" data-trig="sound">Turning sound off</button></li></ul>
-                <svg class="sb-wire" data-overlay aria-hidden="true"></svg>
-                <div class="sb-sound"><button type="button" class="sb-play" data-play="card">Card</button><p class="sb-meta">projects.ogg · volume 0.5 · 0.14 s</p><canvas class="sb-wave" data-wave="card" aria-hidden="true"></canvas></div>
-              </div>
-              <div class="sb-row" data-row="creature">
-                <ul class="sb-trig" aria-label="Plays on"><li><button type="button" data-trig="poke">Poking a creature</button></li></ul>
-                <svg class="sb-wire" data-overlay aria-hidden="true"></svg>
-                <div class="sb-sound"><button type="button" class="sb-play" data-play="creature">Creature</button><p class="sb-meta">pokemon.ogg · volume 0.5 · 0.19 s</p><canvas class="sb-wave" data-wave="creature" aria-hidden="true"></canvas></div>
-              </div>
-            </div>
-            <figcaption><b>Fig. 5</b> The park's four sounds at the volumes the code gives them, converted from Ogg to MP3 for this page. Press a sound to hear it, or press one of the things that trigger it. The waveforms are drawn from the files. Sound only plays when you press.</figcaption>
-          </figure>
-          <p class="note"><b>Lengths.</b> The hop lasts 0.16 seconds, the card sound 0.14 and the creature sound 0.19. The music runs 2 minutes 4 seconds, then loops.</p>
-        </section>
-
-        <!-- 06 -->
-        <section class="g s" id="night" aria-labelledby="night-h">
-          <p class="num">06</p>
-          <h2 id="night-h">Night takes a second</h2>
-          <div class="col">
-            <p>The sun button turns the park to night. Nothing in the model changes. GSAP tweens the two lights, the ambient light and the sun, towards blue over one second, easing in and out.</p>
-            <p>The ambient light goes from grey at an intensity of 2.7 to a blue of 0.25, 0.31 and 0.78 at 0.9. The sun goes from white at 1 to 0.25, 0.41 and 0.88 at 0.8. The cards and buttons change too, from green to purple, but through CSS on its own clock: 0.4 seconds, easing in, after a 0.1 second wait.</p>
-            <p>Switching back runs the same one second the other way, and the park ends on white light again.</p>
-          </div>
-
-          <figure class="stage night-stage" id="fig-night">
-            <div class="stage-canvas night-canvas">
-              <svg class="night-svg" role="img" aria-label="A timing diagram of the theme switch. Two strips of 60 frames show the ambient light and the sun changing colour over one second. A third strip shows the cards and buttons changing from green to purple between 0.1 and 0.5 seconds. Below, the two easing curves."></svg>
+          <figure class="stage park-stage cr-stage" id="fig-creature">
+            <div class="stage-canvas park-canvas cr-canvas" tabindex="0" role="application" aria-label="A close-up of one creature from the park's model. Press it, or press Enter, to poke it.">
+              <p class="park-wait">Loading the park, 4.2 MB…</p>
+              <p class="cr-flag" data-overlay hidden></p>
             </div>
             <div class="stage-bar">
-              <div class="tabs" role="tablist" aria-label="Theme">
-                <button type="button" role="tab" aria-selected="true" data-theme="day">Day</button>
-                <button type="button" role="tab" aria-selected="false" data-theme="night">Night</button>
+              <div class="tabs" role="tablist" aria-label="Creature">
+                <button type="button" role="tab" aria-selected="true" data-cr="chicken">Chicken</button>
+                <button type="button" role="tab" aria-selected="false" data-cr="yellow">Yellow</button>
+                <button type="button" role="tab" aria-selected="false" data-cr="orange">Orange</button>
+                <button type="button" role="tab" aria-selected="false" data-cr="bluegreen">Blue and green</button>
+                <button type="button" role="tab" aria-selected="false" data-cr="bluebrown">Blue and brown</button>
               </div>
-              <button type="button" class="link-btn" data-replay>Run it again</button>
+              <button type="button" class="link-btn" data-poke>Poke it</button>
             </div>
-            <ul class="readout night-readout" aria-live="off">
-              <li>t <b data-o="t">0.00</b> s</li>
-              <li>power2.inOut <b data-o="e">0.00</b></li>
-              <li>ambient <b data-o="amb">0.25 0.25 0.25 × 2.70</b></li>
-              <li>sun <b data-o="sun">1.00 1.00 1.00 × 1.00</b></li>
-            </ul>
-            <figcaption><b>Fig. 6</b> The theme switch, frame by frame at 60 Hz, rebuilt here with the original's numbers. Each cell is one frame. The light strips are colour times intensity, and the curves are GSAP's power2.inOut and CSS's ease-in. Press Night or Day to run the second in real time.</figcaption>
+            <svg class="cr-curve" role="img" aria-label="The creature's timeline over 0.85 seconds: height squashes to 0.8 and stretches to 1.3, width the other way, while the creature rises 2 units by 0.35 seconds and bounces back down by 0.75."></svg>
+            <ul class="readout cr-readout" aria-live="off"><li>t <b data-o="t">0.00</b> s</li><li>rise <b data-o="y">0.00</b></li><li>height <b data-o="sy">1.00</b></li><li>width <b data-o="sx">1.00</b></li><li>pokes ignored <b data-o="ign">0</b></li></ul>
+            <figcaption><b>Fig. 13</b> One creature from the park&rsquo;s model, close up, running the park&rsquo;s own timeline. <span class="hover-only">Click it, or press Poke it.</span><span class="touch-only">Tap it, or press Poke it.</span> Poke again before it lands, or switch to another creature mid-hop and poke that, and the poke is ignored, as in the park. The curves are the timeline&rsquo;s rise, height and width, and the dot follows the hop as it plays.</figcaption>
           </figure>
-          <p class="note"><b>In the reel.</b> Night falls at 25 seconds. Measured from the video's brightness, the picture takes about 0.9 seconds to settle.</p>
+          <p class="note"><b>The big one.</b> It&rsquo;s the only creature scaled in Blender, at 1.175, so its squash is worked out from its own size. The other 5 are at 1.</p>
         </section>
 
-        <!-- 07 -->
+        <!-- 12 -->
         <section class="g s" id="use" aria-labelledby="use-h">
-          <p class="num">07</p>
-          <h2 id="use-h">Using it</h2>
+          <p class="num">12</p>
+          <h2 id="use-h">Keys on a laptop, arrows on a phone</h2>
+          <div class="col">
+            <p>On a laptop you hop with the arrow keys or W, A, S and D, and click whatever you want to open. At 1,100 px wide and under, 4 pixel arrows appear over the park as well, each a 64 px square (Fig. 10).</p>
+            <p>A finger on an arrow counts as holding its key, so holding the up arrow on a phone gives the same run of hops as holding the key. A tap on the park works as a click: it opens a card or pokes a creature.</p>
+            <p>If the window loses focus, every held key and arrow is let go, so the character never runs on by itself when you come back.</p>
+          </div>
           <dl class="keys">
             <div><dt><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Hop. The park is seen corner on, so up hops up and to the right.</dd></div>
+            <div><dt>2 arrows at once</dt><dd>A diagonal hop, 7.62 long</dd></div>
             <div><dt>Click</dt><dd>Open a billboard, the chest or the picnic, or poke a creature</dd></div>
             <div><dt><kbd>R</kbd></dt><dd>Back to the start</dd></div>
             <div><dt>Scroll wheel</dt><dd>Zoom out and back in</dd></div>
             <div><dt>Top right</dt><dd>Sound on and off, day and night</dd></div>
-            <div><dt>On a phone</dt><dd>The pixel arrows on screen</dd></div>
+            <div><dt>On a phone</dt><dd>The pixel arrows on screen, and a tap for a click</dd></div>
           </dl>
         </section>
 
-        <!-- 08 -->
+        <!-- 13 -->
+        <section class="g s" id="hop-calls" aria-labelledby="hop-calls-h">
+          <p class="num">13</p>
+          <h2 id="hop-calls-h">9 decisions in the hop</h2>
+          <div class="col">
+            <p>The numbers behind each drawing are the park&rsquo;s own, worked out here.</p>
+          </div>
+          <div class="decs pk-decs">
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="arc" role="img" aria-label="One hop, a dot per frame: 22 frames, 2.21 high, 5.39 long."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>Hop, don&rsquo;t walk</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Every press is a jump: up at 11, along at 7, down under a gravity of 30.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Walking at a steady speed.</s></dd></div>
+                  <div><dt>Why</dt><dd>A hop has a start and an end, so each press is a step you can count. It also suits a world made of blocks.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="frames" role="img" aria-label="22 equal frames of 0.035 make one hop."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>Count in frames</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A fixed step of 0.035 every frame, for gravity and movement alike.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Stepping by however long each frame happened to take.</s></dd></div>
+                  <div><dt>Why</dt><dd>Every hop is the same 22 frames and the same arc, so a slow frame can&rsquo;t stretch a hop or push the character through a wall.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="run" role="img" aria-label="3 hops back to back, each starting on the frame the last one lands."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Hold to keep going</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The next hop starts on the frame the last one lands.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>One hop per press.</s></dd></div>
+                  <div><dt>Why</dt><dd>Holding an arrow gives an even run, 2.7 hops a second, and a tap still places a single hop exactly.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="squash" role="img" aria-label="The take-off squash: height to 0.9, then 1.1, then back to 1 over 0.5 seconds."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>Squash and stretch on take-off</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>90% tall, then 110%, then back, in half a second, with the width doing the opposite.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A rigid character that just rises.</s></dd></div>
+                  <div><dt>Why</dt><dd>The squash says &ldquo;jump&rdquo; in the first 0.1 seconds. At 10% at most, it reads clearly without bending the character out of shape.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="turn" role="img" aria-label="A quarter turn, frame by frame: 54, 32, 19, 12, 7 degrees left, under 1 degree after 9 frames."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>Turn the short way</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Turn 40% of the remaining angle every frame, wrapped to the shorter side.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Snapping straight to the new direction.</s></dd></div>
+                  <div><dt>Why</dt><dd>A quarter turn settles within 1° in 9 frames, quick enough to face the way it&rsquo;s going before the hop peaks, smooth enough to see.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="tris" role="img" aria-label="Triangles: 63,470 in the park you see, 8,196 in the floor you stand on, 13%."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>Stand on a plainer copy</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A hidden collider of 8,196 triangles, sorted into an octree.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Colliding with the 63,470 triangles you see.</s></dd></div>
+                  <div><dt>Why</dt><dd>A box round a tree is all a capsule needs to bump into. 13% of the triangles to search, and moving stays cheap however detailed the scenery gets.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="capsule" role="img" aria-label="The character, 7.57 units tall, with the capsule at its feet, 1.35 tall and 0.35 in radius, drawn to scale."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>A capsule at the feet</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A capsule 0.35 in radius and 1.35 tall, standing in for the character.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>The character&rsquo;s own mesh, 7.57 tall and 1,895 triangles.</s></dd></div>
+                  <div><dt>Why</dt><dd>A capsule slides along walls and settles on the floor without catching. Only the feet need to touch anything.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><div class="frame dec-arrows"><img src="media/park/dec-arrows.webp" width="500" height="400" loading="lazy" alt="The 4 green pixel arrows in a cross on the phone screen" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">08</p>
+                <h3>Pixel arrows under 1,100 px</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>4 on-screen arrows, 64 px each, from 1,100 px wide down.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Swipes, or a virtual joystick.</s></dd></div>
+                  <div><dt>Why</dt><dd>Each arrow is a key. Hold it and it hops, the same as the keyboard, so there&rsquo;s nothing new to learn on a phone.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="ready" role="img" aria-label="A creature's 0.85 second timeline. Pokes during the first 0.75 seconds are ignored."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">09</p>
+                <h3>One creature at a time</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A single ready flag shared by all 6 creatures.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Letting every poke start a hop.</s></dd></div>
+                  <div><dt>Why</dt><dd>Each poke gets a full hop and one sound, so a flurry of clicks never turns into noise.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="sub">The small things</h3>
+          <ul class="rows">
+            <li><div><b>The start is Blender&rsquo;s</b><p>You begin at −9.66, 9.60, −28.55, wherever the character stood when the file was exported, and R or a fall below −20 takes you back there.</p></div></li>
+            <li><div><b>Landing ends the hop</b><p>The sideways speed drops to zero the moment the capsule touches a floor that faces up, so a hop never skids.</p></div></li>
+            <li><div><b>Walls push back</b><p>Hop into a hedge and the capsule is pushed back out along the hedge&rsquo;s face, and the hop still comes down to land.</p></div></li>
+            <li><div><b>The arrows only mean hop</b><p>Each arrow cancels the browser&rsquo;s own handling of the touch, so holding one never scrolls or zooms the page.</p></div></li>
+            <li><div><b>Nothing sticks</b><p>Lose focus mid-hop and every held key is released, on the keyboard and the arrows alike.</p></div></li>
+            <li><div><b>Silent when ignored</b><p>A poke that arrives mid-hop plays no sound, so the sound always matches a creature in the air.</p></div></li>
+          </ul>
+        </section>
+        </section>
+
+        <!-- ============================== SOUND ============================== -->
+        <section data-track="sound" data-name="Sound">
+        <!-- 14 -->
+        <section class="g s" id="sound" aria-labelledby="sound-h">
+          <p class="num">14</p>
+          <h2 id="sound-h">4 sounds</h2>
+          <div class="col">
+            <p>Sound is what makes it feel like a game and not a 3D web page. There are 4, played through Howler: music that loops once you press Enter Park!, a sound for every hop, one for the cards and one for the creatures.</p>
+            <p>The card sound does the most work. It plays when a card opens and when it closes, when you press Enter Park!, when you switch between day and night, and when you turn the sound off. The hop plays at full volume, the card and creature sounds at half, the music at 0.3.</p>
+            <p>One switch sits in front of every one of them. The sound button top right flips it, and pauses or resumes the music.</p>
+          </div>
+
+          <figure class="wide sb" id="fig-sound">
+            <p class="sb-gate"><button type="button" class="link-btn" data-mute aria-pressed="false">Sound is on. Turn it off</button></p>
+            <div class="sb-rows">
+              <div class="sb-row" data-row="music">
+                <ul class="sb-trig" aria-label="Plays on"><li><button type="button" data-trig="enter">Enter Park!</button></li><li><button type="button" data-trig="soundon">Sound switched back on</button></li></ul>
+                <svg class="sb-wire" data-overlay aria-hidden="true"></svg>
+                <div class="sb-sound"><button type="button" class="sb-play" data-play="music" aria-pressed="false">Music</button><p class="sb-meta">mono · loops · volume 0.3 · <span data-time="music">2:04</span></p><canvas class="sb-wave" data-wave="music" aria-hidden="true"></canvas></div>
+              </div>
+              <div class="sb-row" data-row="hop">
+                <ul class="sb-trig" aria-label="Plays on"><li><button type="button" data-trig="hop">Every hop</button></li></ul>
+                <svg class="sb-wire" data-overlay aria-hidden="true"></svg>
+                <div class="sb-sound"><button type="button" class="sb-play" data-play="hop">Hop</button><p class="sb-meta">stereo · volume 1.0 · 0.16 s</p><canvas class="sb-wave" data-wave="hop" aria-hidden="true"></canvas></div>
+              </div>
+              <div class="sb-row" data-row="card">
+                <ul class="sb-trig" aria-label="Plays on"><li><button type="button" data-trig="enter">Enter Park!</button></li><li><button type="button" data-trig="open">Opening a card</button></li><li><button type="button" data-trig="close">Closing a card</button></li><li><button type="button" data-trig="theme">Day or night</button></li><li><button type="button" data-trig="sound">Turning sound off</button></li></ul>
+                <svg class="sb-wire" data-overlay aria-hidden="true"></svg>
+                <div class="sb-sound"><button type="button" class="sb-play" data-play="card">Card</button><p class="sb-meta">stereo · volume 0.5 · 0.14 s</p><canvas class="sb-wave" data-wave="card" aria-hidden="true"></canvas></div>
+              </div>
+              <div class="sb-row" data-row="creature">
+                <ul class="sb-trig" aria-label="Plays on"><li><button type="button" data-trig="poke">Poking a creature</button></li></ul>
+                <svg class="sb-wire" data-overlay aria-hidden="true"></svg>
+                <div class="sb-sound"><button type="button" class="sb-play" data-play="creature">Creature</button><p class="sb-meta">mono · volume 0.5 · 0.19 s</p><canvas class="sb-wave" data-wave="creature" aria-hidden="true"></canvas></div>
+              </div>
+            </div>
+            <figcaption><b>Fig. 14</b> The park&rsquo;s 4 sounds at the volumes the code gives them, converted from Ogg to MP3 for this page. Press a sound to hear it, or press one of the things that trigger it. The switch at the top works the way the park&rsquo;s does. The waveforms are drawn from the files. Sound only plays when you press.</figcaption>
+          </figure>
+          <p class="note"><b>Lengths.</b> The hop lasts 0.16 seconds, the card sound 0.14 and the creature sound 0.19. The music runs 2 minutes 4 seconds, then loops.</p>
+
+          <div class="col">
+            <p>The park ships them as Ogg Vorbis at 48 kHz: the hop and the card in stereo at 160 kbps, the creature and the music in mono at 96. The 3 effects come to 19,865 bytes together. The music is 1,192,797, 60 times as much, for 2 minutes of loop.</p>
+            <p>All 4 load with the page, so the first hop and the first card already have their sound ready. Nothing plays until you press Enter Park!, because browsers hold sound back until you&rsquo;ve pressed something on the page, and that press is the door into the park.</p>
+          </div>
+        </section>
+
+        <!-- 15 -->
+        <section class="g s" id="mix" aria-labelledby="mix-h">
+          <p class="num">15</p>
+          <h2 id="mix-h">The sound you hear most is the quietest</h2>
+          <div class="col">
+            <p>Volume in the park is set per sound: 1.0 for the hop, 0.5 for the card and the creature, 0.3 for the music. In decibels that&rsquo;s 0, −6.0 and −10.5. But the files aren&rsquo;t equally loud to begin with, so the volumes are only half of the mix.</p>
+            <p>The hop file peaks at −23.0 dB, far below the rest, and plays at full volume. As you hear it, it&rsquo;s still the quietest sound in the park, and it&rsquo;s the one you hear most: hold an arrow and it plays 2.7 times a second.</p>
+            <p>The card file peaks at −4.1 dB and plays at half, which still leaves it the loudest thing you hear, at −10.1. It belongs to the moments that change the screen: a card opening, the sun going down, the sound going off. The music peaks at −13.9 dB as played, under the card and the creature and over the hop, so it sits behind everything you do.</p>
+          </div>
+
+          <figure class="stage mix" id="fig-mix">
+            <svg class="mix-svg" role="img" aria-label="Levels of the 4 sounds in decibels. In the files the peaks are hop −23.0, card −4.1, creature −7.6 and music −3.4. As the park plays them, hop −23.0, card −10.1, creature −13.6 and music −13.9."></svg>
+            <div class="stage-bar">
+              <div class="tabs" role="tablist" aria-label="Levels">
+                <button type="button" role="tab" aria-selected="false" data-lv="file">In the files</button>
+                <button type="button" role="tab" aria-selected="true" data-lv="played">As the park plays them</button>
+              </div>
+            </div>
+            <figcaption><b>Fig. 15</b> The 4 sounds, measured from the park&rsquo;s own files. The bar is each sound&rsquo;s average level and the tick its loudest moment, in decibels below full scale. Switch between the files as they are and the files at the park&rsquo;s volumes.</figcaption>
+          </figure>
+          <p class="note"><b>Averages.</b> The card sound averages low because it&rsquo;s 2 short clicks with silence between them. Its peak is what you hear.</p>
+        </section>
+
+        <!-- 16 -->
+        <section class="g s" id="sound-calls" aria-labelledby="sound-calls-h">
+          <p class="num">16</p>
+          <h2 id="sound-calls-h">7 decisions in the sound</h2>
+          <div class="decs pk-decs">
+            <article class="dec">
+              <div class="dec-shot"><div class="frame"><img src="media/park/park-loading.webp" width="1200" height="750" loading="lazy" alt="The loading screen: green, with a white-bordered Enter Park! button and ~ use arrow keys to move ~ below it" /></div></div>
+              <div class="dec-text">
+                <p class="dec-n">01</p>
+                <h3>Sound starts on Enter Park!</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The music and the card sound start together on the Enter Park! press.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Music that starts as soon as the park loads.</s></dd></div>
+                  <div><dt>Why</dt><dd>Browsers hold sound until the first press, and Enter Park! makes that press a door: you step in and the park starts playing.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="icons" role="img" aria-label="The sound button's 2 pixel icons: 3 bars of different heights for on, 3 flat squares for off."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">02</p>
+                <h3>One switch for everything</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>One flag checked before every sound, flipped by one button.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Separate switches for the music and the effects.</s></dd></div>
+                  <div><dt>Why</dt><dd>There&rsquo;s one question, sound or no sound, and the button&rsquo;s pixel bars answer it at a glance: bars of different heights for on, 3 flat squares for off.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="pause" role="img" aria-label="The 2 minute 4 second loop with a pause partway through; playing again carries on from the same point."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">03</p>
+                <h3>Pause the music, don&rsquo;t stop it</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The switch pauses the loop and picks it up from the same point.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Stopping it, and starting again from 0:00.</s></dd></div>
+                  <div><dt>Why</dt><dd>Turning sound off for a moment shouldn&rsquo;t cost you your place in the song.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="levels" role="img" aria-label="Peaks as played: card −10.1, creature −13.6, music −13.9, hop −23.0 decibels."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">04</p>
+                <h3>Mix by the file, not just the dial</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Volumes of 1.0, 0.5, 0.5 and 0.3, set against files of very different loudness.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>One volume for every sound.</s></dd></div>
+                  <div><dt>Why</dt><dd>The hop, heard most, stays quietest. The card sound, on the moments that matter, comes out loudest.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="onecard" role="img" aria-label="5 moments, opening a card, closing it, Enter Park!, day or night, and sound off, all wired to the same 0.14 second card sound."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">05</p>
+                <h3>One card sound for 5 moments</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>The same 0.14-second sound for opening and closing a card, Enter Park!, day and night, and sound off.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>A different sound for each.</s></dd></div>
+                  <div><dt>Why</dt><dd>The interface speaks with one voice. Anything that changes the screen makes the same small double click.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="short" role="img" aria-label="The hop sound, 0.16 seconds, ends well inside a 0.37 second hop."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">06</p>
+                <h3>Shorter than a hop</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>Effects between 0.14 and 0.19 seconds long.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Longer, fuller sounds with a tail.</s></dd></div>
+                  <div><dt>Why</dt><dd>The hop sound ends 0.16 seconds into a 0.37-second hop, so a held arrow never stacks copies on top of each other.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="dec">
+              <div class="dec-shot"><figure class="mini" data-mini="mono" role="img" aria-label="The music file: 1.19 MB as a mono loop at 96 kbps, against about 2 MB at 160 kbps, and the model over the wire at 1.20 MB."></figure></div>
+              <div class="dec-text">
+                <p class="dec-n">07</p>
+                <h3>Mono music at 96 kbps</h3>
+                <dl>
+                  <div><dt>Chose</dt><dd>A 2:04 mono loop at 96 kbps: 1.19 MB.</dd></div>
+                  <div><dt>Ruled out</dt><dd class="cut"><s>Stereo at 160 kbps, like the hop and the card.</s></dd></div>
+                  <div><dt>Why</dt><dd>At 160 the same loop would be about 2 MB, 1.7 times the size, for music that sits under everything else. At 96 it weighs what the whole model does over the wire.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="sub">The small things</h3>
+          <ul class="rows">
+            <li><div><b>Off says goodbye</b><p>Turning sound off plays the card sound one last time, so the button answers. Turning it back on is answered by the music.</p></div></li>
+            <li><div><b>Mute doesn&rsquo;t cut</b><p>The switch stops new sounds. One already playing finishes, and none is longer than 0.19 seconds.</p></div></li>
+            <li><div><b>A poke you can hear</b><p>The creature sound only plays when a creature actually hops, so you never hear a poke that did nothing.</p></div></li>
+            <li><div><b>A loop with soft ends</b><p>The music fades in over its first 2 seconds and out over its last 8, so each time it comes round there&rsquo;s a breath, not a cut.</p></div></li>
+            <li><div><b>Ready before you are</b><p>All 4 sounds load with the page, so the first hop is never silent.</p></div></li>
+          </ul>
+        </section>
+        </section>
+
+        </div>
+
+        <!-- 17 -->
         <section class="g s end" id="end" aria-labelledby="end-h">
-          <p class="num">08</p>
+          <p class="num">17</p>
           <h2 id="end-h">Conclusion</h2>
           <div class="col">
             <p>Seyi's Park trades efficiency for memory. It's slower to find a project here than on a list. In exchange, you've hopped to it, heard it and poked the things beside it. A portfolio is a first impression. This one is a place you've been.</p>
@@ -313,6 +968,7 @@
 
         <footer>
           <span>Seyi's Park, a case study</span>
+          <span class="eggs">Designers, hold <kbd>⌥</kbd>. Developers, press <kbd>`</kbd>.</span>
           <a href="/work.html">All work</a>
         </footer>
       </div>
@@ -320,6 +976,7 @@
   </main>
   <script src="/assets/crayon.js?v=3" defer></script>
   <script src="study.js?v=20261124" defer></script>
-  <script type="module" src="seyis-park/page.js"></script>
+  <script src="/assets/island.js?v=4" defer></script>
+  <script type="module" src="seyis-park/page.js?v=20261210a"></script>
 </body>
 </html>

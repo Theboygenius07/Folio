@@ -7,8 +7,8 @@
    inside the figure. */
 import * as THREE from "three";
 import { WEEKS } from "./data.js";
-import { cloudinaryUrl, shuffle, fmt, clamp } from "./util.js";
-import { openFocus, isOpen } from "./focus.js";
+import { cloudinaryUrl, shuffle, fmt, clamp } from "./util.js?v=2";
+import { openFocus, isOpen } from "./focus.js?v=2";
 import { fib } from "./fib.js";
 
 const R = 6;                 // globe.js:5
@@ -108,6 +108,7 @@ export function initGlobe(fig) {
   globe.add(spiral);
 
   // State (globe.js:232-242)
+  let seen = !!Study.reduce;
   let entry = Study.reduce ? 1 : 0;
   let entryDone = Study.reduce;
   let rest = 13;
@@ -121,6 +122,7 @@ export function initGlobe(fig) {
 
   function size() {
     const w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h) return; // hidden with its section: keep the last size, or the camera's rest becomes NaN
     renderer.setSize(w, h, false);
     canvas.style.width = w + "px";
     canvas.style.height = h + "px";
@@ -312,6 +314,7 @@ export function initGlobe(fig) {
   const frame = (t, dt) => {
     const f = dt * 60;
     if (!entryDone) {
+      if (!seen) { if (dirty) renderer.render(scene, camera); dirty = false; writeOut(); return; }
       entry = Math.min(1, entry + ENTRY_STEP * f);
       camZ = ENTRY_FROM + (camTarget - ENTRY_FROM) * entry;   // lerpVectors, globe.js:439
       globe.scale.setScalar(0.3 + 0.7 * entry);               // globe.js:440
@@ -358,6 +361,13 @@ export function initGlobe(fig) {
   const stop = () => { if (stopLoop) { stopLoop(); stopLoop = null; } };
   Study.onVisible(fig, start, stop, "0px");
   start();
+  // the fly-in waits until a good part of the globe is on screen, so you see it happen
+  if (!seen) {
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting && e.intersectionRatio >= 0.35)) { seen = true; dirty = true; io.disconnect(); }
+    }, { threshold: [0, 0.35, 0.6] });
+    io.observe(host);
+  }
 
   fig.classList.add("is-live");
   return { setMode };

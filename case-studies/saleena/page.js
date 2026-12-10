@@ -194,7 +194,7 @@ const angleOf = (img) => {
 })();
 
 /* ======================================================================
-   Fig. 3: the language map. Block positions measured on the live page at
+   Fig. 5: the language map. Block positions measured on the live page at
    the recording's width; the recording's timeline matched to scroll
    positions frame by frame.
    ====================================================================== */
@@ -214,7 +214,7 @@ const angleOf = (img) => {
   ];
   // [centre y, d = drawing | p = photograph, r = opens a card]
   const PICS = [[196,"p"],[253,"d"],[421,"d"],[526,"d"],[619,"d"],[870,"d"],[954,"d"],[2016,"p"],[2500,"dr"],[2470,"pr"],[3115,"dr"],[3542,"dr"],[3569,"dr"],[3780,"dr"],[4144,"dr"],[4587,"dr"],[4955,"dr"],[5233,"d"],[5447,"d"],[6349,"p"],[7425,"d"],[7657,"p"],[7728,"p"],[8012,"p"],[8340,"p"],[8364,"p"],[8878,"p"],[9008,"p"],[9341,"d"],[9524,"d"],[9573,"d"],[10057,"p"],[9758,"d"],[10406,"d"],[10432,"d"],[10921,"d"],[11870,"d"],[12299,"d"],[12308,"d"],[12980,"d"],[13126,"d"],[13138,"d"]];
-  // recording time (s) → scroll top (px), from matching each quarter second of saleena.mp4 to the page
+  // recording time (s) → scroll top (px), from matching each quarter second of the recording to the page
   const T2Y = [[0,0],[2.5,21],[2.75,218],[3,324],[3.25,500],[3.5,755],[3.75,814],[4,1011],[4.25,1128],[4.5,1276],[5,1441],[5.25,1628],[5.5,1872],[5.75,1925],[6,2101],[6.25,2229],[7.5,2229],[7.75,2564],[8,2606],[8.25,2675],[8.5,2888],[8.75,2888],[9,3096],[9.25,3681],[9.5,3830],[9.75,4239],[10,4404],[10.25,4744],[10.5,5069],[10.75,5133],[11,5388],[11.25,5489],[11.5,5723],[11.75,6074],[12,6154],[12.25,6510],[12.5,6760],[12.75,6920],[13,7218],[15.25,7228],[15.5,7351],[15.75,7994],[16,8223],[16.25,8531],[16.5,8803],[16.75,8872],[17,9329],[17.25,9462],[17.75,9499],[18,9287],[18.5,9170],[18.75,9414],[19,9552],[19.25,9824],[19.5,10127],[19.75,10201],[20,10526],[20.25,10616],[20.5,11106],[20.75,11318],[21,11462],[21.25,11925],[21.5,12068],[22,12249],[23.2,12249]];
   const yAt = (t) => {
     for (let i = 1; i < T2Y.length; i++) {
@@ -302,7 +302,7 @@ const angleOf = (img) => {
   };
   const showT = (t) => { out.t.textContent = `0:${t.toFixed(1).padStart(4, "0")}`; };
 
-  // The recording, as 93 still frames, one every 0.25 s (ffmpeg fps=4 from saleena.mp4).
+  // The recording, as 93 still frames, one every 0.25 s.
   // Stills scrub instantly and never stall on a seek.
   const FPS = 4, NF = 93, DUR = 23.2;
   const url = (i) => `saleena/rec/${String(i).padStart(3, "0")}.webp`;
@@ -378,7 +378,7 @@ const angleOf = (img) => {
 })();
 
 /* ======================================================================
-   Fig. 4: one reveal, taken apart
+   Fig. 8: one reveal, taken apart
    ====================================================================== */
 (function anatomy() {
   const fig = $(".sl-anat");
@@ -512,7 +512,7 @@ const angleOf = (img) => {
 })();
 
 /* ======================================================================
-   Fig. 5: the phone note. Messages, timing and type are the site's.
+   Fig. 7: the phone note. Messages, timing and type are the site's.
    ====================================================================== */
 (function gate() {
   const fig = $(".sl-gate");
@@ -684,19 +684,20 @@ const angleOf = (img) => {
 })();
 
 /* ======================================================================
-   Fig. 6: the image effect, ported. The numbers are the page's where it sets
-   them (tilt 14, perspective 1200, zoom 1.04, duration 0.3, glare off) and the
-   component's own for the modes the page doesn't use.
+   Fig. 11: the image effect, ported. The numbers are the page's where it sets
+   them (tilt 14, perspective 1200, zoom 1.04, duration 0.55, glare off) and the
+   component's own defaults for the modes the page doesn't use.
    ====================================================================== */
 (function effect() {
   const fig = $(".sl-fx");
   if (!fig) return;
   const P = {
-    perspective: 1200, duration: 0.3, hoverZoom: 1.04, tiltAmount: 14, depthAmount: 80, skewAmount: 10,
+    perspective: 1200, duration: 0.55, hoverZoom: 1.04, tiltAmount: 14, depthAmount: 80, skewAmount: 10,
     flipDirection: "Y", distortAmount: 45, distortFrequency: 0.03, floatDistance: 18, glareOpacity: 0.4,
-    showGlare: false,
+    showGlare: false, gooeyStrength: 18, gooeyBlur: 14, gooeyOpacity: 0.7,
   };
   const A = $(".sl-fx-obj", fig), j = $(".sl-fx-img", fig), M = $(".sl-fx-glare", fig);
+  const [te, ne, Pb] = $$(".sl-fx-goo i", fig); // the 3 blobs: 42%, 32% and 24% of the box
   const N = $("#sl-fx-distort feTurbulence"), ee = $("#sl-fx-distort feDisplacementMap");
   const readout = $(".sl-fx-read", fig);
   const glareBtn = $(".sl-fx-glare-t", fig), sweepBtn = $(".sl-fx-sweep", fig);
@@ -709,6 +710,7 @@ const angleOf = (img) => {
     gsap.to(M, { opacity: 0, x: 0, y: 0, duration: f, ease: "power3.out" });
     gsap.to(ee, { attr: { scale: 0 }, duration: f, ease: "power3.out" });
     gsap.to(N, { attr: { baseFrequency: 0.003 }, duration: f, ease: "power3.out" });
+    gsap.to([te, ne, Pb], { opacity: 0, scale: 0.6, x: 0, y: 0, duration: f, ease: "power3.out" });
   };
   const move = (n, r) => { // n and r are fractions of the box
     if (!gsap) return;
@@ -716,11 +718,19 @@ const angleOf = (img) => {
     const t = A.getBoundingClientRect();
     const a = (r - 0.5) * -2, o = (n - 0.5) * 2, s = (n - 0.5) * 2, c = (r - 0.5) * 2;
     const i = effect, v = P.tiltAmount, g = P.hoverZoom, u = P.perspective;
-    if (P.showGlare && i !== "Distort") gsap.to(M, { opacity: P.glareOpacity, x: s * 24, y: c * 24, duration: 0.25, ease: "power2.out" });
+    if (P.showGlare && i !== "Distort" && i !== "Gooey") gsap.to(M, { opacity: P.glareOpacity, x: s * 24, y: c * 24, duration: 0.25, ease: "power2.out" });
     if (i === "Tilt") gsap.to(j, { rotateX: a * v, rotateY: o * v, scale: g, duration: 0.25, ease: "power2.out", transformPerspective: u, transformOrigin: "center center" });
     if (i === "Depth") gsap.to(j, { rotateX: a * v * 0.7, rotateY: o * v * 0.7, z: P.depthAmount, scale: g, duration: 0.3, ease: "power2.out", transformPerspective: u, transformOrigin: "center center" });
     if (i === "Skew") gsap.to(j, { rotateY: v * 0.4 * o, skewX: s * P.skewAmount, skewY: P.skewAmount * 0.35 * c, scale: g, duration: 0.25, ease: "power2.out", transformPerspective: u, transformOrigin: "center center" });
     if (i === "Float") gsap.to(j, { x: s * P.floatDistance, y: c * P.floatDistance, rotateX: v * 0.35 * a, rotateY: v * 0.35 * o, scale: g, duration: 0.3, ease: "power2.out", transformPerspective: u, transformOrigin: "center center" });
+    if (i === "Gooey") {
+      // 3 blobs chase the pointer at 3 speeds; the filter melts them together
+      const e = n * t.width, y = r * t.height, k = P.gooeyOpacity;
+      gsap.to(te, { x: e - t.width * 0.35, y: y - t.height * 0.35, opacity: k, scale: 1, duration: 0.22, ease: "power2.out" });
+      gsap.to(ne, { x: e - t.width * 0.5, y: y - t.height * 0.5, opacity: k * 0.9, scale: 1.1, duration: 0.3, ease: "power2.out" });
+      gsap.to(Pb, { x: e - t.width * 0.42, y: y - t.height * 0.42, opacity: k * 0.8, scale: 0.95, duration: 0.4, ease: "power2.out" });
+      gsap.to(j, { scale: g, duration: 0.25, ease: "power2.out" });
+    }
   };
   const enter = () => {
     if (!gsap) return;
@@ -728,7 +738,8 @@ const angleOf = (img) => {
     const i = effect, g = P.hoverZoom, f = P.duration, u = P.perspective;
     if (i === "Flip") gsap.to(j, { rotateY: P.flipDirection === "Y" ? 180 : 0, rotateX: P.flipDirection === "X" ? 180 : 0, scale: g, duration: f, ease: "power3.out", transformPerspective: u, transformOrigin: "center center" });
     if (i === "Distort") { gsap.to(j, { scale: g, duration: f, ease: "power3.out" }); gsap.to(ee, { attr: { scale: P.distortAmount }, duration: f, ease: "power3.out" }); gsap.to(N, { attr: { baseFrequency: P.distortFrequency }, duration: f, ease: "power3.out" }); }
-    if (P.showGlare && i !== "Distort") gsap.to(M, { opacity: P.glareOpacity, duration: 0.25, ease: "power2.out" });
+    if (i === "Gooey") gsap.to([te, ne, Pb], { opacity: P.gooeyOpacity, scale: 1, duration: 0.25, ease: "power2.out" });
+    if (P.showGlare && i !== "Distort" && i !== "Gooey") gsap.to(M, { opacity: P.glareOpacity, duration: 0.25, ease: "power2.out" });
   };
   const leave = () => { inside = false; reset(); };
 
@@ -753,7 +764,7 @@ const angleOf = (img) => {
     effect = fx;
     fig.dataset.fx = fx;
     $$("[role=tab]", fig).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.fx === fx)));
-    glareBtn.hidden = fx === "Distort";
+    glareBtn.hidden = fx === "Distort" || fx === "Gooey";
     reset();
     if (inside) { enter(); move(last.x, last.y); }
   };
@@ -793,7 +804,8 @@ const angleOf = (img) => {
     if (effect === "Flip") h = li("rotateY", deg("rotationY")) + li("scale", fmt(gp(j, "scale"), 3)) + li("back", "hidden, so the far side is empty");
     if (effect === "Float") h = li("x", `${fmt(gp(j, "x"))}px`) + li("y", `${fmt(gp(j, "y"))}px`) + li("rotateX", deg("rotationX")) + li("rotateY", deg("rotationY"));
     if (effect === "Distort") h = li("displacement", fmt(+ee.getAttribute("scale"))) + li("baseFrequency", (+N.getAttribute("baseFrequency")).toFixed(4)) + li("noise", "fractal, 2 octaves");
-    if (P.showGlare && effect !== "Distort") h += li("glare", fmt(gp(M, "opacity"), 2));
+    if (effect === "Gooey") h = li("blobs", `${fmt(gp(te, "opacity"), 2)} · ${fmt(gp(ne, "opacity"), 2)} · ${fmt(gp(Pb, "opacity"), 2)}`) + li("blur", "14") + li("alpha", "× 18 − 10");
+    if (P.showGlare && effect !== "Distort" && effect !== "Gooey") h += li("glare", fmt(gp(M, "opacity"), 2));
     if (readout.innerHTML !== h) readout.innerHTML = h;
   };
 
@@ -801,8 +813,640 @@ const angleOf = (img) => {
   S.onVisible(fig, () => {
     on = true;
     loadGsap().then((g) => {
-      if (!gsap) { gsap = g; gsap.set(j, { transformPerspective: P.perspective, transformOrigin: "center center" }); }
+      if (!gsap) { gsap = g; gsap.set(j, { transformPerspective: P.perspective, transformOrigin: "center center" }); gsap.set([te, ne, Pb], { opacity: 0, scale: 0.6, x: 0, y: 0 }); }
       S.raf(() => { read(); return on; });
     }).catch(() => {});
   }, () => { on = false; if (inside) leave(); });
+})();
+
+/* ======================================================================
+   Springs. A port of the solver the page ships: a duration and a bounce
+   become a stiffness and a damping by Newton's method (12 steps, mass 1,
+   starting at rest), and the value at time t is the closed form for a
+   damped spring.
+   ====================================================================== */
+const springFromDuration = (duration, bounce) => {
+  const Gc = 0.001, Kc = 12;
+  const z = clamp(1 - bounce, 0.05, 1);
+  const d = clamp(duration, 0.01, 10);
+  const wd = (e, t) => e * Math.sqrt(1 - t * t);
+  let f, df;
+  if (z < 1) {
+    f = (w) => { const a = w * z; return Gc - (a / wd(w, z)) * Math.exp(-a * d); };
+    df = (w) => { const b = w * z * d, s = z * z * w * w * d, l = wd(w * w, z); return (-f(w) + Gc > 0 ? -1 : 1) * ((0 - s) * Math.exp(-b)) / l; };
+  } else {
+    f = (w) => -Gc + Math.exp(-w * d) * (w * d + 1);
+    df = (w) => Math.exp(-w * d) * (-w * d * d);
+  }
+  let w = 5 / d;
+  for (let i = 1; i < Kc; i++) w -= f(w) / df(w);
+  if (isNaN(w)) return { k: 100, c: 10 };
+  const k = w * w;
+  return { k, c: z * 2 * Math.sqrt(k) };
+};
+/* progress from 0 to 1 (and past it, if it overshoots) at t seconds */
+const springP = (k, c, t) => {
+  if (t <= 0) return 0;
+  const w0 = Math.sqrt(k), z = c / (2 * w0);
+  if (z < 1) { const w = w0 * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w0 * t) * ((z * w0) / w * Math.sin(w * t) + Math.cos(w * t)); }
+  if (Math.abs(z - 1) < 1e-9) return 1 - Math.exp(-w0 * t) * (1 + w0 * t);
+  const h = w0 * Math.sqrt(z * z - 1), r = Math.min(h * t, 300);
+  return 1 - Math.exp(-z * w0 * t) * ((z * w0) * Math.sinh(r) + h * Math.cosh(r)) / h;
+};
+const ratioOf = (k, c) => c / (2 * Math.sqrt(k));
+const overshootOf = (k, c) => { const z = ratioOf(k, c); return z < 1 ? Math.exp((-z * Math.PI) / Math.sqrt(1 - z * z)) : 0; };
+/* when a physical spring is called done: slow enough and close enough */
+const settleOf = (k, c, dist, restDelta, restSpeed) => {
+  const dt = 1 / 240;
+  for (let t = dt; t < 10; t += dt) {
+    const x = springP(k, c, t) * dist, v = ((springP(k, c, t + 0.0005) - springP(k, c, t - 0.0005)) / 0.001) * dist;
+    if (Math.abs(dist - x) <= restDelta && Math.abs(v) <= restSpeed) return t;
+  }
+  return 10;
+};
+const fmtN = (v, d = 1) => { let t = fmt(v, d); if (t.includes(".")) t = t.replace(/0+$/, "").replace(/\.$/, ""); return t; };
+
+/* ======================================================================
+   Fig. 3: the type scale. Sizes, lines and tracking measured off the live
+   page at 1,440; the strip marks where each size sits on its 13,213 pixels.
+   ====================================================================== */
+(function typeScale() {
+  const fig = $(".sl-ts");
+  if (!fig) return;
+  const PAGE_H = 13213;
+  const rows = $$(".sl-ts-row", fig);
+  const svg = $(".sl-ts-map", fig);
+  const num = (s) => parseFloat(String(s).replace("−", "-"));
+  const out = { size: $("[data-t=size]", fig), lh: $("[data-t=lh]", fig), ls: $("[data-t=ls]", fig), meta: $("[data-t=meta]", fig), k: $("[data-t=k]", fig) };
+  const blocks = (r) => r.dataset.ys.split(",").map((p) => p.split(":").map(Number));
+  rows.forEach((r) => {
+    const eg = $(".sl-ts-eg", r);
+    eg.style.letterSpacing = `${num(r.dataset.ls) / num(r.dataset.size)}em`;
+    if (r.dataset.lh !== "normal") eg.style.lineHeight = String(num(r.dataset.lh) / num(r.dataset.size));
+  });
+  let sel = rows.find((r) => r.getAttribute("aria-selected") === "true") || rows[0];
+  let geo = null;
+
+  // real size where it fits; where it doesn't, every sample shrinks by the same factor
+  const fit = () => {
+    fig.style.setProperty("--k", "1");
+    let k = 1;
+    rows.forEach((r) => {
+      const eg = $(".sl-ts-eg", r);
+      const range = document.createRange();
+      range.selectNodeContents(eg);
+      const need = range.getBoundingClientRect().width, have = eg.clientWidth;
+      if (need > 0 && have > 0) k = Math.min(k, (have - 2) / need);
+    });
+    k = Math.max(0.3, Math.floor(k * 100) / 100);
+    fig.style.setProperty("--k", String(k));
+    out.k.textContent = `${Math.round(k * 100)}%`;
+  };
+  new ResizeObserver(fit).observe($(".sl-ts-rows", fig));
+  document.fonts && document.fonts.ready.then(fit);
+
+  sized(svg, 70, (W, H) => {
+    svg.textContent = "";
+    const L = 0, R = 0, y0 = 22, h = 22;
+    const X = (y) => L + (y / PAGE_H) * (W - L - R);
+    svgEl("rect", { x: L, y: y0, width: W - L - R, height: h, class: "ts-page" }, svg);
+    // every block of text on the page, faint
+    rows.forEach((r) => blocks(r).forEach(([y, bh]) => {
+      svgEl("rect", { x: X(y), y: y0 + 4, width: Math.max(1.5, (bh / PAGE_H) * W), height: h - 8, class: r.dataset.hidden ? "ts-all-h" : "ts-all" }, svg);
+    }));
+    const g = svgEl("g", {}, svg);
+    svgEl("text", { x: L, y: 12, class: "tick" }, svg).textContent = "top of the page";
+    svgEl("text", { x: W - R, y: 12, class: "tick", "text-anchor": "end" }, svg).textContent = "13,213 px";
+    const lab = svgEl("text", { x: L, y: y0 + h + 17, class: "tick" }, svg);
+    geo = { X, g, y0, h, lab, W };
+    show(sel, false);
+  });
+
+  const show = (r, focus) => {
+    sel = r;
+    rows.forEach((o) => { o.setAttribute("aria-selected", String(o === r)); o.tabIndex = o === r ? 0 : -1; });
+    if (focus) r.focus();
+    out.size.textContent = `${r.dataset.size} px`;
+    out.lh.textContent = r.dataset.lh === "normal" ? "normal" : `${r.dataset.lh} px`;
+    out.ls.textContent = num(r.dataset.ls) === 0 ? "0" : `${r.dataset.ls} px`;
+    out.meta.textContent = r.dataset.meta;
+    if (!geo) return;
+    geo.g.textContent = "";
+    const bs = blocks(r);
+    bs.forEach(([y, bh]) => {
+      const x = geo.X(y), w = Math.max(4, (bh / PAGE_H) * geo.W);
+      svgEl("rect", { x: x - (w === 4 ? 2 : 0), y: geo.y0 - 3, width: w, height: geo.h + 6, class: r.dataset.hidden ? "ts-on-h" : "ts-on" }, geo.g);
+    });
+    const first = bs[0][0];
+    geo.lab.setAttribute("x", clamp(geo.X(first), 0, geo.W - 10));
+    geo.lab.setAttribute("text-anchor", geo.X(first) > geo.W * 0.6 ? "end" : "start");
+    geo.lab.textContent = `${r.dataset.size} px · ${bs.length === 1 ? "1 place" : `${bs.length} places`}`;
+  };
+  rows.forEach((r) => {
+    r.addEventListener("click", () => show(r, false));
+    r.addEventListener("keydown", (e) => {
+      const i = rows.indexOf(r);
+      const j = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: rows.length - 1 }[e.key];
+      if (j == null) return;
+      e.preventDefault();
+      show(rows[clamp(j, 0, rows.length - 1)], true);
+    });
+  });
+  show(sel, false);
+})();
+
+/* ======================================================================
+   Fig. 4: the colours. Contrast by the WCAG formula, worked out here.
+   ====================================================================== */
+(function colours() {
+  const fig = $(".sl-col");
+  if (!fig) return;
+  const lum = (hex) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  $$(".sl-pairs li", fig).forEach((li) => {
+    const fg = li.dataset.fg, bg = li.dataset.bg, r = ratio(fg, bg);
+    const eg = $(".sl-pair-eg", li);
+    eg.style.color = fg; eg.style.background = bg;
+    const level = r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA, large text" : "under 3";
+    $("b", li).textContent = `${r.toFixed(r >= 10 ? 1 : 2)} : 1 · ${level}`;
+  });
+  const tabs = $$(".sl-ink-tabs button", fig), inks = $$(".sl-inks li", fig);
+  const out = { ink: $("[data-c=ink]", fig), n: $("[data-c=n]", fig) };
+  let cur = null;
+  const pick = (ink) => {
+    cur = ink;
+    tabs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ink === ink)));
+    let n = 0;
+    inks.forEach((li) => {
+      const has = !ink || li.dataset.inks.split(" ").includes(ink);
+      li.classList.toggle("is-dim", !has);
+      if (has) n++;
+    });
+    out.ink.textContent = ink ? `#${ink.toUpperCase()}` : "none";
+    out.n.textContent = `${n} of ${inks.length}`;
+  };
+  tabs.forEach((b) => b.addEventListener("click", () => pick(cur === b.dataset.ink ? null : b.dataset.ink)));
+  pick(null);
+})();
+
+/* ======================================================================
+   Fig. 6: which characters the pixel face draws. Its character map,
+   read from the font file, as ranges of code points.
+   ====================================================================== */
+(function glyphs() {
+  const fig = $(".sl-glyph");
+  if (!fig) return;
+  const CMAP = "20-7e,a0-17f,374-375,37a,37e,384-38a,38c,38e-38f,391-3a1,3a3-3ab,3d8,3de,1e9e,2014,2018-201e,2020-2023,2030,2039-203a,204b,2070,2074-207e,2080-208e,20ac,2103,2109,2116-2117,2120,2122,212e,2152-2158,215f,2190-2199,21c4-21c6,21cb-21cc,2206-2207,221a,221e,2248-2249,2260,2300,23b7,25a0-25a1,25a7-25a9,25ca,2600-2603,2610-2615,2628,2639-263e,2656,2659,265c,265f,2661-2662,2665-2666,2669-266c,2673-267b,2696-2697,26a0,26c5,26c8,2728,30a0-30ff,fffc";
+  const ranges = CMAP.split(",").map((r) => r.split("-").map((h) => parseInt(h, 16))).map(([a, b]) => [a, b ?? a]);
+  const has = (cp) => ranges.some(([a, b]) => cp >= a && cp <= b);
+  const lines = $$(".sl-glyph-l", fig);
+  const read = $(".sl-glyph-read", fig);
+  let html = "";
+  lines.forEach((p) => {
+    const chars = [...p.textContent];
+    let total = 0, miss = 0, out = "", run = "";
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const flush = () => { if (run) { out += `<span class="sl-miss">${esc(run)}</span>`; run = ""; } };
+    chars.forEach((ch) => {
+      const cp = ch.codePointAt(0);
+      if (ch !== " ") total++;
+      if (has(cp)) { flush(); out += esc(ch); }
+      else { miss++; run += ch; }
+    });
+    flush();
+    p.innerHTML = out;
+    html += `<li>${p.dataset.k} <b>${miss} of ${total}</b> from the system</li>`;
+  });
+  read.innerHTML = html;
+  const t = $(".sl-glyph-t", fig);
+  t.addEventListener("click", () => {
+    const on = !fig.classList.toggle("is-plain");
+    t.setAttribute("aria-pressed", String(on));
+    t.textContent = on ? "Hide the marks" : "Show the marks";
+  });
+})();
+
+/* ======================================================================
+   The layouts, as a ruler of window widths (decision 06 in Design)
+   ====================================================================== */
+(function ruler() {
+  const svg = $(".sl-bp-svg");
+  if (!svg) return;
+  // [from, to, name, the record's width there]; the note is the phone page
+  const BPS = [[0, 1024, "Phone", null], [1024, 1280, "Laptop small", 392], [1280, 1440, "Laptop", 754], [1440, 1660, "Desktop", 834], [1660, 1710, "Large-Mid", 663], [1710, 1900, "Large", 573]];
+  const MAX = 1900;
+  sized(svg, BPS.length * 34 + 56, (W) => {
+    svg.textContent = "";
+    const L = W < 330 ? 84 : 96, R = 40, pw = W - L - R, rh = 34, top = 22;
+    svgEl("text", { x: 0, y: 11, class: "tick" }, svg).textContent = "layout";
+    svgEl("text", { x: L, y: 11, class: "tick" }, svg).textContent = "window width";
+    svgEl("text", { x: L + pw + R, y: 11, class: "tick", "text-anchor": "end" }, svg).textContent = "record, px";
+    const X = (v) => L + (v / MAX) * pw;
+    BPS.forEach(([a, b, name, rec], i) => {
+      const y = top + i * rh;
+      svgEl("text", { x: 0, y: y + 15, class: "lane" }, svg).textContent = name;
+      svgEl("line", { x1: L, x2: L + pw, y1: y + 11, y2: y + 11, class: "ax" }, svg);
+      svgEl("rect", { x: X(a), y: y + 4, width: Math.max(3, X(b) - X(a)), height: 14, class: rec ? "bp-on" : "bp-note" }, svg);
+      const v = svgEl("text", { x: L + pw + R, y: y + 15, class: "tick", "text-anchor": "end" }, svg);
+      v.textContent = rec ? `${rec}` : "note";
+    });
+    const axY = top + BPS.length * rh + 4;
+    // 1,440 only gets a label when there is room for it between its neighbours
+    const ticks = X(1440) - X(1024) > 46 && X(1900) - X(1440) > 70 ? [0, 1024, 1440, 1900] : [0, 1024, 1900];
+    ticks.forEach((v) => {
+      svgEl("line", { x1: X(v), x2: X(v), y1: axY - 4, y2: axY, class: "ax-ink" }, svg);
+      const t = svgEl("text", { x: X(v), y: axY + 13, class: "tick", "text-anchor": v === 0 ? "start" : v === 1900 ? "end" : "middle" }, svg);
+      t.textContent = v === 1900 ? "1,900 px" : v.toLocaleString("en-GB");
+    });
+  });
+})();
+
+/* ======================================================================
+   The phone note's 3 timings, side by side (decision 07 in Languages)
+   ====================================================================== */
+(function lens() {
+  const svg = $(".sl-lens-svg");
+  if (!svg) return;
+  const L3 = [["NP", 18], ["EN", 24], ["DE", 25]], DUR = 0.7, ST = 0.025, MAXT = DUR + ST * 24;
+  sized(svg, L3.length * 40 + 36, (W) => {
+    svg.textContent = "";
+    const L = 34, R = 56, pw = W - L - R, top = 6;
+    const X = (t) => L + (t / MAXT) * pw;
+    L3.forEach(([code, n], i) => {
+      const y = top + i * 40;
+      const end = DUR + ST * (n - 1);
+      svgEl("text", { x: 0, y: y + 17, class: "lane" }, svg).textContent = code;
+      // where each word starts, then the last word's 0.7 s
+      svgEl("rect", { x: X(0), y: y + 6, width: X(end) - X(0), height: 16, class: "bar-bg" }, svg);
+      for (let w = 0; w < n; w++) svgEl("line", { x1: X(w * ST), x2: X(w * ST), y1: y + 6, y2: y + 22, class: "lens-tick" }, svg);
+      svgEl("text", { x: X(end) + 6, y: y + 18, class: "val" }, svg).textContent = `${end.toFixed(3).replace(/0+$/, "")} s`;
+    });
+    const axY = top + L3.length * 40 + 2;
+    [0, 0.5, 1].forEach((v) => {
+      svgEl("line", { x1: X(v), x2: X(v), y1: axY - 4, y2: axY, class: "ax-ink" }, svg);
+      svgEl("text", { x: X(v), y: axY + 13, class: "tick", "text-anchor": v === 0 ? "start" : "middle" }, svg).textContent = `${v} s`;
+    });
+  });
+})();
+
+/* ======================================================================
+   The card, measured (decision 05 in Design)
+   ====================================================================== */
+(function cardRed() {
+  const box = $(".sl-card-demo");
+  if (!box) return;
+  const svg = $(".sl-card-red", box), thing = $(".sl-thing", box), note = $(".sl-note", box), card = $(".sl-card", box);
+  const draw = () => {
+    const b = box.getBoundingClientRect();
+    if (!b.width) return;
+    const t = thing.getBoundingClientRect(), n = note.getBoundingClientRect(), c = card.getBoundingClientRect();
+    svg.setAttribute("viewBox", `0 0 ${Math.round(b.width)} ${Math.round(b.height)}`);
+    svg.textContent = "";
+    const x0 = n.left - b.left, x1 = n.right - b.left, yN = n.bottom - b.top + 14;
+    svgEl("line", { x1: x0, x2: x1, y1: yN, y2: yN, class: "red" }, svg);
+    svgEl("line", { x1: x0, x2: x0, y1: yN - 5, y2: yN + 5, class: "red" }, svg);
+    svgEl("line", { x1: x1, x2: x1, y1: yN - 5, y2: yN + 5, class: "red" }, svg);
+    svgEl("text", { x: (x0 + x1) / 2, y: yN + 17, class: "red-t", "text-anchor": "middle" }, svg).textContent = `${Math.round(n.width)} px, the narrowest a note gets`;
+    // the 8 px the card hangs below its drawing
+    const yT = t.bottom - b.top, yC = c.bottom - b.top, xR = Math.max(x1, c.right - b.left) + 6;
+    svgEl("line", { x1: xR - 3, x2: xR + 3, y1: yT, y2: yT, class: "red" }, svg);
+    svgEl("line", { x1: xR - 3, x2: xR + 3, y1: yC, y2: yC, class: "red" }, svg);
+    svgEl("line", { x1: xR, x2: xR, y1: yT, y2: yC, class: "red" }, svg);
+    svgEl("text", { x: xR + 5, y: (yT + yC) / 2 + 4, class: "red-t" }, svg).textContent = `${Math.round(yC - yT)} px`;
+    // the drawing's own edge, dashed
+    svgEl("line", { x1: t.left - b.left, x2: t.right - b.left, y1: yT, y2: yT, class: "red-d" }, svg);
+  };
+  new ResizeObserver(draw).observe(box);
+  document.fonts && document.fonts.ready.then(draw);
+})();
+
+/* ======================================================================
+   Small plots beside the motion decisions
+   ====================================================================== */
+(function minis() {
+  const B20 = springFromDuration(2, 0.2);
+  const plot = (svg, H, fn) => sized(svg, H, (W) => { svg.textContent = ""; fn(W, H); });
+  const path = (fx, x0, x1, n = 120) => { let d = ""; for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n; const y = fx(x); d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; } return d; };
+  $$(".sl-mini").forEach((fig) => {
+    const svg = $("svg", fig), kind = fig.dataset.mini;
+    if (kind === "card") plot(svg, 190, (W, H) => {
+      const L = 8, R = 8, T = 26, B = 30, pw = W - L - R, ph = H - T - B, TMAX = 2.2;
+      const X = (t) => L + (t / TMAX) * pw, Y = (v) => T + ph - v * ph;
+      svgEl("line", { x1: L, x2: L + pw, y1: Y(0), y2: Y(0), class: "ax" }, svg);
+      svgEl("line", { x1: L, x2: L + pw, y1: Y(1), y2: Y(1), class: "ax" }, svg);
+      svgEl("path", { d: path((x) => Y(springP(B20.k, B20.c, ((x - L) / pw) * TMAX)), L, L + pw), class: "curve-2" }, svg);
+      svgEl("path", { d: path((x) => Y(cssEase(((x - L) / pw) * TMAX / 0.22)), L, X(0.22), 40) + `L${X(TMAX)} ${Y(1)}`, class: "live-line" }, svg);
+      svgEl("text", { x: X(0.22) + 6, y: Y(1) - 8, class: "ann" }, svg).textContent = "card, done at 220 ms";
+      svgEl("text", { x: X(1.05), y: Y(springP(B20.k, B20.c, 1.05)) + 18, class: "ann" }, svg).textContent = "drawings' spring, 2 s";
+      [0, 1, 2].forEach((v) => svgEl("text", { x: X(v), y: H - 8, class: "tick", "text-anchor": v === 0 ? "start" : "middle" }, svg).textContent = `${v} s`);
+    });
+    if (kind === "wheel") plot(svg, 190, (W, H) => {
+      // 5 notches of a wheel, 0.18 s apart, each a jump of 144°; the spring (300, 40) follows
+      const L = 8, R = 30, T = 18, B = 30, pw = W - L - R, ph = H - T - B, TMAX = 1.6, STEP = 144, GAP = 0.18, K = 300, C = 40;
+      const X = (t) => L + (t / TMAX) * pw, Y = (v) => T + ph - (v / 720) * ph;
+      const target = (t) => Math.min(5, Math.floor(t / GAP) + 1) * STEP * (t >= 0 ? 1 : 0);
+      // integrate the spring against the moving target
+      const pts = []; let x = 0, v = 0;
+      for (let t = 0; t <= TMAX; t += 1 / 1000) { const a = -K * (x - target(t)) - C * v; v += a / 1000; x += v / 1000; if (Math.round(t * 1000) % 8 === 0) pts.push([t, x]); }
+      [0, 360, 720].forEach((g) => svgEl("line", { x1: L, x2: L + pw, y1: Y(g), y2: Y(g), class: "ax" }, svg));
+      let d = "", prev = 0;
+      for (let t = 0; t <= TMAX + 1e-9; t += 0.002) { const g = target(t); d += `${t ? "L" : "M"}${X(t).toFixed(1)} ${Y(t ? prev : 0).toFixed(1)}L${X(t).toFixed(1)} ${Y(g).toFixed(1)}`; prev = g; }
+      svgEl("path", { d, class: "curve-2" }, svg);
+      svgEl("path", { d: pts.map(([t, val], i) => `${i ? "L" : "M"}${X(t).toFixed(1)} ${Y(val).toFixed(1)}`).join(""), class: "live-line" }, svg);
+      svgEl("text", { x: X(0.76), y: Y(720) - 8, class: "ann" }, svg).textContent = "the wheel";
+      const pv = pts.find(([tt]) => tt >= 0.45) || pts[pts.length - 1];
+      svgEl("text", { x: X(0.45) + 10, y: Y(pv[1]) + 16, class: "ann" }, svg).textContent = "the drawing";
+      ["0°", "360°", "720°"].forEach((s, i) => svgEl("text", { x: L + pw + 4, y: Y(i * 360) + 4, class: "tick" }, svg).textContent = s);
+      [0, 0.5, 1, 1.5].forEach((v) => svgEl("text", { x: X(v), y: H - 8, class: "tick", "text-anchor": v === 0 ? "start" : "middle" }, svg).textContent = `${v} s`);
+    });
+    if (kind === "drift") plot(svg, 190, (W, H) => {
+      // y over the scroll: 13 → −100 while a 568 px photo comes up from the bottom edge
+      const L = 54, R = 8, T = 22, B = 30, pw = W - L - R, ph = H - T - B, SMAX = 900, PH = 568;
+      // drawn the way it looks: up on the screen is up on the plot
+      const X = (s) => L + (s / SMAX) * pw, Yv = (v) => T + ((v + 100) / 113) * ph;
+      svgEl("line", { x1: L, x2: L + pw, y1: Yv(0), y2: Yv(0), class: "ax" }, svg);
+      svgEl("path", { d: `M${X(0)} ${Yv(13)}L${X(PH)} ${Yv(-100)}L${X(SMAX)} ${Yv(-100)}`, class: "live-line" }, svg);
+      svgEl("path", { d: `M${X(0)} ${Yv(0)}L${X(SMAX)} ${Yv(0)}`, class: "curve" }, svg);
+      [[13, "13 down"], [0, "0"], [-100, "100 up"]].forEach(([v, t]) => svgEl("text", { x: L - 6, y: Yv(v) + (v === 13 ? 12 : v === 0 ? 0 : 4), class: "tick", "text-anchor": "end" }, svg).textContent = t);
+      svgEl("text", { x: X(PH) + 6, y: Yv(-100) - 8, class: "ann" }, svg).textContent = "photo";
+      svgEl("text", { x: X(PH) + 6, y: Yv(0) - 8, class: "ann" }, svg).textContent = "text";
+      svgEl("text", { x: X(0), y: H - 8, class: "tick" }, svg).textContent = "enters";
+      svgEl("text", { x: X(PH), y: H - 8, class: "tick", "text-anchor": "middle" }, svg).textContent = "568 px";
+    });
+    if (kind === "follow") plot(svg, 190, (W, H) => {
+      const L = 8, R = 8, T = 22, B = 30, pw = W - L - R, ph = H - T - B, TMAX = 0.6;
+      const X = (t) => L + (t / TMAX) * pw, Y = (v) => T + ph - v * ph;
+      const p2 = (p) => 1 - (1 - clamp(p, 0, 1)) ** 3;
+      svgEl("line", { x1: L, x2: L + pw, y1: Y(0), y2: Y(0), class: "ax" }, svg);
+      svgEl("line", { x1: L, x2: L + pw, y1: Y(1), y2: Y(1), class: "ax" }, svg);
+      svgEl("path", { d: path((x) => Y(p2(((x - L) / pw) * TMAX / 0.25)), L, L + pw), class: "live-line" }, svg);
+      svgEl("path", { d: path((x) => Y(power3Out(((x - L) / pw) * TMAX / 0.55)), L, L + pw), class: "curve-2" }, svg);
+      svgEl("text", { x: X(0.27), y: Y(1) - 7, class: "ann" }, svg).textContent = "follow, 0.25 s";
+      svgEl("text", { x: X(0.3), y: Y(power3Out(0.3 / 0.55)) + 18, class: "ann" }, svg).textContent = "let go, 0.55 s";
+      [0, 0.25, 0.55].forEach((v) => svgEl("text", { x: X(v), y: H - 8, class: "tick", "text-anchor": v === 0 ? "start" : "middle" }, svg).textContent = `${v} s`);
+    });
+  });
+})();
+
+/* ======================================================================
+   Fig. 9: every spring on the page
+   ====================================================================== */
+(function springs() {
+  const fig = $(".sl-spr");
+  if (!fig) return;
+  const fromD = (d, b) => ({ ...springFromDuration(d, b), dur: d, bounce: b });
+  const SC = {
+    land: { s: fromD(2, 0.2), T: 2.2, dist: 150, unit: "px", what: "y 150 → 0 px, and from clear to solid", done: "at 2 s" },
+    words: { s: fromD(2, 0), T: 2.6, dist: 10, unit: "px", what: "each word y 10 → 0 px, 0.075 s apart", done: "at 2 s" },
+    heart: { s: fromD(1, 0.25), T: 1.2, dist: 0.6, unit: "", what: "scale 1 → 0.4, then back", done: "at 1 s" },
+    button: { s: fromD(0.4, 0.2), T: 0.6, dist: 1, unit: "", what: "the 2 colours swap", done: "at 0.4 s" },
+    car: { s: { k: 300, c: 30 }, T: 1.2, dist: 413, unit: "px", what: "x −413 → 0 px", rest: [0.5, 2] },
+    scroll: { s: { k: 300, c: 40 }, T: 3, dist: 720, unit: "°", what: "rotate 0 → 720° over its stretch", rest: [0.001, 2] },
+  };
+  const scenes = {}; $$(".sl-spr-scene", fig).forEach((el) => { scenes[el.dataset.s] = el; });
+  const tabs = $$(".tabs [data-s]", fig), svg = $(".sl-spr-svg", fig), read = $(".sl-spr-read", fig);
+  const playBtn = $(".sl-spr-play", fig), scrub = $(".sl-spr-scrub", fig), range = $("input", scrub), outp = $("output", scrub);
+  const env = $(".sl-spr-env", fig), daisy = $(".sl-spr-daisy", fig), words = $$(".sl-spr-words > span > span", fig);
+  const heart = $(".sl-spr-heart", fig), btn = $(".sl-spr-btn", fig), car = $(".sl-spr-car", fig), sign = $(".sl-spr-sign", fig);
+  let cur = "land", t0 = null, G = null, carScale = 1;
+  // the scroll scene integrates the spring against a target you move
+  const sc = { x: 0, v: 0, target: 0, hist: [], clock: 0, auto: null };
+
+  const mix = (a, b, p) => a + (b - a) * p;
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const PINK = hex("#ff5279");
+  const render = (name, t) => {
+    const Sp = SC[name].s;
+    const p = name === "scroll" ? null : springP(Sp.k, Sp.c, t);
+    if (name === "land") {
+      const q = t >= 2 ? 1 : p;
+      env.style.transform = `translateY(${(150 * (1 - q)).toFixed(2)}px) rotate(${(-10 * q).toFixed(2)}deg)`;
+      env.style.opacity = String(clamp(0.001 + 0.999 * q, 0, 1));
+      daisy.style.transform = `translateX(${(52 * (1 - q)).toFixed(2)}px) rotate(${(-60 + 50 * q).toFixed(2)}deg)`;
+    }
+    if (name === "words") words.forEach((w, i) => {
+      const tt = t - 0.075 * i, q = tt >= 2 ? 1 : springP(Sp.k, Sp.c, tt);
+      w.style.transform = `translateY(${(10 * (1 - q)).toFixed(2)}px)`;
+      w.style.opacity = String(clamp(0.001 + 0.999 * q, 0, 1));
+    });
+    if (name === "heart") {
+      // 1 → 0.4 for a second, then 0.4 → 1, each leg the same spring from rest
+      const leg = Math.floor(t), f = t - leg, q = f >= 1 ? 1 : springP(Sp.k, Sp.c, f);
+      const s = leg % 2 === 0 ? mix(1, 0.4, q) : mix(0.4, 1, q);
+      heart.style.transform = `scale(${s.toFixed(4)})`;
+    }
+    if (name === "button") {
+      // pointed at for 0.8 s, then let go
+      const on = t < 0.8, tt = on ? t : t - 0.8, q = clamp(tt >= 0.4 ? 1 : springP(Sp.k, Sp.c, tt), 0, 1), h = on ? q : 1 - q;
+      btn.style.background = `rgba(${PINK.join(",")}, ${(1 - h).toFixed(3)})`;
+      btn.style.color = `rgb(${PINK.map((c) => Math.round(mix(255, c, h))).join(",")})`;
+    }
+    if (name === "car") car.style.transform = `translateX(${(-413 * carScale * (1 - p)).toFixed(2)}px)`;
+    return p;
+  };
+
+  /* the curve, with a dot that runs along it while it plays */
+  sized(svg, (w) => (w < 360 ? 200 : 230), (W, H) => {
+    svg.textContent = "";
+    const L = 46, R = 12, T = 30, B = 30, pw = W - L - R, ph = H - T - B;
+    const g = svgEl("g", {}, svg);
+    const dot = svgEl("circle", { r: 4.5, class: "dot", cx: 0, cy: 0, style: "display: none" }, svg); // the plot lets marks overflow, so hide the dot rather than park it
+    G = { L, T, pw, ph, W, H, g, dot };
+    drawCurve();
+  });
+  function drawCurve() {
+    if (!G) return;
+    const { L, T, pw, ph, W, H, g } = G;
+    g.textContent = "";
+    const C = SC[cur], Sp = C.s;
+    if (cur === "scroll") {
+      svgEl("text", { x: 0, y: 13, class: "ttl" }, g).textContent = "The last 3 seconds: where you scrolled, and where the sign is";
+      [0, 360, 720].forEach((v) => {
+        const y = T + ph - (v / 720) * ph;
+        svgEl("line", { x1: L, x2: L + pw, y1: y, y2: y, class: "ax" }, g);
+        svgEl("text", { x: L - 6, y: y + 4, class: "tick", "text-anchor": "end" }, g).textContent = `${v}°`;
+      });
+      svgEl("text", { x: L, y: H - 8, class: "tick" }, g).textContent = "−3 s";
+      svgEl("text", { x: L + pw, y: H - 8, class: "tick", "text-anchor": "end" }, g).textContent = "now";
+      G.tgt = svgEl("path", { class: "curve-2", d: "" }, g);
+      G.val = svgEl("path", { class: "live-line", d: "" }, g);
+      return;
+    }
+    const lo = Math.min(0, ...Array.from({ length: 200 }, (_, i) => springP(Sp.k, Sp.c, (i / 199) * C.T))), hi = Math.max(1, ...Array.from({ length: 200 }, (_, i) => springP(Sp.k, Sp.c, (i / 199) * C.T)));
+    const top = Math.max(hi, 1.05), Y = (v) => T + ph - ((v - lo) / (top - lo)) * ph, X = (t) => L + (t / C.T) * pw;
+    G.X = X; G.Y = Y;
+    const title = Sp.dur ? `Spring: ${Sp.dur} s, bounce ${Sp.bounce}` : `Spring: stiffness ${Sp.k}, damping ${Sp.c}`;
+    svgEl("text", { x: 0, y: 13, class: "ttl" }, g).textContent = title;
+    svgEl("line", { x1: L, x2: L + pw, y1: Y(0), y2: Y(0), class: "ax" }, g);
+    svgEl("line", { x1: L, x2: L + pw, y1: Y(1), y2: Y(1), class: "ax-ink" }, g);
+    svgEl("text", { x: L - 6, y: Y(0) + 4, class: "tick", "text-anchor": "end" }, g).textContent = "start";
+    svgEl("text", { x: L - 6, y: Y(1) + 4, class: "tick", "text-anchor": "end" }, g).textContent = "target";
+    let d = "";
+    for (let i = 0; i <= 160; i++) { const t = (i / 160) * C.T; const v = Sp.dur && t >= Sp.dur ? 1 : springP(Sp.k, Sp.c, t); d += `${i ? "L" : "M"}${X(t).toFixed(1)} ${Y(v).toFixed(1)}`; }
+    svgEl("path", { d, class: "curve" }, g);
+    const os = overshootOf(Sp.k, Sp.c);
+    if (os > 0.001) {
+      const tp = Math.PI / (Math.sqrt(Sp.k) * Math.sqrt(1 - ratioOf(Sp.k, Sp.c) ** 2));
+      svgEl("circle", { cx: X(tp), cy: Y(1 + os), r: 3, class: "dot-ink" }, g);
+      const amt = C.unit ? `${fmtN(os * C.dist, 1)} ${C.unit}` : `${fmtN(os * 100, 1)}%`;
+      svgEl("text", { x: X(tp) + 7, y: Y(1 + os) - 7, class: "ann" }, g).textContent = `past by ${amt}`;
+    }
+    if (Sp.dur) {
+      svgEl("line", { x1: X(Sp.dur), x2: X(Sp.dur), y1: T - 4, y2: T + ph, class: "ax" }, g);
+      svgEl("text", { x: X(Sp.dur), y: T - 8, class: "tick", "text-anchor": "middle" }, g).textContent = "done";
+    }
+    const ticks = C.T <= 0.6 ? [0, 0.2, 0.4] : C.T <= 1.2 ? [0, 0.5, 1] : [0, 1, 2];
+    ticks.forEach((v) => svgEl("text", { x: X(v), y: H - 8, class: "tick", "text-anchor": v === 0 ? "start" : "middle" }, g).textContent = `${v} s`);
+  }
+
+  const setRead = () => {
+    const C = SC[cur], Sp = C.s, z = ratioOf(Sp.k, Sp.c), os = overshootOf(Sp.k, Sp.c);
+    const li = (k, v) => `<li>${k} <b>${v}</b></li>`;
+    let h = li(Sp.dur ? "set as" : "set in physics", Sp.dur ? `${Sp.dur} s, bounce ${Sp.bounce}` : `stiffness ${Sp.k}, damping ${Sp.c}`);
+    if (Sp.dur) h += li("solved", `stiffness ${fmtN(Sp.k, 1)}, damping ${fmtN(Sp.c, 2)}`);
+    h += li("damping ratio", `${fmtN(z, 3)}${z > 1.001 ? ", overdamped" : z > 0.999 ? ", critical" : ""}`);
+    h += li("past the target", os > 0.0005 ? (C.unit ? `${fmtN(os * C.dist, 1)} ${C.unit} (${fmtN(os * 100, 2)}%)` : `${fmtN(os * 100, 1)}%`) : "never");
+    h += li("done", C.done || `${settleOf(Sp.k, Sp.c, C.dist, C.rest[0], C.rest[1]).toFixed(2)} s`);
+    h += li("moves", C.what);
+    read.innerHTML = h;
+  };
+
+  const set = (name) => {
+    cur = name;
+    tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.s === name)));
+    Object.entries(scenes).forEach(([k, el]) => { el.hidden = k !== name; });
+    scrub.hidden = name !== "scroll";
+    t0 = null; sc.auto = null;
+    render(name, 99);
+    if (name === "scroll") { sign.style.transform = `rotate(${sc.x.toFixed(2)}deg)`; }
+    drawCurve(); setRead(); setBtn();
+    if (G) G.dot.style.display = "none";
+  };
+  const setBtn = () => { playBtn.textContent = t0 != null || sc.auto ? "Playing" : "Play"; };
+  tabs.forEach((b) => b.addEventListener("click", () => { set(b.dataset.s); if (!REDUCE && b.dataset.s !== "scroll") play(); }));
+  const play = () => {
+    if (cur === "scroll") { sc.auto = { at: 0 }; setBtn(); return; }
+    t0 = performance.now(); setBtn();
+  };
+  playBtn.addEventListener("click", play);
+  range.addEventListener("input", () => { sc.auto = null; sc.target = +range.value; outp.textContent = `${range.value}°`; setBtn(); });
+
+  // the car is drawn smaller when the stage is narrow, so the drive stays on screen
+  const fitCar = () => {
+    const w = $(".sl-spr-obj", fig).getBoundingClientRect().width;
+    carScale = w ? clamp((w - 190) / 413, 0.3, 1) : 1;
+    if (cur === "car" && t0 == null) render("car", 99);
+  };
+  new ResizeObserver(fitCar).observe($(".sl-spr-obj", fig));
+
+  let on = false, last = 0;
+  const tick = (now) => {
+    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    // the scroll scene: target steps, spring follows (stiffness 300, damping 40, mass 1)
+    if (sc.auto) {
+      sc.auto.at += dt;
+      const a = sc.auto.at, step = Math.min(5, Math.floor(a / 0.18) + 1);
+      sc.target = a < 1.6 ? step * 144 : Math.max(0, 720 - (Math.floor((a - 1.6) / 0.18) + 1) * 144);
+      range.value = String(sc.target); outp.textContent = `${sc.target}°`;
+      if (a > 3.4) { sc.auto = null; setBtn(); }
+    }
+    const n = 8;
+    for (let i = 0; i < n; i++) { const h = dt / n; const acc = -300 * (sc.x - sc.target) - 40 * sc.v; sc.v += acc * h; sc.x += sc.v * h; }
+    sc.clock += dt;
+    sc.hist.push([sc.clock, sc.target, sc.x]);
+    while (sc.hist.length && sc.hist[0][0] < sc.clock - 3) sc.hist.shift();
+    if (cur === "scroll") {
+      sign.style.transform = `rotate(${sc.x.toFixed(2)}deg)`;
+      if (G && G.tgt) {
+        const X = (t) => G.L + G.pw * (1 - (sc.clock - t) / 3), Y = (v) => G.T + G.ph - (v / 720) * G.ph;
+        G.tgt.setAttribute("d", sc.hist.map(([t, g], i) => `${i ? "L" : "M"}${X(t).toFixed(1)} ${Y(g).toFixed(1)}`).join(""));
+        G.val.setAttribute("d", sc.hist.map(([t, , x], i) => `${i ? "L" : "M"}${X(t).toFixed(1)} ${Y(x).toFixed(1)}`).join(""));
+        G.dot.style.display = ""; G.dot.setAttribute("cx", (G.L + G.pw).toFixed(1)); G.dot.setAttribute("cy", Y(sc.x).toFixed(1));
+      }
+    } else if (t0 != null) {
+      const C = SC[cur], t = (now - t0) / 1000;
+      const legEnd = cur === "heart" ? 2 : cur === "button" ? 1.2 + 0.2 : cur === "words" ? 2 + 0.075 * 3 : C.T;
+      const p = render(cur, t);
+      if (G && G.X) {
+        const tt = cur === "heart" ? t % 1 : cur === "button" ? (t < 0.8 ? t : t - 0.8) : t;
+        const Sp = C.s, v = Sp.dur && tt >= Sp.dur ? 1 : springP(Sp.k, Sp.c, Math.min(tt, C.T));
+        G.dot.style.display = ""; G.dot.setAttribute("cx", G.X(Math.min(tt, C.T)).toFixed(1)); G.dot.setAttribute("cy", G.Y(v).toFixed(1));
+      }
+      void p;
+      if (t > legEnd + 0.15) { t0 = null; render(cur, 99); setBtn(); if (G) G.dot.style.display = "none"; }
+    }
+    return on;
+  };
+  set("land");
+  let first = true;
+  S.onVisible(fig, () => {
+    on = true; last = 0;
+    S.raf(tick);
+    if (first && !REDUCE) { first = false; play(); }
+  }, () => { on = false; });
+})();
+
+/* ======================================================================
+   Fig. 10: the loops, on one clock
+   ====================================================================== */
+(function loops() {
+  const fig = $(".sl-loops");
+  if (!fig) return;
+  const H1 = springFromDuration(1, 0.25);
+  const tri = (t, P) => { const u = ((t % (2 * P)) + 2 * P) % (2 * P); return u < P ? u / P : 2 - u / P; };
+  const heartAt = (t) => { const leg = Math.floor(t), f = t - leg, q = springP(H1.k, H1.c, f); return ((leg % 2) + 2) % 2 === 0 ? 1 - 0.6 * q : 0.4 + 0.6 * q; };
+  const mod = (t, P) => ((t % P) + P) % P;
+  const L = {
+    phones: { v: (t) => -32 * tri(t, 1), lo: -32, hi: 0, apply: (el, v) => { el.style.transform = `translateY(${v.toFixed(2)}px)`; } },
+    float: { v: (t) => -59 * tri(t, 2), lo: -59, hi: 0, apply: (el, v) => { el.style.transform = `translateY(${v.toFixed(2)}px)`; } },
+    heart: { v: (t) => heartAt(t), lo: 0.38, hi: 1, apply: (el, v) => { el.style.transform = `scale(${v.toFixed(4)})`; } },
+    plane: { v: (t) => mod(t, 10) / 10, lo: 0, hi: 1, apply: (el, v) => { el.style.transform = `translate(${(-165.4 * v).toFixed(2)}px, ${(-80 * v).toFixed(2)}px) rotate(17deg)`; } },
+    record: { v: (t) => (mod(t, 8) / 8) * 360, lo: 0, hi: 360, apply: (el, v) => { el.style.transform = `rotate(${v.toFixed(2)}deg)`; } },
+  };
+  const items = $$(".sl-loop", fig).map((el) => {
+    const k = el.dataset.l, imgs = $$(".sl-loop-box img", el), svg = $(".sl-loop-svg", el);
+    const it = { k, imgs, svg, g: null };
+    sized(svg, 46, (W, H) => {
+      svg.textContent = "";
+      svgEl("line", { x1: 0, x2: W, y1: H - 6, y2: H - 6, class: "ax" }, svg);
+      it.g = { W, H, path: svgEl("path", { class: "live-line", d: "" }, svg), dot: svgEl("circle", { r: 3.5, class: "dot" }, svg) };
+      draw(it);
+    });
+    return it;
+  });
+  let t = 0, playing = !REDUCE, on = false, last = 0;
+  const btn = $(".sl-loops-play", fig), out = $("[data-l=t]", fig);
+  const draw = (it) => {
+    const D = L[it.k];
+    const v = D.v(t);
+    it.imgs.forEach((im) => D.apply(im, v));
+    if (!it.g) return;
+    const { W, H, path, dot } = it.g;
+    // the last 10 seconds, newest on the right
+    const Y = (x) => 4 + (1 - (x - D.lo) / (D.hi - D.lo)) * (H - 12);
+    let d = "", prev = null;
+    for (let i = 0; i <= 200; i++) {
+      const tt = t - 10 + (i / 200) * 10, x = (i / 200) * W, val = D.v(tt), y = Y(val);
+      const jump = prev != null && Math.abs(y - prev) > (H - 12) * 0.5;
+      d += `${i && !jump ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+      prev = y;
+    }
+    path.setAttribute("d", d);
+    dot.setAttribute("cx", W.toFixed(1)); dot.setAttribute("cy", Y(v).toFixed(1));
+  };
+  const all = () => { items.forEach(draw); out.textContent = `${t.toFixed(1)} s`; };
+  const setBtn = () => { btn.textContent = playing ? "Pause" : "Play"; };
+  btn.addEventListener("click", () => { playing = !playing; setBtn(); });
+  setBtn(); all();
+  S.onVisible(fig, () => {
+    on = true; last = 0;
+    S.raf((now) => {
+      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      if (playing) { t += dt; all(); }
+      return on;
+    });
+  }, () => { on = false; });
 })();
